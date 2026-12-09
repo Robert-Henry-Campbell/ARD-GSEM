@@ -2,7 +2,8 @@
 
 Plan, 8 December 2026, last revised 9 December after your replies. The methods as they now stand are in
 `methods.md` and the results in `results.md`; this plan keeps the reasoning, the options considered and the
-open decisions. Status: proposal. Nothing has
+open decisions. Status: on hold at your word (9 December). No analysis starts until All of Us has answered
+the download request and you say to begin (decision 6). Nothing has
 been run except the look-ups in section 8, the draft code map and review in `map_draft/`, the All of Us
 phenotype list in `aou/`, pilots on four diseases (sections 3.3, 3.4, 3.5 and 5.4) and the downloads of
 section 4.
@@ -53,7 +54,7 @@ participants plus the South Asian and Black samples used before.
    N<sub>eff</sub> ≥ 5,000 to enter, then the h² Z measured on the data. All 49 clear the floor. A forecast
    from sample size expects 35 to reach h² Z ≥ 4, leaves 13 to the data and makes 1 unlikely. GenomicSEM's
    ceiling is 43 traits, as in the UKB run (section 2.4).
-6. **All of Us can be added, but only through its Researcher Workbench (decided: you are requesting it).**
+6. **All of Us can be added, but only through its Researcher Workbench (you sent the request on 9 December; approval is pending).**
    Its precomputed GWAS define diseases by phecodeX. By the rule FinnGen used for MVP, 47 of the 49
    candidates have a phecodeX match (33 close, 14 partial); knee and hip osteoarthritis have none. The
    list to send is in `aou/` (section 3.2).
@@ -85,8 +86,8 @@ disease 654,000 (was 115,000 for I25 in Pan-UKB), type 2 diabetes 672,000 (was 8
 | 2 | FinnGen control exclusions | Decided: no correction (section 3.5) |
 | 3 | FinnGen release | Decided: 12, the release of FinnGen's harmonised FinnGen–MVP files (section 3.1) |
 | 4 | Meta-analysis | Decided: our own, inverse-variance weighted, European-ancestry cohorts only. FinnGen's ready-made column is the sensitivity analysis (section 3.3) |
-| 5 | All of Us | Decided: added as a third cohort. The request is yours to make; the phenotype list is `aou/allofus_request.md` (section 3.2) |
-| 6 | What happens if All of Us is late | Open (section 3.2). I recommend waiting for it before any covariance matrix is built, with a date you set after which it becomes a replication cohort |
+| 5 | All of Us | Decided: added as a third cohort. You sent the large download request on 9 December 2026; All of Us will say by email whether it is approved. The phenotype list is `aou/allofus_request.md` (section 3.2) |
+| 6 | What happens if All of Us is late | Decided (9 December): we wait for it, with no cut-off date, and nothing starts until you say so (section 3.2) |
 | 7 | MVP for the diseases FinnGen did not pair | Decided: added. Twelve of the 18 can be paired by the rule used for All of Us, worth 1.29 million N<sub>eff</sub>; six have no MVP phenotype (section 3.6). Files downloaded and aligned |
 | 8 | Which MVP analysis | Decided: the published, genetic-ancestry analysis for all 43 MVP phenotypes, through our own script. FinnGen's MVP columns are not used in the main analysis (section 3.1). My proposal within it: for breast cancer the female-only phecode 174.1 replaces FinnGen's both-sex pair |
 | 9 | Which diseases enter | Decided (9 December): named causes of the GBD list only, which gives 49 candidates. The nine diseases carried over from the UKB model are out, your four of 8 December included. Still for sign-off (section 2.4): my review of the named causes, in which eight arguable ones are kept under a flag |
@@ -514,8 +515,9 @@ second release in the methods.
 
 ### 3.2 All of Us: a third cohort, through its Researcher Workbench
 
-**Decided on 8 December:** All of Us European-ancestry GWAS join the meta-analysis. You are making the
-request. This section holds what I could establish, the phenotype list, and what happens when the data
+**Decided on 8 December:** All of Us European-ancestry GWAS join the meta-analysis. You sent the large
+download request on 9 December 2026, and All of Us will tell you by email whether it is approved. Which
+version of the list went in, the 47 codes or the earlier 61, is not recorded here. This section holds what I could establish, the phenotype list, and what happens when the data
 arrive.
 
 **What the resource is.** All of Us ran GWAS of several thousand phenotypes in its sequenced participants,
@@ -620,11 +622,11 @@ up in the browser.
    model refitted without its All of Us component, the rule already set for MVP in section 3.3.
 3. Meta-analyse (section 3.3).
 
-**Timing (open; decision 6 in section 0).** The covariance matrices, EFA and CFA should not be run on one
-set of discovery data and then rerun on another. I recommend waiting for All of Us before phase 5. Phases 0
-to 4 do not depend on it and take one to two weeks. If the data are not in hand by a date you set, the
-model is built on FinnGen and MVP, All of Us becomes a replication cohort for the frozen model, and the paper
-says so.
+**Timing (decided 9 December; decision 6 in section 0).** We wait for All of Us, with no cut-off date, so
+the covariance matrices, EFA and CFA are run once, on the complete discovery data. Nothing starts until you
+say so. I read that as every phase from 3 on (section 5.2), although phases 3 and 4 do not themselves need
+All of Us. The fallback I had proposed (build the model on FinnGen and MVP after a set date and keep All of Us
+for replication) is not adopted. If All of Us refuses or narrows the request, what follows is your decision.
 
 **Still to confirm with All of Us, or in the Workbench.**
 
@@ -1038,7 +1040,7 @@ Long jobs are started detached and pinned to 10 cores with BLAS threads set to 1
 |---|---|---|---|
 | 0 | Worktree (done), config, record software versions | Tests pass on the branch (baseline: 3 failing expectations in two tests) | 0.5 day |
 | 1 | Sign off the review and freeze the map (sections 2.4 and 2.5) | Signed off and hashed | 1–2 days, mostly review |
-| 2 | Stream the candidates' FinnGen files; fetch MVP's and align them (done 8–9 December: 49 candidates, 43 with MVP). Request All of Us (section 3.2) | Integrity, row count, header, sentinel SNPs | Done for FinnGen and MVP; All of Us depends on its review |
+| 2 | Stream the candidates' FinnGen files; fetch MVP's and align them (done 8–9 December: 49 candidates, 43 with MVP). All of Us was requested on 9 December and its approval is pending (section 3.2) | Integrity, row count, header, sentinel SNPs | Done for FinnGen and MVP; All of Us depends on its review |
 | 3 | Per indicator and cohort: h² and intercept; the rg between cohorts for the same disease; share of controls FinnGen removed | Entry floor and power rule of section 5.3; checks of section 3.3 | 1 day |
 | 4 | Meta-analyse each indicator's cohorts (sections 3.3 and 3.6) | The code reproduces FinnGen's published column; no indicator contains another; no pair with rg > 0.9 | 2 hours |
 | 5 | Multivariable LDSC: full, odd, even, for `discovery`, `fg`, `ukb`; the h² ladder of section 5.3. Starts only when the discovery data are complete (section 3.2, timing) | No smoothing above 0.025 | 0.5 day |
@@ -1049,6 +1051,9 @@ Long jobs are started detached and pinned to 10 cores with BLAS threads set to 1
 | 10 | Score weights: clumping and thresholding, PRS-CS, LDpred2-auto, SBayesRC | — | 2–3 days |
 | 11 | Evaluation in UKB (section 6) | — | 2 days |
 | 12 | Figures, methods, results | — | 1–2 days |
+
+**Hold (your word, 9 December).** Phases 3 to 12 wait: nothing starts until All of Us has answered and you
+say to begin.
 
 About three weeks elapsed, most of it review, post-GWAS and evaluation, not counting any wait for All of Us. More CPUs shorten phases 3, 9 and
 10, which scale with cores.
@@ -1198,9 +1203,10 @@ Sensitivity analyses keep the adjustment for hospital contact introduced in Nove
   well as in ancestry mix.
 - **Sex-specific diseases.** Six indicators are limited to one sex (section 2.4). Their correlations with the
   other indicators are estimated across sexes, and neither sex has enough of them for a factor of its own.
-- **All of Us.** Access, review time and case counts are unknown, and I could not read its documentation at
-  source. Its phenotypes come from the health records of a volunteer cohort, and 14 of the 47 matches are
-  partial. If it arrives after the model is frozen it can only replicate (section 3.2).
+- **All of Us.** The download was requested on 9 December. Approval, review time and case counts are
+  unknown, and I could not read its documentation at source. Its phenotypes come from the health records of
+  a volunteer cohort, and 14 of the 47 matches are partial. The analysis waits for it (decision 6), so a
+  slow answer costs time, not design. A refusal would reopen what the discovery data are.
 - **Structure that follows the data source.** The cohorts differ in how a case and a control are defined,
   in sex mix (MVP is about 90% men) and in LD (Finnish against United States European), and each disease
   draws on them in different proportions. Diseases that lean on the same cohort share its peculiarities,

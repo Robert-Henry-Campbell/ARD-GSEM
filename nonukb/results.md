@@ -1,6 +1,7 @@
 # Results: genetic factor structure of age-related disease, estimated outside UK Biobank
 
-**Answer.** There is no answer yet. The discovery data are assembled and checked, but no genetic
+**Answer.** There is no answer yet. The FinnGen and MVP data are assembled and checked, and the All of Us data
+were requested on 9 December 2026, but no genetic
 covariance matrix of the candidate diseases, factor model or factor GWAS has been estimated, and no
 polygenic score has been evaluated.
 
@@ -16,7 +17,7 @@ the question.
 | All candidates | 49 |
 | With a FinnGen GWAS | 49 |
 | With an MVP GWAS (phenotype paired by FinnGen / by us) | 43 (31 / 12) |
-| With an All of Us phenotype matched, all present in its phenotype list; data not yet in hand | 47 |
+| With an All of Us phenotype matched, all present in its phenotype list; data requested on 9 December 2026, not yet in hand | 47 |
 | Phenotype in three cohorts / two / FinnGen alone | 43 / 4 / 2 |
 | Limited to one sex (men / women) | 6 (2 / 4) |
 | Forecast to reach heritability *Z* ≥ 4: expected / uncertain / unlikely | 35 / 13 / 1 |
@@ -72,6 +73,7 @@ with ischaemic heart disease was 0.49 (0.43 to 0.55) in FinnGen, 0.34 (0.28 to 0
   direction of effect only; the genetic correlation between cohorts is still to be estimated for
   every disease.
 - Which candidates will enter the model. The forecast is not a result.
-- What All of Us adds. Its summary statistics and case counts are not in hand.
+- What All of Us adds. Its summary statistics and case counts are not in hand; the analysis waits
+  for them.
 - The pilot covers four diseases and used MVP's earlier analysis, so its estimates are not those of
   the final data.

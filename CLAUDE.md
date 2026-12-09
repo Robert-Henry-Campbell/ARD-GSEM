@@ -5,6 +5,13 @@ This file applies to every session on this analysis: the folder
 `fin-first`). The principles are those of Robert's PRS-benchmark project (its CLAUDE.md of 2 Dec 2026),
 kept where they carry over. Rules about that project's models, GPUs, seeds and checkpoints were left out.
 
+**Hold (Robert, 9 Dec 2026): do not start the analysis until Robert says so.** He sent the All of Us
+large-download request on 9 Dec 2026 and is waiting for All of Us to say by email whether it is approved.
+If All of Us is late, we wait; there is no cut-off date. Until Robert gives the word, run no step that
+produces results: no LD-score regression, meta-analysis, covariance matrix, model or factor GWAS (phases 3
+to 12 of `nonukb/PLAN.md`). Whether code and tests may be prepared meanwhile has not been asked: ask first.
+Remove this block only when Robert says to start.
+
 ## 1. Launch long jobs detached, so they outlive the session
 
 A Claude session's own background tasks die when the session ends, whether by a restart, a crash or a
