@@ -1,369 +1,278 @@
-indicator	tier	finngen_endpoint	ranked_by	rank	phecodeX	phecodeX_name	phecodeX_sex	overlap_who_icd10	overlap_icd10cm	share_of_finngen_definition_covered	share_of_phecodeX_inside_finngen_definition	picked
-Diabetes mellitus	main	T2D	WHO ICD-10	1	EM_202.2	Type 2 diabetes	both	1.00	1.00	1.00	1.00	yes
-Diabetes mellitus	main	T2D	WHO ICD-10	2	EM_202	Diabetes mellitus	both	0.70	0.85	1.00	0.70	
-Diabetes mellitus	main	T2D	ICD-10-CM	1	EM_202.2	Type 2 diabetes	both	1.00	1.00	1.00	1.00	yes
-Diabetes mellitus	main	T2D	ICD-10-CM	2	EM_202	Diabetes mellitus	both	0.70	0.85	1.00	0.85	
-Diabetes mellitus	main	T2D	ICD-10-CM	3	SO_374.42	Diabetic retinopathy	both	0.00	0.09	0.09	0.82	
-Ischemic heart disease	main	I9_IHD	WHO ICD-10	1	CV_404	Ischemic heart disease	both	0.65	0.65	0.74	0.84	yes
-Ischemic heart disease	main	I9_IHD	WHO ICD-10	2	CV_403	Angina pectoris	both	0.25	0.48	0.25	1.00	
-Ischemic heart disease	main	I9_IHD	WHO ICD-10	3	CV_404.1	Myocardial infarction [Heart attack]	both	0.25	0.25	0.25	1.00	
-Ischemic heart disease	main	I9_IHD	ICD-10-CM	1	CV_404	Ischemic heart disease	both	0.65	0.65	0.74	0.84	yes
-Ischemic heart disease	main	I9_IHD	ICD-10-CM	2	CV_403	Angina pectoris	both	0.25	0.48	0.48	1.00	
-Ischemic heart disease	main	I9_IHD	ICD-10-CM	3	CV_436	Atherosclerosis [ASCVD]	both	0.22	0.26	0.28	0.80	
-Gastroesophageal reflux disease	main	K11_REFLUX	WHO ICD-10	1	GI_511	Gastro-esophageal reflux disease [GERD]	both	1.00	1.00	1.00	1.00	yes
-Gastroesophageal reflux disease	main	K11_REFLUX	WHO ICD-10	2	GI_510.2	Esophagitis	both	0.25	0.24	0.31	0.55	
-Gastroesophageal reflux disease	main	K11_REFLUX	WHO ICD-10	3	GI_510	Diseases of esophagus	both	0.21	0.21	0.31	0.39	
-Gastroesophageal reflux disease	main	K11_REFLUX	ICD-10-CM	1	GI_511	Gastro-esophageal reflux disease [GERD]	both	1.00	1.00	1.00	1.00	yes
-Gastroesophageal reflux disease	main	K11_REFLUX	ICD-10-CM	2	GI_510.2	Esophagitis	both	0.25	0.24	0.31	0.52	
-Gastroesophageal reflux disease	main	K11_REFLUX	ICD-10-CM	3	GI_510	Diseases of esophagus	both	0.21	0.21	0.31	0.37	
-Inguinal, femoral, and abdominal hernia	main	K11_HERNIA	WHO ICD-10	1	GI_520	Hernia	both	1.00	1.00	1.00	1.00	yes
-Inguinal, femoral, and abdominal hernia	main	K11_HERNIA	WHO ICD-10	2	GI_520.2	Diaphragmatic hernia	both	0.55	0.55	0.55	1.00	
-Inguinal, femoral, and abdominal hernia	main	K11_HERNIA	WHO ICD-10	3	GI_520.1	Hernia of the abdominal wall	both	0.43	0.43	0.43	1.00	
-Inguinal, femoral, and abdominal hernia	main	K11_HERNIA	ICD-10-CM	1	GI_520	Hernia	both	1.00	1.00	1.00	1.00	yes
-Inguinal, femoral, and abdominal hernia	main	K11_HERNIA	ICD-10-CM	2	GI_520.2	Diaphragmatic hernia	both	0.55	0.55	0.55	1.00	
-Inguinal, femoral, and abdominal hernia	main	K11_HERNIA	ICD-10-CM	3	GI_520.1	Hernia of the abdominal wall	both	0.43	0.43	0.43	1.00	
-Benign and in situ intestinal neoplasms	main	CD2_BENIGN_COLORECANI	WHO ICD-10	1	CA_136.4	Benign neoplasm of colon, rectum, anus and anal canal	both	0.52	0.46	1.00	0.52	yes
-Benign and in situ intestinal neoplasms	main	CD2_BENIGN_COLORECANI	WHO ICD-10	2	CA_136.41	Benign neoplasm of the colon	both	0.52	0.45	0.83	0.59	
-Benign and in situ intestinal neoplasms	main	CD2_BENIGN_COLORECANI	WHO ICD-10	3	CA_136	Benign neoplasm of the digestive organs	both	0.45	0.40	1.00	0.45	
-Benign and in situ intestinal neoplasms	main	CD2_BENIGN_COLORECANI	ICD-10-CM	1	CA_136.4	Benign neoplasm of colon, rectum, anus and anal canal	both	0.52	0.46	1.00	0.46	yes
-Benign and in situ intestinal neoplasms	main	CD2_BENIGN_COLORECANI	ICD-10-CM	2	CA_136.41	Benign neoplasm of the colon	both	0.52	0.45	0.83	0.49	
-Benign and in situ intestinal neoplasms	main	CD2_BENIGN_COLORECANI	ICD-10-CM	3	CA_136	Benign neoplasm of the digestive organs	both	0.45	0.40	1.00	0.40	
-Atrial fibrillation and flutter	main	I9_AF	WHO ICD-10	1	CV_416.2	Atrial fibrillation and flutter	both	1.00	1.00	1.00	1.00	yes
-Atrial fibrillation and flutter	main	I9_AF	WHO ICD-10	2	CV_416	Cardiac arrhythmia and conduction disorders	both	0.48	0.48	1.00	0.48	
-Atrial fibrillation and flutter	main	I9_AF	WHO ICD-10	3	CV_416.21	Atrial fibrillation	both	0.27	0.99	0.27	1.00	
-Atrial fibrillation and flutter	main	I9_AF	ICD-10-CM	1	CV_416.2	Atrial fibrillation and flutter	both	1.00	1.00	1.00	1.00	yes
-Atrial fibrillation and flutter	main	I9_AF	ICD-10-CM	2	CV_416.21	Atrial fibrillation	both	0.27	0.99	0.99	1.00	
-Atrial fibrillation and flutter	main	I9_AF	ICD-10-CM	3	CV_416.22	Atrial flutter	both	0.01	0.73	0.73	1.00	
-Gallbladder and biliary diseases	main	K11_CHOLELITH	WHO ICD-10	1	GI_550.1	Gallstones [Cholelithiasis]	both	1.00	1.00	1.00	1.00	yes
-Gallbladder and biliary diseases	main	K11_CHOLELITH	WHO ICD-10	2	GI_550	Disorders of the gallbladder	both	0.78	0.78	1.00	0.78	
-Gallbladder and biliary diseases	main	K11_CHOLELITH	WHO ICD-10	3	GI_552.1	Cholangitis	both	0.02	0.02	0.02	0.28	
-Gallbladder and biliary diseases	main	K11_CHOLELITH	ICD-10-CM	1	GI_550.1	Gallstones [Cholelithiasis]	both	1.00	1.00	1.00	1.00	yes
-Gallbladder and biliary diseases	main	K11_CHOLELITH	ICD-10-CM	2	GI_550	Disorders of the gallbladder	both	0.78	0.78	1.00	0.78	
-Gallbladder and biliary diseases	main	K11_CHOLELITH	ICD-10-CM	3	GI_552.1	Cholangitis	both	0.02	0.02	0.02	0.28	
-Non-rheumatic valvular heart disease	main	I9_VHD	WHO ICD-10	1	CV_413	Heart valve disorders	both	0.52	0.52	1.00	0.52	yes
-Non-rheumatic valvular heart disease	main	I9_VHD	WHO ICD-10	2	CV_413.2	Aortic valve disorders	both	0.38	0.38	0.50	0.62	
-Non-rheumatic valvular heart disease	main	I9_VHD	WHO ICD-10	3	CV_413.21	Aortic stenosis	both	0.34	0.34	0.34	0.98	
-Non-rheumatic valvular heart disease	main	I9_VHD	ICD-10-CM	1	CV_413	Heart valve disorders	both	0.52	0.52	1.00	0.52	yes
-Non-rheumatic valvular heart disease	main	I9_VHD	ICD-10-CM	2	CV_413.2	Aortic valve disorders	both	0.38	0.38	0.50	0.62	
-Non-rheumatic valvular heart disease	main	I9_VHD	ICD-10-CM	3	CV_413.21	Aortic stenosis	both	0.34	0.34	0.34	0.98	
-Osteoarthritis knee	main	M13_ARTHROSIS_KNEE	WHO ICD-10	1	MS_708	Osteoarthritis	both	0.30	0.30	1.00	0.30	
-Osteoarthritis knee	main	M13_ARTHROSIS_KNEE	ICD-10-CM	1	MS_708	Osteoarthritis	both	0.30	0.30	1.00	0.30	
-Gout	main	M13_GOUT	WHO ICD-10	1	MS_703.1	Gout	both	1.00	1.00	1.00	1.00	yes
-Gout	main	M13_GOUT	WHO ICD-10	2	MS_703	Chrystal arthropathies	both	0.92	0.92	1.00	0.92	
-Gout	main	M13_GOUT	WHO ICD-10	3	GU_588.1	Disorders resulting from impaired renal function	both	0.00	0.00	0.00	0.12	
-Gout	main	M13_GOUT	ICD-10-CM	1	MS_703.1	Gout	both	1.00	1.00	1.00	1.00	yes
-Gout	main	M13_GOUT	ICD-10-CM	2	MS_703	Chrystal arthropathies	both	0.92	0.92	1.00	0.92	
-Gout	main	M13_GOUT	ICD-10-CM	3	GU_588.1	Disorders resulting from impaired renal function	both	0.00	0.00	0.00	0.12	
-Benign prostatic hyperplasia	main	N14_PROSTHYPERPLA	WHO ICD-10	1	GU_602.1	Benign prostatic hyperplasia	male	1.00	1.00	1.00	1.00	yes
-Benign prostatic hyperplasia	main	N14_PROSTHYPERPLA	WHO ICD-10	2	GU_602	Disorders of prostate	male	0.82	0.82	1.00	0.82	
-Benign prostatic hyperplasia	main	N14_PROSTHYPERPLA	ICD-10-CM	1	GU_602.1	Benign prostatic hyperplasia	male	1.00	1.00	1.00	1.00	yes
-Benign prostatic hyperplasia	main	N14_PROSTHYPERPLA	ICD-10-CM	2	GU_602	Disorders of prostate	male	0.82	0.82	1.00	0.82	
-Osteoarthritis hip	main	M13_ARTHTROSIS_COX	WHO ICD-10	1	MS_708	Osteoarthritis	both	0.19	0.19	1.00	0.19	
-Osteoarthritis hip	main	M13_ARTHTROSIS_COX	ICD-10-CM	1	MS_708	Osteoarthritis	both	0.19	0.19	1.00	0.19	
-Peptic ulcer disease	main	K11_GASTRODUOULC	WHO ICD-10	1	GI_513	Peptic ulcer	both	0.67	0.25	1.00	0.67	yes
-Peptic ulcer disease	main	K11_GASTRODUOULC	WHO ICD-10	2	GI_513.2	Gastric ulcer	both	0.57	0.57	0.57	1.00	
-Peptic ulcer disease	main	K11_GASTRODUOULC	WHO ICD-10	3	GI_513.3	Duodenal ulcer	both	0.37	0.37	0.37	1.00	
-Peptic ulcer disease	main	K11_GASTRODUOULC	ICD-10-CM	1	GI_513.2	Gastric ulcer	both	0.57	0.57	0.57	1.00	
-Peptic ulcer disease	main	K11_GASTRODUOULC	ICD-10-CM	2	GI_513.3	Duodenal ulcer	both	0.37	0.37	0.37	1.00	
-Peptic ulcer disease	main	K11_GASTRODUOULC	ICD-10-CM	3	GI_513	Peptic ulcer	both	0.67	0.25	1.00	0.25	yes
-Breast cancer	main	C3_BREAST_EXALLC	WHO ICD-10	1	CA_105	Malignant neoplasm of the breast	both	0.54	0.41	1.00	0.54	
-Breast cancer	main	C3_BREAST_EXALLC	WHO ICD-10	2	CA_130	Cancer (solid tumor, excluding BCC)	both	0.12	0.12	1.00	0.12	
-Breast cancer	main	C3_BREAST_EXALLC	WHO ICD-10	3	CA_105.1	Malignant neoplasm of the breast, female	female	0.05	1.00	0.05	1.00	yes
-Breast cancer	main	C3_BREAST_EXALLC	ICD-10-CM	1	CA_105.1	Malignant neoplasm of the breast, female	female	0.05	1.00	1.00	1.00	yes
-Breast cancer	main	C3_BREAST_EXALLC	ICD-10-CM	2	CA_105.2	Malignant neoplasm of the breast, male	male	0.00	1.00	1.00	1.00	
-Breast cancer	main	C3_BREAST_EXALLC	ICD-10-CM	3	CA_105	Malignant neoplasm of the breast	both	0.54	0.41	1.00	0.41	
-Chronic obstructive pulmonary disease	main	J10_COPD	WHO ICD-10	1	RE_474	Chronic obstructive pulmonary disease [COPD]	both	0.98	0.98	1.00	0.98	yes
-Chronic obstructive pulmonary disease	main	J10_COPD	WHO ICD-10	2	RE_474.1	Emphysema	both	0.15	0.15	0.15	1.00	
-Chronic obstructive pulmonary disease	main	J10_COPD	WHO ICD-10	3	RE_460.2	Acute lower respiratory infection	both	0.14	0.12	0.20	0.29	
-Chronic obstructive pulmonary disease	main	J10_COPD	ICD-10-CM	1	RE_474	Chronic obstructive pulmonary disease [COPD]	both	0.98	0.98	1.00	0.98	yes
-Chronic obstructive pulmonary disease	main	J10_COPD	ICD-10-CM	2	RE_474.1	Emphysema	both	0.15	0.15	0.15	1.00	
-Chronic obstructive pulmonary disease	main	J10_COPD	ICD-10-CM	3	RE_460.2	Acute lower respiratory infection	both	0.14	0.12	0.20	0.23	
-Tracheal, bronchus, and lung cancer	main	C3_BRONCHUS_LUNG_EXALLC	WHO ICD-10	1	CA_102.1	Malignant neoplasm of the of bronchus and lung	both	1.00	0.80	1.00	1.00	yes
-Tracheal, bronchus, and lung cancer	main	C3_BRONCHUS_LUNG_EXALLC	WHO ICD-10	2	CA_102	Malignant neoplasm of the thoracic and respiratory organs	both	0.72	0.72	1.00	0.72	
-Tracheal, bronchus, and lung cancer	main	C3_BRONCHUS_LUNG_EXALLC	WHO ICD-10	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.05	0.05	1.00	0.05	
-Tracheal, bronchus, and lung cancer	main	C3_BRONCHUS_LUNG_EXALLC	ICD-10-CM	1	CA_102.1	Malignant neoplasm of the of bronchus and lung	both	1.00	0.80	1.00	0.80	yes
-Tracheal, bronchus, and lung cancer	main	C3_BRONCHUS_LUNG_EXALLC	ICD-10-CM	2	CA_102	Malignant neoplasm of the thoracic and respiratory organs	both	0.72	0.72	1.00	0.72	
-Tracheal, bronchus, and lung cancer	main	C3_BRONCHUS_LUNG_EXALLC	ICD-10-CM	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.05	0.05	1.00	0.05	
-Genital prolapse	main	N14_FEMGENPROL	WHO ICD-10	1	GU_623	Pelvic organ prolapse and fistulas	female	0.96	0.96	1.00	0.96	yes
-Genital prolapse	main	N14_FEMGENPROL	WHO ICD-10	2	GU_623.1	Uterine/Uterovaginal prolapse	female	0.91	0.93	0.93	0.97	
-Genital prolapse	main	N14_FEMGENPROL	WHO ICD-10	3	GU_623.6	Vaginal enterocele, congenital or acquired	female	0.04	0.04	0.04	1.00	
-Genital prolapse	main	N14_FEMGENPROL	ICD-10-CM	1	GU_623	Pelvic organ prolapse and fistulas	female	0.96	0.96	1.00	0.96	yes
-Genital prolapse	main	N14_FEMGENPROL	ICD-10-CM	2	GU_623.1	Uterine/Uterovaginal prolapse	female	0.91	0.93	0.96	0.97	
-Genital prolapse	main	N14_FEMGENPROL	ICD-10-CM	3	GU_623.6	Vaginal enterocele, congenital or acquired	female	0.04	0.04	0.04	1.00	
-Prostate cancer	main	C3_PROSTATE_EXALLC	WHO ICD-10	1	CA_107.2	Malignant neoplasm of the prostate	male	0.95	0.54	1.00	0.95	yes
-Prostate cancer	main	C3_PROSTATE_EXALLC	WHO ICD-10	2	CA_107	Malignant neoplasm of male genitalia	male	0.91	0.52	1.00	0.91	
-Prostate cancer	main	C3_PROSTATE_EXALLC	WHO ICD-10	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.08	0.08	1.00	0.08	
-Prostate cancer	main	C3_PROSTATE_EXALLC	ICD-10-CM	1	CA_107.2	Malignant neoplasm of the prostate	male	0.95	0.54	1.00	0.54	yes
-Prostate cancer	main	C3_PROSTATE_EXALLC	ICD-10-CM	2	CA_107	Malignant neoplasm of male genitalia	male	0.91	0.52	1.00	0.52	
-Prostate cancer	main	C3_PROSTATE_EXALLC	ICD-10-CM	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.08	0.08	1.00	0.08	
-Parkinson's disease	main	G6_PARKINSON	WHO ICD-10	1	NS_324.11	Parkinson's disease (Primary)	both	0.89	1.00	1.00	0.89	yes
-Parkinson's disease	main	G6_PARKINSON	WHO ICD-10	2	NS_324.1	Parkinsonism	both	0.83	0.92	1.00	0.83	
-Parkinson's disease	main	G6_PARKINSON	WHO ICD-10	3	NS_324	Extrapyramidal and movement disorders	both	0.37	0.27	1.00	0.37	
-Parkinson's disease	main	G6_PARKINSON	ICD-10-CM	1	NS_324.11	Parkinson's disease (Primary)	both	0.89	1.00	1.00	1.00	yes
-Parkinson's disease	main	G6_PARKINSON	ICD-10-CM	2	NS_324.1	Parkinsonism	both	0.83	0.92	1.00	0.92	
-Parkinson's disease	main	G6_PARKINSON	ICD-10-CM	3	NS_324	Extrapyramidal and movement disorders	both	0.37	0.27	1.00	0.27	
-Colon and rectum cancer	main	C3_COLORECTAL_EXALLC	WHO ICD-10	1	CA_101.41	Colorectal cancer	both	0.90	0.51	1.00	0.90	yes
-Colon and rectum cancer	main	C3_COLORECTAL_EXALLC	WHO ICD-10	2	CA_101.4	Malignant neoplasm of the lower GI tract	both	0.87	0.50	1.00	0.87	
-Colon and rectum cancer	main	C3_COLORECTAL_EXALLC	WHO ICD-10	3	CA_101.411	Malignant neoplasm of colon	both	0.61	0.34	0.65	0.91	
-Colon and rectum cancer	main	C3_COLORECTAL_EXALLC	ICD-10-CM	1	CA_101.41	Colorectal cancer	both	0.90	0.51	1.00	0.51	yes
-Colon and rectum cancer	main	C3_COLORECTAL_EXALLC	ICD-10-CM	2	CA_101.4	Malignant neoplasm of the lower GI tract	both	0.87	0.50	1.00	0.50	
-Colon and rectum cancer	main	C3_COLORECTAL_EXALLC	ICD-10-CM	3	CA_101.411	Malignant neoplasm of colon	both	0.61	0.34	0.65	0.41	
-Chronic kidney disease	main	N14_CHRONKIDNEYDIS	WHO ICD-10	1	GU_582.2	Chronic kidney disease	both	0.89	0.87	0.96	0.93	yes
-Chronic kidney disease	main	N14_CHRONKIDNEYDIS	WHO ICD-10	2	GU_582	Renal failure	both	0.51	0.50	0.99	0.51	
-Chronic kidney disease	main	N14_CHRONKIDNEYDIS	WHO ICD-10	3	GU_582.21	End stage renal disease [CDK, stage 5]	both	0.04	0.04	0.04	0.43	
-Chronic kidney disease	main	N14_CHRONKIDNEYDIS	ICD-10-CM	1	GU_582.2	Chronic kidney disease	both	0.89	0.87	0.96	0.90	yes
-Chronic kidney disease	main	N14_CHRONKIDNEYDIS	ICD-10-CM	2	GU_582	Renal failure	both	0.51	0.50	0.99	0.50	
-Chronic kidney disease	main	N14_CHRONKIDNEYDIS	ICD-10-CM	3	GU_582.21	End stage renal disease [CDK, stage 5]	both	0.04	0.04	0.04	0.43	
-Stroke	main	I9_STR	WHO ICD-10	1	CV_431.1	Stroke	both	0.71	0.72	1.00	0.71	yes
-Stroke	main	I9_STR	WHO ICD-10	2	CV_431.11	Cerebral infarction [Ischemic stroke]	both	0.67	0.67	0.71	0.91	
-Stroke	main	I9_STR	WHO ICD-10	3	CV_431	Stroke and transient cerebral ischemic attacks	both	0.58	0.20	1.00	0.58	
-Stroke	main	I9_STR	ICD-10-CM	1	CV_431.1	Stroke	both	0.71	0.72	0.88	0.79	yes
-Stroke	main	I9_STR	ICD-10-CM	2	CV_431.11	Cerebral infarction [Ischemic stroke]	both	0.67	0.67	0.71	0.91	
-Stroke	main	I9_STR	ICD-10-CM	3	CV_431	Stroke and transient cerebral ischemic attacks	both	0.58	0.20	0.88	0.20	
-Alzheimer's disease and other dementias	main	F5_DEMENTIA	WHO ICD-10	1	NS_328.1	Dementias	both	0.64	0.37	1.00	0.64	yes
-Alzheimer's disease and other dementias	main	F5_DEMENTIA	WHO ICD-10	2	NS_328	Dementias and cerebral degeneration	both	0.54	0.33	1.00	0.54	
-Alzheimer's disease and other dementias	main	F5_DEMENTIA	WHO ICD-10	3	NS_328.11	Alzheimer's disease	both	0.23	0.00	0.32	0.44	
-Alzheimer's disease and other dementias	main	F5_DEMENTIA	ICD-10-CM	1	NS_328.1	Dementias	both	0.64	0.37	0.68	0.45	yes
-Alzheimer's disease and other dementias	main	F5_DEMENTIA	ICD-10-CM	2	NS_328	Dementias and cerebral degeneration	both	0.54	0.33	0.68	0.39	
-Alzheimer's disease and other dementias	main	F5_DEMENTIA	ICD-10-CM	3	NS_328.12	Vascular dementia	both	0.18	0.18	0.18	1.00	
-Lower extremity peripheral arterial disease	main	I9_ATHSCLE	WHO ICD-10	1	CV_436.2	Atherosclerosis of the extremities	both	0.47	0.53	0.47	1.00	yes
-Lower extremity peripheral arterial disease	main	I9_ATHSCLE	WHO ICD-10	2	CV_436.3	Atherosclerosis of aorta	both	0.32	0.32	0.32	1.00	
-Lower extremity peripheral arterial disease	main	I9_ATHSCLE	WHO ICD-10	3	CV_436	Atherosclerosis [ASCVD]	both	0.12	0.09	1.00	0.12	
-Lower extremity peripheral arterial disease	main	I9_ATHSCLE	ICD-10-CM	1	CV_436.2	Atherosclerosis of the extremities	both	0.47	0.53	0.53	1.00	yes
-Lower extremity peripheral arterial disease	main	I9_ATHSCLE	ICD-10-CM	2	CV_436.3	Atherosclerosis of aorta	both	0.32	0.32	0.32	1.00	
-Lower extremity peripheral arterial disease	main	I9_ATHSCLE	ICD-10-CM	3	ID_091	Gangrene	both	0.00	0.20	0.47	0.25	
-Sleep apnoea	main	G6_SLEEPAPNO	WHO ICD-10	1	NS_333.1	Sleep apnea	both	1.00	1.00	1.00	1.00	yes
-Sleep apnoea	main	G6_SLEEPAPNO	WHO ICD-10	2	NS_333	Sleep disorders	both	0.79	0.41	1.00	0.79	
-Sleep apnoea	main	G6_SLEEPAPNO	ICD-10-CM	1	NS_333.11	Obstructive sleep apnea	both	0.00	1.00	1.00	1.00	
-Sleep apnoea	main	G6_SLEEPAPNO	ICD-10-CM	2	NS_333.12	Central sleep apnea	both	0.00	1.00	1.00	1.00	
-Sleep apnoea	main	G6_SLEEPAPNO	ICD-10-CM	3	NS_333.13	High altitude periodic breathing	both	0.00	1.00	1.00	1.00	
-Obesity	main	E4_OBESITY	WHO ICD-10	1	EM_236.1	Obesity	both	1.00	1.00	1.00	1.00	yes
-Obesity	main	E4_OBESITY	WHO ICD-10	2	EM_236	Overweight and obesity	both	1.00	0.99	1.00	1.00	
-Obesity	main	E4_OBESITY	WHO ICD-10	3	EM_236.11	Morbid obesity	both	0.01	0.01	0.01	1.00	
-Obesity	main	E4_OBESITY	ICD-10-CM	1	EM_236.1	Obesity	both	1.00	1.00	1.00	1.00	yes
-Obesity	main	E4_OBESITY	ICD-10-CM	2	EM_236	Overweight and obesity	both	1.00	0.99	1.00	0.99	
-Obesity	main	E4_OBESITY	ICD-10-CM	3	EM_236.11	Morbid obesity	both	0.01	0.01	0.01	1.00	
-Lipid disorders	main	E4_LIPOPROT	WHO ICD-10	1	EM_239	Hyperlipidemia	both	0.98	0.98	0.98	1.00	yes
-Lipid disorders	main	E4_LIPOPROT	WHO ICD-10	2	EM_239.1	Hypercholesterolemia	both	0.83	0.83	0.83	1.00	
-Lipid disorders	main	E4_LIPOPROT	WHO ICD-10	3	EM_239.11	Pure hypercholesterolemia	both	0.82	0.82	0.82	1.00	
-Lipid disorders	main	E4_LIPOPROT	ICD-10-CM	1	EM_239	Hyperlipidemia	both	0.98	0.98	0.98	1.00	yes
-Lipid disorders	main	E4_LIPOPROT	ICD-10-CM	2	EM_239.1	Hypercholesterolemia	both	0.83	0.83	0.83	1.00	
-Lipid disorders	main	E4_LIPOPROT	ICD-10-CM	3	GE_965	Inborn error of lipid metabolism	both	0.00	0.82	0.82	1.00	
-Hypothyroidism	main	E4_HYTHY_AI_STRICT	WHO ICD-10	1	EM_200.12	Hypothyroidism (not specified as secondary)	both	0.99	0.99	0.99	1.00	yes
-Hypothyroidism	main	E4_HYTHY_AI_STRICT	WHO ICD-10	2	EM_200.1	Hypothyroidism	both	0.91	0.91	1.00	0.91	
-Hypothyroidism	main	E4_HYTHY_AI_STRICT	WHO ICD-10	3	EM_200	Disorders of thyroid gland	both	0.68	0.68	1.00	0.68	
-Hypothyroidism	main	E4_HYTHY_AI_STRICT	ICD-10-CM	1	EM_200.12	Hypothyroidism (not specified as secondary)	both	0.99	0.99	0.99	1.00	yes
-Hypothyroidism	main	E4_HYTHY_AI_STRICT	ICD-10-CM	2	EM_200.1	Hypothyroidism	both	0.91	0.91	1.00	0.91	
-Hypothyroidism	main	E4_HYTHY_AI_STRICT	ICD-10-CM	3	EM_200	Disorders of thyroid gland	both	0.68	0.68	1.00	0.68	
-Diverticular disease	main	K11_DIVERTIC	WHO ICD-10	1	GI_523	Diverticular disease [Bowel diverticulosis]	both	1.00	1.00	1.00	1.00	yes
-Diverticular disease	main	K11_DIVERTIC	WHO ICD-10	2	GI_523.2	Diverticula of colon	both	0.74	0.75	0.74	1.00	
-Diverticular disease	main	K11_DIVERTIC	WHO ICD-10	3	GI_523.4	Diverticulitis	both	0.02	1.00	0.02	1.00	
-Diverticular disease	main	K11_DIVERTIC	ICD-10-CM	1	GI_523.4	Diverticulitis	both	0.02	1.00	1.00	1.00	
-Diverticular disease	main	K11_DIVERTIC	ICD-10-CM	2	GI_523	Diverticular disease [Bowel diverticulosis]	both	1.00	1.00	1.00	1.00	yes
-Diverticular disease	main	K11_DIVERTIC	ICD-10-CM	3	GI_523.2	Diverticula of colon	both	0.74	0.75	0.75	1.00	
-Asthma	main	J10_ASTHMA_EXMORE	WHO ICD-10	1	RE_475	Asthma	both	1.00	0.99	1.00	1.00	yes
-Asthma	main	J10_ASTHMA_EXMORE	ICD-10-CM	1	RE_475	Asthma	both	1.00	0.99	0.99	1.00	yes
-Asthma	main	J10_ASTHMA_EXMORE	ICD-10-CM	2	RE_475.5	Exercise induced bronchospasm	both	0.00	0.94	0.94	1.00	
-Asthma	main	J10_ASTHMA_EXMORE	ICD-10-CM	3	RE_475.6	Cough variant asthma	both	0.00	0.94	0.94	1.00	
-Shoulder lesions	main	M13_SHOULDER	WHO ICD-10	1	MS_723	Enthesopathy/Enthesitis/Tendinopathy	both	0.64	0.64	0.78	0.79	
-Shoulder lesions	main	M13_SHOULDER	WHO ICD-10	2	MS_723.6	Impingement syndrome of shoulder*	both	0.35	0.35	0.35	1.00	
-Shoulder lesions	main	M13_SHOULDER	WHO ICD-10	3	MS_723.2	Rotator cuff tear or rupture	both	0.31	0.31	0.31	1.00	
-Shoulder lesions	main	M13_SHOULDER	ICD-10-CM	1	MS_723	Enthesopathy/Enthesitis/Tendinopathy	both	0.64	0.64	0.78	0.78	
-Shoulder lesions	main	M13_SHOULDER	ICD-10-CM	2	MS_723.6	Impingement syndrome of shoulder*	both	0.35	0.35	0.35	1.00	
-Shoulder lesions	main	M13_SHOULDER	ICD-10-CM	3	MS_723.2	Rotator cuff tear or rupture	both	0.31	0.31	0.31	1.00	
-Haemorrhoids	main	K11_HAEMORR	WHO ICD-10	1	CV_439	Hemorrhoids	both	1.00	1.00	1.00	1.00	yes
-Haemorrhoids	main	K11_HAEMORR	WHO ICD-10	2	CV_440.1	Venous thromboembolism	both	0.00	0.00	0.00	0.01	
-Haemorrhoids	main	K11_HAEMORR	WHO ICD-10	3	CV_440	Embolism and thrombosis	both	0.00	0.00	0.00	0.00	
-Haemorrhoids	main	K11_HAEMORR	ICD-10-CM	1	CV_439	Hemorrhoids	both	1.00	1.00	1.00	1.00	yes
-Haemorrhoids	main	K11_HAEMORR	ICD-10-CM	2	CV_440.1	Venous thromboembolism	both	0.00	0.00	0.00	0.00	
-Haemorrhoids	main	K11_HAEMORR	ICD-10-CM	3	CV_440	Embolism and thrombosis	both	0.00	0.00	0.00	0.00	
-Lower respiratory infections	main	J10_PNEUMONIA	WHO ICD-10	1	RE_468	Pneumonia	both	0.98	0.84	1.00	0.98	yes
-Lower respiratory infections	main	J10_PNEUMONIA	WHO ICD-10	2	RE_468.9	Lobar pneumonia*	both	0.47	0.47	0.47	1.00	
-Lower respiratory infections	main	J10_PNEUMONIA	WHO ICD-10	3	RE_468.1	Viral pneumonia	both	0.10	0.10	0.10	1.00	
-Lower respiratory infections	main	J10_PNEUMONIA	ICD-10-CM	1	RE_468	Pneumonia	both	0.98	0.84	1.00	0.84	yes
-Lower respiratory infections	main	J10_PNEUMONIA	ICD-10-CM	2	RE_468.9	Lobar pneumonia*	both	0.47	0.47	0.47	1.00	
-Lower respiratory infections	main	J10_PNEUMONIA	ICD-10-CM	3	RE_468.1	Viral pneumonia	both	0.10	0.10	0.10	0.99	
-Low back pain	main	M13_LOWBACKPAINORANDSCIATICA	WHO ICD-10	1	MS_718.4	Low back pain	both	0.72	0.72	0.72	1.00	yes
-Low back pain	main	M13_LOWBACKPAINORANDSCIATICA	WHO ICD-10	2	MS_718	Back pain	both	0.54	0.54	1.00	0.54	
-Low back pain	main	M13_LOWBACKPAINORANDSCIATICA	WHO ICD-10	3	MS_718.5	Sciatica	both	0.28	0.28	0.28	1.00	
-Low back pain	main	M13_LOWBACKPAINORANDSCIATICA	ICD-10-CM	1	MS_718.4	Low back pain	both	0.72	0.72	0.72	1.00	yes
-Low back pain	main	M13_LOWBACKPAINORANDSCIATICA	ICD-10-CM	2	MS_718	Back pain	both	0.54	0.54	1.00	0.54	
-Low back pain	main	M13_LOWBACKPAINORANDSCIATICA	ICD-10-CM	3	MS_718.5	Sciatica	both	0.28	0.28	0.28	1.00	
-Urolithiasis	main	N14_CALCUKIDUR	WHO ICD-10	1	GU_585	Kidney stone disease	both	0.72	0.33	1.00	0.72	yes
-Urolithiasis	main	N14_CALCUKIDUR	ICD-10-CM	1	GU_585	Kidney stone disease	both	0.72	0.33	1.00	0.33	yes
-Psoriasis	main	L12_PSORIASIS	WHO ICD-10	1	DE_664.4	Psoriasis	both	0.76	1.00	1.00	0.76	yes
-Psoriasis	main	L12_PSORIASIS	WHO ICD-10	2	DE_664	Papulosquamous disorders	both	0.65	0.82	1.00	0.65	
-Psoriasis	main	L12_PSORIASIS	WHO ICD-10	3	DE_664.42	Psoriatic arthropathy	both	0.18	0.23	0.23	0.42	
-Psoriasis	main	L12_PSORIASIS	ICD-10-CM	1	DE_664.4	Psoriasis	both	0.76	1.00	1.00	1.00	yes
-Psoriasis	main	L12_PSORIASIS	ICD-10-CM	2	DE_664	Papulosquamous disorders	both	0.65	0.82	1.00	0.82	
-Psoriasis	main	L12_PSORIASIS	ICD-10-CM	3	DE_664.42	Psoriatic arthropathy	both	0.18	0.23	0.23	1.00	
-Paralytic ileus and intestinal obstruction	main	K11_ILEUS	WHO ICD-10	1	GI_514.2	Intestinal obstruction	both	0.53	0.29	0.68	0.71	yes
-Paralytic ileus and intestinal obstruction	main	K11_ILEUS	WHO ICD-10	2	GI_514	Gastrointestinal obstruction	both	0.51	0.31	0.84	0.56	
-Paralytic ileus and intestinal obstruction	main	K11_ILEUS	WHO ICD-10	3	GI_514.3	Ileus	both	0.16	0.16	0.16	1.00	
-Paralytic ileus and intestinal obstruction	main	K11_ILEUS	ICD-10-CM	1	GI_514	Gastrointestinal obstruction	both	0.51	0.31	0.84	0.33	
-Paralytic ileus and intestinal obstruction	main	K11_ILEUS	ICD-10-CM	2	GI_514.2	Intestinal obstruction	both	0.53	0.29	0.68	0.34	yes
-Paralytic ileus and intestinal obstruction	main	K11_ILEUS	ICD-10-CM	3	GI_514.3	Ileus	both	0.16	0.16	0.16	1.00	
-Varicella and herpes zoster	main	AB1_ZOSTER	WHO ICD-10	1	ID_052.32	Herpes zoster	both	1.00	1.00	1.00	1.00	yes
-Varicella and herpes zoster	main	AB1_ZOSTER	WHO ICD-10	2	ID_052.3	Varicella zoster virus	both	0.92	0.92	1.00	0.92	
-Varicella and herpes zoster	main	AB1_ZOSTER	WHO ICD-10	3	ID_052	Herpesvirus	both	0.52	0.54	1.00	0.52	
-Varicella and herpes zoster	main	AB1_ZOSTER	ICD-10-CM	1	ID_052.32	Herpes zoster	both	1.00	1.00	1.00	1.00	yes
-Varicella and herpes zoster	main	AB1_ZOSTER	ICD-10-CM	2	ID_052.3	Varicella zoster virus	both	0.92	0.92	1.00	0.92	
-Varicella and herpes zoster	main	AB1_ZOSTER	ICD-10-CM	3	ID_052	Herpesvirus	both	0.52	0.54	1.00	0.54	
-Pancreatitis	main	K11_ACUTPANC	WHO ICD-10	1	GI_554.11	Acute pancreatitis	both	1.00	1.00	1.00	1.00	yes
-Pancreatitis	main	K11_ACUTPANC	WHO ICD-10	2	GI_554.1	Pancreatitis	both	0.70	0.70	1.00	0.70	
-Pancreatitis	main	K11_ACUTPANC	WHO ICD-10	3	GI_554	Diseases of the pancreas	both	0.39	0.39	1.00	0.39	
-Pancreatitis	main	K11_ACUTPANC	ICD-10-CM	1	GI_554.11	Acute pancreatitis	both	1.00	1.00	1.00	1.00	yes
-Pancreatitis	main	K11_ACUTPANC	ICD-10-CM	2	GI_554.1	Pancreatitis	both	0.70	0.70	1.00	0.70	
-Pancreatitis	main	K11_ACUTPANC	ICD-10-CM	3	GI_554	Diseases of the pancreas	both	0.39	0.39	1.00	0.39	
-Non-infective gastroenteritis and colitis	main	K11_OTHENTERCOL	WHO ICD-10	1	GI_522	Gastrointestinal inflammation	both	0.24	0.21	1.00	0.24	
-Non-infective gastroenteritis and colitis	main	K11_OTHENTERCOL	WHO ICD-10	2	GI_522.4	Toxic gastroenteritis and colitis	both	0.04	0.04	0.04	1.00	
-Non-infective gastroenteritis and colitis	main	K11_OTHENTERCOL	WHO ICD-10	3	GI_522.1	Inflammatory bowel disease	both	0.01	0.05	0.01	0.03	
-Non-infective gastroenteritis and colitis	main	K11_OTHENTERCOL	ICD-10-CM	1	GI_522	Gastrointestinal inflammation	both	0.24	0.21	1.00	0.21	
-Non-infective gastroenteritis and colitis	main	K11_OTHENTERCOL	ICD-10-CM	2	GI_522.14	Microscopic colitis*	both	0.00	0.05	0.05	1.00	
-Non-infective gastroenteritis and colitis	main	K11_OTHENTERCOL	ICD-10-CM	3	GI_522.62	Eosinophilic gastroenteritis	both	0.00	0.05	0.05	1.00	
-Gastritis and duodenitis	main	K11_OTHGASTR	WHO ICD-10	1	GI_522.9	Gastritis	both	0.65	0.65	0.76	0.81	yes
-Gastritis and duodenitis	main	K11_OTHGASTR	WHO ICD-10	2	GI_522	Gastrointestinal inflammation	both	0.54	0.47	1.00	0.54	
-Gastritis and duodenitis	main	K11_OTHGASTR	WHO ICD-10	3	GI_522.8	Duodenitis	both	0.24	0.24	0.24	1.00	
-Gastritis and duodenitis	main	K11_OTHGASTR	ICD-10-CM	1	GI_522.9	Gastritis	both	0.65	0.65	0.76	0.81	yes
-Gastritis and duodenitis	main	K11_OTHGASTR	ICD-10-CM	2	GI_522	Gastrointestinal inflammation	both	0.54	0.47	1.00	0.47	
-Gastritis and duodenitis	main	K11_OTHGASTR	ICD-10-CM	3	GI_522.8	Duodenitis	both	0.24	0.24	0.24	1.00	
-Cardiomyopathy and myocarditis	main	I9_CARDMYO	WHO ICD-10	1	CV_414	Cardiomyopathy	both	0.84	0.35	1.00	0.84	yes
-Cardiomyopathy and myocarditis	main	I9_CARDMYO	WHO ICD-10	2	CV_414.2	Dilated cardiomyopathy*	both	0.33	0.33	0.33	1.00	
-Cardiomyopathy and myocarditis	main	I9_CARDMYO	WHO ICD-10	3	CV_414.1	Hypertrophic cardiomyopathy	both	0.19	0.19	0.19	1.00	
-Cardiomyopathy and myocarditis	main	I9_CARDMYO	ICD-10-CM	1	CV_414	Cardiomyopathy	both	0.84	0.35	1.00	0.35	yes
-Cardiomyopathy and myocarditis	main	I9_CARDMYO	ICD-10-CM	2	CV_414.2	Dilated cardiomyopathy*	both	0.33	0.33	0.33	1.00	
-Cardiomyopathy and myocarditis	main	I9_CARDMYO	ICD-10-CM	3	CV_414.1	Hypertrophic cardiomyopathy	both	0.19	0.19	0.19	1.00	
-Bladder cancer	main	C3_BLADDER_EXALLC	WHO ICD-10	1	CA_108.5	Malignant neoplasm of the bladder	both	0.79	0.45	1.00	0.79	yes
-Bladder cancer	main	C3_BLADDER_EXALLC	WHO ICD-10	2	CA_108	Malignant neoplasm of the urinary tract	both	0.36	0.36	1.00	0.36	
-Bladder cancer	main	C3_BLADDER_EXALLC	WHO ICD-10	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.03	0.03	1.00	0.03	
-Bladder cancer	main	C3_BLADDER_EXALLC	ICD-10-CM	1	CA_108.5	Malignant neoplasm of the bladder	both	0.79	0.45	1.00	0.45	yes
-Bladder cancer	main	C3_BLADDER_EXALLC	ICD-10-CM	2	CA_108	Malignant neoplasm of the urinary tract	both	0.36	0.36	1.00	0.36	
-Bladder cancer	main	C3_BLADDER_EXALLC	ICD-10-CM	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.03	0.03	1.00	0.03	
-Other non-Hodgkin lymphoma	main	C3_NONHODGKIN_EXALLC	WHO ICD-10	1	CA_122.2	Non-Hodgkin lymphoma	both	1.00	0.70	1.00	1.00	yes
-Other non-Hodgkin lymphoma	main	C3_NONHODGKIN_EXALLC	WHO ICD-10	2	CA_122	Lymphoma	both	0.87	0.63	1.00	0.87	
-Other non-Hodgkin lymphoma	main	C3_NONHODGKIN_EXALLC	WHO ICD-10	3	CA_120.21	Mature B-cell	both	0.53	0.51	0.67	0.71	
-Other non-Hodgkin lymphoma	main	C3_NONHODGKIN_EXALLC	ICD-10-CM	1	CA_122.2	Non-Hodgkin lymphoma	both	1.00	0.70	1.00	0.70	yes
-Other non-Hodgkin lymphoma	main	C3_NONHODGKIN_EXALLC	ICD-10-CM	2	CA_122	Lymphoma	both	0.87	0.63	1.00	0.63	
-Other non-Hodgkin lymphoma	main	C3_NONHODGKIN_EXALLC	ICD-10-CM	3	CA_120.21	Mature B-cell	both	0.53	0.51	0.65	0.70	
-Kidney cancer	main	C3_KIDNEY_NOTRENALPELVIS_EXALLC	WHO ICD-10	1	CA_108.41	Malignant neoplasm of kidney, except pelvis	both	1.00	1.00	1.00	1.00	yes
-Kidney cancer	main	C3_KIDNEY_NOTRENALPELVIS_EXALLC	WHO ICD-10	2	CA_108.4	Malignant neoplasm of the kidney	both	0.82	0.26	1.00	0.82	
-Kidney cancer	main	C3_KIDNEY_NOTRENALPELVIS_EXALLC	WHO ICD-10	3	CA_108	Malignant neoplasm of the urinary tract	both	0.13	0.13	1.00	0.13	
-Kidney cancer	main	C3_KIDNEY_NOTRENALPELVIS_EXALLC	ICD-10-CM	1	CA_108.41	Malignant neoplasm of kidney, except pelvis	both	1.00	1.00	1.00	1.00	yes
-Kidney cancer	main	C3_KIDNEY_NOTRENALPELVIS_EXALLC	ICD-10-CM	2	CA_108.4	Malignant neoplasm of the kidney	both	0.82	0.26	1.00	0.26	
-Kidney cancer	main	C3_KIDNEY_NOTRENALPELVIS_EXALLC	ICD-10-CM	3	CA_108	Malignant neoplasm of the urinary tract	both	0.13	0.13	1.00	0.13	
-Interstitial lung disease and pulmonary sarcoidosis	main	IPF	WHO ICD-10	1	RE_481	Interstitial pulmonary diseases	both	0.67	0.67	1.00	0.67	
-Interstitial lung disease and pulmonary sarcoidosis	main	IPF	ICD-10-CM	1	RE_481.4	Pulmonary fibrosis	both	0.00	1.00	1.00	1.00	yes
-Interstitial lung disease and pulmonary sarcoidosis	main	IPF	ICD-10-CM	2	RE_481.41	Idiopathic interstitial pneumonia	both	0.00	1.00	1.00	1.00	
-Interstitial lung disease and pulmonary sarcoidosis	main	IPF	ICD-10-CM	3	RE_481.42	Idiopathic pulmonary fibrosis	both	0.00	1.00	1.00	1.00	
-Subarachnoid hemorrhage	main	I9_SAHANEUR	WHO ICD-10	1	CV_430.1	Nontraumatic subarachnoid hemorrhage	both	0.63	0.63	0.67	0.91	yes
-Subarachnoid hemorrhage	main	I9_SAHANEUR	WHO ICD-10	2	CV_438.6	Cerebral aneurysm	both	0.33	0.33	0.33	1.00	
-Subarachnoid hemorrhage	main	I9_SAHANEUR	WHO ICD-10	3	CV_431.12	Hemorrhagic stroke	both	0.32	0.32	0.67	0.38	
-Subarachnoid hemorrhage	main	I9_SAHANEUR	ICD-10-CM	1	CV_430.1	Nontraumatic subarachnoid hemorrhage	both	0.63	0.63	0.67	0.91	yes
-Subarachnoid hemorrhage	main	I9_SAHANEUR	ICD-10-CM	2	CV_438.6	Cerebral aneurysm	both	0.33	0.33	0.33	1.00	
-Subarachnoid hemorrhage	main	I9_SAHANEUR	ICD-10-CM	3	CV_431.12	Hemorrhagic stroke	both	0.32	0.32	0.67	0.38	
-Malignant skin melanoma	main	C3_MELANOMA_SKIN_EXALLC	WHO ICD-10	1	CA_103.1	Melanomas of skin	both	0.73	0.13	1.00	0.73	yes
-Malignant skin melanoma	main	C3_MELANOMA_SKIN_EXALLC	WHO ICD-10	2	CA_103	Malignant neoplasm of the skin	both	0.12	0.07	1.00	0.12	
-Malignant skin melanoma	main	C3_MELANOMA_SKIN_EXALLC	WHO ICD-10	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.03	0.03	1.00	0.03	
-Malignant skin melanoma	main	C3_MELANOMA_SKIN_EXALLC	ICD-10-CM	1	CA_103.1	Melanomas of skin	both	0.73	0.13	1.00	0.13	yes
-Malignant skin melanoma	main	C3_MELANOMA_SKIN_EXALLC	ICD-10-CM	2	CA_103	Malignant neoplasm of the skin	both	0.12	0.07	1.00	0.07	
-Malignant skin melanoma	main	C3_MELANOMA_SKIN_EXALLC	ICD-10-CM	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.03	0.03	1.00	0.03	
-Thyroid cancer	main	C3_THYROID_GLAND_EXALLC	WHO ICD-10	1	CA_110.1	Malignant neoplasm of the thyroid	both	0.94	0.04	1.00	0.94	yes
-Thyroid cancer	main	C3_THYROID_GLAND_EXALLC	WHO ICD-10	2	CA_110	Malignant neoplasm of the endocrine glands	both	0.66	0.04	1.00	0.66	
-Thyroid cancer	main	C3_THYROID_GLAND_EXALLC	WHO ICD-10	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.00	0.00	1.00	0.00	
-Thyroid cancer	main	C3_THYROID_GLAND_EXALLC	ICD-10-CM	1	CA_110.1	Malignant neoplasm of the thyroid	both	0.94	0.04	1.00	0.04	yes
-Thyroid cancer	main	C3_THYROID_GLAND_EXALLC	ICD-10-CM	2	CA_110	Malignant neoplasm of the endocrine glands	both	0.66	0.04	1.00	0.04	
-Thyroid cancer	main	C3_THYROID_GLAND_EXALLC	ICD-10-CM	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.00	0.00	1.00	0.00	
-Pancreatic cancer	main	C3_PANCREAS_EXALLC	WHO ICD-10	1	CA_101.8	Malignant neoplasm of the pancreas	both	1.00	0.20	1.00	1.00	yes
-Pancreatic cancer	main	C3_PANCREAS_EXALLC	WHO ICD-10	2	CA_101	Malignant neoplasm of the digestive organs	both	0.07	0.05	1.00	0.07	
-Pancreatic cancer	main	C3_PANCREAS_EXALLC	WHO ICD-10	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.01	0.01	1.00	0.01	
-Pancreatic cancer	main	C3_PANCREAS_EXALLC	ICD-10-CM	1	CA_101.8	Malignant neoplasm of the pancreas	both	1.00	0.20	1.00	0.20	yes
-Pancreatic cancer	main	C3_PANCREAS_EXALLC	ICD-10-CM	2	CA_101	Malignant neoplasm of the digestive organs	both	0.07	0.05	1.00	0.05	
-Pancreatic cancer	main	C3_PANCREAS_EXALLC	ICD-10-CM	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.01	0.01	1.00	0.01	
-Vascular intestinal disorders	main	K11_VASCINT	WHO ICD-10	1	GI_517	Vascular disorders of intestine	both	1.00	0.37	1.00	1.00	yes
-Vascular intestinal disorders	main	K11_VASCINT	WHO ICD-10	2	GI_517.4	Gastrointestinal angiodysplasia	both	0.44	0.44	0.44	1.00	
-Vascular intestinal disorders	main	K11_VASCINT	WHO ICD-10	3	GI_517.1	Acute vascular insufficiency of intestine	both	0.23	0.23	0.23	1.00	
-Vascular intestinal disorders	main	K11_VASCINT	ICD-10-CM	1	GI_517.4	Gastrointestinal angiodysplasia	both	0.44	0.44	0.44	1.00	
-Vascular intestinal disorders	main	K11_VASCINT	ICD-10-CM	2	GI_517	Vascular disorders of intestine	both	1.00	0.37	1.00	0.37	yes
-Vascular intestinal disorders	main	K11_VASCINT	ICD-10-CM	3	GI_517.1	Acute vascular insufficiency of intestine	both	0.23	0.23	0.23	1.00	
-Stomach cancer	main	C3_STOMACH_EXALLC	WHO ICD-10	1	CA_101.2	Malignant neoplasm of stomach	both	0.87	0.14	1.00	0.87	yes
-Stomach cancer	main	C3_STOMACH_EXALLC	WHO ICD-10	2	CA_101.21	Malignant neoplasm of cardia	both	0.39	0.39	0.39	1.00	
-Stomach cancer	main	C3_STOMACH_EXALLC	WHO ICD-10	3	CA_101	Malignant neoplasm of the digestive organs	both	0.05	0.04	1.00	0.05	
-Stomach cancer	main	C3_STOMACH_EXALLC	ICD-10-CM	1	CA_101.21	Malignant neoplasm of cardia	both	0.39	0.39	0.39	1.00	
-Stomach cancer	main	C3_STOMACH_EXALLC	ICD-10-CM	2	CA_101.2	Malignant neoplasm of stomach	both	0.87	0.14	1.00	0.14	yes
-Stomach cancer	main	C3_STOMACH_EXALLC	ICD-10-CM	3	CA_101	Malignant neoplasm of the digestive organs	both	0.05	0.04	1.00	0.04	
-Uterine cancer	main	C3_CORPUS_UTERI_EXALLC	WHO ICD-10	1	CA_106.21	Malignant neoplasm of endometrium	female	1.00	1.00	1.00	1.00	yes
-Uterine cancer	main	C3_CORPUS_UTERI_EXALLC	WHO ICD-10	2	CA_106.2	Malignant neoplasm of the uterus	female	0.89	0.17	1.00	0.89	
-Uterine cancer	main	C3_CORPUS_UTERI_EXALLC	WHO ICD-10	3	CA_106	Gynecological malignant neoplasms	female	0.36	0.08	1.00	0.36	
-Uterine cancer	main	C3_CORPUS_UTERI_EXALLC	ICD-10-CM	1	CA_106.21	Malignant neoplasm of endometrium	female	1.00	1.00	1.00	1.00	yes
-Uterine cancer	main	C3_CORPUS_UTERI_EXALLC	ICD-10-CM	2	CA_106.2	Malignant neoplasm of the uterus	female	0.89	0.17	1.00	0.17	
-Uterine cancer	main	C3_CORPUS_UTERI_EXALLC	ICD-10-CM	3	CA_106	Gynecological malignant neoplasms	female	0.36	0.08	1.00	0.08	
-Esophageal cancer	main	C3_OESOPHAGUS_EXALLC	WHO ICD-10	1	CA_101.1	Malignant neoplasm of the esophagus	both	0.99	0.20	1.00	0.99	yes
-Esophageal cancer	main	C3_OESOPHAGUS_EXALLC	WHO ICD-10	2	CA_101	Malignant neoplasm of the digestive organs	both	0.08	0.06	1.00	0.08	
-Esophageal cancer	main	C3_OESOPHAGUS_EXALLC	WHO ICD-10	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.02	0.02	1.00	0.02	
-Esophageal cancer	main	C3_OESOPHAGUS_EXALLC	ICD-10-CM	1	CA_101.1	Malignant neoplasm of the esophagus	both	0.99	0.20	1.00	0.20	yes
-Esophageal cancer	main	C3_OESOPHAGUS_EXALLC	ICD-10-CM	2	CA_101	Malignant neoplasm of the digestive organs	both	0.08	0.06	1.00	0.06	
-Esophageal cancer	main	C3_OESOPHAGUS_EXALLC	ICD-10-CM	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.02	0.02	1.00	0.02	
-Brain and central nervous system cancer	main	C3_BRAIN_EXALLC	WHO ICD-10	1	CA_109.3	Malignant neoplasm of brain	both	0.80	0.09	1.00	0.80	yes
-Brain and central nervous system cancer	main	C3_BRAIN_EXALLC	WHO ICD-10	2	CA_109	Malignant neoplasm of the eye, brain and other parts of central nervous system	both	0.63	0.08	1.00	0.63	
-Brain and central nervous system cancer	main	C3_BRAIN_EXALLC	WHO ICD-10	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.01	0.01	1.00	0.01	
-Brain and central nervous system cancer	main	C3_BRAIN_EXALLC	ICD-10-CM	1	CA_109.3	Malignant neoplasm of brain	both	0.80	0.09	1.00	0.09	yes
-Brain and central nervous system cancer	main	C3_BRAIN_EXALLC	ICD-10-CM	2	CA_109	Malignant neoplasm of the eye, brain and other parts of central nervous system	both	0.63	0.08	1.00	0.08	
-Brain and central nervous system cancer	main	C3_BRAIN_EXALLC	ICD-10-CM	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.01	0.01	1.00	0.01	
-Ovarian cancer	main	C3_OVARY_EXALLC	WHO ICD-10	1	CA_106.3	Malignant neoplasm of the ovary	female	0.88	0.13	1.00	0.88	yes
-Ovarian cancer	main	C3_OVARY_EXALLC	WHO ICD-10	2	CA_106	Gynecological malignant neoplasms	female	0.26	0.06	1.00	0.26	
-Ovarian cancer	main	C3_OVARY_EXALLC	WHO ICD-10	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.01	0.01	1.00	0.01	
-Ovarian cancer	main	C3_OVARY_EXALLC	ICD-10-CM	1	CA_106.3	Malignant neoplasm of the ovary	female	0.88	0.13	1.00	0.13	yes
-Ovarian cancer	main	C3_OVARY_EXALLC	ICD-10-CM	2	CA_106	Gynecological malignant neoplasms	female	0.26	0.06	1.00	0.06	
-Ovarian cancer	main	C3_OVARY_EXALLC	ICD-10-CM	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.01	0.01	1.00	0.01	
-Lip and oral cavity cancer	main	C3_ORALCAVITY_EXALLC	WHO ICD-10	1	CA_100.1	Malignant neoplasm of the oral cavity	both	1.00	0.07	1.00	1.00	yes
-Lip and oral cavity cancer	main	C3_ORALCAVITY_EXALLC	WHO ICD-10	2	CA_100.12	Malignant neoplasm of the tongue	both	0.62	0.04	0.62	1.00	
-Lip and oral cavity cancer	main	C3_ORALCAVITY_EXALLC	WHO ICD-10	3	CA_100	Malignant neoplasm of the head and neck	both	0.34	0.06	1.00	0.34	
-Lip and oral cavity cancer	main	C3_ORALCAVITY_EXALLC	ICD-10-CM	1	CA_100.15	Malignant neoplasm of the palate	both	0.09	0.09	0.09	0.46	
-Lip and oral cavity cancer	main	C3_ORALCAVITY_EXALLC	ICD-10-CM	2	CA_100.14	Malignant neoplasm of the floor of mouth	both	0.09	0.08	0.09	0.58	
-Lip and oral cavity cancer	main	C3_ORALCAVITY_EXALLC	ICD-10-CM	3	CA_100.13	Malignant neoplasm of the gums	both	0.08	0.07	0.08	0.55	
-Multiple myeloma	main	CD2_MULTIPLE_MYELOMA_PLASMA_CELL_EXALLC	WHO ICD-10	1	CA_123	Multiple myeloma and malignant plasma cell neoplasms	both	1.00	1.00	1.00	1.00	yes
-Multiple myeloma	main	CD2_MULTIPLE_MYELOMA_PLASMA_CELL_EXALLC	WHO ICD-10	2	CA_123.1	Multiple myeloma	both	0.87	0.87	0.87	1.00	
-Multiple myeloma	main	CD2_MULTIPLE_MYELOMA_PLASMA_CELL_EXALLC	WHO ICD-10	3	CA_120.1	Myeloid	both	0.29	0.27	1.00	0.29	
-Multiple myeloma	main	CD2_MULTIPLE_MYELOMA_PLASMA_CELL_EXALLC	ICD-10-CM	1	CA_123	Multiple myeloma and malignant plasma cell neoplasms	both	1.00	1.00	1.00	1.00	yes
-Multiple myeloma	main	CD2_MULTIPLE_MYELOMA_PLASMA_CELL_EXALLC	ICD-10-CM	2	CA_123.1	Multiple myeloma	both	0.87	0.87	0.87	1.00	
-Multiple myeloma	main	CD2_MULTIPLE_MYELOMA_PLASMA_CELL_EXALLC	ICD-10-CM	3	CA_120.1	Myeloid	both	0.29	0.27	1.00	0.27	
-Hypertension	extended	I9_HYPTENS	WHO ICD-10	1	CV_401	Hypertension	both	0.99	0.99	1.00	0.99	yes
-Hypertension	extended	I9_HYPTENS	WHO ICD-10	2	CV_401.1	Essential hypertension	both	0.98	0.98	0.98	1.00	
-Hypertension	extended	I9_HYPTENS	WHO ICD-10	3	GU_582.2	Chronic kidney disease	both	0.01	0.01	0.02	0.07	
-Hypertension	extended	I9_HYPTENS	ICD-10-CM	1	CV_401	Hypertension	both	0.99	0.99	1.00	0.99	yes
-Hypertension	extended	I9_HYPTENS	ICD-10-CM	2	CV_401.1	Essential hypertension	both	0.98	0.98	0.98	1.00	
-Hypertension	extended	I9_HYPTENS	ICD-10-CM	3	GU_582.2	Chronic kidney disease	both	0.01	0.01	0.02	0.07	
-Heart failure	extended	I9_HEARTFAIL	WHO ICD-10	1	CV_424	Heart failure	both	1.00	1.00	1.00	1.00	yes
-Heart failure	extended	I9_HEARTFAIL	WHO ICD-10	2	CV_424.1	Left heart failure	both	0.37	0.37	0.37	1.00	
-Heart failure	extended	I9_HEARTFAIL	WHO ICD-10	3	CV_401.2	Hypertensive heart disease	both	0.01	0.01	0.01	0.41	
-Heart failure	extended	I9_HEARTFAIL	ICD-10-CM	1	CV_424	Heart failure	both	1.00	1.00	1.00	1.00	yes
-Heart failure	extended	I9_HEARTFAIL	ICD-10-CM	2	CV_424.1	Left heart failure	both	0.37	0.37	0.37	1.00	
-Heart failure	extended	I9_HEARTFAIL	ICD-10-CM	3	CV_401.2	Hypertensive heart disease	both	0.01	0.01	0.01	0.41	
-Varicose veins	extended	I9_VARICVE	WHO ICD-10	1	CV_444.11	Varicose veins of lower extremities	both	1.00	1.00	1.00	1.00	yes
-Varicose veins	extended	I9_VARICVE	WHO ICD-10	2	CV_444.1	Varicose veins	both	0.84	0.88	1.00	0.84	
-Varicose veins	extended	I9_VARICVE	WHO ICD-10	3	CV_444	Venous insufficiency	both	0.81	0.84	1.00	0.81	
-Varicose veins	extended	I9_VARICVE	ICD-10-CM	1	CV_444.11	Varicose veins of lower extremities	both	1.00	1.00	1.00	1.00	yes
-Varicose veins	extended	I9_VARICVE	ICD-10-CM	2	CV_444.1	Varicose veins	both	0.84	0.88	1.00	0.88	
-Varicose veins	extended	I9_VARICVE	ICD-10-CM	3	CV_444	Venous insufficiency	both	0.81	0.84	1.00	0.84	
-Pulmonary embolism	extended	I9_PULMEMB	WHO ICD-10	1	CV_440.3	Pulmonary embolism	both	1.00	0.18	1.00	1.00	yes
-Pulmonary embolism	extended	I9_PULMEMB	WHO ICD-10	2	CV_440	Embolism and thrombosis	both	0.38	0.14	1.00	0.38	
-Pulmonary embolism	extended	I9_PULMEMB	WHO ICD-10	3	CV_406.2	Acute pulmonary heart disease	both	0.03	1.00	0.03	1.00	
-Pulmonary embolism	extended	I9_PULMEMB	ICD-10-CM	1	CV_406.2	Acute pulmonary heart disease	both	0.03	1.00	1.00	1.00	
-Pulmonary embolism	extended	I9_PULMEMB	ICD-10-CM	2	CV_406	Pulmonary heart disease	both	0.02	0.73	1.00	0.73	
-Pulmonary embolism	extended	I9_PULMEMB	ICD-10-CM	3	CV_440.3	Pulmonary embolism	both	1.00	0.18	1.00	0.18	yes
-Aortic aneurysm	extended	I9_AORTANEUR	WHO ICD-10	1	CV_438.1	Aortic aneurysm and ectasia	both	1.00	0.93	1.00	1.00	yes
-Aortic aneurysm	extended	I9_AORTANEUR	WHO ICD-10	2	CV_438	Aneurysm or ectasia	both	0.60	0.57	1.00	0.60	
-Aortic aneurysm	extended	I9_AORTANEUR	WHO ICD-10	3	CV_438.11	Abdominal aortic aneurysm	both	0.57	0.53	0.57	1.00	
-Aortic aneurysm	extended	I9_AORTANEUR	ICD-10-CM	1	CV_438.1	Aortic aneurysm and ectasia	both	1.00	0.93	1.00	0.93	yes
-Aortic aneurysm	extended	I9_AORTANEUR	ICD-10-CM	2	CV_438	Aneurysm or ectasia	both	0.60	0.57	1.00	0.57	
-Aortic aneurysm	extended	I9_AORTANEUR	ICD-10-CM	3	CV_438.11	Abdominal aortic aneurysm	both	0.57	0.53	0.57	0.89	
-Non-melanoma skin cancer	extended	C3_OTHER_SKIN_EXALLC	WHO ICD-10	1	CA_103	Malignant neoplasm of the skin	both	0.78	0.45	1.00	0.78	
-Non-melanoma skin cancer	extended	C3_OTHER_SKIN_EXALLC	ICD-10-CM	1	CA_103.2	Keratinocyte carcinoma	both	0.00	1.00	1.00	1.00	yes
-Non-melanoma skin cancer	extended	C3_OTHER_SKIN_EXALLC	ICD-10-CM	2	CA_103.21	Basal cell carcinoma	both	0.00	1.00	1.00	1.00	
-Non-melanoma skin cancer	extended	C3_OTHER_SKIN_EXALLC	ICD-10-CM	3	CA_103.22	Squamous cell carcinoma of the skin	both	0.00	1.00	1.00	1.00	
-Osteoporosis	extended	M13_OSTEOPOROSIS	WHO ICD-10	1	MS_726.1	Osteoporosis	both	1.00	0.80	1.00	1.00	yes
-Osteoporosis	extended	M13_OSTEOPOROSIS	WHO ICD-10	2	MS_726	Osteoporosis and low bone density	both	0.99	0.80	1.00	0.99	
-Osteoporosis	extended	M13_OSTEOPOROSIS	WHO ICD-10	3	MS_745.9	Pathological fracture	both	0.09	0.07	0.10	0.52	
-Osteoporosis	extended	M13_OSTEOPOROSIS	ICD-10-CM	1	MS_726.1	Osteoporosis	both	1.00	0.80	0.99	0.81	yes
-Osteoporosis	extended	M13_OSTEOPOROSIS	ICD-10-CM	2	MS_726	Osteoporosis and low bone density	both	0.99	0.80	0.99	0.80	
-Osteoporosis	extended	M13_OSTEOPOROSIS	ICD-10-CM	3	MS_745.9	Pathological fracture	both	0.09	0.07	0.10	0.24	
+indicator	finngen_endpoint	ranked_by	rank	phecodeX	phecodeX_name	phecodeX_sex	overlap_who_icd10	overlap_icd10cm	share_of_finngen_definition_covered	share_of_phecodeX_inside_finngen_definition	picked
+Diabetes mellitus	T2D	WHO ICD-10	1	EM_202.2	Type 2 diabetes	both	1.00	1.00	1.00	1.00	yes
+Diabetes mellitus	T2D	WHO ICD-10	2	EM_202	Diabetes mellitus	both	0.70	0.85	1.00	0.70	
+Diabetes mellitus	T2D	ICD-10-CM	1	EM_202.2	Type 2 diabetes	both	1.00	1.00	1.00	1.00	yes
+Diabetes mellitus	T2D	ICD-10-CM	2	EM_202	Diabetes mellitus	both	0.70	0.85	1.00	0.85	
+Diabetes mellitus	T2D	ICD-10-CM	3	SO_374.42	Diabetic retinopathy	both	0.00	0.09	0.09	0.82	
+Ischemic heart disease	I9_IHD	WHO ICD-10	1	CV_404	Ischemic heart disease	both	0.65	0.65	0.74	0.84	yes
+Ischemic heart disease	I9_IHD	WHO ICD-10	2	CV_403	Angina pectoris	both	0.25	0.48	0.25	1.00	
+Ischemic heart disease	I9_IHD	WHO ICD-10	3	CV_404.1	Myocardial infarction [Heart attack]	both	0.25	0.25	0.25	1.00	
+Ischemic heart disease	I9_IHD	ICD-10-CM	1	CV_404	Ischemic heart disease	both	0.65	0.65	0.74	0.84	yes
+Ischemic heart disease	I9_IHD	ICD-10-CM	2	CV_403	Angina pectoris	both	0.25	0.48	0.48	1.00	
+Ischemic heart disease	I9_IHD	ICD-10-CM	3	CV_436	Atherosclerosis [ASCVD]	both	0.22	0.26	0.28	0.80	
+Gastroesophageal reflux disease	K11_REFLUX	WHO ICD-10	1	GI_511	Gastro-esophageal reflux disease [GERD]	both	1.00	1.00	1.00	1.00	yes
+Gastroesophageal reflux disease	K11_REFLUX	WHO ICD-10	2	GI_510.2	Esophagitis	both	0.25	0.24	0.31	0.55	
+Gastroesophageal reflux disease	K11_REFLUX	WHO ICD-10	3	GI_510	Diseases of esophagus	both	0.21	0.21	0.31	0.39	
+Gastroesophageal reflux disease	K11_REFLUX	ICD-10-CM	1	GI_511	Gastro-esophageal reflux disease [GERD]	both	1.00	1.00	1.00	1.00	yes
+Gastroesophageal reflux disease	K11_REFLUX	ICD-10-CM	2	GI_510.2	Esophagitis	both	0.25	0.24	0.31	0.52	
+Gastroesophageal reflux disease	K11_REFLUX	ICD-10-CM	3	GI_510	Diseases of esophagus	both	0.21	0.21	0.31	0.37	
+Inguinal, femoral, and abdominal hernia	K11_HERNIA	WHO ICD-10	1	GI_520	Hernia	both	1.00	1.00	1.00	1.00	yes
+Inguinal, femoral, and abdominal hernia	K11_HERNIA	WHO ICD-10	2	GI_520.2	Diaphragmatic hernia	both	0.55	0.55	0.55	1.00	
+Inguinal, femoral, and abdominal hernia	K11_HERNIA	WHO ICD-10	3	GI_520.1	Hernia of the abdominal wall	both	0.43	0.43	0.43	1.00	
+Inguinal, femoral, and abdominal hernia	K11_HERNIA	ICD-10-CM	1	GI_520	Hernia	both	1.00	1.00	1.00	1.00	yes
+Inguinal, femoral, and abdominal hernia	K11_HERNIA	ICD-10-CM	2	GI_520.2	Diaphragmatic hernia	both	0.55	0.55	0.55	1.00	
+Inguinal, femoral, and abdominal hernia	K11_HERNIA	ICD-10-CM	3	GI_520.1	Hernia of the abdominal wall	both	0.43	0.43	0.43	1.00	
+Benign and in situ intestinal neoplasms	CD2_BENIGN_COLORECANI	WHO ICD-10	1	CA_136.4	Benign neoplasm of colon, rectum, anus and anal canal	both	0.52	0.46	1.00	0.52	yes
+Benign and in situ intestinal neoplasms	CD2_BENIGN_COLORECANI	WHO ICD-10	2	CA_136.41	Benign neoplasm of the colon	both	0.52	0.45	0.83	0.59	
+Benign and in situ intestinal neoplasms	CD2_BENIGN_COLORECANI	WHO ICD-10	3	CA_136	Benign neoplasm of the digestive organs	both	0.45	0.40	1.00	0.45	
+Benign and in situ intestinal neoplasms	CD2_BENIGN_COLORECANI	ICD-10-CM	1	CA_136.4	Benign neoplasm of colon, rectum, anus and anal canal	both	0.52	0.46	1.00	0.46	yes
+Benign and in situ intestinal neoplasms	CD2_BENIGN_COLORECANI	ICD-10-CM	2	CA_136.41	Benign neoplasm of the colon	both	0.52	0.45	0.83	0.49	
+Benign and in situ intestinal neoplasms	CD2_BENIGN_COLORECANI	ICD-10-CM	3	CA_136	Benign neoplasm of the digestive organs	both	0.45	0.40	1.00	0.40	
+Atrial fibrillation and flutter	I9_AF	WHO ICD-10	1	CV_416.2	Atrial fibrillation and flutter	both	1.00	1.00	1.00	1.00	yes
+Atrial fibrillation and flutter	I9_AF	WHO ICD-10	2	CV_416	Cardiac arrhythmia and conduction disorders	both	0.48	0.48	1.00	0.48	
+Atrial fibrillation and flutter	I9_AF	WHO ICD-10	3	CV_416.21	Atrial fibrillation	both	0.27	0.99	0.27	1.00	
+Atrial fibrillation and flutter	I9_AF	ICD-10-CM	1	CV_416.2	Atrial fibrillation and flutter	both	1.00	1.00	1.00	1.00	yes
+Atrial fibrillation and flutter	I9_AF	ICD-10-CM	2	CV_416.21	Atrial fibrillation	both	0.27	0.99	0.99	1.00	
+Atrial fibrillation and flutter	I9_AF	ICD-10-CM	3	CV_416.22	Atrial flutter	both	0.01	0.73	0.73	1.00	
+Gallbladder and biliary diseases	K11_CHOLELITH	WHO ICD-10	1	GI_550.1	Gallstones [Cholelithiasis]	both	1.00	1.00	1.00	1.00	yes
+Gallbladder and biliary diseases	K11_CHOLELITH	WHO ICD-10	2	GI_550	Disorders of the gallbladder	both	0.78	0.78	1.00	0.78	
+Gallbladder and biliary diseases	K11_CHOLELITH	WHO ICD-10	3	GI_552.1	Cholangitis	both	0.02	0.02	0.02	0.28	
+Gallbladder and biliary diseases	K11_CHOLELITH	ICD-10-CM	1	GI_550.1	Gallstones [Cholelithiasis]	both	1.00	1.00	1.00	1.00	yes
+Gallbladder and biliary diseases	K11_CHOLELITH	ICD-10-CM	2	GI_550	Disorders of the gallbladder	both	0.78	0.78	1.00	0.78	
+Gallbladder and biliary diseases	K11_CHOLELITH	ICD-10-CM	3	GI_552.1	Cholangitis	both	0.02	0.02	0.02	0.28	
+Non-rheumatic valvular heart disease	I9_VHD	WHO ICD-10	1	CV_413	Heart valve disorders	both	0.52	0.52	1.00	0.52	yes
+Non-rheumatic valvular heart disease	I9_VHD	WHO ICD-10	2	CV_413.2	Aortic valve disorders	both	0.38	0.38	0.50	0.62	
+Non-rheumatic valvular heart disease	I9_VHD	WHO ICD-10	3	CV_413.21	Aortic stenosis	both	0.34	0.34	0.34	0.98	
+Non-rheumatic valvular heart disease	I9_VHD	ICD-10-CM	1	CV_413	Heart valve disorders	both	0.52	0.52	1.00	0.52	yes
+Non-rheumatic valvular heart disease	I9_VHD	ICD-10-CM	2	CV_413.2	Aortic valve disorders	both	0.38	0.38	0.50	0.62	
+Non-rheumatic valvular heart disease	I9_VHD	ICD-10-CM	3	CV_413.21	Aortic stenosis	both	0.34	0.34	0.34	0.98	
+Osteoarthritis knee	M13_ARTHROSIS_KNEE	WHO ICD-10	1	MS_708	Osteoarthritis	both	0.30	0.30	1.00	0.30	
+Osteoarthritis knee	M13_ARTHROSIS_KNEE	ICD-10-CM	1	MS_708	Osteoarthritis	both	0.30	0.30	1.00	0.30	
+Gout	M13_GOUT	WHO ICD-10	1	MS_703.1	Gout	both	1.00	1.00	1.00	1.00	yes
+Gout	M13_GOUT	WHO ICD-10	2	MS_703	Chrystal arthropathies	both	0.92	0.92	1.00	0.92	
+Gout	M13_GOUT	WHO ICD-10	3	GU_588.1	Disorders resulting from impaired renal function	both	0.00	0.00	0.00	0.12	
+Gout	M13_GOUT	ICD-10-CM	1	MS_703.1	Gout	both	1.00	1.00	1.00	1.00	yes
+Gout	M13_GOUT	ICD-10-CM	2	MS_703	Chrystal arthropathies	both	0.92	0.92	1.00	0.92	
+Gout	M13_GOUT	ICD-10-CM	3	GU_588.1	Disorders resulting from impaired renal function	both	0.00	0.00	0.00	0.12	
+Benign prostatic hyperplasia	N14_PROSTHYPERPLA	WHO ICD-10	1	GU_602.1	Benign prostatic hyperplasia	male	1.00	1.00	1.00	1.00	yes
+Benign prostatic hyperplasia	N14_PROSTHYPERPLA	WHO ICD-10	2	GU_602	Disorders of prostate	male	0.82	0.82	1.00	0.82	
+Benign prostatic hyperplasia	N14_PROSTHYPERPLA	ICD-10-CM	1	GU_602.1	Benign prostatic hyperplasia	male	1.00	1.00	1.00	1.00	yes
+Benign prostatic hyperplasia	N14_PROSTHYPERPLA	ICD-10-CM	2	GU_602	Disorders of prostate	male	0.82	0.82	1.00	0.82	
+Osteoarthritis hip	M13_ARTHTROSIS_COX	WHO ICD-10	1	MS_708	Osteoarthritis	both	0.19	0.19	1.00	0.19	
+Osteoarthritis hip	M13_ARTHTROSIS_COX	ICD-10-CM	1	MS_708	Osteoarthritis	both	0.19	0.19	1.00	0.19	
+Peptic ulcer disease	K11_GASTRODUOULC	WHO ICD-10	1	GI_513	Peptic ulcer	both	0.67	0.25	1.00	0.67	yes
+Peptic ulcer disease	K11_GASTRODUOULC	WHO ICD-10	2	GI_513.2	Gastric ulcer	both	0.57	0.57	0.57	1.00	
+Peptic ulcer disease	K11_GASTRODUOULC	WHO ICD-10	3	GI_513.3	Duodenal ulcer	both	0.37	0.37	0.37	1.00	
+Peptic ulcer disease	K11_GASTRODUOULC	ICD-10-CM	1	GI_513.2	Gastric ulcer	both	0.57	0.57	0.57	1.00	
+Peptic ulcer disease	K11_GASTRODUOULC	ICD-10-CM	2	GI_513.3	Duodenal ulcer	both	0.37	0.37	0.37	1.00	
+Peptic ulcer disease	K11_GASTRODUOULC	ICD-10-CM	3	GI_513	Peptic ulcer	both	0.67	0.25	1.00	0.25	yes
+Breast cancer	C3_BREAST_EXALLC	WHO ICD-10	1	CA_105	Malignant neoplasm of the breast	both	0.54	0.41	1.00	0.54	
+Breast cancer	C3_BREAST_EXALLC	WHO ICD-10	2	CA_130	Cancer (solid tumor, excluding BCC)	both	0.12	0.12	1.00	0.12	
+Breast cancer	C3_BREAST_EXALLC	WHO ICD-10	3	CA_105.1	Malignant neoplasm of the breast, female	female	0.05	1.00	0.05	1.00	yes
+Breast cancer	C3_BREAST_EXALLC	ICD-10-CM	1	CA_105.1	Malignant neoplasm of the breast, female	female	0.05	1.00	1.00	1.00	yes
+Breast cancer	C3_BREAST_EXALLC	ICD-10-CM	2	CA_105.2	Malignant neoplasm of the breast, male	male	0.00	1.00	1.00	1.00	
+Breast cancer	C3_BREAST_EXALLC	ICD-10-CM	3	CA_105	Malignant neoplasm of the breast	both	0.54	0.41	1.00	0.41	
+Chronic obstructive pulmonary disease	J10_COPD	WHO ICD-10	1	RE_474	Chronic obstructive pulmonary disease [COPD]	both	0.98	0.98	1.00	0.98	yes
+Chronic obstructive pulmonary disease	J10_COPD	WHO ICD-10	2	RE_474.1	Emphysema	both	0.15	0.15	0.15	1.00	
+Chronic obstructive pulmonary disease	J10_COPD	WHO ICD-10	3	RE_460.2	Acute lower respiratory infection	both	0.14	0.12	0.20	0.29	
+Chronic obstructive pulmonary disease	J10_COPD	ICD-10-CM	1	RE_474	Chronic obstructive pulmonary disease [COPD]	both	0.98	0.98	1.00	0.98	yes
+Chronic obstructive pulmonary disease	J10_COPD	ICD-10-CM	2	RE_474.1	Emphysema	both	0.15	0.15	0.15	1.00	
+Chronic obstructive pulmonary disease	J10_COPD	ICD-10-CM	3	RE_460.2	Acute lower respiratory infection	both	0.14	0.12	0.20	0.23	
+Tracheal, bronchus, and lung cancer	C3_BRONCHUS_LUNG_EXALLC	WHO ICD-10	1	CA_102.1	Malignant neoplasm of the of bronchus and lung	both	1.00	0.80	1.00	1.00	yes
+Tracheal, bronchus, and lung cancer	C3_BRONCHUS_LUNG_EXALLC	WHO ICD-10	2	CA_102	Malignant neoplasm of the thoracic and respiratory organs	both	0.72	0.72	1.00	0.72	
+Tracheal, bronchus, and lung cancer	C3_BRONCHUS_LUNG_EXALLC	WHO ICD-10	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.05	0.05	1.00	0.05	
+Tracheal, bronchus, and lung cancer	C3_BRONCHUS_LUNG_EXALLC	ICD-10-CM	1	CA_102.1	Malignant neoplasm of the of bronchus and lung	both	1.00	0.80	1.00	0.80	yes
+Tracheal, bronchus, and lung cancer	C3_BRONCHUS_LUNG_EXALLC	ICD-10-CM	2	CA_102	Malignant neoplasm of the thoracic and respiratory organs	both	0.72	0.72	1.00	0.72	
+Tracheal, bronchus, and lung cancer	C3_BRONCHUS_LUNG_EXALLC	ICD-10-CM	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.05	0.05	1.00	0.05	
+Genital prolapse	N14_FEMGENPROL	WHO ICD-10	1	GU_623	Pelvic organ prolapse and fistulas	female	0.96	0.96	1.00	0.96	yes
+Genital prolapse	N14_FEMGENPROL	WHO ICD-10	2	GU_623.1	Uterine/Uterovaginal prolapse	female	0.91	0.93	0.93	0.97	
+Genital prolapse	N14_FEMGENPROL	WHO ICD-10	3	GU_623.6	Vaginal enterocele, congenital or acquired	female	0.04	0.04	0.04	1.00	
+Genital prolapse	N14_FEMGENPROL	ICD-10-CM	1	GU_623	Pelvic organ prolapse and fistulas	female	0.96	0.96	1.00	0.96	yes
+Genital prolapse	N14_FEMGENPROL	ICD-10-CM	2	GU_623.1	Uterine/Uterovaginal prolapse	female	0.91	0.93	0.96	0.97	
+Genital prolapse	N14_FEMGENPROL	ICD-10-CM	3	GU_623.6	Vaginal enterocele, congenital or acquired	female	0.04	0.04	0.04	1.00	
+Prostate cancer	C3_PROSTATE_EXALLC	WHO ICD-10	1	CA_107.2	Malignant neoplasm of the prostate	male	0.95	0.54	1.00	0.95	yes
+Prostate cancer	C3_PROSTATE_EXALLC	WHO ICD-10	2	CA_107	Malignant neoplasm of male genitalia	male	0.91	0.52	1.00	0.91	
+Prostate cancer	C3_PROSTATE_EXALLC	WHO ICD-10	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.08	0.08	1.00	0.08	
+Prostate cancer	C3_PROSTATE_EXALLC	ICD-10-CM	1	CA_107.2	Malignant neoplasm of the prostate	male	0.95	0.54	1.00	0.54	yes
+Prostate cancer	C3_PROSTATE_EXALLC	ICD-10-CM	2	CA_107	Malignant neoplasm of male genitalia	male	0.91	0.52	1.00	0.52	
+Prostate cancer	C3_PROSTATE_EXALLC	ICD-10-CM	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.08	0.08	1.00	0.08	
+Parkinson's disease	G6_PARKINSON	WHO ICD-10	1	NS_324.11	Parkinson's disease (Primary)	both	0.89	1.00	1.00	0.89	yes
+Parkinson's disease	G6_PARKINSON	WHO ICD-10	2	NS_324.1	Parkinsonism	both	0.83	0.92	1.00	0.83	
+Parkinson's disease	G6_PARKINSON	WHO ICD-10	3	NS_324	Extrapyramidal and movement disorders	both	0.37	0.27	1.00	0.37	
+Parkinson's disease	G6_PARKINSON	ICD-10-CM	1	NS_324.11	Parkinson's disease (Primary)	both	0.89	1.00	1.00	1.00	yes
+Parkinson's disease	G6_PARKINSON	ICD-10-CM	2	NS_324.1	Parkinsonism	both	0.83	0.92	1.00	0.92	
+Parkinson's disease	G6_PARKINSON	ICD-10-CM	3	NS_324	Extrapyramidal and movement disorders	both	0.37	0.27	1.00	0.27	
+Colon and rectum cancer	C3_COLORECTAL_EXALLC	WHO ICD-10	1	CA_101.41	Colorectal cancer	both	0.90	0.51	1.00	0.90	yes
+Colon and rectum cancer	C3_COLORECTAL_EXALLC	WHO ICD-10	2	CA_101.4	Malignant neoplasm of the lower GI tract	both	0.87	0.50	1.00	0.87	
+Colon and rectum cancer	C3_COLORECTAL_EXALLC	WHO ICD-10	3	CA_101.411	Malignant neoplasm of colon	both	0.61	0.34	0.65	0.91	
+Colon and rectum cancer	C3_COLORECTAL_EXALLC	ICD-10-CM	1	CA_101.41	Colorectal cancer	both	0.90	0.51	1.00	0.51	yes
+Colon and rectum cancer	C3_COLORECTAL_EXALLC	ICD-10-CM	2	CA_101.4	Malignant neoplasm of the lower GI tract	both	0.87	0.50	1.00	0.50	
+Colon and rectum cancer	C3_COLORECTAL_EXALLC	ICD-10-CM	3	CA_101.411	Malignant neoplasm of colon	both	0.61	0.34	0.65	0.41	
+Chronic kidney disease	N14_CHRONKIDNEYDIS	WHO ICD-10	1	GU_582.2	Chronic kidney disease	both	0.89	0.87	0.96	0.93	yes
+Chronic kidney disease	N14_CHRONKIDNEYDIS	WHO ICD-10	2	GU_582	Renal failure	both	0.51	0.50	0.99	0.51	
+Chronic kidney disease	N14_CHRONKIDNEYDIS	WHO ICD-10	3	GU_582.21	End stage renal disease [CDK, stage 5]	both	0.04	0.04	0.04	0.43	
+Chronic kidney disease	N14_CHRONKIDNEYDIS	ICD-10-CM	1	GU_582.2	Chronic kidney disease	both	0.89	0.87	0.96	0.90	yes
+Chronic kidney disease	N14_CHRONKIDNEYDIS	ICD-10-CM	2	GU_582	Renal failure	both	0.51	0.50	0.99	0.50	
+Chronic kidney disease	N14_CHRONKIDNEYDIS	ICD-10-CM	3	GU_582.21	End stage renal disease [CDK, stage 5]	both	0.04	0.04	0.04	0.43	
+Stroke	I9_STR	WHO ICD-10	1	CV_431.1	Stroke	both	0.71	0.72	1.00	0.71	yes
+Stroke	I9_STR	WHO ICD-10	2	CV_431.11	Cerebral infarction [Ischemic stroke]	both	0.67	0.67	0.71	0.91	
+Stroke	I9_STR	WHO ICD-10	3	CV_431	Stroke and transient cerebral ischemic attacks	both	0.58	0.20	1.00	0.58	
+Stroke	I9_STR	ICD-10-CM	1	CV_431.1	Stroke	both	0.71	0.72	0.88	0.79	yes
+Stroke	I9_STR	ICD-10-CM	2	CV_431.11	Cerebral infarction [Ischemic stroke]	both	0.67	0.67	0.71	0.91	
+Stroke	I9_STR	ICD-10-CM	3	CV_431	Stroke and transient cerebral ischemic attacks	both	0.58	0.20	0.88	0.20	
+Alzheimer's disease and other dementias	F5_DEMENTIA	WHO ICD-10	1	NS_328.1	Dementias	both	0.64	0.37	1.00	0.64	yes
+Alzheimer's disease and other dementias	F5_DEMENTIA	WHO ICD-10	2	NS_328	Dementias and cerebral degeneration	both	0.54	0.33	1.00	0.54	
+Alzheimer's disease and other dementias	F5_DEMENTIA	WHO ICD-10	3	NS_328.11	Alzheimer's disease	both	0.23	0.00	0.32	0.44	
+Alzheimer's disease and other dementias	F5_DEMENTIA	ICD-10-CM	1	NS_328.1	Dementias	both	0.64	0.37	0.68	0.45	yes
+Alzheimer's disease and other dementias	F5_DEMENTIA	ICD-10-CM	2	NS_328	Dementias and cerebral degeneration	both	0.54	0.33	0.68	0.39	
+Alzheimer's disease and other dementias	F5_DEMENTIA	ICD-10-CM	3	NS_328.12	Vascular dementia	both	0.18	0.18	0.18	1.00	
+Lower extremity peripheral arterial disease	I9_ATHSCLE	WHO ICD-10	1	CV_436.2	Atherosclerosis of the extremities	both	0.47	0.53	0.47	1.00	yes
+Lower extremity peripheral arterial disease	I9_ATHSCLE	WHO ICD-10	2	CV_436.3	Atherosclerosis of aorta	both	0.32	0.32	0.32	1.00	
+Lower extremity peripheral arterial disease	I9_ATHSCLE	WHO ICD-10	3	CV_436	Atherosclerosis [ASCVD]	both	0.12	0.09	1.00	0.12	
+Lower extremity peripheral arterial disease	I9_ATHSCLE	ICD-10-CM	1	CV_436.2	Atherosclerosis of the extremities	both	0.47	0.53	0.53	1.00	yes
+Lower extremity peripheral arterial disease	I9_ATHSCLE	ICD-10-CM	2	CV_436.3	Atherosclerosis of aorta	both	0.32	0.32	0.32	1.00	
+Lower extremity peripheral arterial disease	I9_ATHSCLE	ICD-10-CM	3	ID_091	Gangrene	both	0.00	0.20	0.47	0.25	
+Lower respiratory infections	J10_PNEUMONIA	WHO ICD-10	1	RE_468	Pneumonia	both	0.98	0.84	1.00	0.98	yes
+Lower respiratory infections	J10_PNEUMONIA	WHO ICD-10	2	RE_468.9	Lobar pneumonia*	both	0.47	0.47	0.47	1.00	
+Lower respiratory infections	J10_PNEUMONIA	WHO ICD-10	3	RE_468.1	Viral pneumonia	both	0.10	0.10	0.10	1.00	
+Lower respiratory infections	J10_PNEUMONIA	ICD-10-CM	1	RE_468	Pneumonia	both	0.98	0.84	1.00	0.84	yes
+Lower respiratory infections	J10_PNEUMONIA	ICD-10-CM	2	RE_468.9	Lobar pneumonia*	both	0.47	0.47	0.47	1.00	
+Lower respiratory infections	J10_PNEUMONIA	ICD-10-CM	3	RE_468.1	Viral pneumonia	both	0.10	0.10	0.10	0.99	
+Low back pain	M13_LOWBACKPAINORANDSCIATICA	WHO ICD-10	1	MS_718.4	Low back pain	both	0.72	0.72	0.72	1.00	yes
+Low back pain	M13_LOWBACKPAINORANDSCIATICA	WHO ICD-10	2	MS_718	Back pain	both	0.54	0.54	1.00	0.54	
+Low back pain	M13_LOWBACKPAINORANDSCIATICA	WHO ICD-10	3	MS_718.5	Sciatica	both	0.28	0.28	0.28	1.00	
+Low back pain	M13_LOWBACKPAINORANDSCIATICA	ICD-10-CM	1	MS_718.4	Low back pain	both	0.72	0.72	0.72	1.00	yes
+Low back pain	M13_LOWBACKPAINORANDSCIATICA	ICD-10-CM	2	MS_718	Back pain	both	0.54	0.54	1.00	0.54	
+Low back pain	M13_LOWBACKPAINORANDSCIATICA	ICD-10-CM	3	MS_718.5	Sciatica	both	0.28	0.28	0.28	1.00	
+Urolithiasis	N14_CALCUKIDUR	WHO ICD-10	1	GU_585	Kidney stone disease	both	0.72	0.33	1.00	0.72	yes
+Urolithiasis	N14_CALCUKIDUR	ICD-10-CM	1	GU_585	Kidney stone disease	both	0.72	0.33	1.00	0.33	yes
+Psoriasis	L12_PSORIASIS	WHO ICD-10	1	DE_664.4	Psoriasis	both	0.76	1.00	1.00	0.76	yes
+Psoriasis	L12_PSORIASIS	WHO ICD-10	2	DE_664	Papulosquamous disorders	both	0.65	0.82	1.00	0.65	
+Psoriasis	L12_PSORIASIS	WHO ICD-10	3	DE_664.42	Psoriatic arthropathy	both	0.18	0.23	0.23	0.42	
+Psoriasis	L12_PSORIASIS	ICD-10-CM	1	DE_664.4	Psoriasis	both	0.76	1.00	1.00	1.00	yes
+Psoriasis	L12_PSORIASIS	ICD-10-CM	2	DE_664	Papulosquamous disorders	both	0.65	0.82	1.00	0.82	
+Psoriasis	L12_PSORIASIS	ICD-10-CM	3	DE_664.42	Psoriatic arthropathy	both	0.18	0.23	0.23	1.00	
+Paralytic ileus and intestinal obstruction	K11_ILEUS	WHO ICD-10	1	GI_514.2	Intestinal obstruction	both	0.53	0.29	0.68	0.71	yes
+Paralytic ileus and intestinal obstruction	K11_ILEUS	WHO ICD-10	2	GI_514	Gastrointestinal obstruction	both	0.51	0.31	0.84	0.56	
+Paralytic ileus and intestinal obstruction	K11_ILEUS	WHO ICD-10	3	GI_514.3	Ileus	both	0.16	0.16	0.16	1.00	
+Paralytic ileus and intestinal obstruction	K11_ILEUS	ICD-10-CM	1	GI_514	Gastrointestinal obstruction	both	0.51	0.31	0.84	0.33	
+Paralytic ileus and intestinal obstruction	K11_ILEUS	ICD-10-CM	2	GI_514.2	Intestinal obstruction	both	0.53	0.29	0.68	0.34	yes
+Paralytic ileus and intestinal obstruction	K11_ILEUS	ICD-10-CM	3	GI_514.3	Ileus	both	0.16	0.16	0.16	1.00	
+Varicella and herpes zoster	AB1_ZOSTER	WHO ICD-10	1	ID_052.32	Herpes zoster	both	1.00	1.00	1.00	1.00	yes
+Varicella and herpes zoster	AB1_ZOSTER	WHO ICD-10	2	ID_052.3	Varicella zoster virus	both	0.92	0.92	1.00	0.92	
+Varicella and herpes zoster	AB1_ZOSTER	WHO ICD-10	3	ID_052	Herpesvirus	both	0.52	0.54	1.00	0.52	
+Varicella and herpes zoster	AB1_ZOSTER	ICD-10-CM	1	ID_052.32	Herpes zoster	both	1.00	1.00	1.00	1.00	yes
+Varicella and herpes zoster	AB1_ZOSTER	ICD-10-CM	2	ID_052.3	Varicella zoster virus	both	0.92	0.92	1.00	0.92	
+Varicella and herpes zoster	AB1_ZOSTER	ICD-10-CM	3	ID_052	Herpesvirus	both	0.52	0.54	1.00	0.54	
+Pancreatitis	K11_ACUTPANC	WHO ICD-10	1	GI_554.11	Acute pancreatitis	both	1.00	1.00	1.00	1.00	yes
+Pancreatitis	K11_ACUTPANC	WHO ICD-10	2	GI_554.1	Pancreatitis	both	0.70	0.70	1.00	0.70	
+Pancreatitis	K11_ACUTPANC	WHO ICD-10	3	GI_554	Diseases of the pancreas	both	0.39	0.39	1.00	0.39	
+Pancreatitis	K11_ACUTPANC	ICD-10-CM	1	GI_554.11	Acute pancreatitis	both	1.00	1.00	1.00	1.00	yes
+Pancreatitis	K11_ACUTPANC	ICD-10-CM	2	GI_554.1	Pancreatitis	both	0.70	0.70	1.00	0.70	
+Pancreatitis	K11_ACUTPANC	ICD-10-CM	3	GI_554	Diseases of the pancreas	both	0.39	0.39	1.00	0.39	
+Gastritis and duodenitis	K11_OTHGASTR	WHO ICD-10	1	GI_522.9	Gastritis	both	0.65	0.65	0.76	0.81	yes
+Gastritis and duodenitis	K11_OTHGASTR	WHO ICD-10	2	GI_522	Gastrointestinal inflammation	both	0.54	0.47	1.00	0.54	
+Gastritis and duodenitis	K11_OTHGASTR	WHO ICD-10	3	GI_522.8	Duodenitis	both	0.24	0.24	0.24	1.00	
+Gastritis and duodenitis	K11_OTHGASTR	ICD-10-CM	1	GI_522.9	Gastritis	both	0.65	0.65	0.76	0.81	yes
+Gastritis and duodenitis	K11_OTHGASTR	ICD-10-CM	2	GI_522	Gastrointestinal inflammation	both	0.54	0.47	1.00	0.47	
+Gastritis and duodenitis	K11_OTHGASTR	ICD-10-CM	3	GI_522.8	Duodenitis	both	0.24	0.24	0.24	1.00	
+Cardiomyopathy and myocarditis	I9_CARDMYO	WHO ICD-10	1	CV_414	Cardiomyopathy	both	0.84	0.35	1.00	0.84	yes
+Cardiomyopathy and myocarditis	I9_CARDMYO	WHO ICD-10	2	CV_414.2	Dilated cardiomyopathy*	both	0.33	0.33	0.33	1.00	
+Cardiomyopathy and myocarditis	I9_CARDMYO	WHO ICD-10	3	CV_414.1	Hypertrophic cardiomyopathy	both	0.19	0.19	0.19	1.00	
+Cardiomyopathy and myocarditis	I9_CARDMYO	ICD-10-CM	1	CV_414	Cardiomyopathy	both	0.84	0.35	1.00	0.35	yes
+Cardiomyopathy and myocarditis	I9_CARDMYO	ICD-10-CM	2	CV_414.2	Dilated cardiomyopathy*	both	0.33	0.33	0.33	1.00	
+Cardiomyopathy and myocarditis	I9_CARDMYO	ICD-10-CM	3	CV_414.1	Hypertrophic cardiomyopathy	both	0.19	0.19	0.19	1.00	
+Bladder cancer	C3_BLADDER_EXALLC	WHO ICD-10	1	CA_108.5	Malignant neoplasm of the bladder	both	0.79	0.45	1.00	0.79	yes
+Bladder cancer	C3_BLADDER_EXALLC	WHO ICD-10	2	CA_108	Malignant neoplasm of the urinary tract	both	0.36	0.36	1.00	0.36	
+Bladder cancer	C3_BLADDER_EXALLC	WHO ICD-10	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.03	0.03	1.00	0.03	
+Bladder cancer	C3_BLADDER_EXALLC	ICD-10-CM	1	CA_108.5	Malignant neoplasm of the bladder	both	0.79	0.45	1.00	0.45	yes
+Bladder cancer	C3_BLADDER_EXALLC	ICD-10-CM	2	CA_108	Malignant neoplasm of the urinary tract	both	0.36	0.36	1.00	0.36	
+Bladder cancer	C3_BLADDER_EXALLC	ICD-10-CM	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.03	0.03	1.00	0.03	
+Other non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	WHO ICD-10	1	CA_122.2	Non-Hodgkin lymphoma	both	1.00	0.70	1.00	1.00	yes
+Other non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	WHO ICD-10	2	CA_122	Lymphoma	both	0.87	0.63	1.00	0.87	
+Other non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	WHO ICD-10	3	CA_120.21	Mature B-cell	both	0.53	0.51	0.67	0.71	
+Other non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	ICD-10-CM	1	CA_122.2	Non-Hodgkin lymphoma	both	1.00	0.70	1.00	0.70	yes
+Other non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	ICD-10-CM	2	CA_122	Lymphoma	both	0.87	0.63	1.00	0.63	
+Other non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	ICD-10-CM	3	CA_120.21	Mature B-cell	both	0.53	0.51	0.65	0.70	
+Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	WHO ICD-10	1	CA_108.41	Malignant neoplasm of kidney, except pelvis	both	1.00	1.00	1.00	1.00	yes
+Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	WHO ICD-10	2	CA_108.4	Malignant neoplasm of the kidney	both	0.82	0.26	1.00	0.82	
+Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	WHO ICD-10	3	CA_108	Malignant neoplasm of the urinary tract	both	0.13	0.13	1.00	0.13	
+Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	ICD-10-CM	1	CA_108.41	Malignant neoplasm of kidney, except pelvis	both	1.00	1.00	1.00	1.00	yes
+Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	ICD-10-CM	2	CA_108.4	Malignant neoplasm of the kidney	both	0.82	0.26	1.00	0.26	
+Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	ICD-10-CM	3	CA_108	Malignant neoplasm of the urinary tract	both	0.13	0.13	1.00	0.13	
+Interstitial lung disease and pulmonary sarcoidosis	IPF	WHO ICD-10	1	RE_481	Interstitial pulmonary diseases	both	0.67	0.67	1.00	0.67	
+Interstitial lung disease and pulmonary sarcoidosis	IPF	ICD-10-CM	1	RE_481.4	Pulmonary fibrosis	both	0.00	1.00	1.00	1.00	yes
+Interstitial lung disease and pulmonary sarcoidosis	IPF	ICD-10-CM	2	RE_481.41	Idiopathic interstitial pneumonia	both	0.00	1.00	1.00	1.00	
+Interstitial lung disease and pulmonary sarcoidosis	IPF	ICD-10-CM	3	RE_481.42	Idiopathic pulmonary fibrosis	both	0.00	1.00	1.00	1.00	
+Subarachnoid hemorrhage	I9_SAHANEUR	WHO ICD-10	1	CV_430.1	Nontraumatic subarachnoid hemorrhage	both	0.63	0.63	0.67	0.91	yes
+Subarachnoid hemorrhage	I9_SAHANEUR	WHO ICD-10	2	CV_438.6	Cerebral aneurysm	both	0.33	0.33	0.33	1.00	
+Subarachnoid hemorrhage	I9_SAHANEUR	WHO ICD-10	3	CV_431.12	Hemorrhagic stroke	both	0.32	0.32	0.67	0.38	
+Subarachnoid hemorrhage	I9_SAHANEUR	ICD-10-CM	1	CV_430.1	Nontraumatic subarachnoid hemorrhage	both	0.63	0.63	0.67	0.91	yes
+Subarachnoid hemorrhage	I9_SAHANEUR	ICD-10-CM	2	CV_438.6	Cerebral aneurysm	both	0.33	0.33	0.33	1.00	
+Subarachnoid hemorrhage	I9_SAHANEUR	ICD-10-CM	3	CV_431.12	Hemorrhagic stroke	both	0.32	0.32	0.67	0.38	
+Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	WHO ICD-10	1	CA_103.1	Melanomas of skin	both	0.73	0.13	1.00	0.73	yes
+Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	WHO ICD-10	2	CA_103	Malignant neoplasm of the skin	both	0.12	0.07	1.00	0.12	
+Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	WHO ICD-10	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.03	0.03	1.00	0.03	
+Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	ICD-10-CM	1	CA_103.1	Melanomas of skin	both	0.73	0.13	1.00	0.13	yes
+Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	ICD-10-CM	2	CA_103	Malignant neoplasm of the skin	both	0.12	0.07	1.00	0.07	
+Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	ICD-10-CM	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.03	0.03	1.00	0.03	
+Thyroid cancer	C3_THYROID_GLAND_EXALLC	WHO ICD-10	1	CA_110.1	Malignant neoplasm of the thyroid	both	0.94	0.04	1.00	0.94	yes
+Thyroid cancer	C3_THYROID_GLAND_EXALLC	WHO ICD-10	2	CA_110	Malignant neoplasm of the endocrine glands	both	0.66	0.04	1.00	0.66	
+Thyroid cancer	C3_THYROID_GLAND_EXALLC	WHO ICD-10	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.00	0.00	1.00	0.00	
+Thyroid cancer	C3_THYROID_GLAND_EXALLC	ICD-10-CM	1	CA_110.1	Malignant neoplasm of the thyroid	both	0.94	0.04	1.00	0.04	yes
+Thyroid cancer	C3_THYROID_GLAND_EXALLC	ICD-10-CM	2	CA_110	Malignant neoplasm of the endocrine glands	both	0.66	0.04	1.00	0.04	
+Thyroid cancer	C3_THYROID_GLAND_EXALLC	ICD-10-CM	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.00	0.00	1.00	0.00	
+Pancreatic cancer	C3_PANCREAS_EXALLC	WHO ICD-10	1	CA_101.8	Malignant neoplasm of the pancreas	both	1.00	0.20	1.00	1.00	yes
+Pancreatic cancer	C3_PANCREAS_EXALLC	WHO ICD-10	2	CA_101	Malignant neoplasm of the digestive organs	both	0.07	0.05	1.00	0.07	
+Pancreatic cancer	C3_PANCREAS_EXALLC	WHO ICD-10	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.01	0.01	1.00	0.01	
+Pancreatic cancer	C3_PANCREAS_EXALLC	ICD-10-CM	1	CA_101.8	Malignant neoplasm of the pancreas	both	1.00	0.20	1.00	0.20	yes
+Pancreatic cancer	C3_PANCREAS_EXALLC	ICD-10-CM	2	CA_101	Malignant neoplasm of the digestive organs	both	0.07	0.05	1.00	0.05	
+Pancreatic cancer	C3_PANCREAS_EXALLC	ICD-10-CM	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.01	0.01	1.00	0.01	
+Vascular intestinal disorders	K11_VASCINT	WHO ICD-10	1	GI_517	Vascular disorders of intestine	both	1.00	0.37	1.00	1.00	yes
+Vascular intestinal disorders	K11_VASCINT	WHO ICD-10	2	GI_517.4	Gastrointestinal angiodysplasia	both	0.44	0.44	0.44	1.00	
+Vascular intestinal disorders	K11_VASCINT	WHO ICD-10	3	GI_517.1	Acute vascular insufficiency of intestine	both	0.23	0.23	0.23	1.00	
+Vascular intestinal disorders	K11_VASCINT	ICD-10-CM	1	GI_517.4	Gastrointestinal angiodysplasia	both	0.44	0.44	0.44	1.00	
+Vascular intestinal disorders	K11_VASCINT	ICD-10-CM	2	GI_517	Vascular disorders of intestine	both	1.00	0.37	1.00	0.37	yes
+Vascular intestinal disorders	K11_VASCINT	ICD-10-CM	3	GI_517.1	Acute vascular insufficiency of intestine	both	0.23	0.23	0.23	1.00	
+Stomach cancer	C3_STOMACH_EXALLC	WHO ICD-10	1	CA_101.2	Malignant neoplasm of stomach	both	0.87	0.14	1.00	0.87	yes
+Stomach cancer	C3_STOMACH_EXALLC	WHO ICD-10	2	CA_101.21	Malignant neoplasm of cardia	both	0.39	0.39	0.39	1.00	
+Stomach cancer	C3_STOMACH_EXALLC	WHO ICD-10	3	CA_101	Malignant neoplasm of the digestive organs	both	0.05	0.04	1.00	0.05	
+Stomach cancer	C3_STOMACH_EXALLC	ICD-10-CM	1	CA_101.21	Malignant neoplasm of cardia	both	0.39	0.39	0.39	1.00	
+Stomach cancer	C3_STOMACH_EXALLC	ICD-10-CM	2	CA_101.2	Malignant neoplasm of stomach	both	0.87	0.14	1.00	0.14	yes
+Stomach cancer	C3_STOMACH_EXALLC	ICD-10-CM	3	CA_101	Malignant neoplasm of the digestive organs	both	0.05	0.04	1.00	0.04	
+Uterine cancer	C3_CORPUS_UTERI_EXALLC	WHO ICD-10	1	CA_106.21	Malignant neoplasm of endometrium	female	1.00	1.00	1.00	1.00	yes
+Uterine cancer	C3_CORPUS_UTERI_EXALLC	WHO ICD-10	2	CA_106.2	Malignant neoplasm of the uterus	female	0.89	0.17	1.00	0.89	
+Uterine cancer	C3_CORPUS_UTERI_EXALLC	WHO ICD-10	3	CA_106	Gynecological malignant neoplasms	female	0.36	0.08	1.00	0.36	
+Uterine cancer	C3_CORPUS_UTERI_EXALLC	ICD-10-CM	1	CA_106.21	Malignant neoplasm of endometrium	female	1.00	1.00	1.00	1.00	yes
+Uterine cancer	C3_CORPUS_UTERI_EXALLC	ICD-10-CM	2	CA_106.2	Malignant neoplasm of the uterus	female	0.89	0.17	1.00	0.17	
+Uterine cancer	C3_CORPUS_UTERI_EXALLC	ICD-10-CM	3	CA_106	Gynecological malignant neoplasms	female	0.36	0.08	1.00	0.08	
+Esophageal cancer	C3_OESOPHAGUS_EXALLC	WHO ICD-10	1	CA_101.1	Malignant neoplasm of the esophagus	both	0.99	0.20	1.00	0.99	yes
+Esophageal cancer	C3_OESOPHAGUS_EXALLC	WHO ICD-10	2	CA_101	Malignant neoplasm of the digestive organs	both	0.08	0.06	1.00	0.08	
+Esophageal cancer	C3_OESOPHAGUS_EXALLC	WHO ICD-10	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.02	0.02	1.00	0.02	
+Esophageal cancer	C3_OESOPHAGUS_EXALLC	ICD-10-CM	1	CA_101.1	Malignant neoplasm of the esophagus	both	0.99	0.20	1.00	0.20	yes
+Esophageal cancer	C3_OESOPHAGUS_EXALLC	ICD-10-CM	2	CA_101	Malignant neoplasm of the digestive organs	both	0.08	0.06	1.00	0.06	
+Esophageal cancer	C3_OESOPHAGUS_EXALLC	ICD-10-CM	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.02	0.02	1.00	0.02	
+Brain and central nervous system cancer	C3_BRAIN_EXALLC	WHO ICD-10	1	CA_109.3	Malignant neoplasm of brain	both	0.80	0.09	1.00	0.80	yes
+Brain and central nervous system cancer	C3_BRAIN_EXALLC	WHO ICD-10	2	CA_109	Malignant neoplasm of the eye, brain and other parts of central nervous system	both	0.63	0.08	1.00	0.63	
+Brain and central nervous system cancer	C3_BRAIN_EXALLC	WHO ICD-10	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.01	0.01	1.00	0.01	
+Brain and central nervous system cancer	C3_BRAIN_EXALLC	ICD-10-CM	1	CA_109.3	Malignant neoplasm of brain	both	0.80	0.09	1.00	0.09	yes
+Brain and central nervous system cancer	C3_BRAIN_EXALLC	ICD-10-CM	2	CA_109	Malignant neoplasm of the eye, brain and other parts of central nervous system	both	0.63	0.08	1.00	0.08	
+Brain and central nervous system cancer	C3_BRAIN_EXALLC	ICD-10-CM	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.01	0.01	1.00	0.01	
+Ovarian cancer	C3_OVARY_EXALLC	WHO ICD-10	1	CA_106.3	Malignant neoplasm of the ovary	female	0.88	0.13	1.00	0.88	yes
+Ovarian cancer	C3_OVARY_EXALLC	WHO ICD-10	2	CA_106	Gynecological malignant neoplasms	female	0.26	0.06	1.00	0.26	
+Ovarian cancer	C3_OVARY_EXALLC	WHO ICD-10	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.01	0.01	1.00	0.01	
+Ovarian cancer	C3_OVARY_EXALLC	ICD-10-CM	1	CA_106.3	Malignant neoplasm of the ovary	female	0.88	0.13	1.00	0.13	yes
+Ovarian cancer	C3_OVARY_EXALLC	ICD-10-CM	2	CA_106	Gynecological malignant neoplasms	female	0.26	0.06	1.00	0.06	
+Ovarian cancer	C3_OVARY_EXALLC	ICD-10-CM	3	CA_130	Cancer (solid tumor, excluding BCC)	both	0.01	0.01	1.00	0.01	
+Lip and oral cavity cancer	C3_ORALCAVITY_EXALLC	WHO ICD-10	1	CA_100.1	Malignant neoplasm of the oral cavity	both	1.00	0.07	1.00	1.00	yes
+Lip and oral cavity cancer	C3_ORALCAVITY_EXALLC	WHO ICD-10	2	CA_100.12	Malignant neoplasm of the tongue	both	0.62	0.04	0.62	1.00	
+Lip and oral cavity cancer	C3_ORALCAVITY_EXALLC	WHO ICD-10	3	CA_100	Malignant neoplasm of the head and neck	both	0.34	0.06	1.00	0.34	
+Lip and oral cavity cancer	C3_ORALCAVITY_EXALLC	ICD-10-CM	1	CA_100.15	Malignant neoplasm of the palate	both	0.09	0.09	0.09	0.46	
+Lip and oral cavity cancer	C3_ORALCAVITY_EXALLC	ICD-10-CM	2	CA_100.14	Malignant neoplasm of the floor of mouth	both	0.09	0.08	0.09	0.58	
+Lip and oral cavity cancer	C3_ORALCAVITY_EXALLC	ICD-10-CM	3	CA_100.13	Malignant neoplasm of the gums	both	0.08	0.07	0.08	0.55	
+Multiple myeloma	CD2_MULTIPLE_MYELOMA_PLASMA_CELL_EXALLC	WHO ICD-10	1	CA_123	Multiple myeloma and malignant plasma cell neoplasms	both	1.00	1.00	1.00	1.00	yes
+Multiple myeloma	CD2_MULTIPLE_MYELOMA_PLASMA_CELL_EXALLC	WHO ICD-10	2	CA_123.1	Multiple myeloma	both	0.87	0.87	0.87	1.00	
+Multiple myeloma	CD2_MULTIPLE_MYELOMA_PLASMA_CELL_EXALLC	WHO ICD-10	3	CA_120.1	Myeloid	both	0.29	0.27	1.00	0.29	
+Multiple myeloma	CD2_MULTIPLE_MYELOMA_PLASMA_CELL_EXALLC	ICD-10-CM	1	CA_123	Multiple myeloma and malignant plasma cell neoplasms	both	1.00	1.00	1.00	1.00	yes
+Multiple myeloma	CD2_MULTIPLE_MYELOMA_PLASMA_CELL_EXALLC	ICD-10-CM	2	CA_123.1	Multiple myeloma	both	0.87	0.87	0.87	1.00	
+Multiple myeloma	CD2_MULTIPLE_MYELOMA_PLASMA_CELL_EXALLC	ICD-10-CM	3	CA_120.1	Myeloid	both	0.29	0.27	1.00	0.27	

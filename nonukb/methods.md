@@ -17,35 +17,33 @@ hierarchy whose incidence rises monotonically with age (Mann–Kendall trend tes
 Benjamini–Hochberg *q* < 0.05), as defined for this project's UK Biobank GWAS of age-related
 disease burden. The both-sex list maps to 103 units of ICD-10 codes. Each unit was reviewed on two
 questions: whether a FinnGen disease endpoint matches it, and whether it is a single disease of
-ageing. Forty-nine units were retained. Fifty-four were not: 3 are subtypes represented by another
-indicator, 14 are infections, symptoms or consequences of care, 11 mix unrelated diseases, 20 have
-no adequate endpoint and 6 had been matched to the wrong condition. Nine diseases that sit inside
-mixed or residual GBD categories were added because they were indicators of the project's earlier
-UK Biobank model: asthma, lipid disorders, obesity, hypothyroidism, sleep apnoea, diverticular
-disease, haemorrhoids, shoulder lesions and non-infective gastroenteritis. This gives 58 candidate
-diseases, one indicator per disease.
+ageing. Forty-nine units were retained, which gives 49 candidate diseases, one indicator per
+disease. Fifty-four were not: 3 are subtypes represented by another indicator, 14 are infections,
+symptoms or consequences of care, 11 mix unrelated diseases, 20 have no adequate endpoint and 6 had
+been matched to the wrong condition. Every candidate is therefore a named cause of the list. The 11
+mixed units are catch-all causes and the unnamed remainders of broader groups, and no disease was
+taken from inside them.
 
 **Cohorts.**
 
 | Cohort | Population group and its definition | Participants | GWAS | Candidates covered |
 |---|---|---|---|---|
-| FinnGen, release 12 | Finnish biobank participants | 500,348 | REGENIE; endpoints from national health registers; controls exclude people with related diagnoses | 58 |
-| Million Veteran Program (MVP), published analysis (Verma et al. 2024) | European group by genetically inferred ancestry | up to 451,195 | SAIGE, adjusted for age, sex and 10 principal components; phecodes, with cases having two or more codes and controls none | 51 |
-| All of Us, All by All resource | European genetic-ancestry group | not yet known | Not yet in hand; phenotypes matched in advance | 54 |
+| FinnGen, release 12 | Finnish biobank participants | 500,348 | REGENIE; endpoints from national health registers; controls exclude people with related diagnoses | 49 |
+| Million Veteran Program (MVP), published analysis (Verma et al. 2024) | European group by genetically inferred ancestry | up to 451,195 | SAIGE, adjusted for age, sex and 10 principal components; phecodes, with cases having two or more codes and controls none | 43 |
+| All of Us, All by All resource | European genetic-ancestry group | not yet known | Not yet in hand; phenotypes matched in advance | 47 |
 | UK Biobank (held out) | White British genetic-ancestry group, about 333,000; South Asian (8,764) and Black (7,033) participants by self-reported ethnic background | | Pan-UK Biobank European GWAS for replication of the structure; individual-level data for evaluation | |
 
 **Phenotype matching.** FinnGen endpoints define the indicators. A phenotype in another cohort is
 matched by the overlap of ICD-10 code sets (intersection over union, each code weighted by the
 number of UK Biobank participants who carry it), the criterion FinnGen used to pair its endpoints
-with MVP phecodes. For MVP, FinnGen's published pairs are used for 37 candidates. For the other 21
+with MVP phecodes. For MVP, FinnGen's published pairs are used for 31 candidates. For the other 18
 the phecode with the largest overlap was accepted if the overlap was at least 0.5 and it named the
-same disease: 14 were matched (10 with overlap of at least 0.8, 3 between 0.5 and 0.8, and
-haemorrhoids by name, because the two definitions use different ICD-10 editions). Seven have no
-MVP phenotype: knee and hip osteoarthritis, shoulder lesions, low back pain, dementia, and uterine
-and ovarian cancer. For All of Us, 54 candidates were matched to a phecodeX code by the same rule
-(40 with overlap of at least 0.8, 14 between 0.5 and 0.8), and all 54 codes are in All of Us's list of
-analysed phenotypes. All matches were fixed from the code sets before any GWAS of the matched phenotypes
-was examined.
+same disease: 12 were matched (9 with overlap of at least 0.8, 3 between 0.5 and 0.8). Six have no
+MVP phenotype: knee and hip osteoarthritis, low back pain, dementia, and uterine and ovarian
+cancer. For All of Us, 47 candidates were matched to a phecodeX code by the same rule (33 with
+overlap of at least 0.8, 14 between 0.5 and 0.8), and all 47 codes are in All of Us's list of
+analysed phenotypes; knee and hip osteoarthritis have no phecodeX code of their own. All matches
+were fixed from the code sets before any GWAS of the matched phenotypes was examined.
 
 **Variants.** The variant set is FinnGen's, restricted to minor-allele frequency of at least 0.5%
 (about 11.0 million variants, GRCh38). MVP variants with imputation *r*² of at least 0.6 were
@@ -57,9 +55,9 @@ from the published confidence interval. Variants whose allele frequency differed
 more than 0.2 were removed (0.13%).
 
 **Sample sizes.** Effective sample size is *N*eff = 4 / (1/*n*cases + 1/*n*controls), summed over
-cohorts. For FinnGen and MVP together its median over the 58 candidates is 115,406 (interquartile
-range 53,968 to 335,830; range 9,258 to 671,981). Fifty candidates have a phenotype in all three
-cohorts, five in two and three in FinnGen alone. Sample sizes were not set by a power calculation:
+cohorts. For FinnGen and MVP together its median over the 49 candidates is 108,807 (interquartile
+range 38,735 to 226,095; range 9,258 to 671,981). Forty-three candidates have a phenotype in all
+three cohorts, four in two and two in FinnGen alone. Sample sizes were not set by a power calculation:
 every matched cohort is used.
 
 **Ethics and population groups.** Discovery uses published or aggregate GWAS summary statistics
@@ -80,9 +78,8 @@ confirmed model is then frozen and refitted, as replication, in FinnGen alone, i
 Pan-UK Biobank GWAS. The factor GWAS uses the discovery data. Polygenic scores are evaluated in UK
 Biobank individual-level data. The unit of analysis is the disease GWAS for the structure, the
 variant for the factor GWAS and the participant for the evaluation. No UK Biobank result informs
-any choice made before the model is frozen, with two exceptions that are stated here: the pilot
-analyses compared four diseases across FinnGen, MVP and Pan-UK Biobank, and nine candidates were
-carried over from the earlier UK Biobank model.
+any choice made before the model is frozen, with one exception: the pilot analyses compared four
+diseases across FinnGen, MVP and Pan-UK Biobank.
 
 ## Statistical analysis
 
@@ -97,7 +94,7 @@ cohorts serves as the population prevalence for the liability scale. Standardize
 model fit do not depend on that prevalence.
 
 **Which diseases enter.** A candidate enters LD-score regression if its *N*eff is at least 5,000,
-the floor of the earlier UK Biobank analysis; all 58 meet it. The heritability *Z* threshold is
+the floor of the earlier UK Biobank analysis; all 49 meet it. The heritability *Z* threshold is
 then the lowest of 4, 5, 6, 7, 8 and 10 at which, on the odd-chromosome matrix, the retained
 diseases give a positive-definite matrix without smoothing of more than 0.025, every candidate
 model converges with no residual variance on its bound, and at most 43 indicators remain. Forty-three
@@ -140,8 +137,17 @@ analyses will be fixed before any score is computed.
 - **One indicator per disease.** The earlier model used ICD-10 codes, several per disease, and its
   factors partly reflected codes for the same disease (genetic correlation 0.98 to 1.02 among three
   codes for ischaemic heart disease). One indicator per GBD cause removes that.
+- **Named causes only.** A disease is a candidate only if it is itself a named cause of the
+  age-related list. Catch-all causes and the unnamed remainders of broader groups hold diseases
+  that have not passed the age-trend test on their own, and taking some of them would add a second
+  selection rule that the list does not state. This leaves out nine diseases that were indicators
+  of the earlier UK Biobank model (asthma, lipid disorders, obesity, hypothyroidism, sleep apnoea,
+  diverticular disease, haemorrhoids, shoulder lesions and non-infective gastroenteritis) and
+  others with large GWAS, among them hypertension, heart failure and osteoporosis. The candidate
+  list therefore takes nothing from the earlier model, whose indicators were chosen on power
+  within UK Biobank; 18 of its 34 codes belong to causes that are candidates here.
 - **European-ancestry cohorts only, combined by us.** FinnGen publishes a meta-analysis of FinnGen
-  with MVP, but it includes MVP's African- and Hispanic-ancestry groups (a median 13% of the
+  with MVP, but it includes MVP's African- and Hispanic-ancestry groups (a median 11% of the
   effective sample, up to 25%), and LD-score regression assumes one ancestry. In the pilot the
   published version gave the same genetic correlations (largest difference 0.007) and heritabilities
   7 to 19% lower. It is kept as a sensitivity analysis.
@@ -151,9 +157,9 @@ analyses will be fixed before any score is computed.
   ancestry and analyses sex-specific phenotypes in the affected sex. Its European sample is 1 to 2%
   smaller. The two agree: for chronic obstructive pulmonary disease, effects at significant
   variants correlate 0.9955.
-- **MVP phenotypes matched by us for 14 diseases.** FinnGen's own pairs score 0.34 to 1.00 on our
+- **MVP phenotypes matched by us for 12 diseases.** FinnGen's own pairs score 0.34 to 1.00 on our
   overlap measure (median 0.99), so the threshold of 0.5 is no looser than what FinnGen published.
-  The 14 add 1.54 million to the summed *N*eff and leave 7 candidates without MVP.
+  The 12 add 1.29 million to the summed *N*eff and leave 6 candidates without MVP.
 - **Female-only MVP phenotype for breast cancer.** FinnGen paired its female-only endpoint with a
   both-sex MVP phenotype, the only form the earlier MVP analysis had. The female-only form of the
   same phecode is used here, at a cost of about 2,700 of 98,000 in *N*eff.
@@ -201,10 +207,10 @@ output:
 - every downloaded file was checked for size, integrity and row count, and every phenotype match
   was read against the code lists.
 
-The author decided the following: discovery outside UK Biobank; one indicator per disease; no
-correction for FinnGen's control definition; asthma, lipid disorders, obesity and hypothyroidism
-kept; the meta-analysis done by us in European-ancestry cohorts; All of Us included; MVP matched
-for the diseases FinnGen had not paired; MVP's published analysis; and sex-specific diseases kept.
-Not yet confirmed by the author: the review of the candidate list as a whole, the five other
-diseases carried over from the earlier model, the female-only MVP phenotype for breast cancer, the
-overlap threshold of 0.5 and the *P* < 0.05 level for the χ² difference test.
+The author decided the following: discovery outside UK Biobank; one indicator per disease;
+candidates limited to named causes; no correction for FinnGen's control definition; the
+meta-analysis done by us in European-ancestry cohorts; All of Us included; MVP matched for the
+diseases FinnGen had not paired; MVP's published analysis; and sex-specific diseases kept. Not yet
+confirmed by the author: the review of the named causes (which were retained and with which
+endpoint), the female-only MVP phenotype for breast cancer, the overlap threshold of 0.5 and the
+*P* < 0.05 level for the χ² difference test.

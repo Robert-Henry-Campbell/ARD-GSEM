@@ -13,16 +13,16 @@ the question.
 
 | | Candidate diseases |
 |---|---|
-| All candidates | 58 |
-| With a FinnGen GWAS | 58 |
-| With an MVP GWAS (phenotype paired by FinnGen / by us) | 51 (37 / 14) |
-| With an All of Us phenotype matched, all present in its phenotype list; data not yet in hand | 54 |
-| Phenotype in three cohorts / two / FinnGen alone | 50 / 5 / 3 |
+| All candidates | 49 |
+| With a FinnGen GWAS | 49 |
+| With an MVP GWAS (phenotype paired by FinnGen / by us) | 43 (31 / 12) |
+| With an All of Us phenotype matched, all present in its phenotype list; data not yet in hand | 47 |
+| Phenotype in three cohorts / two / FinnGen alone | 43 / 4 / 2 |
 | Limited to one sex (men / women) | 6 (2 / 4) |
-| Forecast to reach heritability *Z* ≥ 4: expected / uncertain / unlikely | 44 / 13 / 1 |
+| Forecast to reach heritability *Z* ≥ 4: expected / uncertain / unlikely | 35 / 13 / 1 |
 
 MVP, Million Veteran Program. The effective sample size of FinnGen and MVP together has a median
-of 115,406 over the 58 candidates (interquartile range 53,968 to 335,830; range 9,258 to 671,981).
+of 108,807 over the 49 candidates (interquartile range 38,735 to 226,095; range 9,258 to 671,981).
 The forecast comes from sample size alone and excludes no candidate; entry is decided on the
 measured heritability.
 

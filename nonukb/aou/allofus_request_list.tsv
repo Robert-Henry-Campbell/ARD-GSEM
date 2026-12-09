@@ -1,62 +1,48 @@
-phecodeX_code	phecodeX_description	phecodeX_category	sex_specific	disease	priority
-EM_202.2	Type 2 diabetes	Endocrine/Metabolic		Type 2 diabetes	main
-CV_404	Ischemic heart disease	Cardiovascular		Ischaemic heart disease	main
-GI_511	Gastro-esophageal reflux disease [GERD]	Gastrointestinal		Gastro-oesophageal reflux disease	main
-GI_520	Hernia	Gastrointestinal		Hernia	main
-CA_136.4	Benign neoplasm of colon, rectum, anus and anal canal	Neoplasms		Benign colorectal neoplasm	main
-CV_416.2	Atrial fibrillation and flutter	Cardiovascular		Atrial fibrillation and flutter	main
-GI_550.1	Gallstones [Cholelithiasis]	Gastrointestinal		Gallstones	main
-CV_413	Heart valve disorders	Cardiovascular		Valvular heart disease	main
-MS_703.1	Gout	Musculoskeletal		Gout	main
-GU_602.1	Benign prostatic hyperplasia	Genitourinary	male	Benign prostatic hyperplasia	main
-GI_513	Peptic ulcer	Gastrointestinal		Peptic ulcer disease	main
-CA_105.1	Malignant neoplasm of the breast, female	Neoplasms	female	Breast cancer	main
-RE_474	Chronic obstructive pulmonary disease [COPD]	Respiratory		Chronic obstructive pulmonary disease	main
-CA_102.1	Malignant neoplasm of the of bronchus and lung	Neoplasms		Lung cancer	main
-GU_623	Pelvic organ prolapse and fistulas	Genitourinary	female	Genital prolapse	main
-CA_107.2	Malignant neoplasm of the prostate	Neoplasms	male	Prostate cancer	main
-NS_324.11	Parkinson's disease (Primary)	Neurological		Parkinson's disease	main
-CA_101.41	Colorectal cancer	Neoplasms		Colorectal cancer	main
-GU_582.2	Chronic kidney disease	Genitourinary		Chronic kidney disease	main
-CV_431.1	Stroke	Cardiovascular		Stroke	main
-NS_328.1	Dementias	Neurological		Dementia	main
-CV_436.2	Atherosclerosis of the extremities	Cardiovascular		Peripheral arterial disease	main
-NS_333.1	Sleep apnea	Neurological		Sleep apnoea	main
-EM_236.1	Obesity	Endocrine/Metabolic		Obesity	main
-EM_239	Hyperlipidemia	Endocrine/Metabolic		Lipid disorders	main
-EM_200.12	Hypothyroidism (not specified as secondary)	Endocrine/Metabolic		Hypothyroidism	main
-GI_523	Diverticular disease [Bowel diverticulosis]	Gastrointestinal		Diverticular disease	main
-RE_475	Asthma	Respiratory		Asthma	main
-CV_439	Hemorrhoids	Cardiovascular		Haemorrhoids	main
-RE_468	Pneumonia	Respiratory		Pneumonia	main
-MS_718.4	Low back pain	Musculoskeletal		Low back pain	main
-GU_585	Kidney stone disease	Genitourinary		Kidney stones	main
-DE_664.4	Psoriasis	Dermatological		Psoriasis	main
-GI_514.2	Intestinal obstruction	Gastrointestinal		Intestinal obstruction	main
-ID_052.32	Herpes zoster	Infections		Shingles	main
-GI_554.11	Acute pancreatitis	Gastrointestinal		Acute pancreatitis	main
-GI_522.9	Gastritis	Gastrointestinal		Gastritis	main
-CV_414	Cardiomyopathy	Cardiovascular		Cardiomyopathy	main
-CA_108.5	Malignant neoplasm of the bladder	Neoplasms		Bladder cancer	main
-CA_122.2	Non-Hodgkin lymphoma	Neoplasms		Non-Hodgkin lymphoma	main
-CA_108.41	Malignant neoplasm of kidney, except pelvis	Neoplasms		Kidney cancer	main
-RE_481.4	Pulmonary fibrosis	Respiratory		Pulmonary fibrosis	main
-CV_430.1	Nontraumatic subarachnoid hemorrhage	Cardiovascular		Subarachnoid haemorrhage	main
-CA_103.1	Melanomas of skin	Neoplasms		Melanoma	main
-CA_110.1	Malignant neoplasm of the thyroid	Neoplasms		Thyroid cancer	main
-CA_101.8	Malignant neoplasm of the pancreas	Neoplasms		Pancreatic cancer	main
-GI_517	Vascular disorders of intestine	Gastrointestinal		Vascular intestinal disorders	main
-CA_101.2	Malignant neoplasm of stomach	Neoplasms		Stomach cancer	main
-CA_106.21	Malignant neoplasm of endometrium	Neoplasms	female	Uterine cancer	main
-CA_101.1	Malignant neoplasm of the esophagus	Neoplasms		Oesophageal cancer	main
-CA_109.3	Malignant neoplasm of brain	Neoplasms		Brain cancer	main
-CA_106.3	Malignant neoplasm of the ovary	Neoplasms	female	Ovarian cancer	main
-CA_100.1	Malignant neoplasm of the oral cavity	Neoplasms		Lip and oral cavity cancer	main
-CA_123	Multiple myeloma and malignant plasma cell neoplasms	Neoplasms		Multiple myeloma	main
-CV_401	Hypertension	Cardiovascular		Hypertension	extended
-CV_424	Heart failure	Cardiovascular		Heart failure	extended
-CV_444.11	Varicose veins of lower extremities	Cardiovascular		Varicose veins	extended
-CV_440.3	Pulmonary embolism	Cardiovascular		Pulmonary embolism	extended
-CV_438.1	Aortic aneurysm and ectasia	Cardiovascular		Aortic aneurysm	extended
-CA_103.2	Keratinocyte carcinoma	Neoplasms		Non-melanoma skin cancer	extended
-MS_726.1	Osteoporosis	Musculoskeletal		Osteoporosis	extended
+phecodeX_code	phecodeX_description	phecodeX_category	sex_specific	disease
+EM_202.2	Type 2 diabetes	Endocrine/Metabolic		Type 2 diabetes
+CV_404	Ischemic heart disease	Cardiovascular		Ischaemic heart disease
+GI_511	Gastro-esophageal reflux disease [GERD]	Gastrointestinal		Gastro-oesophageal reflux disease
+GI_520	Hernia	Gastrointestinal		Hernia
+CA_136.4	Benign neoplasm of colon, rectum, anus and anal canal	Neoplasms		Benign colorectal neoplasm
+CV_416.2	Atrial fibrillation and flutter	Cardiovascular		Atrial fibrillation and flutter
+GI_550.1	Gallstones [Cholelithiasis]	Gastrointestinal		Gallstones
+CV_413	Heart valve disorders	Cardiovascular		Valvular heart disease
+MS_703.1	Gout	Musculoskeletal		Gout
+GU_602.1	Benign prostatic hyperplasia	Genitourinary	male	Benign prostatic hyperplasia
+GI_513	Peptic ulcer	Gastrointestinal		Peptic ulcer disease
+CA_105.1	Malignant neoplasm of the breast, female	Neoplasms	female	Breast cancer
+RE_474	Chronic obstructive pulmonary disease [COPD]	Respiratory		Chronic obstructive pulmonary disease
+CA_102.1	Malignant neoplasm of the of bronchus and lung	Neoplasms		Lung cancer
+GU_623	Pelvic organ prolapse and fistulas	Genitourinary	female	Genital prolapse
+CA_107.2	Malignant neoplasm of the prostate	Neoplasms	male	Prostate cancer
+NS_324.11	Parkinson's disease (Primary)	Neurological		Parkinson's disease
+CA_101.41	Colorectal cancer	Neoplasms		Colorectal cancer
+GU_582.2	Chronic kidney disease	Genitourinary		Chronic kidney disease
+CV_431.1	Stroke	Cardiovascular		Stroke
+NS_328.1	Dementias	Neurological		Dementia
+CV_436.2	Atherosclerosis of the extremities	Cardiovascular		Peripheral arterial disease
+RE_468	Pneumonia	Respiratory		Pneumonia
+MS_718.4	Low back pain	Musculoskeletal		Low back pain
+GU_585	Kidney stone disease	Genitourinary		Kidney stones
+DE_664.4	Psoriasis	Dermatological		Psoriasis
+GI_514.2	Intestinal obstruction	Gastrointestinal		Intestinal obstruction
+ID_052.32	Herpes zoster	Infections		Shingles
+GI_554.11	Acute pancreatitis	Gastrointestinal		Acute pancreatitis
+GI_522.9	Gastritis	Gastrointestinal		Gastritis
+CV_414	Cardiomyopathy	Cardiovascular		Cardiomyopathy
+CA_108.5	Malignant neoplasm of the bladder	Neoplasms		Bladder cancer
+CA_122.2	Non-Hodgkin lymphoma	Neoplasms		Non-Hodgkin lymphoma
+CA_108.41	Malignant neoplasm of kidney, except pelvis	Neoplasms		Kidney cancer
+RE_481.4	Pulmonary fibrosis	Respiratory		Pulmonary fibrosis
+CV_430.1	Nontraumatic subarachnoid hemorrhage	Cardiovascular		Subarachnoid haemorrhage
+CA_103.1	Melanomas of skin	Neoplasms		Melanoma
+CA_110.1	Malignant neoplasm of the thyroid	Neoplasms		Thyroid cancer
+CA_101.8	Malignant neoplasm of the pancreas	Neoplasms		Pancreatic cancer
+GI_517	Vascular disorders of intestine	Gastrointestinal		Vascular intestinal disorders
+CA_101.2	Malignant neoplasm of stomach	Neoplasms		Stomach cancer
+CA_106.21	Malignant neoplasm of endometrium	Neoplasms	female	Uterine cancer
+CA_101.1	Malignant neoplasm of the esophagus	Neoplasms		Oesophageal cancer
+CA_109.3	Malignant neoplasm of brain	Neoplasms		Brain cancer
+CA_106.3	Malignant neoplasm of the ovary	Neoplasms	female	Ovarian cancer
+CA_100.1	Malignant neoplasm of the oral cavity	Neoplasms		Lip and oral cavity cancer
+CA_123	Multiple myeloma and malignant plasma cell neoplasms	Neoplasms		Multiple myeloma

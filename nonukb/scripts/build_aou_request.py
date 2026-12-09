@@ -4,10 +4,9 @@ for the candidates FinnGen did not pair with MVP.
 
 All of Us's precomputed "All by All" GWAS define diagnoses with phecodeX (Shuey et al. 2023), built there
 from ICD-9-CM and ICD-10-CM codes. For every candidate indicator (map_draft/indicator_review_draft.tsv,
-candidate == yes) and the seven diseases of the proposed extended model, this script ranks phecodeX codes by
-ICD-10 code-set overlap with the FinnGen endpoint that defines the indicator. That is the rule FinnGen used
-to pair its endpoints with MVP phecodes (refs/README_mvp_ukbb.txt): intersection over union of the two
-ICD-10 code sets.
+candidate == yes), this script ranks phecodeX codes by ICD-10 code-set overlap with the FinnGen endpoint
+that defines the indicator. That is the rule FinnGen used to pair its endpoints with MVP phecodes
+(refs/README_mvp_ukbb.txt): intersection over union of the two ICD-10 code sets.
 
 Code sets are compared on one universe: UK Biobank's ICD-10 coding at 4-character resolution, each code
 weighted by the number of UKB participants who carry it (as in build_draft_crosswalk.py).
@@ -36,17 +35,6 @@ import argparse, csv, glob, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_draft_crosswalk as X  # noqa: E402
 import build_indicator_review as REVIEW  # noqa: E402  (for the power forecast)
-
-# Diseases of the proposed extended model (PLAN.md section 2.4): label -> FinnGen endpoint
-EXTENDED = collections.OrderedDict([
-    ("Hypertension", "I9_HYPTENS"),
-    ("Heart failure", "I9_HEARTFAIL"),
-    ("Varicose veins", "I9_VARICVE"),
-    ("Pulmonary embolism", "I9_PULMEMB"),
-    ("Aortic aneurysm", "I9_AORTANEUR"),
-    ("Non-melanoma skin cancer", "C3_OTHER_SKIN_EXALLC"),
-    ("Osteoporosis", "M13_OSTEOPOROSIS"),
-])
 
 # Plain disease names for the list that goes to All of Us (indicator names follow the GBD cause list)
 PLAIN = {
@@ -80,11 +68,8 @@ PLAIN = {
 PICK = {
     "Breast cancer": ("CA_105.1", "female breast cancer is its own code only in the ICD-10-CM map; FinnGen's endpoint is female-only"),
     "Interstitial lung disease and pulmonary sarcoidosis": ("RE_481.4", "pulmonary fibrosis (J84.1, FinnGen's definition) is its own code only in the ICD-10-CM map"),
-    "Non-melanoma skin cancer": ("CA_103.2", "basal and squamous cell carcinoma are separated from melanoma only in the ICD-10-CM map"),
     "Osteoarthritis knee": ("", "phecodeX has one osteoarthritis code for all joints (MS_708)"),
     "Osteoarthritis hip": ("", "phecodeX has one osteoarthritis code for all joints (MS_708)"),
-    "Shoulder lesions": ("", "phecodeX spreads shoulder lesions (M75) over five unrelated codes"),
-    "Non-infective gastroenteritis and colitis": ("", "K52.9 sits in the catch-all code GI_522 with Crohn's disease, ulcerative colitis and gastritis"),
 }
 
 # MVP data are MVP's published analysis (genetically inferred ancestry, "GIA") for every phenotype: the
@@ -97,10 +82,8 @@ MVP_SEX_SPECIFIC = {
 
 # Manual MVP picks for the candidates FinnGen did not pair: indicator -> (phecode or "" for none, reason)
 MVP_PICK = {
-    "Haemorrhoids": ("455", "same disease by name; FinnGen defines it with ICD-10 K64 and the phecode map with the older I84, so no code overlap can be computed"),
     "Osteoarthritis knee": ("", "no phecode for osteoarthritis of one joint; the top-ranked code is unspecified monoarthritis"),
     "Osteoarthritis hip": ("", "no phecode for osteoarthritis of one joint; the top-ranked code is localized osteoarthritis at any site"),
-    "Shoulder lesions": ("", "no phecode for the shoulder; the top-ranked code is enthesopathy at any site"),
     "Alzheimer's disease and other dementias": ("", "MVP withheld every phecode of the mental-disorders category, dementia included"),
     "Uterine cancer": ("", "not in MVP's release"),
     "Ovarian cancer": ("", "not in MVP's release"),
@@ -219,19 +202,10 @@ def main():
     items = []
     for r in X.read_tsv(a.review):
         if r["candidate"] == "yes":
-            items.append(dict(indicator=r["indicator"], tier="main", endpoint=r["finngen_endpoint"],
+            items.append(dict(indicator=r["indicator"], endpoint=r["finngen_endpoint"],
                               mvp=r["mvp_phecode_published"], fg_cases=r["fg_cases_R12"], fg_neff=r["fg_neff_R12"],
                               mvp_neff=r["mvp_neff_EUR"], verdict=r["verdict"]))
-    mapping = {r["fg_phenotype"]: r for r in X.read_tsv(os.path.join(a.refs, "FinnGen_R12_MVP_UKBB_mapping.tsv"))}
-    for nm, ep in EXTENDED.items():
-        e, pub = fg.get(ep), mapping.get(ep)
-        mn = X.neff(X.num(pub["MVP_EUR_n_cases"]), X.num(pub["MVP_EUR_n_controls"])) if pub else None
-        items.append(dict(indicator=nm, tier="extended", endpoint=ep,
-                          mvp=X.phe_norm(pub["mvp_phenotype"]) if pub else "",
-                          fg_cases=X.fmt_int(e["cases12"]) if e else "", fg_neff=X.fmt_int(e["neff12"]) if e else "",
-                          mvp_neff=X.fmt_int(mn), verdict="extended model"))
-
-    rcols = ["indicator", "tier", "finngen_endpoint", "ranked_by", "rank", "phecodeX", "phecodeX_name", "phecodeX_sex",
+    rcols = ["indicator", "finngen_endpoint", "ranked_by", "rank", "phecodeX", "phecodeX_name", "phecodeX_sex",
              "overlap_who_icd10", "overlap_icd10cm", "share_of_finngen_definition_covered",
              "share_of_phecodeX_inside_finngen_definition", "picked"]
     ranked, final = [], []
@@ -251,7 +225,7 @@ def main():
         pick, why = PICK.get(it["indicator"], (auto, "top-ranked by ICD-10 overlap"))
         for src, rk in (("WHO ICD-10", rk_who), ("ICD-10-CM", rk_cm)):
             for i, (j, p, o) in enumerate(rk[:3]):
-                ranked.append(dict(indicator=it["indicator"], tier=it["tier"], finngen_endpoint=ep, ranked_by=src, rank=i + 1,
+                ranked.append(dict(indicator=it["indicator"], finngen_endpoint=ep, ranked_by=src, rank=i + 1,
                                    phecodeX=p, phecodeX_name=label.get(p, {}).get("description", ""), phecodeX_sex=sex.get(p, ""),
                                    overlap_who_icd10="%.2f" % jw.get(p, 0.0), overlap_icd10cm="%.2f" % jc.get(p, 0.0),
                                    share_of_finngen_definition_covered="%.2f" % o["recall"],
@@ -305,7 +279,7 @@ def main():
     def f2(x):
         return "" if x is None else "%.2f" % x
 
-    fcols = ["indicator", "tier", "allofus_phecodeX", "phecodeX_name", "phecodeX_category", "sex", "in_allofus_phenotype_list", "match", "icd10_overlap",
+    fcols = ["indicator", "allofus_phecodeX", "phecodeX_name", "phecodeX_category", "sex", "in_allofus_phenotype_list", "match", "icd10_overlap",
              "overlap_who_icd10", "overlap_icd10cm", "what_differs", "chosen_by", "top_ranked_code",
              "finngen_endpoint", "fg_cases_R12", "fg_neff_R12", "mvp_phecode_published", "mvp_phecode_name", "mvp_neff_EUR",
              "mvp_phecode_own_candidate", "mvp_own_name", "mvp_own_overlap", "mvp_own_neff_EUR"]
@@ -313,7 +287,7 @@ def main():
         wr = csv.DictWriter(f, fieldnames=fcols, delimiter="\t")
         wr.writeheader()
         for r in final:
-            wr.writerow(dict(indicator=r["indicator"], tier=r["tier"], allofus_phecodeX=r["phecodeX"], phecodeX_name=r["name"],
+            wr.writerow(dict(indicator=r["indicator"], allofus_phecodeX=r["phecodeX"], phecodeX_name=r["name"],
                              phecodeX_category=r["group"], sex=r["sex"],
                              in_allofus_phenotype_list=("" if not (r["phecodeX"] and aou_list) else "yes" if r["phecodeX"] in aou_list else "NO"),
                              match=grade(r["best"]) if r["phecodeX"] else "none",
@@ -327,17 +301,15 @@ def main():
     req = [r for r in final if r["phecodeX"]]
     with open(os.path.join(a.out, "allofus_request_list.tsv"), "w", newline="") as f:
         wr = csv.writer(f, delimiter="\t")
-        wr.writerow(["phecodeX_code", "phecodeX_description", "phecodeX_category", "sex_specific", "disease", "priority"])
+        wr.writerow(["phecodeX_code", "phecodeX_description", "phecodeX_category", "sex_specific", "disease"])
         for r in req:
             wr.writerow([r["phecodeX"], r["name"], r["group"], "" if r["sex"] == "both" else r["sex"],
-                         PLAIN.get(r["indicator"], r["indicator"]), r["tier"]])
+                         PLAIN.get(r["indicator"], r["indicator"])])
 
     # the codes alone, one per line, in the format of All of Us's own phenotype list
     with open(os.path.join(a.out, "allofus_request_codes.txt"), "w") as f:
         f.write("".join(r["phecodeX"] + "\n" for r in req))
 
-    n_main = sum(r["tier"] == "main" for r in req)
-    n_ext = sum(r["tier"] == "extended" for r in req)
     md = ["# All by All summary statistics: %d disease phenotypes, European-ancestry group" % len(req), "",
           "This list names the phenotypes for a large-download request from the All of Us Researcher Workbench. "
           "It asks for aggregate association statistics only. It contains no participant-level data.", "",
@@ -345,8 +317,7 @@ def main():
           "- **Source:** the All by All tables (Controlled Tier), genome-wide single-variant association results "
           "(the ACAF variant set). The exome and gene-based results are not requested.",
           "- **Ancestry group:** European (EUR) only. The cross-ancestry meta-analysis is not requested.",
-          "- **Phenotypes:** the %d phecodeX phenotypes in the table below (%d for the main analysis, %d for a "
-          "pre-specified extended analysis)." % (len(req), n_main, n_ext),
+          "- **Phenotypes:** the %d phecodeX phenotypes in the table below." % len(req),
           "- **Per variant:** chromosome, position (GRCh38), reference allele, alternate allele, effect allele, "
           "effect size (beta), standard error, p-value, and effect-allele frequency in the EUR analysis sample.",
           "- **Per phenotype:** the number of cases and the number of controls in the EUR analysis.",
@@ -361,13 +332,12 @@ def main():
           "followed by genomic structural equation modelling of age-related diseases.", "",
           "## Phenotypes", "",
           "Codes and descriptions are those of phecodeX version 1.0 (Shuey et al., Bioinformatics 2023). "
-          "Six phenotypes are specific to one sex.", "",
-          "| # | phecodeX code | phecodeX description | Category | Sex | Analysis |",
-          "|---|---|---|---|---|---|"]
+          "Of these, %d are specific to one sex." % sum(r["sex"] != "both" for r in req), "",
+          "| # | phecodeX code | phecodeX description | Category | Sex |",
+          "|---|---|---|---|---|"]
     for i, r in enumerate(req, 1):
-        md.append("| %d | %s | %s | %s | %s | %s |" % (i, r["phecodeX"], r["name"], r["group"],
-                                                    "Both" if r["sex"] == "both" else r["sex"].capitalize(),
-                                                    "Main" if r["tier"] == "main" else "Extended"))
+        md.append("| %d | %s | %s | %s | %s |" % (i, r["phecodeX"], r["name"], r["group"],
+                                               "Both" if r["sex"] == "both" else r["sex"].capitalize()))
     with open(os.path.join(a.out, "allofus_request.md"), "w") as f:
         f.write("\n".join(md) + "\n")
 
@@ -379,7 +349,7 @@ def main():
                 mm = re.search(r"\.(Phe_[0-9_]+)\.EUR\.HARE\.dbGaP\.txt\.gz$", line.strip())
                 if mm:
                     hare.add(mm.group(1))
-    mcols = ["indicator", "tier", "finngen_endpoint", "fg_neff_R12", "mvp_phecode", "mvp_phecode_name", "icd10_overlap", "match",
+    mcols = ["indicator", "finngen_endpoint", "fg_neff_R12", "mvp_phecode", "mvp_phecode_name", "icd10_overlap", "match",
              "chosen_by", "mvp_cases_EUR_GIA", "mvp_controls_EUR_GIA", "mvp_neff_EUR_GIA", "in_HARE_release", "top_ranked_code"]
     own_rows = [r for r in final if not r["mvp"]]
     with open(os.path.join(os.path.dirname(a.review), "mvp_own_pairs.tsv"), "w", newline="") as f:
@@ -387,28 +357,28 @@ def main():
         wr.writeheader()
         for r in own_rows:
             trait = "Phe_" + r["own"].replace(".", "_") if r["own"] else ""
-            wr.writerow(dict(indicator=r["indicator"], tier=r["tier"], finngen_endpoint=r["endpoint"], fg_neff_R12=r["fg_neff"],
+            wr.writerow(dict(indicator=r["indicator"], finngen_endpoint=r["endpoint"], fg_neff_R12=r["fg_neff"],
                              mvp_phecode=r["own"], mvp_phecode_name=r["own_name"], icd10_overlap=f2(r["own_j"]),
                              match=("none" if not r["own"] else "by name" if r["own_j"] is None else grade(r["own_j"])),
                              chosen_by=r["own_why"], mvp_cases_EUR_GIA=X.fmt_int(r["own_cases"]),
                              mvp_controls_EUR_GIA=X.fmt_int(r["own_controls"]), mvp_neff_EUR_GIA=X.fmt_int(r["own_neff"]),
                              in_HARE_release=("" if not r["own"] else "yes" if trait in hare else "no"), top_ranked_code=r["own_top"]))
     paired = [r for r in own_rows if r["own"]]
-    sys.stderr.write("own MVP pairings: %d of %d FinnGen-alone indicators (main %d, extended %d); MVP Neff added %d; in the HARE release %d\n" % (
-        len(paired), len(own_rows), sum(r["tier"] == "main" for r in paired), sum(r["tier"] == "extended" for r in paired),
-        sum(r["own_neff"] or 0 for r in paired), sum(("Phe_" + r["own"].replace(".", "_")) in hare for r in paired)))
+    sys.stderr.write("own MVP pairings: %d of %d indicators without a published pair; MVP Neff added %d; in the HARE release %d\n" % (
+        len(paired), len(own_rows), sum(r["own_neff"] or 0 for r in paired),
+        sum(("Phe_" + r["own"].replace(".", "_")) in hare for r in paired)))
 
     # ---- one table of cohorts per indicator: what the plan's candidate tables are built from
-    ccols = ["indicator", "tier", "verdict", "sex", "finngen_endpoint", "fg_cases_R12", "fg_neff_R12", "mvp_phecode", "mvp_phecode_name",
+    ccols = ["indicator", "verdict", "sex", "finngen_endpoint", "fg_cases_R12", "fg_neff_R12", "mvp_phecode", "mvp_phecode_name",
              "mvp_pairing", "mvp_match", "mvp_note", "mvp_cases_EUR", "mvp_controls_EUR", "mvp_neff_EUR", "allofus_phecodeX",
              "allofus_match", "neff_finngen_mvp", "forecast", "forecast_finngen_alone"]
     with open(os.path.join(os.path.dirname(a.review), "candidate_cohorts.tsv"), "w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=ccols, delimiter="\t")
         wr.writeheader()
-        for r in sorted(final, key=lambda r: (r["tier"] != "main", -((X.num(r["fg_neff"], 0) or 0) + (r["mvp_use_neff"] or 0)))):
+        for r in sorted(final, key=lambda r: -((X.num(r["fg_neff"], 0) or 0) + (r["mvp_use_neff"] or 0))):
             nf = X.num(r["fg_neff"], 0) or 0
             nm = r["mvp_use_neff"] or 0
-            wr.writerow(dict(indicator=r["indicator"], tier=r["tier"], verdict=r["verdict"], sex=r["fg_sex"], finngen_endpoint=r["endpoint"],
+            wr.writerow(dict(indicator=r["indicator"], verdict=r["verdict"], sex=r["fg_sex"], finngen_endpoint=r["endpoint"],
                              fg_cases_R12=r["fg_cases"], fg_neff_R12=r["fg_neff"], mvp_phecode=r["mvp_use"], mvp_phecode_name=r["mvp_use_name"],
                              mvp_pairing="FinnGen's" if r["mvp"] else "ours" if r["own"] else "none",
                              mvp_match=("published" if r["mvp"] else "none" if not r["own"] else "by name" if r["own_j"] is None else grade(r["own_j"])),
@@ -423,9 +393,8 @@ def main():
         sys.stderr.write("All of Us phenotype list: %d entries, %d phecodeX; requested codes absent from it: %s\n" %
                          (len(aou_list), len(px), ", ".join(absent) or "none"))
     g = collections.Counter(grade(r["best"]) if r["phecodeX"] else "none" for r in final)
-    sys.stderr.write("indicators %d | with a phecodeX code %d (main %d, extended %d) | close %d, partial %d, weak %d, none %d | "
-                     "manual picks %d\n" % (len(final), len(req), n_main, n_ext, g["close"], g["partial"], g["weak"], g["none"],
-                                            sum(r["indicator"] in PICK for r in final)))
+    sys.stderr.write("indicators %d | with a phecodeX code %d | close %d, partial %d, weak %d, none %d | manual picks %d\n" % (
+        len(final), len(req), g["close"], g["partial"], g["weak"], g["none"], sum(r["indicator"] in PICK for r in final)))
 
 
 if __name__ == "__main__":

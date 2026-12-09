@@ -1,17 +1,11 @@
 indicator	endpoint	kind	url	bytes
 Diabetes mellitus	T2D	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/T2D_meta_out_filtered.tsv.gz	2239064257
 Ischemic heart disease	I9_IHD	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/I9_IHD_meta_out_filtered.tsv.gz	2216478276
-Sleep apnoea	G6_SLEEPAPNO	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/G6_SLEEPAPNO_meta_out_filtered.tsv.gz	2210599338
 Gastroesophageal reflux disease	K11_REFLUX	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/K11_REFLUX_meta_out_filtered.tsv.gz	2213362708
-Obesity	E4_OBESITY	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/E4_OBESITY_meta_out_filtered.tsv.gz	2213403819
-Lipid disorders	E4_LIPOPROT	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/E4_LIPOPROT_meta_out_filtered.tsv.gz	2214825385
 Inguinal, femoral, and abdominal hernia	K11_HERNIA	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/K11_HERNIA_meta_out_filtered.tsv.gz	2213607745
 Benign and in situ intestinal neoplasms	CD2_BENIGN_COLORECANI	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/CD2_BENIGN_COLORECANI_meta_out_filtered.tsv.gz	2209755540
 Atrial fibrillation and flutter	I9_AF	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/I9_AF_meta_out_filtered.tsv.gz	2216500972
 Lower respiratory infections	J10_PNEUMONIA	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/J10_PNEUMONIA_meta_out_filtered.tsv.gz	2210783142
-Hypothyroidism	E4_HYTHY_AI_STRICT	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/E4_HYTHY_AI_STRICT_meta_out_filtered.tsv.gz	2225629443
-Diverticular disease	K11_DIVERTIC	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/K11_DIVERTIC_meta_out_filtered.tsv.gz	2215127603
-Asthma	J10_ASTHMA_EXMORE	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/J10_ASTHMA_EXMORE_meta_out_filtered.tsv.gz	2216031850
 Chronic kidney disease	N14_CHRONKIDNEYDIS	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/N14_CHRONKIDNEYDIS_meta_out_filtered.tsv.gz	2208649933
 Gallbladder and biliary diseases	K11_CHOLELITH	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/K11_CHOLELITH_meta_out_filtered.tsv.gz	2229899911
 Non-rheumatic valvular heart disease	I9_VHD	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/I9_VHD_meta_out_filtered.tsv.gz	2209120097
@@ -19,7 +13,6 @@ Low back pain	M13_LOWBACKPAINORANDSCIATICA	fg	https://storage.googleapis.com/fin
 Osteoarthritis knee	M13_ARTHROSIS_KNEE	fg_ukb	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/ukbb/summary_stats/finngen_R12_M13_ARTHROSIS_KNEE_meta_out.tsv.gz	1794033464
 Gout	M13_GOUT	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/M13_GOUT_meta_out_filtered.tsv.gz	2209282607
 Urolithiasis	N14_CALCUKIDUR	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/N14_CALCUKIDUR_meta_out_filtered.tsv.gz	2226725961
-Shoulder lesions	M13_SHOULDER	fg_ukb	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/ukbb/summary_stats/finngen_R12_M13_SHOULDER_meta_out.tsv.gz	1793059707
 Benign prostatic hyperplasia	N14_PROSTHYPERPLA	fg_ukb	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/ukbb/summary_stats/finngen_R12_N14_PROSTHYPERPLA_meta_out.tsv.gz	1783911043
 Stroke	I9_STR	fg_ukb	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/ukbb/summary_stats/finngen_R12_I9_STR_meta_out.tsv.gz	1787890244
 Psoriasis	L12_PSORIASIS	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/L12_PSORIASIS_meta_out_filtered.tsv.gz	2222325215
@@ -38,10 +31,8 @@ Prostate cancer	C3_PROSTATE_EXALLC	fg_ukb	https://storage.googleapis.com/finngen
 Pancreatitis	K11_ACUTPANC	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/K11_ACUTPANC_meta_out_filtered.tsv.gz	2190667190
 Bladder cancer	C3_BLADDER_EXALLC	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/C3_BLADDER_EXALLC_meta_out_filtered.tsv.gz	1911215617
 Parkinson's disease	G6_PARKINSON	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/G6_PARKINSON_meta_out_filtered.tsv.gz	2187942142
-Haemorrhoids	K11_HAEMORR	fg	https://storage.googleapis.com/finngen-public-data-r12/summary_stats/release/finngen_R12_K11_HAEMORR.gz	814575377
 Colon and rectum cancer	C3_COLORECTAL_EXALLC	fg_ukb	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/ukbb/summary_stats/finngen_R12_C3_COLORECTAL_EXALLC_meta_out.tsv.gz	1780142265
 Other non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/C3_NONHODGKIN_EXALLC_meta_out_filtered.tsv.gz	1927327853
-Non-infective gastroenteritis and colitis	K11_OTHENTERCOL	fg_ukb	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/ukbb/summary_stats/finngen_R12_K11_OTHENTERCOL_meta_out.tsv.gz	1750427562
 Gastritis and duodenitis	K11_OTHGASTR	fg	https://storage.googleapis.com/finngen-public-data-r12/summary_stats/release/finngen_R12_K11_OTHGASTR.gz	814193968
 Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/C3_KIDNEY_NOTRENALPELVIS_EXALLC_meta_out_filtered.tsv.gz	2190847607
 Interstitial lung disease and pulmonary sarcoidosis	IPF	fg_mvp	https://storage.googleapis.com/finngen-public-data-r12/meta_analysis/mvp_ukbb/summary_stats_filtered/IPF_meta_out_filtered.tsv.gz	1906904372
