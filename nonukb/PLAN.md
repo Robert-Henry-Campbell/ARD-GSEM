@@ -532,6 +532,15 @@ allele; allele frequency in the whole analysis sample, never by case status; cas
 phenotype. That is about 10 million variants and 0.25 GB per phenotype, about 15 GB for all 61. The sizes
 are my estimate from the FinnGen files.
 
+**The European-group GWAS, not All of Us's own meta-analysis.** All of Us also publishes a meta-analysis
+across its ancestry groups for each phenotype. It is not what we take. A meta-analysis of meta-analyses is
+sound in itself: with inverse-variance weights and independent cohorts it equals one meta-analysis of all
+the parts. The objection is ancestry. Roughly two-fifths of All of Us's sequenced participants are outside
+its European group (about 227,000 of almost 400,000 are in it; figures from the earlier look-up and a search
+summary, not read at source), so its meta-analysis would break the single-ancestry design far more than
+FinnGen's ready-made column, at 13%, would have. Taking the European group also keeps each cohort's result
+separate, which the cross-cohort checks need.
+
 **Phenotype matching.** The rule is the one FinnGen used for MVP: overlap of ICD-10 code sets, here between
 the FinnGen endpoint and each phecodeX code (`scripts/build_aou_request.py`; phecodeX maps from the authors'
 public repository, in `refs/phecodeX/`). phecodeX is published with a WHO ICD-10 map and an ICD-10-CM map.
@@ -1174,6 +1183,15 @@ Sensitivity analyses keep the adjustment for hospital contact introduced in Nove
 - **All of Us.** Access, review time and case counts are unknown, and I could not read its documentation at
   source. Its phenotypes come from the health records of a volunteer cohort, and 14 of the 54 matches are
   partial. If it arrives after the model is frozen it can only replicate (section 3.2).
+- **Structure that follows the data source.** The cohorts differ in how a case and a control are defined,
+  in sex mix (MVP is about 90% men) and in LD (Finnish against United States European), and each disease
+  draws on them in different proportions. Diseases that lean on the same cohort share its peculiarities,
+  which a factor model can mistake for shared genetics. The checks are the model refitted in each cohort
+  alone, the comparison of factor membership with cohort mix, and replication in UK Biobank.
+- **People in both MVP and All of Us.** Both recruit in the United States, and I believe the Veterans
+  Affairs system also enrols for All of Us (from memory, not checked). The meta-analysis treats cohorts as
+  independent, so shared participants would make standard errors slightly too small. LD-score regression
+  absorbs most of that in its intercept, and I cannot measure the overlap from summary statistics.
 - **Our own pairings.** The All of Us matches and 14 of the MVP ones are ours, not FinnGen's. The rule is
   FinnGen's, the overlaps are reported, and each pairing is tested by the genetic correlation between
   cohorts.

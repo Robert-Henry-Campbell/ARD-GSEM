@@ -175,8 +175,10 @@ analyses will be fixed before any score is computed.
 - **Entry floor and threshold ladder taken from the earlier analysis,** so that the two analyses
   select diseases by the same rule.
 - **All of Us.** Its summary statistics are to be requested through the All of Us Researcher
-  Workbench. Whether they enter discovery or serve as a replication cohort depends on when they
-  arrive, and that rule is not yet fixed.
+  Workbench. The European-group GWAS are taken, not All of Us's meta-analysis across its ancestry
+  groups, for the reason given above for FinnGen's published meta-analysis. Whether they enter
+  discovery or serve as a replication cohort depends on when they arrive, and that rule is not yet
+  fixed.
 
 ## Software
 
