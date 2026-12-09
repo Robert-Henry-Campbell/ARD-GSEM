@@ -332,6 +332,10 @@ def main():
             wr.writerow([r["phecodeX"], r["name"], r["group"], "" if r["sex"] == "both" else r["sex"],
                          PLAIN.get(r["indicator"], r["indicator"]), r["tier"]])
 
+    # the codes alone, one per line, in the format of All of Us's own phenotype list
+    with open(os.path.join(a.out, "allofus_request_codes.txt"), "w") as f:
+        f.write("".join(r["phecodeX"] + "\n" for r in req))
+
     n_main = sum(r["tier"] == "main" for r in req)
     n_ext = sum(r["tier"] == "extended" for r in req)
     md = ["# All by All summary statistics: %d disease phenotypes, European-ancestry group" % len(req), "",
