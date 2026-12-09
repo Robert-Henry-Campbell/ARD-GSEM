@@ -86,7 +86,7 @@ disease 654,000 (was 115,000 for I25 in Pan-UKB), type 2 diabetes 672,000 (was 8
 | 2 | FinnGen control exclusions | Decided: no correction (section 3.5) |
 | 3 | FinnGen release | Decided: 12, the release of FinnGen's harmonised FinnGen–MVP files (section 3.1) |
 | 4 | Meta-analysis | Decided: our own, inverse-variance weighted, European-ancestry cohorts only. FinnGen's ready-made column is the sensitivity analysis (section 3.3) |
-| 5 | All of Us | Decided: added as a third cohort. You sent the large download request on 9 December 2026; All of Us will say by email whether it is approved. The phenotype list is `aou/allofus_request.md` (section 3.2) |
+| 5 | All of Us | Decided: added as a third cohort. You sent the large download request on 9 December 2026, for the 47 codes of the current list; All of Us will say by email whether it is approved. The phenotype list is `aou/allofus_request.md` (section 3.2) |
 | 6 | What happens if All of Us is late | Decided (9 December): we wait for it, with no cut-off date, and nothing starts until you say so (section 3.2) |
 | 7 | MVP for the diseases FinnGen did not pair | Decided: added. Twelve of the 18 can be paired by the rule used for All of Us, worth 1.29 million N<sub>eff</sub>; six have no MVP phenotype (section 3.6). Files downloaded and aligned |
 | 8 | Which MVP analysis | Decided: the published, genetic-ancestry analysis for all 43 MVP phenotypes, through our own script. FinnGen's MVP columns are not used in the main analysis (section 3.1). My proposal within it: for breast cancer the female-only phecode 174.1 replaces FinnGen's both-sex pair |
@@ -516,9 +516,9 @@ second release in the methods.
 ### 3.2 All of Us: a third cohort, through its Researcher Workbench
 
 **Decided on 8 December:** All of Us European-ancestry GWAS join the meta-analysis. You sent the large
-download request on 9 December 2026, and All of Us will tell you by email whether it is approved. Which
-version of the list went in, the 47 codes or the earlier 61, is not recorded here. This section holds what I could establish, the phenotype list, and what happens when the data
-arrive.
+download request on 9 December 2026, for the 47 codes of the current list (you confirmed this the same
+day), and All of Us will tell you by email whether it is approved. This section holds what I could
+establish, the phenotype list, and what happens when the data arrive.
 
 **What the resource is.** All of Us ran GWAS of several thousand phenotypes in its sequenced participants,
 one per ancestry group, and released them as the "All by All" tables. They sit in the Controlled Tier of the
@@ -554,8 +554,8 @@ No longer wanted: `NS_333.1`, `EM_236.1`, `EM_239`, `EM_200.12`, `GI_523`, `RE_4
 apnoea, obesity, lipid disorders, hypothyroidism, diverticular disease, asthma and haemorrhoids; shoulder
 lesions and non-infective gastroenteritis never had a code), and `CV_401`, `CV_424`, `CV_444.11`, `CV_440.3`,
 `CV_438.1`, `CA_103.2` and `MS_726.1` (hypertension, heart failure, varicose veins, pulmonary embolism, aortic
-aneurysm, non-melanoma skin cancer and osteoporosis). If the longer list has already gone to All of Us, the
-14 extra files do no harm and are not used.
+aneurysm, non-melanoma skin cancer and osteoporosis). The request that went to All of Us was the 47-code
+list, so none of these 14 was asked for.
 
 **The European-group GWAS, not All of Us's own meta-analysis.** All of Us also publishes a meta-analysis
 across its ancestry groups for each phenotype. It is not what we take. A meta-analysis of meta-analyses is
