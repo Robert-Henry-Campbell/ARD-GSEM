@@ -33,7 +33,7 @@ measured heritability.
 | Our meta-analysis reproduces FinnGen's published one | Type 2 diabetes; FinnGen and three MVP groups | 300,000 variants | Median absolute difference in effect 2 × 10⁻⁶ |
 | Our processing of MVP reproduces FinnGen's MVP columns | Gout; the MVP analysis FinnGen used | 8,514,512 variants | Every variant reproduced; effect correlation 0.999999, slope 1.00000; median ratio of standard errors 1.0000 |
 | MVP's two analyses agree | Chronic obstructive pulmonary disease | 8,361,688 shared variants, 7,983 of them significant in the earlier analysis | Correlation of *z* statistics 0.988; at the significant variants, effect correlation 0.9955, slope 0.974, none of opposite sign |
-| A phenotype we paired points the same way in both cohorts | Benign prostatic hyperplasia; chronic obstructive pulmonary disease | 3,926 and 1,927 variants significant in FinnGen | Same sign in MVP at 98.3% and 93.5% |
+| A phenotype we paired points the same way in both cohorts | Benign prostatic hyperplasia; chronic obstructive pulmonary disease (the latter with MVP's earlier analysis) | 3,926 and 1,927 variants significant in FinnGen | Same sign in MVP at 98.3% and 93.5% |
 | The closed-form factor GWAS reproduces Genomic SEM's | The earlier UK Biobank model, four factors | 25,000 variants | Correlation of *z* statistics 0.99997 to 1.00000; slope of estimates 0.997 to 1.000 |
 
 *n*, variants. Significant means *P* < 5 × 10⁻⁸ (two-sided). No test was run for these checks.
