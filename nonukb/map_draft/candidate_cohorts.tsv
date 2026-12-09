@@ -1,0 +1,66 @@
+indicator	tier	verdict	sex	finngen_endpoint	fg_cases_R12	fg_neff_R12	mvp_phecode	mvp_phecode_name	mvp_pairing	mvp_match	mvp_note	mvp_cases_EUR	mvp_controls_EUR	mvp_neff_EUR	allofus_phecodeX	allofus_match	neff_finngen_mvp	forecast	forecast_finngen_alone
+Diabetes mellitus	main	keep	both	T2D	82878	275021	250.2	Type 2 diabetes	FinnGen's	published		154194	278454	396960	EM_202.2	close	671981	expected to pass	expected to pass
+Ischemic heart disease	main	keep	both	I9_IHD	84088	279825	411	Ischemic Heart Disease	FinnGen's	published		141465	275809	374021	CV_404	partial	653846	expected to pass	expected to pass
+Sleep apnoea	main	keep, from a remainder	both	G6_SLEEPAPNO	56885	201549	327.3	Sleep apnea	FinnGen's	published		152031	278027	393144	NS_333.1	close	594693	expected to pass	expected to pass
+Gastroesophageal reflux disease	main	keep	both	K11_REFLUX	36025	132810	530.11	GERD	FinnGen's	published		175991	236737	403787	GI_511	close	536597	expected to pass	expected to pass
+Obesity	main	keep, from a remainder	both	E4_OBESITY	31499	118061	278.1	Obesity	FinnGen's	published		169600	244254	400387	EM_236.1	close	518448	expected to pass	expected to pass
+Lipid disorders	main	keep, from a remainder	both	E4_LIPOPROT	59366	208059	272	Disorders of lipoid metabolism	FinnGen's	published		335948	90622	285480	EM_239	close	493539	expected to pass	expected to pass
+Inguinal, femoral, and abdominal hernia	main	keep	both	K11_HERNIA	73682	251325	550	Abdominal hernia	FinnGen's	published		71035	345335	235664	GI_520	close	486989	expected to pass	expected to pass
+Benign prostatic hyperplasia	main	keep	male	N14_PROSTHYPERPLA	41137	129783	600	Hyperplasia of prostate	ours	close		138928	243435	353799	GU_602.1	close	483582	expected to pass	expected to pass
+Benign and in situ intestinal neoplasms	main	keep	both	CD2_BENIGN_COLORECANI	29048	109446	208	Benign neoplasm of colon	FinnGen's	published		125095	270155	342012	CA_136.4	partial	451458	expected to pass	expected to pass
+Atrial fibrillation and flutter	main	keep	both	I9_AF	63532	203090	427.2	Atrial fibrillation and flutter	FinnGen's	published		74152	363596	246364	CV_416.2	close	449454	expected to pass	expected to pass
+Lower respiratory infections	main	keep, flagged	both	J10_PNEUMONIA	78791	265534	480	Pneumonia	FinnGen's	published		43748	378802	156874	RE_468	close	422408	expected to pass	expected to pass
+Chronic obstructive pulmonary disease	main	keep	both	J10_COPD	24138	91172	496	Chronic airway obstruction	ours	close		103054	315450	310710	RE_474	close	401882	expected to pass	expected to pass
+Hypothyroidism	main	keep, from a remainder	both	E4_HYTHY_AI_STRICT	54752	190279	244.4	Hypothyroidism NOS	FinnGen's	published		60573	380701	209033	EM_200.12	close	399312	expected to pass	expected to pass
+Diverticular disease	main	keep, from a remainder	both	K11_DIVERTIC	43138	155552	562	Diverticulosis and diverticulitis	FinnGen's	published		60821	330833	205504	GI_523	close	361056	expected to pass	expected to pass
+Asthma	main	keep, from a remainder	both	J10_ASTHMA_EXMORE	59100	192594	495	Asthma	FinnGen's	published		36823	398278	134827	RE_475	close	327421	expected to pass	expected to pass
+Chronic kidney disease	main	keep, other endpoint	both	N14_CHRONKIDNEYDIS	12787	49822	585.3	Chronic renal failure [CKD]	FinnGen's	published		63705	368937	217299	GU_582.2	close	267121	expected to pass	data decide
+Gallbladder and biliary diseases	main	keep	both	K11_CHOLELITH	49834	178948	574.1	Cholelithiasis	FinnGen's	published		18237	421370	69922	GI_550.1	close	248870	expected to pass	expected to pass
+Haemorrhoids	main	keep, from a remainder	both	K11_HAEMORR	13841	53488	455	Hemorrhoids	ours	by name		55499	325007	189617	CV_439	close	243105	expected to pass	expected to pass
+Non-rheumatic valvular heart disease	main	keep	both	I9_VHD	28602	106307	395	Heart valve disorders	FinnGen's	published		32458	394581	119964	CV_413	partial	226271	expected to pass	expected to pass
+Prostate cancer	main	keep	male	C3_PROSTATE_EXALLC	20368	72098	185	Cancer of prostate	ours	close		42997	368045	153997	CA_107.2	close	226095	expected to pass	expected to pass
+Low back pain	main	keep, flagged	both	M13_LOWBACKPAINORANDSCIATICA	60099	211520			none	none					MS_718.4	partial	211520	expected to pass	expected to pass
+Stroke	main	keep, other endpoint	both	I9_STR	34110	126827	433.2	Occlusion of cerebral arteries	ours	close		21193	419332	80694	CV_431.1	partial	207521	expected to pass	expected to pass
+Osteoarthritis knee	main	keep	both	M13_ARTHROSIS_KNEE	61356	205425			none	none						none	205425	expected to pass	expected to pass
+Gout	main	keep	both	M13_GOUT	12342	47507	274.1	Gout	FinnGen's	published		42034	397989	152075	MS_703.1	close	199582	expected to pass	data decide
+Urolithiasis	main	keep, flagged	both	N14_CALCUKIDUR	12999	50641	594	Urinary calculus	FinnGen's	published		39380	394076	143209	GU_585	partial	193850	expected to pass	data decide
+Malignant skin melanoma	main	keep if powered	both	C3_MELANOMA_SKIN_EXALLC	5753	22667	172.1	Melanomas of skin, dx or hx	ours	partial		45274	389597	162242	CA_103.1	partial	184909	expected to pass	data decide
+Shoulder lesions	main	keep, from a remainder	both	M13_SHOULDER	47311	167129			none	none						none	167129	expected to pass	expected to pass
+Lower extremity peripheral arterial disease	main	keep, other endpoint	both	I9_ATHSCLE	19807	75978	440	Atherosclerosis	ours	close		20858	405668	79352	CV_436.2	partial	155330	expected to pass	expected to pass
+Gastritis and duodenitis	main	keep, flagged	both	K11_OTHGASTR	10062	39314	535	Gastritis and duodenitis	ours	close		20797	394987	79027	GI_522.9	partial	118341	expected to pass	data decide
+Psoriasis	main	keep, flagged	both	L12_PSORIASIS	12760	49724	696.4	Psoriasis	FinnGen's	published		16283	428468	62747	DE_664.4	close	112471	expected to pass	data decide
+Osteoarthritis hip	main	keep	both	M13_ARTHTROSIS_COX	30802	112237			none	none						none	112237	expected to pass	expected to pass
+Peptic ulcer disease	main	keep	both	K11_GASTRODUOULC	12074	46958	531	Peptic ulcer (excl. esophageal)	FinnGen's	published		16413	422212	63195	GI_513	partial	110153	expected to pass	data decide
+Cardiomyopathy and myocarditis	main	keep if powered	both	I9_CARDMYO	7649	29984	425	Cardiomyopathy	FinnGen's	published		20680	418334	78823	CV_414	close	108807	expected to pass	data decide
+Non-infective gastroenteritis and colitis	main	keep, flagged	both	K11_OTHENTERCOL	11212	43817	558	Noninfectious gastroenteritis	ours	close		14278	411628	55197		none	99014	expected to pass	data decide
+Breast cancer	main	keep	female	C3_BREAST_EXALLC	24270	87515	174.1	Breast cancer [female]	FinnGen's	published	FinnGen's endpoint is female-only; 174.1 is the female-only analysis of FinnGen's pair, 174, and exists only in MVP's published run	2053	30661	7697	CA_105.1	close	95212	expected to pass	expected to pass
+Alzheimer's disease and other dementias	main	keep, other endpoint	both	F5_DEMENTIA	24864	94458			none	none					NS_328.1	partial	94458	expected to pass	expected to pass
+Tracheal, bronchus, and lung cancer	main	keep	both	C3_BRONCHUS_LUNG_EXALLC	9639	37599	165.1	Cancer of bronchus; lung	FinnGen's	published		13065	434597	50735	CA_102.1	close	88334	expected to pass	data decide
+Colon and rectum cancer	main	keep	both	C3_COLORECTAL_EXALLC	11790	45736	153	Colorectal cancer	ours	close		10436	436330	40769	CA_101.41	close	86505	expected to pass	data decide
+Paralytic ileus and intestinal obstruction	main	keep, flagged	both	K11_ILEUS	11750	45641	560	Intestinal obstruction without mention of hernia	FinnGen's	published		10138	429558	39617	GI_514.2	partial	85258	expected to pass	data decide
+Genital prolapse	main	keep	female	N14_FEMGENPROL	23074	78398	618	Genital prolapse	ours	close		1671	30186	6333	GU_623	close	84731	expected to pass	expected to pass
+Varicella and herpes zoster	main	keep, flagged	both	AB1_ZOSTER	7132	28110	053	Herpes zoster	FinnGen's	published		11523	421571	44866	ID_052.32	close	72976	expected to pass	data decide
+Pancreatitis	main	keep, flagged	both	K11_ACUTPANC	8446	33144	577.1	Acute pancreatitis	FinnGen's	published		7613	439644	29934	GI_554.11	close	63078	expected to pass	data decide
+Bladder cancer	main	keep if powered	both	C3_BLADDER_EXALLC	4852	19162	189.21	Malignant neoplasm of bladder	FinnGen's	published		10664	438177	41643	CA_108.5	partial	60805	expected to pass	data decide
+Parkinson's disease	main	keep	both	G6_PARKINSON	5861	23169	332	Parkinson's disease	FinnGen's	published		8704	440252	34141	NS_324.11	close	57310	expected to pass	data decide
+Other non-Hodgkin lymphoma	main	keep if powered	both	C3_NONHODGKIN_EXALLC	5225	20615	202.2	Non-Hodgkins lymphoma	FinnGen's	published		5910	443358	23329	CA_122.2	close	43944	data decide	data decide
+Kidney cancer	main	keep if powered	both	C3_KIDNEY_NOTRENALPELVIS_EXALLC	3926	15542	189.11	Malignant neoplasm of kidney, except pelvis	FinnGen's	published		5875	443897	23193	CA_108.41	close	38735	data decide	data decide
+Interstitial lung disease and pulmonary sarcoidosis	main	keep if powered	both	IPF	2700	10741	502	Postinflammatory pulmonary fibrosis	FinnGen's	published		5815	438251	22955	RE_481.4	close	33696	data decide	unlikely to pass
+Subarachnoid hemorrhage	main	keep if powered	both	I9_SAHANEUR	6849	26988	430.1	Subarachnoid hemorrhage	ours	partial		737	449997	2943	CV_430.1	partial	29931	data decide	data decide
+Lip and oral cavity cancer	main	keep if powered	both	C3_ORALCAVITY_EXALLC	1614	6428	145	Cancer of mouth	ours	partial		4538	444158	17968	CA_100.1	close	24396	data decide	unlikely to pass
+Thyroid cancer	main	keep if powered	both	C3_THYROID_GLAND_EXALLC	2859	11350	193	Thyroid cancer	FinnGen's	published		2370	448487	9430	CA_110.1	close	20780	data decide	unlikely to pass
+Pancreatic cancer	main	keep if powered	both	C3_PANCREAS_EXALLC	3139	12452	157	Pancreatic cancer	FinnGen's	published		1880	448753	7489	CA_101.8	close	19941	data decide	data decide
+Vascular intestinal disorders	main	keep if powered	both	K11_VASCINT	2545	10114	441	Vascular insufficiency of intestine	FinnGen's	published		1537	447835	6127	GI_517	close	16241	data decide	unlikely to pass
+Uterine cancer	main	keep if powered	female	C3_CORPUS_UTERI_EXALLC	3490	13744			none	none					CA_106.21	close	13744	data decide	data decide
+Stomach cancer	main	keep if powered	both	C3_STOMACH_EXALLC	2296	9128	151	Cancer of stomach	FinnGen's	published		1152	449540	4596	CA_101.2	close	13724	data decide	unlikely to pass
+Esophageal cancer	main	keep if powered	both	C3_OESOPHAGUS_EXALLC	1277	5090	150	Cancer of esophagus	FinnGen's	published		2058	448337	8194	CA_101.1	close	13284	data decide	unlikely to pass
+Multiple myeloma	main	keep if powered	both	CD2_MULTIPLE_MYELOMA_PLASMA_CELL_EXALLC	1593	6345	204.4	Multiple myeloma	ours	close		1638	449163	6528	CA_123	close	12873	data decide	unlikely to pass
+Brain and central nervous system cancer	main	keep if powered	both	C3_BRAIN_EXALLC	1894	7538	191.11	Cancer of brain	FinnGen's	published		1199	449265	4783	CA_109.3	close	12321	data decide	unlikely to pass
+Ovarian cancer	main	keep if powered	female	C3_OVARY_EXALLC	2339	9258			none	none					CA_106.3	close	9258	unlikely to pass	unlikely to pass
+Hypertension	extended	extended model	both	I9_HYPTENS	154630	427337	401	Hypertension	FinnGen's	published		322448	105690	318398	CV_401	close	745735	expected to pass	expected to pass
+Heart failure	extended	extended model	both	I9_HEARTFAIL	37653	139278	428	Congestive heart failure; nonhypertensive	FinnGen's	published		58749	370923	202865	CV_424	close	342143	expected to pass	expected to pass
+Non-melanoma skin cancer	extended	extended model	both	C3_OTHER_SKIN_EXALLC	28424	105759	172.2	Other non-epithelial cancer of skin	FinnGen's	published		68143	360898	229280	CA_103.2	close	335039	expected to pass	expected to pass
+Varicose veins	extended	extended model	both	I9_VARICVE	38467	141293	454.1	Varicose veins of lower extremity	FinnGen's	published		15944	422577	61457	CV_444.11	close	202750	expected to pass	expected to pass
+Aortic aneurysm	extended	extended model	both	I9_AORTANEUR	9937	38913	442.1	Aortic aneurysm	FinnGen's	published		22049	419651	83793	CV_438.1	close	122706	expected to pass	data decide
+Osteoporosis	extended	extended model	both	M13_OSTEOPOROSIS	10461	40939	743.1	Osteoporosis	ours	close		20117	422420	76810	MS_726.1	close	117749	expected to pass	data decide
+Pulmonary embolism	extended	extended model	both	I9_PULMEMB	12762	49743	415.1	Acute pulmonary heart disease	FinnGen's	published		11037	436598	43059	CV_440.3	close	92802	expected to pass	data decide

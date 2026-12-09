@@ -1,0 +1,10 @@
+GBD both-sex ARD units: 103 (96 specific causes, 7 residual level-2 units)
+tier A (weighted Jaccard >= 0.8 with a FinnGen R12 endpoint, Neff >= 5000): 46
+tier B (0.5-0.8): 17
+tier C (< 0.5; endpoint is a component or a superset): 40
+tier D (no endpoint with Neff >= 5000): 0
+tier A+B with a FinnGen-published MVP phecode: 36
+tier A+B with a FinnGen-published UKB phenotype: 54
+tier A+B with FinnGen Neff >= 20,000: 41
+ICD-10 3-char table: 186 categories (Pan-UKB EUR Neff >= 5000 or in the 2026 UKB run); close FinnGen match (>= 0.8): 127
+  of the 34 indicators of the 2026 UKB model: 25 with a close FinnGen match, 17 of those with a published MVP phecode

@@ -1,0 +1,23 @@
+indicator	tier	finngen_endpoint	fg_neff_R12	mvp_phecode	mvp_phecode_name	icd10_overlap	match	chosen_by	mvp_cases_EUR_GIA	mvp_controls_EUR_GIA	mvp_neff_EUR_GIA	in_HARE_release	top_ranked_code
+Osteoarthritis knee	main	M13_ARTHROSIS_KNEE	205425				none	no phecode for osteoarthritis of one joint; the top-ranked code is unspecified monoarthritis					716.2
+Benign prostatic hyperplasia	main	N14_PROSTHYPERPLA	129783	600	Hyperplasia of prostate	1.00	close	top-ranked by ICD-10 overlap	138928	243435	353799	no	600
+Osteoarthritis hip	main	M13_ARTHTROSIS_COX	112237				none	no phecode for osteoarthritis of one joint; the top-ranked code is localized osteoarthritis at any site					740.1
+Chronic obstructive pulmonary disease	main	J10_COPD	91172	496	Chronic airway obstruction	0.84	close	top-ranked by ICD-10 overlap	103054	315450	310710	yes	496
+Genital prolapse	main	N14_FEMGENPROL	78398	618	Genital prolapse	0.97	close	top-ranked by ICD-10 overlap	1671	30186	6333	no	618
+Prostate cancer	main	C3_PROSTATE_EXALLC	72098	185	Cancer of prostate	0.96	close	top-ranked by ICD-10 overlap	42997	368045	153997	no	185
+Colon and rectum cancer	main	C3_COLORECTAL_EXALLC	45736	153	Colorectal cancer	0.93	close	top-ranked by ICD-10 overlap	10436	436330	40769	yes	153
+Stroke	main	I9_STR	126827	433.2	Occlusion of cerebral arteries	0.82	close	top-ranked by ICD-10 overlap	21193	419332	80694	yes	433.2
+Alzheimer's disease and other dementias	main	F5_DEMENTIA	94458				none	MVP withheld every phecode of the mental-disorders category, dementia included					333
+Lower extremity peripheral arterial disease	main	I9_ATHSCLE	75978	440	Atherosclerosis	0.97	close	top-ranked by ICD-10 overlap	20858	405668	79352	yes	440
+Shoulder lesions	main	M13_SHOULDER	167129				none	no phecode for the shoulder; the top-ranked code is enthesopathy at any site					726
+Haemorrhoids	main	K11_HAEMORR	53488	455	Hemorrhoids		by name	same disease by name; FinnGen defines it with ICD-10 K64 and the phecode map with the older I84, so no code overlap can be computed	55499	325007	189617	yes	
+Low back pain	main	M13_LOWBACKPAINORANDSCIATICA	211520				none	the top-ranked code, 760 Back pain, overlaps only 0.47					760
+Non-infective gastroenteritis and colitis	main	K11_OTHENTERCOL	43817	558	Noninfectious gastroenteritis	0.88	close	top-ranked by ICD-10 overlap	14278	411628	55197	yes	558
+Gastritis and duodenitis	main	K11_OTHGASTR	39314	535	Gastritis and duodenitis	0.85	close	top-ranked by ICD-10 overlap	20797	394987	79027	yes	535
+Subarachnoid hemorrhage	main	I9_SAHANEUR	26988	430.1	Subarachnoid hemorrhage	0.66	partial	top-ranked by ICD-10 overlap	737	449997	2943	yes	430.1
+Malignant skin melanoma	main	C3_MELANOMA_SKIN_EXALLC	22667	172.1	Melanomas of skin, dx or hx	0.73	partial	top-ranked by ICD-10 overlap	45274	389597	162242	yes	172.1
+Uterine cancer	main	C3_CORPUS_UTERI_EXALLC	13744				none	not in MVP's release					
+Ovarian cancer	main	C3_OVARY_EXALLC	9258				none	not in MVP's release					
+Lip and oral cavity cancer	main	C3_ORALCAVITY_EXALLC	6428	145	Cancer of mouth	0.73	partial	top-ranked by ICD-10 overlap	4538	444158	17968	yes	145
+Multiple myeloma	main	CD2_MULTIPLE_MYELOMA_PLASMA_CELL_EXALLC	6345	204.4	Multiple myeloma	0.85	close	top-ranked by ICD-10 overlap	1638	449163	6528	yes	204.4
+Osteoporosis	extended	M13_OSTEOPOROSIS	40939	743.1	Osteoporosis	0.86	close	top-ranked by ICD-10 overlap	20117	422420	76810	yes	743.1
