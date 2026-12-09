@@ -43,8 +43,9 @@ same disease: 14 were matched (10 with overlap of at least 0.8, 3 between 0.5 an
 haemorrhoids by name, because the two definitions use different ICD-10 editions). Seven have no
 MVP phenotype: knee and hip osteoarthritis, shoulder lesions, low back pain, dementia, and uterine
 and ovarian cancer. For All of Us, 54 candidates were matched to a phecodeX code by the same rule
-(40 with overlap of at least 0.8, 14 between 0.5 and 0.8). All matches were fixed from the code
-sets before any GWAS of the matched phenotypes was examined.
+(40 with overlap of at least 0.8, 14 between 0.5 and 0.8), and all 54 codes are in All of Us's list of
+analysed phenotypes. All matches were fixed from the code sets before any GWAS of the matched phenotypes
+was examined.
 
 **Variants.** The variant set is FinnGen's, restricted to minor-allele frequency of at least 0.5%
 (about 11.0 million variants, GRCh38). MVP variants with imputation *r*² of at least 0.6 were

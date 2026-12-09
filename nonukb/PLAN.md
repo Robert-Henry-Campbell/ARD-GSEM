@@ -597,12 +597,14 @@ says so.
 
 **Still to confirm with All of Us, or in the Workbench.**
 
-- That the tables hold these 61 phecodeX phenotypes for the European group, and their case counts.
+- That each of the 61 phecodeX phenotypes has a European-group GWAS, and its case count. All 61 are in the
+  list of All by All phenotypes that Robert obtained on 9 December (3,600 phenotypes: 1,721 phecodeX codes,
+  1,600 drug classes, 214 laboratory and physical measurements, 45 random controls and 20 named traits; kept
+  in `refs/allofus/`). The list has codes only, no counts.
 - How the sex-specific phenotypes were analysed.
 - Which data release the current tables are built on, and the GWAS software, model and covariates.
-- Whether GWAS for the original phecodes (version 1.2) are also there. If so, for the 37 diseases FinnGen
-  paired with MVP, the phecode FinnGen chose would be the better All of Us phenotype, because it is the
-  definition MVP used. Those codes are in the map file.
+- Settled: the list holds no phenotypes coded with the original phecodes (version 1.2), so phecodeX is the
+  only disease coding All of Us offers.
 - How the tables are to be cited.
 
 Pages I could not read, all under `support.researchallofus.org/hc/en-us/articles/`: `27049847988884` (the

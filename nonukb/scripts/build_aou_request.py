@@ -207,6 +207,12 @@ def main():
     fgdefs = {r["NAME"]: r for r in X.read_tsv(os.path.join(a.refs, "finngen_endpoints_DF12_2023-05-17_public.tsv")) if r.get("NAME")}
     mvp, pheinfo = X.load_phecodes(a.refs, leaves)
     label, sex, cm, who = load_phecodex(a.refs, leaves)
+    # All of Us's own list of analysed phenotypes (one code per line), where we have it
+    aou_list = set()
+    lp = os.path.join(a.refs, "allofus", "meta_phenos.txt")
+    if os.path.exists(lp):
+        with open(lp, encoding="utf-8", errors="replace") as f:
+            aou_list = {x.strip() for x in f if x.strip()}
     sys.stderr.write("phecodeX codes %d | with an ICD-10-CM set %d | with a WHO ICD-10 set %d\n" %
                      (len(label), sum(bool(s) for s in cm.values()), sum(bool(s) for s in who.values())))
 
@@ -299,7 +305,7 @@ def main():
     def f2(x):
         return "" if x is None else "%.2f" % x
 
-    fcols = ["indicator", "tier", "allofus_phecodeX", "phecodeX_name", "phecodeX_category", "sex", "match", "icd10_overlap",
+    fcols = ["indicator", "tier", "allofus_phecodeX", "phecodeX_name", "phecodeX_category", "sex", "in_allofus_phenotype_list", "match", "icd10_overlap",
              "overlap_who_icd10", "overlap_icd10cm", "what_differs", "chosen_by", "top_ranked_code",
              "finngen_endpoint", "fg_cases_R12", "fg_neff_R12", "mvp_phecode_published", "mvp_phecode_name", "mvp_neff_EUR",
              "mvp_phecode_own_candidate", "mvp_own_name", "mvp_own_overlap", "mvp_own_neff_EUR"]
@@ -308,7 +314,9 @@ def main():
         wr.writeheader()
         for r in final:
             wr.writerow(dict(indicator=r["indicator"], tier=r["tier"], allofus_phecodeX=r["phecodeX"], phecodeX_name=r["name"],
-                             phecodeX_category=r["group"], sex=r["sex"], match=grade(r["best"]) if r["phecodeX"] else "none",
+                             phecodeX_category=r["group"], sex=r["sex"],
+                             in_allofus_phenotype_list=("" if not (r["phecodeX"] and aou_list) else "yes" if r["phecodeX"] in aou_list else "NO"),
+                             match=grade(r["best"]) if r["phecodeX"] else "none",
                              icd10_overlap=f2(r["best"]), overlap_who_icd10=f2(r["jw"]), overlap_icd10cm=f2(r["jc"]),
                              what_differs=r["note"], chosen_by=r["why"], top_ranked_code=r["auto"],
                              finngen_endpoint=r["endpoint"], fg_cases_R12=r["fg_cases"], fg_neff_R12=r["fg_neff"],
@@ -405,6 +413,11 @@ def main():
                              allofus_match=grade(r["best"]) if r["phecodeX"] else "none", neff_finngen_mvp=X.fmt_int(nf + nm),
                              forecast=REVIEW.screen(nf + nm), forecast_finngen_alone=REVIEW.screen(nf)))
 
+    if aou_list:
+        px = {c for c in aou_list if re.fullmatch(r"[A-Z]{2}_\d{3}(\.\d+)?", c)}
+        absent = [r["phecodeX"] for r in final if r["phecodeX"] and r["phecodeX"] not in aou_list]
+        sys.stderr.write("All of Us phenotype list: %d entries, %d phecodeX; requested codes absent from it: %s\n" %
+                         (len(aou_list), len(px), ", ".join(absent) or "none"))
     g = collections.Counter(grade(r["best"]) if r["phecodeX"] else "none" for r in final)
     sys.stderr.write("indicators %d | with a phecodeX code %d (main %d, extended %d) | close %d, partial %d, weak %d, none %d | "
                      "manual picks %d\n" % (len(final), len(req), n_main, n_ext, g["close"], g["partial"], g["weak"], g["none"],

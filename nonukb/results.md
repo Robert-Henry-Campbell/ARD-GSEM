@@ -16,7 +16,7 @@ the question.
 | All candidates | 58 |
 | With a FinnGen GWAS | 58 |
 | With an MVP GWAS (phenotype paired by FinnGen / by us) | 51 (37 / 14) |
-| With an All of Us phenotype matched; data not yet in hand | 54 |
+| With an All of Us phenotype matched, all present in its phenotype list; data not yet in hand | 54 |
 | Phenotype in three cohorts / two / FinnGen alone | 50 / 5 / 3 |
 | Limited to one sex (men / women) | 6 (2 / 4) |
 | Forecast to reach heritability *Z* ≥ 4: expected / uncertain / unlikely | 44 / 13 / 1 |
