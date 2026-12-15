@@ -1200,6 +1200,101 @@ build_hierarchical_model <- function(domains, general_name = "ARD", heywood = TR
   paste(parts, collapse = "\n")
 }
 
+# Candidate measurement models on one indicator set (plan section 5.3). `domains`: EFA domains
+# (named list); `full`: the same domains with every indicator placed (complete_domains), used by the
+# correlated and hierarchical models; in the bifactor, indicators outside `domains` load on the
+# general factor only. add_snp appends the SNP paths that userGWAS estimates.
+build_candidate_model <- function(type, indicators, domains, full = domains, general_name = "ARD",
+                                  add_snp = FALSE) {
+  if (type == "bifactor")
+    return(build_bifactor_model(indicators, domains, general_name, add_snp = add_snp, heywood = TRUE))
+  rvv <- c(sprintf("%s ~~ rvv_%s*%s", indicators, indicators, indicators),
+           sprintf("rvv_%s > 0.001", indicators))
+  fac <- vapply(names(full), function(f) paste0(f, " =~ ", paste(full[[f]], collapse = " + ")), character(1))
+  m <- switch(type,
+    common       = paste0(general_name, " =~ ", paste(indicators, collapse = " + ")),
+    correlated   = fac,
+    hierarchical = c(fac, paste0(general_name, " =~ ", paste(names(full), collapse = " + "))),
+    stop("unknown model type: ", type, call. = FALSE))
+  paste(c(m, rvv, if (add_snp) paste0(model_factors(type, domains, full, general_name), " ~ SNP")),
+        collapse = "\n")
+}
+
+# The factors whose SNP effects the factor GWAS estimates, per model type.
+model_factors <- function(type, domains, full = domains, general_name = "ARD") {
+  switch(type, common = general_name, hierarchical = general_name, correlated = names(full),
+         bifactor = c(general_name, names(domains)), stop("unknown model type: ", type, call. = FALSE))
+}
+
+# Put every indicator on a domain: assigned ones stay; each other goes to the domain on which its
+# EFA loading (L: indicators x factors, columns named as the domains) is largest in absolute value.
+complete_domains <- function(domains, L, indicators) {
+  for (tr in setdiff(indicators, unlist(domains, use.names = FALSE))) {
+    f <- names(domains)[which.max(abs(L[tr, names(domains)]))]
+    domains[[f]] <- c(domains[[f]], tr)
+  }
+  domains
+}
+
+# Number of factors by parallel analysis, the rule of GenomicSEM's paLDSC (which plots but does not
+# return it): null matrices keep S's diagonal, zero its covariances and add sampling noise drawn from V;
+# the count is the number of leading eigenvalues of S above the q-th quantile of the null eigenvalues.
+n_factors_pa <- function(S, V, reps = 500L, q = 0.95, seed = 1L) {
+  k <- nrow(S); low <- lower.tri(S, diag = TRUE)
+  set.seed(seed)
+  draws <- MASS::mvrnorm(reps, mu = diag(diag(S))[low], Sigma = V)
+  null_eig <- apply(draws, 1, function(v) {
+    M <- matrix(0, k, k); M[low] <- v; M <- M + t(M) - diag(diag(M))
+    eigen(M, symmetric = TRUE, only.values = TRUE)$values
+  })
+  obs <- eigen(S, symmetric = TRUE, only.values = TRUE)$values
+  below <- which(obs < apply(null_eig, 1, quantile, probs = q))
+  list(k = if (length(below)) below[1] - 1L else k, observed = obs,
+       null_quantile = apply(null_eig, 1, quantile, probs = q))
+}
+
+# Model choice on the held-out half (plan section 5.3): among admissible models whose fit is
+# acceptable, start from the simplest (most df) and move to a more complex one only for a significant
+# chi-square difference and a CFI gain of at least dcfi_min. Returns the chosen model, or NA.
+select_model <- function(fits, cfi_min = 0.90, srmr_max = 0.10, dcfi_min = 0.01, p_max = 0.05) {
+  if (!all(c("CFI", "SRMR", "chisq", "df") %in% names(fits))) return(NA_character_)   # nothing converged
+  ok <- fits[admissible %in% TRUE & CFI >= cfi_min & SRMR <= srmr_max][order(-df)]
+  if (!nrow(ok)) return(NA_character_)
+  best <- ok[1]
+  for (i in seq_len(nrow(ok))[-1]) {
+    ddf <- best$df - ok$df[i]
+    if (ddf <= 0) next
+    p <- pchisq(best$chisq - ok$chisq[i], ddf, lower.tail = FALSE)
+    if (p < p_max && ok$CFI[i] - best$CFI >= dcfi_min) best <- ok[i]
+  }
+  best$model
+}
+
+# --- UK Biobank stays out of discovery (Robert, 15 Dec 2026) ---------------------------------
+# It is used only to replicate and evaluate the frozen model. FinnGen's files carry UK Biobank in
+# these columns; Neale and Pan-UKB GWAS are the --sex sets male, female and bothsex.
+UKB_COLUMN_PATTERN <- "ukbb|all_inv_var|leave_fg|leave_mvp"
+
+assert_no_ukb_columns <- function(cols, source) {
+  bad <- grep(UKB_COLUMN_PATTERN, cols, ignore.case = TRUE, value = TRUE)
+  if (length(bad))
+    stop(sprintf("%s holds UK Biobank column(s): %s. UK Biobank is used only to evaluate the frozen model.",
+                 source, paste(bad, collapse = ", ")), call. = FALSE)
+  invisible(TRUE)
+}
+
+assert_no_ukb_discovery <- function(config, sets) {
+  ukb <- intersect(sets, c("male", "female", "bothsex"))
+  if (length(ukb))
+    stop(sprintf("--sex %s: these are UK Biobank GWAS (Neale, Pan-UKB). UK Biobank is used only to evaluate the frozen model.",
+                 paste(ukb, collapse = ",")), call. = FALSE)
+  if (grepl("/GSEM/?$", config$project$root %||% ""))
+    stop("project.root is the folder of the 2026 UK Biobank analysis; this analysis has its own.", call. = FALSE)
+  meta <- config$bothsex_meta
+  assert_no_ukb_columns(c(unlist(meta$columns), unlist(meta$fg_only_columns), unlist(meta$af_cohorts)),
+                        "config$bothsex_meta")
+}
+
 # Subset a GenomicSEM covstruc (ldsc output) to a trait subset. Keeps S/I/*_Stand
 # on [idx,idx] and V/V_Stand on the corresponding column-major vech indices; N on
 # those vech columns. Traits are kept in their original covstruc order so the vech

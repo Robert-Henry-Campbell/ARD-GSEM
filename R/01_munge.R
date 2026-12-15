@@ -348,14 +348,13 @@ run_munge_panukb <- function(config) {
 
 run_munge_bothsex_meta <- function(config) {
   sex <- "bothsex_meta"
-  log_info("munge", "=== Munge stage: bothsex_meta (FinnGen + UKBB EUR meta + FG-only) ===")
+  log_info("munge", "=== Munge stage: bothsex_meta (discovery meta-analysis + FinnGen-only) ===")
 
   meta_cfg <- config$bothsex_meta
   if (is.null(meta_cfg)) {
     log_fatal("munge", "config$bothsex_meta block missing from pipeline.yaml")
   }
 
-  het_p_min <- meta_cfg$het_p_min %||% 1.0e-3
   chain_path <- meta_cfg$chain_file
   if (!is_absolute_path(chain_path)) {
     chain_path <- file.path(config$project$root %||% getwd(), chain_path)
@@ -412,8 +411,7 @@ run_munge_bothsex_meta <- function(config) {
     result <- tryCatch({
       cc <- get_case_control(config, sex, trait)
       if (identical(file_type, "meta")) {
-        .munge_one_meta_trait(trait, file_path, config, meta_cfg, cc,
-                              het_p_min = het_p_min, chain_path = chain_path)
+        .munge_one_meta_trait(trait, file_path, config, meta_cfg, cc, chain_path = chain_path)
       } else if (identical(file_type, "fg")) {
         .munge_one_fg_trait(trait, file_path, config, meta_cfg, cc,
                             chain_path = chain_path)
@@ -534,19 +532,16 @@ run_munge_bothsex_meta <- function(config) {
        warning = sprintf("%s: munged file not produced", trait))
 }
 
-# Helper: process one _meta_out.tsv.gz file (2-way FG+UKBB inverse-variance meta).
-.munge_one_meta_trait <- function(trait, sumstats_file, config, meta_cfg, cc,
-                                  het_p_min, chain_path) {
-  col_defaults <- list(chr = "#CHR", pos = "POS", ref = "REF", alt = "ALT",
-                       snp = "SNP", rsid = "rsid",
-                       beta = "all_inv_var_meta_beta",
-                       se = "all_inv_var_meta_sebeta",
-                       pval = "all_inv_var_meta_p",
-                       mlogp = "all_inv_var_meta_mlogp",
-                       het_p = "all_inv_var_het_p",
-                       all_meta_N = "all_meta_N")
+# Helper: process one discovery meta-analysis file. The effect columns have no defaults: they are
+# named in config$bothsex_meta$columns, and a file holding any UK Biobank column is refused.
+.munge_one_meta_trait <- function(trait, sumstats_file, config, meta_cfg, cc, chain_path) {
+  col_defaults <- list(chr = "#CHR", pos = "POS", ref = "REF", alt = "ALT", snp = "SNP", rsid = "rsid")
   cols <- resolve_column_map(meta_cfg$columns, col_defaults,
                              label = "config$bothsex_meta$columns")
+  unnamed <- setdiff(c("beta", "se", "pval"), names(cols))
+  if (length(unnamed) > 0L)
+    log_fatal("munge", sprintf("config$bothsex_meta$columns must name %s (the discovery meta-analysis columns)",
+                               paste(unnamed, collapse = ", ")))
 
   af_cohorts <- meta_cfg$af_cohorts
   if (length(af_cohorts) == 0L) {
@@ -558,6 +553,7 @@ run_munge_bothsex_meta <- function(config) {
   need <- unique(c(unname(unlist(cols)), unname(af_cols), unname(beta_cols)))
   header <- names(data.table::fread(cmd = paste("zcat", shQuote(sumstats_file)),
                                       nrows = 0L))
+  assert_no_ukb_columns(header, basename(sumstats_file))
   missing_cols <- setdiff(need, header)
   if (length(missing_cols) > 0L) {
     log_fatal("munge", sprintf(
@@ -576,27 +572,12 @@ run_munge_bothsex_meta <- function(config) {
                           na.strings = c("", "NA", "."))
   n_raw <- nrow(dt)
 
-  core_renames <- c(chr = cols$chr, pos = cols$pos, ref = cols$ref,
-                    alt = cols$alt, snp = cols$snp, rsid = cols$rsid,
-                    beta = cols$beta, se = cols$se, pval = cols$pval,
-                    mlogp = cols$mlogp, het_p = cols$het_p,
-                    all_meta_N = cols$all_meta_N)
+  core_renames <- unlist(cols)
   for (new_nm in names(core_renames)) {
     old_nm <- core_renames[[new_nm]]
     if (!identical(old_nm, new_nm) && old_nm %in% names(dt)) {
       data.table::setnames(dt, old_nm, new_nm)
     }
-  }
-  dt[, het_p := as.numeric(het_p)]                # R5
-  dt[, all_meta_N := as.integer(all_meta_N)]
-
-  # R6: cohort-count sanity check.
-  max_cohorts_in_data <- suppressWarnings(max(dt$all_meta_N, na.rm = TRUE))
-  if (is.finite(max_cohorts_in_data) && max_cohorts_in_data > length(af_cohorts)) {
-    log_warn("munge", sprintf(
-      "%s bothsex_meta [meta]: max(all_meta_N)=%d but only %d cohort(s) configured in af_cohorts (%s). The all_inv_var_meta_* betas reflect the wider meta; AF / per-SNP Neff will reflect only the configured cohorts. Verify the sumstats source is EUR-only.",
-      trait, max_cohorts_in_data, length(af_cohorts),
-      paste(vapply(af_cohorts, function(co) co$name, character(1)), collapse = ", ")))
   }
 
   dt <- dt[!is.na(beta) & !is.na(se) & !is.na(pval)]
@@ -629,14 +610,6 @@ run_munge_bothsex_meta <- function(config) {
                               config$munge$maf_threshold,
                               format(nrow(dt), big.mark = ","),
                               format(n_before_maf, big.mark = ",")))
-
-  # Heterogeneity QC.
-  n_before_het <- nrow(dt)
-  dt <- dt[is.na(het_p) | het_p >= het_p_min]
-  log_info("munge", sprintf(
-    "[meta] het_filter: %s -> %s SNPs (dropped %s with het_p < %.1e)",
-    format(n_before_het, big.mark = ","), format(nrow(dt), big.mark = ","),
-    format(n_before_het - nrow(dt), big.mark = ","), het_p_min))
 
   dt <- liftover_grch38_to_grch37(dt, chain_path)
   dt[, `:=`(A1 = alt, A2 = ref, SNP = rsid)]
@@ -678,8 +651,8 @@ run_munge_bothsex_meta <- function(config) {
 }
 
 # Helper: process one _fg.tsv.gz file (raw single-cohort FinnGen GWAS).
-# Schema is entirely different from the meta files -- no all_inv_var_meta_*,
-# no het_p, lowercase column names, rsids (plural, may be comma-separated).
+# Schema differs from the meta files: lowercase column names, rsids (plural, may be
+# comma-separated).
 .munge_one_fg_trait <- function(trait, sumstats_file, config, meta_cfg, cc,
                                 chain_path) {
   fg_defaults <- list(chr = "#chrom", pos = "pos", ref = "ref", alt = "alt",
@@ -690,6 +663,7 @@ run_munge_bothsex_meta <- function(config) {
   need <- unique(unname(unlist(fg_cols)))
   header <- names(data.table::fread(cmd = paste("zcat", shQuote(sumstats_file)),
                                       nrows = 0L))
+  assert_no_ukb_columns(header, basename(sumstats_file))
   missing_cols <- setdiff(need, header)
   if (length(missing_cols) > 0L) {
     log_fatal("munge", sprintf(
@@ -737,8 +711,6 @@ run_munge_bothsex_meta <- function(config) {
                               format(nrow(dt), big.mark = ","),
                               format(n_before_maf, big.mark = ",")))
 
-  # No heterogeneity filter (single cohort -> no het_p).
-  # No R6 cohort-count check (no all_meta_N column).
 
   dt <- liftover_grch38_to_grch37(dt, chain_path)
   dt[, `:=`(A1 = alt, A2 = ref, SNP = rsid)]

@@ -115,9 +115,9 @@ fasta_ref_check <- function(info, a1_is_ref, fasta, n_audit = 20000L, seed = 202
        audit_frac_a1_ref = mean(ba == info$A1[audit]), audit_concordance = mean((ba == info$A1[audit]) == a1_is_ref[audit]))
 }
 
-# Loadings of the full-sample bifactor (cfa/model_bifactor_full.rds) -> marker per factor.
+# Loadings of the locked full-sample model (cfa/model_locked_full.rds) -> marker per factor.
 marker_loadings <- function(config, sex) {
-  fit <- readRDS(file.path(config$paths$output_dir, sex, "cfa", "model_bifactor_full.rds"))
+  fit <- readRDS(file.path(config$paths$output_dir, sex, "cfa", "model_locked_full.rds"))
   r <- as.data.table(fit$results)[op == "=~"]
   r[, .(factor = lhs, indicator = rhs, lambda = as.numeric(Unstand_Est),
         std = as.numeric(STD_All))]

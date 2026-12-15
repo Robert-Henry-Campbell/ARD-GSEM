@@ -1,28 +1,29 @@
+# ARD Genomic SEM outside UK Biobank (branch fin-first; plan: nonukb/PLAN.md).
+# A new model: discovery uses only non-UK Biobank GWAS (FinnGen, MVP, All of Us). UK Biobank is read only
+# to replicate and evaluate the frozen model (Robert, 15 Dec 2026); assert_no_ukb_discovery() and the munge
+# header check enforce it. Reference panels and tools are read in place from the GSEM folder (/mnt/sdg/robert/ardmr/GSEM).
 project:
-  name: "ARD Genomic SEM"
-  root: /mnt/sdg/robert/ardmr/GSEM
+  name: "ARD Genomic SEM outside UK Biobank"
+  root: /mnt/sdg/robert/ardmr/GSEM-fin-first-then-ukb
 
 paths:
-  sumstats_dir: sumstats
-  manifest_dir: manifest
-  meta_dir: meta
-  reference_dir: reference
+  sumstats_dir: data/meta             # discovery GWAS, written by our meta-analysis stage (plan 3.3)
+  manifest_dir: code/nonukb/manifests
+  meta_dir: output/meta
+  reference_dir: /mnt/sdg/robert/ardmr/GSEM/reference
   output_dir: output
-  ld_scores: reference/eur_w_ld_chr
-  hm3_snplist: reference/w_hm3.snplist
-  variants_manifest: manifest/variants.tsv.bgz
+  ld_scores: /mnt/sdg/robert/ardmr/GSEM/reference/eur_w_ld_chr
+  hm3_snplist: /mnt/sdg/robert/ardmr/GSEM/reference/w_hm3.snplist
   # Single GenomicSEM-curated text file (.txt or .txt.gz both fine), NOT a PLINK prefix.
-  # Download: https://utexas.box.com/s/vkd36n197m8klbaio3yzoxsee6sxo11v
-  thousand_g_reference: reference/reference.1000G.maf.0.005.txt.gz
+  thousand_g_reference: /mnt/sdg/robert/ardmr/GSEM/reference/reference.1000G.maf.0.005.txt.gz
   # PLINK bfile prefix (no .bed/.bim/.fam extension) for --clump in post-hoc Q_SNP filter.
-  thousand_g_plink_bfile: reference/1000g_plink/EUR
-  panukb_variants_manifest: manifest/full_variant_qc_metrics.txt.bgz
-  # Neale round-2 SNP-heritability topline (h2_z + confidence per phenotype; both_sexes
-  # for ICD10). Used to select male/female traits by PUBLISHED h2-Z before ldsc().
-  neale_h2_topline: manifest/ukb31063_h2_topline.02Oct2019.tsv.gz
+  thousand_g_plink_bfile: /mnt/sdg/robert/ardmr/GSEM/reference/1000g_plink/EUR
+  # Pan-UKB, for the UK Biobank replication of the frozen model only.
+  panukb_variants_manifest: /mnt/sdg/robert/ardmr/GSEM/manifest/full_variant_qc_metrics.txt.bgz
 
+# Pan-UKB GWAS: UK Biobank replication of the frozen model only (plan 5.3). Never discovery.
 panukb:
-  phenotype_manifest: manifest/panukb_phenotype_manifest.csv
+  phenotype_manifest: /mnt/sdg/robert/ardmr/GSEM/manifest/panukb_phenotype_manifest.csv
   ancestry: EUR
   columns:
     chr: chr
@@ -42,12 +43,15 @@ panukb:
     info: info
     af: af_EUR
 
+# The discovery GWAS: our own European-ancestry meta-analysis of FinnGen, MVP and All of Us (plan 3.3).
+# The meta-analysis stage is not written yet. When it is, it fills in the manifests, the effect columns
+# (beta, se, pval: munge has no defaults for them) and one af_cohorts entry per cohort; until then munge
+# and setup stop. No UK Biobank column may appear here (assert_no_ukb_discovery).
 bothsex_meta:
-  manifest: manifest/FinnGen_R12_MVP_UKBB_manifest.tsv
-  manifest_rda: manifest/bothsex_meta_manifest.rda
-  chain_file: reference/chains/hg38ToHg19.over.chain
+  manifest: data/meta/discovery_manifest.tsv
+  manifest_rda: data/meta/discovery_manifest.rda
+  chain_file: /mnt/sdg/robert/ardmr/GSEM/reference/chains/hg38ToHg19.over.chain
   genome_build: GRCh38           # source build, before liftover
-  het_p_min: 1.0e-3              # drop SNPs with all_inv_var_het_p below this
   columns:
     chr: "#CHR"
     pos: POS
@@ -55,25 +59,7 @@ bothsex_meta:
     alt: ALT
     snp: SNP
     rsid: rsid
-    beta: all_inv_var_meta_beta
-    se: all_inv_var_meta_sebeta
-    pval: all_inv_var_meta_p
-    mlogp: all_inv_var_meta_mlogp
-    het_p: all_inv_var_het_p
-    all_meta_N: all_meta_N
-  af_cohorts:                    # 2-way EUR-only meta: FinnGen + UKBB
-    # NOTE column case: sumstats use FINNGEN_*/UKBB_* (uppercase); manifest TSV
-    # uses fg_*/ukbb_* (lowercase). Don't conflate.
-    - name: fg
-      af_col: FINNGEN_af_alt
-      beta_col: FINNGEN_beta     # presence indicator (non-NA -> cohort contributed)
-      manifest_n_cases: fg_n_cases
-      manifest_n_controls: fg_n_controls
-    - name: ukbb
-      af_col: UKBB_af_alt
-      beta_col: UKBB_beta
-      manifest_n_cases: ukbb_n_cases
-      manifest_n_controls: ukbb_n_controls
+  af_cohorts: []
   fg_only_columns:               # raw FinnGen single-cohort GWAS schema
     chr: "#chrom"
     pos: pos
@@ -88,9 +74,9 @@ bothsex_meta:
 
 munge:
   use_neff: true
-  # Minimum effective sample size (Neff = 4 / (1/N_cases + 1/N_controls)) for a
-  # trait to enter the model. Traits below this are dropped at munge (before the
-  # expensive HM3 join) and never reach ldsc/efa/cfa/gwas. Set 0 to disable.
+  # Minimum effective sample size (Neff = 4 / (1/N_cases + 1/N_controls)) of the meta-analysed
+  # GWAS (summed over its cohorts) for a trait to enter LDSC. The LDSC authors' rule of thumb:
+  # "very noisy results" below about 5,000 samples. Set 0 to disable.
   neff_min: 5000
   maf_threshold: 0.01
   # linear -> log(OR) conversion thresholds. Warn when sample prevalence K is below
@@ -99,7 +85,7 @@ munge:
   # extreme K for SNPs with non-trivial effect; warn at 1%% by default.
   K_warn_threshold: 0.01
   K_reject_threshold: 1.0e-9
-  # APOE-e4 sentinel: rs429358 in Neale UKBB is alt=C, A1=alt convention -> a1=C.
+  # APOE-e4 sentinel: rs429358 alt = C (FinnGen's alleles), A1 = alt -> a1 = C.
   polarity_sentinel:
     rsid: rs429358
     a1: C
@@ -107,28 +93,19 @@ munge:
   info_threshold: 0.8
 
 discover:
-  # discover_traits() regex applied to filenames in sumstats/{sex}/.
-  # Default matches Neale UKBB round-2 naming: <code>.gwas.imputed_v3.<sex>.tsv.bgz
-  # Stored outside config$munge so editing this key doesn't invalidate the munge
-  # stage's resume-hash.
-  sumstats_filename_pattern: "\\.gwas\\.imputed_v3\\."
-  bothsex_filename_pattern: "^icd10-.*-both_sexes\\.tsv\\.bgz$"
+  # discover_traits() regex applied to filenames in sumstats/<set>/ (one file per indicator).
   bothsex_meta_filename_pattern: "^[A-Z][A-Z0-9_]+_(meta_out|fg)\\.tsv\\.gz$"
 
 ldsc:
-  # Trait selection BEFORE ldsc(): filter on the PUBLISHED h2-Z (Pan-UKB EUR for bothsex,
-  # Neale both_sexes for male/female) so the multivariate ldsc() stays within GenomicSEM's
-  # jackknife-block budget. GenomicSEM inflates n.blocks to ~k(k+1)/2 once n.traits>18, so
-  # >~43 traits gives tiny blocks and corrupted SEs. "computed" disables the pre-filter
-  # (only safe for <=~43 traits).
-  h2_z_source: published        # published | computed
-  published_h2_z_min: 4.0       # floor on the published h2-Z
+  # h2 Z is measured on our own LDSC of the discovery GWAS; no published (UK Biobank) h2 is used.
+  # GenomicSEM raises n.blocks to (k+1)(k+2)/2+1 once n.traits > 18.
+  h2_z_source: computed
   max_jackknife_blocks: 1000    # GenomicSEM guardrail; caps k (1000 -> <=43 traits)
   h2_z_threshold: 4.0      # post-ldsc gate on the run's OWN h2-Z; raised adaptively if Frobenius > halt
   h2_z_step: 0.5             # increment per adaptive retry
   h2_z_max: 10.0             # give up if threshold exceeds this
   liability_scale: true
-  pop_prev_source: ukb_cohort
+  pop_prev_source: cohort_case_fraction   # case fraction of the cohorts behind each GWAS
   min_factors_required: 2
   # Split-sample structure validation: also run odd- and even-chromosome LDSC
   # (GenomicSEM select="ODD"/"EVEN") -> ldsc_odd.rds / ldsc_even.rds. 03_efa discovers
@@ -136,12 +113,11 @@ ldsc:
   chr_split: true
 
 efa:
-  rotation: geomin
-  loading_threshold: 0.30
-  use_parallel_analysis: true
-  # Split-sample structure discovery (03_efa on the odd half). Factor number chosen by
-  # CONVERGENT criteria (scree/parallel/MAP/VSS) reported over this candidate range.
-  candidate_k: [3, 4, 5, 6]
+  rotation: promax
+  # Number of factors: parallel analysis as in GenomicSEM's paLDSC, on the odd-chromosome matrix.
+  pa_reps: 500
+  pa_quantile: 0.95
+  seed: 20261215
   # Broad general-factor membership: a trait joins the ARD general factor if its
   # 1-factor loading (odd half) is >= this. Genetically-peripheral traits fall out.
   general_loading_min: 0.30
@@ -152,16 +128,10 @@ efa:
 
 cfa:
   estimator: DWLS
-  model_source: both
-  min_indicators_per_factor: 1
-  apriori_source: icd10_chapters
-  # Pinned bifactor specific-factor domains (from the documented split-sample analysis;
-  # 04_cfa confirms them on the held-out even half and locks model_spec.rds). The general
-  # ARD factor spans the EFA broad set; each domain is intersected with it.
-  domains:
-    Cardiometabolic: [E11, E66, E78, I20, I21, I25, R07, Z92, Z95]
-    UpperGI: [K21, K22, K29, K44]
-    Osteoarthritis: [M16, M17, Z96]
+  min_indicators_per_factor: 3
+  # Model choice on the even half (plan 5.3): the simplest admissible model with acceptable fit;
+  # a more complex one only for a significant chi-square difference and a CFI gain >= delta_cfi_min.
+  selection: {cfi_min: 0.90, srmr_max: 0.10, delta_cfi_min: 0.01, chisq_p: 0.05}
 
 comparison:
   mode: wald_test
@@ -170,15 +140,14 @@ gwas:
   smooth_check: true
   output_format: gwas_vcf
   genome_build: GRCh37
-  study_id_prefix: ARD-GSEM
+  study_id_prefix: ARD-GSEM-nonUKB
   snp_chunk_size: 50000
   # SNP batch size for the chunked, resumable factor GWAS (run_userGWAS_chunked): each
   # batch is checkpointed to gwas/chunks/ so a multi-day run survives interruption.
   chunk_size: 25000
-  # Marker-variable identification (first indicator loading fixed to 1) so the
-  # GenomicSEM N_hat formula applies (Wiki 5: "this should not be set to TRUE if
-  # the researcher plans to calculate the implied sample size of the factors").
-  std_lv: false
+  # Unit-variance factors, as in the CFA (betas per SD of the factor); marker-scaled betas and
+  # N_hat are derived afterwards (Wiki 5: std.lv = TRUE cannot give N_hat directly).
+  std_lv: true
   fix_measurement: true
   genomic_control: standard
   q_snp: true
@@ -216,8 +185,8 @@ smoke:
 qc_filters:
   zsmooth_threshold: 1.96
   fail_warning_regex: "solution has NOT been found"
-  # lavaan 0.6.21 + GenomicSEM 0.0.5 notice on every row, and NLMINB's gradient notice, which
-  # only appears when I25's residual sits on its 0.001 bound (estimates reproduce; benign).
+  # lavaan 0.6.21 + GenomicSEM 0.0.5 notice on every row, and NLMINB's gradient notice when a
+  # residual sits on its 0.001 bound.
   benign_warning_regex:
     - "override\\(s\\) the options in slotOptions"
     - "gradient are \\(near\\) zero"
@@ -246,7 +215,7 @@ plots:
   manhattan_compress_above: 30
 
 parallel:
-  n_workers: 24
+  n_workers: 10                      # this analysis may use up to 10 cores (Robert, 8 Dec 2026)
   plan: multisession
 
 logging:
@@ -259,34 +228,23 @@ logging:
 # stage_hash_payload). Kept out of `paths:` and the upstream stage blocks so that the
 # finished munge..gwas manifests stay valid.
 postgwas:
-  factors: [ARD, Cardiometabolic, UpperGI]
-  excluded_factors:
-    Osteoarthritis: >-
-      under-identified: only 2 indicators (M17, Z96) on an orthogonal specific factor, so
-      their loadings are not separately identified and the factor's GWAS is not interpretable
-  # The bifactor GWAS ran with std.lv = TRUE (R/08_gwas.R run_gwas_bifactor): betas are per
-  # SD of the latent factor. Marker-scaled (unit-loading) betas and N_hat are derived post hoc.
-  std_lv: true
+  factors: []                        # the locked model's factors (cfa/model_spec.rds), set after the freeze
+  std_lv: true                       # as gwas.std_lv
   marker_indicator: max_std
-  # GenomicSEM gives each factor df = (its indicators - 1). In this bifactor ARD's 34
-  # indicators carry all 4 SNP paths, so its residual Q_SNP has 34 - 4 = 30 df.
-  qsnp_df_override:
-    ARD: 30
   p_gws: 5.0e-8
   qsnp_p: 5.0e-8
   nhat_maf_threshold: 0.10
   mhc: {chr: 6, start: 25000000, end: 35000000}
-  workers: 16
+  workers: 10
 
 # Reference files for post-GWAS stages (relative paths are under project root).
 refs:
-  ld_1000g_bfile: reference/1000G_plink/EUR
+  ld_1000g_bfile: /mnt/sdg/robert/ardmr/GSEM/reference/1000G_plink/EUR
   hg19_fasta: /mnt/sdg/robert/deepwidegp/DeepWideGP-Scripts/data/1-inputs/SNP_array_overlap/reference/hg19.fa
-  panukb_variant_qc: /mnt/sdg/robert/ardmr/ardmr_cache/panukb/full_variant_qc_metrics.txt.bgz
-  neale_variants: /mnt/sdg/robert/ardmr/ardmr_cache/neale/variants.tsv.bgz
-  gencode_gtf: reference/postgwas/gene/gencode.v19.annotation.gtf.gz
-  chain_hg19_to_hg38: reference/postgwas/chain/hg19ToHg38.over.chain.gz
-  # UKB individual-level genotypes (read-only; another user's directory, application 15181).
+  gencode_gtf: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/gene/gencode.v19.annotation.gtf.gz
+  chain_hg19_to_hg38: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/chain/hg19ToHg38.over.chain.gz
+  # UKB individual-level data (read-only; another user's directory, application 15181): evaluation of
+  # the frozen model only (plan section 6), never before the model and score weights are frozen.
   ukb_pgen_dir: /mnt/sdh/upamanyu/UKB/Genomics_PGEN
   ukb_sample_qc: /mnt/sdh/upamanyu/UKB/files/genetic_QC_participant.tsv
   ukb_withdrawals: ""
@@ -296,31 +254,28 @@ refs:
   ukb_pheno_extract: /mnt/sdh/upamanyu/UKB/files/variables_15181_18_Nov_24.tsv
   ukb_unrelated_south_asian: /mnt/sdh/upamanyu/UKB/Genomics_PGEN/Asian_Black/UKB_Asian_grm_singleton_0.025.manual_singleton.txt
   ukb_unrelated_black: /mnt/sdh/upamanyu/UKB/Genomics_PGEN/Asian_Black/UKB_Black_grm_singleton_0.025.manual_singleton.txt
-  finngen_dir: reference/postgwas/finngen
-  finngen_local_dir: /mnt/sdg/robert/ardmr/GSEM-finn-ukb-mvp/output/sumstats
-  finngen_manifest: manifest/finngen_R12_summary_stats_manifest.tsv
-  vep_cache: reference/postgwas/vep/cache
-  eqtlgen_cis: reference/postgwas/eqtl/eqtlgen/2019-12-11-cis-eQTLsFDR-ProbeLevel-CohortInfoRemoved-BonferroniAdded.txt.gz
-  eqtlgen_af: reference/postgwas/eqtl/eqtlgen/2018-07-18_SNP_AF_for_AlleleB_combined_allele_counts_and_MAF_pos_added.txt.gz
-  eqtlcat_paths: reference/postgwas/eqtl/eqtlcat/tabix_ftp_paths.tsv
-  ukbppp_cache: reference/postgwas/ukbppp
-  gtex_median_tpm: reference/postgwas/gtex/GTEx_Analysis_2017-06-05_v8_RNASeQCv1.1.9_gene_median_tpm.gct.gz
-  magma_gene_loc: reference/postgwas/magma/NCBI37.3.gene.loc
-  magma_bfile: reference/postgwas/magma/g1000_eur
-  msigdb_gmt: reference/postgwas/magma/msigdb.v2024.1.Hs.entrez.gmt
-  ldsc_baselineld: reference/postgwas/ldsc/baselineLD.
-  ldsc_baseline: reference/postgwas/ldsc/baseline_v1.2/baseline.
-  ldsc_weights: reference/postgwas/ldsc/1000G_Phase3_weights_hm3_no_MHC/weights.hm3_noMHC.
-  ldsc_frq: reference/postgwas/ldsc/1000G_Phase3_frq/1000G.EUR.QC.
-  ldsc_plink: reference/postgwas/ldsc/1000G_EUR_Phase3_plink/1000G.EUR.QC.
-  ldsc_hm3_list: reference/postgwas/ldsc/hm3_no_MHC.list.txt
-  prscs_ref: reference/postgwas/prscs/ldblk_ukbb_eur
+  vep_cache: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/vep/cache
+  eqtlgen_cis: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/eqtl/eqtlgen/2019-12-11-cis-eQTLsFDR-ProbeLevel-CohortInfoRemoved-BonferroniAdded.txt.gz
+  eqtlgen_af: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/eqtl/eqtlgen/2018-07-18_SNP_AF_for_AlleleB_combined_allele_counts_and_MAF_pos_added.txt.gz
+  eqtlcat_paths: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/eqtl/eqtlcat/tabix_ftp_paths.tsv
+  ukbppp_cache: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/ukbppp
+  gtex_median_tpm: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/gtex/GTEx_Analysis_2017-06-05_v8_RNASeQCv1.1.9_gene_median_tpm.gct.gz
+  magma_gene_loc: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/magma/NCBI37.3.gene.loc
+  magma_bfile: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/magma/g1000_eur
+  msigdb_gmt: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/magma/msigdb.v2024.1.Hs.entrez.gmt
+  ldsc_baselineld: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/ldsc/baselineLD.
+  ldsc_baseline: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/ldsc/baseline_v1.2/baseline.
+  ldsc_weights: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/ldsc/1000G_Phase3_weights_hm3_no_MHC/weights.hm3_noMHC.
+  ldsc_frq: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/ldsc/1000G_Phase3_frq/1000G.EUR.QC.
+  ldsc_plink: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/ldsc/1000G_EUR_Phase3_plink/1000G.EUR.QC.
+  ldsc_hm3_list: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/ldsc/hm3_no_MHC.list.txt
+  prscs_ref: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/prscs/ldblk_ukbb_eur
   ldpred2_ld_dir: /mnt/sdg/robert/deepwidegp/DeepWideGP-Scripts/data/10-panukb/ldpred2_ukbLDmatrix_hapmap3_snps/ldref
-  sbayesrc_ld: reference/postgwas/sbayesrc/ukbEUR_Imputed
-  sbayesrc_annot: reference/postgwas/sbayesrc/annot_baseline2.2.txt
-  fusion_ldref: reference/postgwas/fusion/LDREF/1000G.EUR.
-  fusion_weights_dir: reference/postgwas/fusion/weights
-  tabula_sapiens_h5ad: reference/postgwas/scdrs/TabulaSapiens.h5ad
+  sbayesrc_ld: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/sbayesrc/ukbEUR_Imputed
+  sbayesrc_annot: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/sbayesrc/annot_baseline2.2.txt
+  fusion_ldref: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/fusion/LDREF/1000G.EUR.
+  fusion_weights_dir: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/fusion/weights
+  tabula_sapiens_h5ad: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/scdrs/TabulaSapiens.h5ad
 
 # External binaries (scripts/install_postgwas_tools.sh). plink 1.9 is the copy bundled
 # with the genetics.binaRies R package.
@@ -330,24 +285,24 @@ tools:
   gcta: /mnt/sdg/robert/miniforge3/envs/gsem-cli/bin/gcta64
   bcftools: /mnt/sdg/robert/miniforge3/envs/gsem-cli/bin/bcftools
   tabix: /mnt/sdg/robert/miniforge3/envs/gsem-cli/bin/tabix   # remote eQTL Catalogue reads (the system tabix is broken)
-  vep_sif: tools/vep_115.sif
+  vep_sif: /mnt/sdg/robert/ardmr/GSEM/tools/vep_115.sif
   py: /mnt/sdg/robert/miniforge3/envs/gsem-py/bin/python
   apptainer: /usr/bin/apptainer
-  magma: tools/magma/magma
-  prscs: tools/prscs/PRScs.py   # bioconda PRS-CS copied and patched for scipy >= 1.12 (install script section 8)
-  sbayesrc_sif: tools/sbayesrc.sif
-  fusion_dir: tools/fusion_twas
-  fusion_rlib: tools/rlib
+  magma: /mnt/sdg/robert/ardmr/GSEM/tools/magma/magma
+  prscs: /mnt/sdg/robert/ardmr/GSEM/tools/prscs/PRScs.py   # bioconda PRS-CS copied and patched for scipy >= 1.12 (install script section 8)
+  sbayesrc_sif: /mnt/sdg/robert/ardmr/GSEM/tools/sbayesrc.sif
+  fusion_dir: /mnt/sdg/robert/ardmr/GSEM/tools/fusion_twas
+  fusion_rlib: /mnt/sdg/robert/ardmr/GSEM/tools/rlib
   scdrs: /mnt/sdg/robert/miniforge3/envs/gsem-scdrs/bin/scdrs
   scdrs_python: /mnt/sdg/robert/miniforge3/envs/gsem-scdrs/bin/python
   # Python 3 port of bulik/ldsc, copied from the GSEM-finn-ukb-mvp project into tools/ldsc
   # and patched for bitarray >= 3 (see tools/ldsc/PATCHED_FOR_GSEM.txt); runs under that
   # project's venv.
   ldsc_python: /mnt/sdg/robert/ardmr/GSEM-finn-ukb-mvp/.venv/bin/python
-  ldsc_dir: tools/ldsc
+  ldsc_dir: /mnt/sdg/robert/ardmr/GSEM/tools/ldsc
 
 vcf:
-  basename: bothsex_bifactor_gsem
+  basename: ard_gsem_nonukb
 
 loci:
   # Grotzinger et al. 2019: independent hits r2 < 0.1 within 500 kb (1 Mb on chr6 and chr8).
@@ -417,9 +372,9 @@ prs:
   ldpred2_chains: 30
   sbayesrc_threads: 8        # was 16; lowered 2026-11-16 while the shared server is oversubscribed
   seed: 20261108
-  workers: 22
+  workers: 10
   # comparator scores built from external summary statistics with the same methods
-  external_manifest: extdata/comparator_sumstats.tsv
+  external_manifest: code/extdata/comparator_sumstats.tsv
   # Comparator Bayesian weights are queued after the factor weights (each PRS-CS/LDpred2/SBayesRC fit
   # takes hours; 7 comparators x 3 methods would hold the chain for a day): the chain runs with [ct],
   # then `run_post_install.sh prs prs_eval figures` is repeated with the full list below.
@@ -455,8 +410,7 @@ figures:
   main:
     - {name: fig1_factor_model, width_mm: 183, height_mm: 120, ncol: 3,
        panels: [fig_model_loadings, fig_model_rg_vs_loading, fig_model_h2]}
-    - {name: fig2_factor_gwas, width_mm: 183, height_mm: 200, ncol: 1,
-       panels: [fig_gwas_manhattan_ARD, fig_gwas_manhattan_Cardiometabolic, fig_gwas_manhattan_UpperGI, fig_gwas_miami_ard_qsnp]}
+    # Factor GWAS figure: one Manhattan per factor of the locked model, listed after the freeze.
     - {name: fig3_loci, width_mm: 183, height_mm: 150, ncol: 2,
        panels: [fig_loci_counts, fig_loci_qsnp_drivers, fig_loci_genome_map]}
     - {name: fig4_enrichment, width_mm: 183, height_mm: 160, ncol: 2,
@@ -464,21 +418,19 @@ figures:
     - {name: fig5_genes, width_mm: 183, height_mm: 180, ncol: 2,
        panels: [fig_finemap_cs, fig_coloc_heatmap, fig_gene_priority, fig_magma_sets]}
     - {name: fig6_prs_eval, width_mm: 183, height_mm: 220, ncol: 2, design: "AB\nCD\nEE",
-       panels: [fig_prs_irr, fig_prs_decile, fig_prs_methods, fig_prs_comparators, fig_prs_finngen]}
+       panels: [fig_prs_irr, fig_prs_decile, fig_prs_methods, fig_prs_comparators]}
   extended:
     - {name: ed1_efa, width_mm: 89, height_mm: 70, ncol: 1, panels: [fig_ed_scree]}
     - {name: ed2_rg_heatmap, width_mm: 183, height_mm: 183, ncol: 1, panels: [fig_ed_rg_heatmap]}
-    - {name: ed3_qq, width_mm: 183, height_mm: 65, ncol: 3, panels: [fig_ed_qq_ARD, fig_ed_qq_Cardiometabolic, fig_ed_qq_UpperGI]}
-    - {name: ed4_qsnp_manhattan, width_mm: 183, height_mm: 150, ncol: 1,
-       panels: [fig_ed_qsnp_manhattan_ARD, fig_ed_qsnp_manhattan_Cardiometabolic, fig_ed_qsnp_manhattan_UpperGI]}
+    # Per-factor QQ and Q_SNP Manhattan figures: listed after the freeze.
     - {name: ed5_sldsc_all, width_mm: 183, height_mm: 230, ncol: 1, panels: [fig_ed_sldsc_all_annotations]}
     - {name: ed6_prs_sample, width_mm: 183, height_mm: 100, ncol: 2, panels: [fig_ed_prs_qc_flow, fig_ed_prs_pca]}
     - {name: ed7_prs_robustness, width_mm: 183, height_mm: 200, ncol: 2, design: "AB\nCD\nEE",
        panels: [fig_ed_prs_gbd_vs_icd, fig_ed_prs_mortality, fig_ed_prs_sensitivity, fig_ed_prs_negative_control, fig_ed_prs_thresholds]}
 
-# PRS evaluation in the UKB South Asian and Black participants (R/31_prs_eval*.R), analysed
-# separately. Primary: negative binomial of the ARD indicator-diagnosis count (ICD-10 three-
-# character unit) -> IRR per SD. Sensitivities: GBD-cause roll-up unit; all-cause mortality.
+# Evaluation in UK Biobank, after the freeze (plan section 6; R/31_prs_eval*.R). The outcomes and the
+# European test set of the plan are configured when this stage is adapted; until then only the
+# South Asian and Black groups of the earlier set-up are listed. Primary score: LDpred2-auto.
 prs_eval:
   groups:
     SouthAsian: {codes: [3, 3001, 3002, 3003, 3004], label: "South Asian"}
@@ -487,10 +439,9 @@ prs_eval:
   relatedness: {primary: king, king_cutoff: 0.0442, sensitivity: gcta_list}   # 3rd degree
   pcs: {n: 10, source: within_group, sensitivity_global_pcs: 4}
   censor: {hes: "2022-10-31", death: "2022-12-19"}
-  gbd_map: manifest/indicator_gbd_causes.tsv
   injury_chapters: [S]      # negative-control count; chapter T tracks hospital contact (see R/31_prs_eval_pheno.R)
-  weights: {methods: [ct, prscs, ldpred2_auto, sbayesrc], ct_selection: cross_group, primary_method: ct}
-  finngen: {run: true, endpoints: manifest/indicator_finngen_endpoints.tsv}
+  weights: {methods: [ct, prscs, ldpred2_auto, sbayesrc], ct_selection: cross_group, primary_method: ldpred2_auto}
+  finngen: {run: false}              # FinnGen is discovery data now, so a FinnGen check would be in-sample
   min_events: 20
   seed: 20261108
   plink_threads: 2           # was 8; x score_parallel_chr 4 = 8 threads (lowered 2026-11-16)

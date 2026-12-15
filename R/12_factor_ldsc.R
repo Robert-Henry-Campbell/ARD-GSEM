@@ -146,7 +146,7 @@ run_factor_ldsc <- function(config, sex) {
                        "factors_vs_indicators", stand = TRUE)
     rg <- rg_table(r$res, fq$factor)
     fwrite(rg, file.path(out_dir, "rg_indicators.csv"))
-    fit <- readRDS(file.path(config$paths$output_dir, sex, "cfa", "model_bifactor_full.rds"))
+    fit <- readRDS(file.path(config$paths$output_dir, sex, "cfa", "model_locked_full.rds"))
     ld <- as.data.table(fit$results)[op == "=~", .(trait_a = lhs, trait_b = rhs, std_loading = as.numeric(STD_All))]
     cmp <- merge(rg, ld, by = c("trait_a", "trait_b"))
     fwrite(cmp, file.path(out_dir, "rg_vs_loadings.csv"))

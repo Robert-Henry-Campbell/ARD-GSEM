@@ -17,14 +17,14 @@ run_ldsc <- function(config, sex) {
 
   sample_prevs <- rep(0.5, length(trait_names))
 
-  pop_prev_source <- config$ldsc$pop_prev_source %||% "ukb_cohort"
-  if (isTRUE(config$ldsc$liability_scale) && identical(pop_prev_source, "ukb_cohort")) {
+  pop_prev_source <- config$ldsc$pop_prev_source %||% "cohort_case_fraction"
+  if (isTRUE(config$ldsc$liability_scale) && identical(pop_prev_source, "cohort_case_fraction")) {
     pop_prevs <- vapply(trait_names, function(trait) {
       cc <- get_case_control(config, sex, trait)
       cc$n_cases / (cc$n_cases + cc$n_controls)
     }, numeric(1))
     log_info("ldsc", sprintf(
-      "population.prev sourced from UKB cohort case fraction (proxy for K_pop; see methods caveat)"))
+      "population.prev = the case fraction of the cohorts behind each GWAS (proxy for K_pop; see methods)"))
   } else {
     pop_prev_csv <- file.path(config$paths$meta_dir,
                               sprintf("ukb_pop_prev_%s.csv", sex))

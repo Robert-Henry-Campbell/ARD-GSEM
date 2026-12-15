@@ -42,7 +42,7 @@ run_gwas <- function(config, sex) {
   # fall through to the legacy ICD-chapter a-priori factor GWAS.
   spec_path <- file.path(config$paths$output_dir, sex, "cfa", "model_spec.rds")
   if (file.exists(spec_path)) {
-    return(run_gwas_bifactor(config, sex, ldsc_output, snp_sumstats, spec_path))
+    return(run_gwas_locked_model(config, sex, ldsc_output, snp_sumstats, spec_path))
   }
 
   h2_path <- file.path(config$paths$output_dir, sex, "ldsc", "h2_qc.csv")
@@ -147,15 +147,14 @@ run_gwas <- function(config, sex) {
 }
 
 # --- Bifactor factor GWAS (defensible ARD GSEM; chunked + resumable) -------------------
-# Uses the split-sample-locked model_spec.rds from 04_cfa: the ARD general factor +
-# domain specific factors. Subsets the full covstruc + SNP sumstats to the general-factor
-# indicator set, then runs run_userGWAS_chunked (per-SNP-batch checkpointing) with
-# Q_SNP=TRUE so pan-ARD SNPs (significant factor effect, non-significant Q_SNP) can be
-# separated from trait-specific ones downstream. std.lv=TRUE (unit-variance) -- the
-# marker-variable identification degenerates for this model; betas are per-SD-of-factor.
-run_gwas_bifactor <- function(config, sex, ldsc_output, snp_sumstats, spec_path) {
+# Factor GWAS of the model 04_cfa locked (model_spec.rds: whichever candidate the selection rule
+# chose). Subsets the full covstruc and SNP sumstats to the model's indicators and runs
+# run_userGWAS_chunked (per-SNP-batch checkpointing) with Q_SNP so factor effects can be separated
+# from trait-specific ones downstream. The factor scale is config$gwas$std_lv.
+run_gwas_locked_model <- function(config, sex, ldsc_output, snp_sumstats, spec_path) {
   spec <- readRDS(spec_path)
-  log_info("gwas", sprintf("Bifactor factor GWAS: %d factor(s) [%s] over %d indicators",
+  log_info("gwas", sprintf("Factor GWAS of the locked %s model: %d factor(s) [%s] over %d indicators",
+                           spec$model_type %||% "bifactor",
                            length(spec$factors), paste(spec$factors, collapse = ", "),
                            length(spec$general_traits)))
   cov_sub <- subset_covstruc(ldsc_output, spec$general_traits)
@@ -167,21 +166,21 @@ run_gwas_bifactor <- function(config, sex, ldsc_output, snp_sumstats, spec_path)
   chunk_size <- as.integer(config$gwas$chunk_size %||% 25000L)
   out_dir <- file.path(config$paths$output_dir, sex, "gwas")
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
-  log_info("gwas", sprintf("userGWAS args: Q_SNP=%s fix_measurement=%s GC=%s smooth_check=%s std.lv=TRUE chunk_size=%d cores=%d",
+  log_info("gwas", sprintf("userGWAS args: Q_SNP=%s fix_measurement=%s GC=%s smooth_check=%s std.lv=%s chunk_size=%d cores=%d",
                            isTRUE(config$gwas$q_snp %||% TRUE), isTRUE(config$gwas$fix_measurement %||% TRUE),
                            config$gwas$genomic_control %||% "standard", isTRUE(config$gwas$smooth_check),
-                           chunk_size, cores))
+                           isTRUE(config$gwas$std_lv), chunk_size, cores))
   t0 <- Sys.time()
   gwas_result <- run_userGWAS_chunked(
     covstruc = cov_sub, SNPs = snps_sub, model = spec$gwas_model, sub = spec$sub,
     chunk_size = chunk_size, out_dir = out_dir, prefix = sex, cores = cores,
-    estimation = config$cfa$estimator %||% "DWLS", std.lv = TRUE,
+    estimation = config$cfa$estimator %||% "DWLS", std.lv = isTRUE(config$gwas$std_lv),
     fix_measurement = isTRUE(config$gwas$fix_measurement %||% TRUE),
     GC = config$gwas$genomic_control %||% "standard",
     Q_SNP = isTRUE(config$gwas$q_snp %||% TRUE),
     smooth_check = isTRUE(config$gwas$smooth_check))
   names(gwas_result) <- spec$factors
-  log_info("gwas", sprintf("Chunked bifactor userGWAS complete in %.1f min",
+  log_info("gwas", sprintf("Chunked userGWAS complete in %.1f min",
                            as.numeric(difftime(Sys.time(), t0, units = "mins"))))
 
   saveRDS(gwas_result, file.path(out_dir, paste0(sex, "_userGWAS_raw.rds")))
