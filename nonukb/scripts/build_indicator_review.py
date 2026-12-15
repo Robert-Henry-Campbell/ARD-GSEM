@@ -10,12 +10,17 @@ A candidate is a named cause of the ARD list with an adequate endpoint. Nothing 
 cause or from the leftover part of a level-2 group (Robert's decision of 2026-12-09). The verdicts are a
 first-pass review written by Claude on 2026-12-08 and are proposals until signed off; no UK Biobank data or
 result informs them. The MVP and All of Us pairings and each candidate's cohorts are built in
-build_aou_request.py. Entry to the model is decided later, on the data: Neff of the meta-analysed GWAS
+build_aou_request.py. cause_captured is the share of the GBD cause's diagnoses that the endpoint counts,
+endpoint_within_cause the share of the endpoint's diagnoses that belong to the cause (codes weighted by how
+often they are recorded; subtypes merged into an indicator count as part of its cause). Entry to the model is decided later, on the data: Neff of the meta-analysed GWAS
 >= 5,000 (FLOOR), then the h2 Z measured by LDSC.
 
   python3 -I scripts/build_indicator_review.py --refs refs --gwas /mnt/sdg/robert/ardmr/GWAS --out map_draft
 """
 import argparse, csv, os, sys, collections
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_draft_crosswalk as X  # noqa: E402
 
 csv.field_size_limit(10 ** 9)
 
@@ -26,6 +31,8 @@ POWER = "keep if powered"          # defensible but small: the power screen deci
 FLAG = "keep, flagged"             # arguable as an ageing disease: in, with a leave-out sensitivity analysis
 CANDIDATE = (KEEP, SWAP, POWER, FLAG)
 MERGE = "merge"                    # represented by another indicator
+MERGED_INTO = {"Ischemic stroke": "Stroke", "Intracerebral hemorrhage": "Stroke",
+               "Chronic kidney disease due to hypertension": "Chronic kidney disease"}
 NOT_ARD = "drop: not a disease of ageing"
 BUCKET = "drop: mixed bucket"
 NO_EP = "drop: no adequate endpoint"
@@ -192,8 +199,11 @@ def main():
     cols = ["indicator", "gbd_unit", "gbd_level", "gbd_parent", "age_trend_tau", "age_trend_q", "list_flags", "verdict", "candidate",
             "reason", "finngen_endpoint", "finngen_name", "fg_cases_R12", "fg_neff_R12", "fg_controls_removed", "mvp_phecode_published",
             "mvp_neff_EUR", "mvp_neff_AFR_HIS", "noneur_share_of_published_meta", "neff_finngen_published_mvp",
-            "ukb_phenotype_in_finngen_table", "icd10_main", "auto_endpoint", "auto_overlap"]
+            "ukb_phenotype_in_finngen_table", "icd10_main", "auto_endpoint", "auto_overlap",
+            "cause_n_icd10", "cause_captured", "endpoint_within_cause"]
     out = []
+    leaves, w, _ = X.load_universe(a.gwas)
+    units, (fgdef, _) = X.load_gbd_units(a.gwas, leaves), X.load_finngen(a.refs, leaves)
     for unit, (verdict, ep, icd, reason) in R.items():
         d = draft[unit]; c = causes.get(unit, {})
         flags = [n for n, k in (("weak trend", "weak_trend"), ("acute infection", "acute_infection"), ("adverse effects", "adverse_effects")) if c.get(k) == "TRUE"]
@@ -215,6 +225,9 @@ def main():
             nfg = neff(ca, co); total = nfg; n_eur = n_oth = 0
             row.update(finngen_endpoint=ep, finngen_name=m["phenotype"], fg_cases_R12="%d" % ca, fg_neff_R12="%d" % nfg,
                        fg_controls_removed="%.2f" % max(0.0, 1 - co / (n_sex.get(sex, 500348) - ca)))
+            cause = units[unit]["codes"].union(*[units[k]["codes"] for k, into in MERGED_INTO.items() if into == unit])
+            o = X.overlap(cause, fgdef[ep]["codes"], w)
+            row.update(cause_n_icd10=len(cause), cause_captured="%.2f" % o["recall"], endpoint_within_cause="%.2f" % o["precision"])
             pub = mvp.get(ep)
             if pub:
                 n_eur = neff(num(pub["MVP_EUR_n_cases"]), num(pub["MVP_EUR_n_controls"])) or 0

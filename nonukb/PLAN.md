@@ -102,6 +102,7 @@ heart disease, 672,000 for type 2 diabetes and 449,000 for atrial fibrillation. 
 | 19 | Scores | Decided (15 December): LDpred2-auto is the primary score; the FinnGen score check is off, since FinnGen is discovery data |
 | 20 | Sample size | Decided (15 December): one N<sub>eff</sub> per disease, the sum over its cohorts; not per variant |
 | 21 | Cohort mix | Decided (15 December): that cohorts' shares differ between diseases is a limitation, stated in the methods |
+| 23 | Open: peripheral arterial disease | Release 12 has no phenotype of this scope, so the candidate rests on general atherosclerosis (`I9_ATHSCLE`), which captures 23% of the cause and is 38% something else. My proposal: FinnGen release 13 `I9_PAD` (22,244 cases, same participants) with MVP 443.9 "Peripheral vascular disease" (39,519 European cases, N<sub>eff</sub> 143,468, against 79,352 for phecode 440). All of Us's file already is peripheral arterial disease. Needs two downloads (section 2.4) |
 | 22 | Open (asked 15 December) | The disease-list rule (section 2.4); the χ² question and the entry rule (section 5.3); MVP standard errors from the confidence interval (section 3.3) |
 
 ## 1. What was weak in the UKB run, and what changes
@@ -225,6 +226,35 @@ The verdict and reason for every unit are in `map_draft/indicator_review_draft.t
 `scripts/build_indicator_review.py`, where you can change them. Your decision of 9 December fixed what can
 be a candidate at all (named causes only, below). My verdicts on the named causes are a first pass and are
 not signed off.
+
+**How the 49 were reached.** Counts from the source list (`ARD-Mendelian-Randomization/data/bothsex_all.rda`),
+the GWAS project's code map and the review table. The steps down to 103 follow from GBD statistics and code
+lists; the later ones are my review.
+
+| Step | Removed | Left |
+|---|---|---|
+| GBD causes tested for an age trend in incidence | | 285 |
+| Trend significant (one-sided Mann–Kendall, q < 0.05) | 130 | 155 |
+| Trend present in at least 95% of 204 countries | 32 | 123 |
+| GBD publishes an ICD-10 list for the cause (the 17 without one were never reviewed) | 17 | 106 |
+| Codes all held by the cause's own subtypes (osteoarthritis, non-Hodgkin lymphoma, pneumoconiosis) | 3 | 103 |
+| Mixtures of unrelated diseases | 11 | 92 |
+| Judged not a disease of ageing | 14 | 78 |
+| No adequate FinnGen endpoint | 20 | 58 |
+| Nearest endpoint is a different disease | 6 | 52 |
+| Subtypes merged into another candidate | 3 | 49 |
+
+**Causes with many small ICD-10 codes.** Codes are not analysed one by one: one FinnGen endpoint stands for
+the cause, and anyone with any of its codes is a case, so small codes add up. Causes whose list is a mixture
+are out (the 11 mixtures have a median of 196 codes; the 49 candidates a median of 10, at most 74). The
+review table now measures the fit of each endpoint to its cause, codes weighted by frequency:
+`endpoint_within_cause` (share of the endpoint's diagnoses that belong to the cause) is at least 0.8 for 48 of
+49, the exception being peripheral arterial disease (0.62); `cause_captured` (share of the cause's diagnoses
+the endpoint counts) is at least 0.8 for 36, 0.5 to 0.8 for 8 and below 0.5 for 5: peripheral arterial disease
+0.23, low back pain 0.31, stroke 0.36, pancreatitis 0.39, chronic kidney disease 0.48. No minimum was set when
+the review was made, although I dropped leukaemia and hand osteoarthritis for partial endpoints; a fixed rule
+belongs in the decision on the disease list (row 22). Proposed: the endpoint that captures most of the cause
+among those at least 80% within it. All but peripheral arterial disease already meet the 80%.
 
 **Where the number comes from.** A candidate is a named cause of the GBD age-related list that has an
 adequate FinnGen endpoint and is one disease of ageing. There are 49, and power decides among them. The 24
