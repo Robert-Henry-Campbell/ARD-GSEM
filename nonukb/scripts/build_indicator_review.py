@@ -7,17 +7,11 @@ One table is written to map_draft/:
                                endpoint and sizes.
 
 A candidate is a named cause of the ARD list with an adequate endpoint. Nothing is taken from a mixed
-cause or from the leftover part of a level-2 group: the user's decision of 2026-12-09, which removed nine
-diseases carried over from the UKB model. The verdicts are a first-pass review written by Claude on
-2026-12-08 and are proposals until signed off. The MVP and All of Us pairings and each candidate's cohorts
-are built in build_aou_request.py, which also applies the forecast below (screen) to each candidate.
-
-Power forecast. LDSC h2 Z is about h2 x Neff / c, with h2 on the observed scale at 50% cases. In our own
-LDSC of 43 UKB codes h2 had median 0.127 (quartiles 0.070 and 0.167; two codes above 0.30) and
-c = SE x Neff had median 635; in the FinnGen pilot c was about 900. With c = 900, h2 Z reaches 4 only if
-Neff >= 3,600 / h2: 12,000 at h2 = 0.30, 28,000 at the median, 51,000 at the lower quartile.
-The forecast excludes nothing. Entry follows the UKB run: Neff >= 5,000 to enter LDSC (FLOOR below), then
-the h2 Z measured on the data.
+cause or from the leftover part of a level-2 group (Robert's decision of 2026-12-09). The verdicts are a
+first-pass review written by Claude on 2026-12-08 and are proposals until signed off; no UK Biobank data or
+result informs them. The MVP and All of Us pairings and each candidate's cohorts are built in
+build_aou_request.py. Entry to the model is decided later, on the data: Neff of the meta-analysed GWAS
+>= 5,000 (FLOOR), then the h2 Z measured by LDSC.
 
   python3 -I scripts/build_indicator_review.py --refs refs --gwas /mnt/sdg/robert/ardmr/GWAS --out map_draft
 """
@@ -37,7 +31,7 @@ BUCKET = "drop: mixed bucket"
 NO_EP = "drop: no adequate endpoint"
 BAD = "drop: bad match"
 
-# unit -> (verdict, FinnGen R12 endpoint proposed, main ICD-10 code for the Pan-UKB route, reason)
+# unit -> (verdict, FinnGen R12 endpoint proposed, main ICD-10 code (UK Biobank replication after the freeze), reason)
 R = {
  # ---- cardiovascular
  "Ischemic heart disease": (KEEP, "I9_IHD", "I25", "Core ageing disease; endpoint is exactly I20-I25; FinnGen removes no controls."),
@@ -54,15 +48,15 @@ R = {
  "Chronic kidney disease due to hypertension": (MERGE, "N14_CHRONKIDNEYDIS", "I12", "Aetiological subtype with 1,367 cases; part of chronic kidney disease."),
  "[residual] Cardiovascular diseases": (BUCKET, "", "I10", "Level-2 remainder (hypertension 46%, heart failure 8%, others). Not one disease and not a named cause, so nothing from it enters (your decision, 9 December)."),
  # ---- metabolic, renal
- "Diabetes mellitus": (KEEP, "T2D", "E11", "Type 2 diabetes is the ageing disease in this cause (74% of its UKB records); FinnGen T2D excludes type 1."),
+ "Diabetes mellitus": (KEEP, "T2D", "E11", "Type 2 diabetes is the ageing disease in this cause; FinnGen T2D excludes type 1."),
  "Chronic kidney disease": (SWAP, "N14_CHRONKIDNEYDIS", "N18", "Automatic match was 'renal failure', which adds acute kidney injury (N17). Chronic kidney disease proper is N18 (12,787 cases, published MVP pair 585.3)."),
  "Chronic kidney disease due to other and unspecified causes": (BAD, "", "N18", "Automatic match was congenital malformations of the urinary system. Aetiological remainder; part of chronic kidney disease."),
  "[residual] Diabetes and kidney diseases": (BUCKET, "", "N00", "Level-2 remainder (glomerular disease)."),
  "Endocrine, metabolic, blood, and immune disorders": (BUCKET, "", "E78", "A mixed GBD cause with a weak age trend, not one disease. Lipid disorders, obesity and hypothyroidism sit inside it; none is a named cause, so none enters (your decision, 9 December)."),
  "Gout": (KEEP, "M13_GOUT", "M10", "Ageing disease; exact match. FinnGen removes 35% of non-cases (all arthropathies)."),
- "Urolithiasis": (FLAG, "N14_CALCUKIDUR", "N20", "Good endpoint with a published MVP pair. Flag: kidney stones peak in middle age and the trend statistic is among the weakest (q 6e-4); lowest general loading in UKB (0.31)."),
+ "Urolithiasis": (FLAG, "N14_CALCUKIDUR", "N20", "Good endpoint with a published MVP pair. Flag: kidney stones peak in middle age."),
  # ---- neurological
- "Alzheimer's disease and other dementias": (SWAP, "F5_DEMENTIA", "F03", "Core ageing disease. Use FinnGen 'Dementia' (F00-F03 or reimbursed dementia drugs; 24,864 cases; 1% of controls removed) instead of the automatic pick, which removes 24%. MVP withheld its dementia phecodes; no UKB phenotype in FinnGen's table, so we build it."),
+ "Alzheimer's disease and other dementias": (SWAP, "F5_DEMENTIA", "F03", "Core ageing disease. Use FinnGen 'Dementia' (F00-F03 or reimbursed dementia drugs; 24,864 cases; 1% of controls removed) instead of the automatic pick, which removes 24%. MVP withheld its dementia phecodes; FinnGen's table has no UK Biobank phenotype for it, so the replication after the freeze builds one."),
  "Parkinson's disease": (KEEP, "G6_PARKINSON", "G20", "Core ageing disease; 5,861 FinnGen cases plus MVP."),
  "Encephalitis": (NOT_ARD, "", "G04", "Acute infection."),
  # ---- respiratory
@@ -77,10 +71,10 @@ R = {
  # ---- digestive
  "Gastroesophageal reflux disease": (KEEP, "K11_REFLUX", "K21", "In the ARD list on its age trend; exact match and very well powered with MVP. More weight- than age-driven, so watch its loading."),
  "Peptic ulcer disease": (KEEP, "K11_GASTRODUOULC", "K25", "Age-related; exact match (K25-K28)."),
- "Gastritis and duodenitis": (FLAG, "K11_OTHGASTR", "K29", "Flag: FinnGen has no single K29 endpoint (chronic and other gastritis are separate), and in UKB K29 correlated 0.90 with reflux, so it is likely redundant with reflux and ulcer. No published MVP pair; MVP is paired by us."),
+ "Gastritis and duodenitis": (FLAG, "K11_OTHGASTR", "K29", "Flag: FinnGen has no single K29 endpoint (chronic and other gastritis are separate)."),
  "Upper digestive system diseases": (BAD, "", "K30", "What is left of this GBD cause after its subtypes is K30, functional dyspepsia. Not the cause."),
  "Inguinal, femoral, and abdominal hernia": (KEEP, "K11_HERNIA", "K40", "Age-related; all hernias K40-K46, no controls removed, published MVP pair. Weak-trend flag in the ARD list, and it mixes inguinal with hiatal hernia."),
- "Gallbladder and biliary diseases": (KEEP, "K11_CHOLELITH", "K80", "Gallstones (68% of the cause's UKB records); age-related."),
+ "Gallbladder and biliary diseases": (KEEP, "K11_CHOLELITH", "K80", "Gallstones; age-related."),
  "Pancreatitis": (FLAG, "K11_ACUTPANC", "K85", "Acute pancreatitis, published MVP pair. Flag: driven by alcohol and gallstones more than by ageing. Automatic match was 'other pancreatic disease'; acute (8,446) and chronic (4,820) are separate endpoints."),
  "Paralytic ileus and intestinal obstruction": (FLAG, "K11_ILEUS", "K56", "Published MVP pair. Flag: an acute event secondary to adhesions, hernia or tumour, not a disease with its own liability."),
  "Vascular intestinal disorders": (POWER, "K11_VASCINT", "K55", "Ageing disease (mesenteric ischaemia), but 2,545 cases."),
@@ -89,7 +83,7 @@ R = {
  "[residual] Digestive diseases": (BUCKET, "", "K57", "Level-2 remainder, not one disease. Diverticular disease, haemorrhoids and non-infective gastroenteritis sit here; none is a named cause, so none enters (your decision, 9 December)."),
  # ---- musculoskeletal
  "Osteoarthritis knee": (KEEP, "M13_ARTHROSIS_KNEE", "M17", "Core ageing disease; exact match. FinnGen removes 28% of non-cases (all arthropathies). MVP has no site-specific phecode."),
- "Osteoarthritis hip": (KEEP, "M13_ARTHTROSIS_COX", "M16", "Core ageing disease; exact match; 33% of non-cases removed. Fell out of the UKB general factor."),
+ "Osteoarthritis hip": (KEEP, "M13_ARTHTROSIS_COX", "M16", "Core ageing disease; exact match; 33% of non-cases removed."),
  "Osteoarthritis hand": (NO_EP, "", "M18", "FinnGen has no hand endpoint (M18 is pooled with M19)."),
  "Low back pain": (FLAG, "M13_LOWBACKPAINORANDSCIATICA", "M54", "Very well powered (60,099 cases); no MVP phenotype. Flag: defined by a symptom (M54), like the R codes that are gone."),
  "Neck pain": (NOT_ARD, "", "M54", "Weakest age trend in the list (tau 0.52) and symptom-defined."),
@@ -134,7 +128,7 @@ R = {
  "Other neoplasms": (BAD, "", "N84", "Automatic match was polyps of the female genital tract. A mixed remainder with a weak trend."),
  "Other benign and in situ neoplasms": (BUCKET, "", "D17", "Mixed remainder (lipomas, naevi); weak trend."),
  # ---- skin, infections, other
- "Psoriasis": (FLAG, "L12_PSORIASIS", "L40", "Good endpoint with a published MVP pair. Flag: psoriasis usually starts in young adulthood; it is in the list because prevalence accumulates with age, and its trend statistic is among the weakest (q 6e-4)."),
+ "Psoriasis": (FLAG, "L12_PSORIASIS", "L40", "Good endpoint with a published MVP pair. Flag: psoriasis usually starts in young adulthood."),
  "Varicella and herpes zoster": (FLAG, "AB1_ZOSTER", "B02", "Published MVP pair. Shingles is reactivation with immune ageing, so arguably age-related. Flag: an infection, marked acute in the ARD list."),
  "Cellulitis": (NOT_ARD, "", "L03", "Acute bacterial infection."),
  "Bacterial skin diseases": (NOT_ARD, "", "L02", "Acute infection; weak trend."),
@@ -147,7 +141,7 @@ R = {
  "Tetanus": (NOT_ARD, "", "A35", "Acute infection; no cases to speak of."),
  "Rabies": (NOT_ARD, "", "A82", "Acute infection."),
  "Acute hepatitis C": (NOT_ARD, "", "B18", "Infection acquired by exposure."),
- "Adverse effects of medical treatment": (NOT_ARD, "", "Z92", "Complications and histories of care (707 codes, most of them Y and Z codes). This cause supplied Z88, Z90, Z92, Z95 and Z96 to the UKB model, three of them among its six highest loadings."),
+ "Adverse effects of medical treatment": (NOT_ARD, "", "Z92", "Complications and histories of care (707 codes, most of them Y and Z codes)."),
  # ---- urogenital
  "Benign prostatic hyperplasia": (KEEP, "N14_PROSTHYPERPLA", "N40", "Core ageing disease; exact match; men only. No published MVP pair; MVP is paired by us."),
  "Genital prolapse": (KEEP, "N14_FEMGENPROL", "N81", "Age- and parity-related; exact match; women only. FinnGen removes half of non-cases from controls (all non-inflammatory genital disorders)."),
@@ -170,16 +164,7 @@ def neff(a, b):
     return 4 * a * b / (a + b) if a and b else None
 
 
-FLOOR = 5000                              # entry floor of the UKB run (GSEM config: ldsc neff_min)
-SCREEN_OUT, SCREEN_IN = 12000, 51000      # Neff below which h2 Z >= 4 is unlikely, and above which it is expected
-
-
-def screen(n):
-    if not n:
-        return ""
-    if n < FLOOR:
-        return "below the floor"
-    return "unlikely to pass" if n < SCREEN_OUT else ("expected to pass" if n >= SCREEN_IN else "data decide")
+FLOOR = 5000   # LDSC authors' rule of thumb ("very noisy results" below ~5,000), on the meta-analysed Neff
 
 
 def main():

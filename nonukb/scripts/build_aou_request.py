@@ -8,11 +8,11 @@ candidate == yes), this script ranks phecodeX codes by ICD-10 code-set overlap w
 that defines the indicator. That is the rule FinnGen used to pair its endpoints with MVP phecodes
 (refs/README_mvp_ukbb.txt): intersection over union of the two ICD-10 code sets.
 
-Code sets are compared on one universe: UK Biobank's ICD-10 coding at 4-character resolution, each code
-weighted by the number of UKB participants who carry it (as in build_draft_crosswalk.py).
+Code sets are compared on one universe: ICD-10 at 4-character resolution, each code weighted by how often
+it is recorded (aggregate UK Biobank diagnosis counts, as in build_draft_crosswalk.py).
 
 phecodeX is published with two ICD-10 maps (refs/phecodeX, from github.com/PheWAS/PhecodeX):
-  WHO ICD-10   the code system of FinnGen's definitions and of the UKB weights, so it ranks the codes;
+  WHO ICD-10   the code system of FinnGen's definitions, so it ranks the codes;
   ICD-10-CM    what All of Us records. Its codes are truncated to 4 characters to enter the universe, which
                blurs distinctions held in the 5th character or later (sex of breast cancer, type of sleep
                apnoea, "personal history of" codes). It decides only where the WHO map cannot carry the
@@ -34,7 +34,6 @@ import argparse, csv, glob, os, re, sys, collections
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_draft_crosswalk as X  # noqa: E402
-import build_indicator_review as REVIEW  # noqa: E402  (for the power forecast)
 
 # Plain disease names for the list that goes to All of Us (indicator names follow the GBD cause list)
 PLAIN = {
@@ -89,7 +88,7 @@ MVP_PICK = {
     "Ovarian cancer": ("", "not in MVP's release"),
 }
 
-# What differs where the overlap is below 0.8 (from the code-set differences, weighted by UKB code frequency)
+# What differs where the overlap is below 0.8 (from the code-set differences, weighted by code frequency)
 NOTE = {
     "Ischemic heart disease": "phecodeX codes angina separately (CV_403; a quarter of FinnGen's definition) and adds bypass and angioplasty status codes",
     "Benign and in situ intestinal neoplasms": "phecodeX adds colon, rectal and anal polyps (K63.5, K62.0, K62.1)",
@@ -371,7 +370,7 @@ def main():
     # ---- one table of cohorts per indicator: what the plan's candidate tables are built from
     ccols = ["indicator", "verdict", "sex", "finngen_endpoint", "fg_cases_R12", "fg_neff_R12", "mvp_phecode", "mvp_phecode_name",
              "mvp_pairing", "mvp_match", "mvp_note", "mvp_cases_EUR", "mvp_controls_EUR", "mvp_neff_EUR", "allofus_phecodeX",
-             "allofus_match", "neff_finngen_mvp", "forecast", "forecast_finngen_alone"]
+             "allofus_match", "neff_finngen_mvp"]
     with open(os.path.join(os.path.dirname(a.review), "candidate_cohorts.tsv"), "w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=ccols, delimiter="\t")
         wr.writeheader()
@@ -384,8 +383,7 @@ def main():
                              mvp_match=("published" if r["mvp"] else "none" if not r["own"] else "by name" if r["own_j"] is None else grade(r["own_j"])),
                              mvp_note=r["mvp_use_note"], mvp_cases_EUR=X.fmt_int(r["mvp_use_cases"]), mvp_controls_EUR=X.fmt_int(r["mvp_use_controls"]),
                              mvp_neff_EUR=X.fmt_int(nm) if nm else "", allofus_phecodeX=r["phecodeX"],
-                             allofus_match=grade(r["best"]) if r["phecodeX"] else "none", neff_finngen_mvp=X.fmt_int(nf + nm),
-                             forecast=REVIEW.screen(nf + nm), forecast_finngen_alone=REVIEW.screen(nf)))
+                             allofus_match=grade(r["best"]) if r["phecodeX"] else "none", neff_finngen_mvp=X.fmt_int(nf + nm)))
 
     if aou_list:
         px = {c for c in aou_list if re.fullmatch(r"[A-Z]{2}_\d{3}(\.\d+)?", c)}
