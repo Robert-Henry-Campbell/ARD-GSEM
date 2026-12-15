@@ -28,7 +28,7 @@ result is map_draft/mvp_own_pairs.tsv. FinnGen's own published pairs score 0.34 
 
 Standard library only. Run:
   python3 -I scripts/build_aou_request.py --refs refs --gwas /mnt/sdg/robert/ardmr/GWAS \
-      --review map_draft/indicator_review_draft.tsv --out aou
+      --review map_draft/indicator_review_draft.tsv --out aou --aou-counts data/logs/aou_verify.tsv
 """
 import argparse, csv, glob, os, re, sys, collections
 
@@ -181,9 +181,11 @@ def main():
     ap.add_argument("--gwas", required=True)
     ap.add_argument("--review", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--aou-counts", help="data/logs/aou_verify.tsv: case and control counts of the delivered All of Us files")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 
+    aou_n = {r["code"]: (r["n_cases"], r["n_controls"]) for r in X.read_tsv(a.aou_counts)} if a.aou_counts else {}
     leaves, w, _ = X.load_universe(a.gwas)
     fg, _ = X.load_finngen(a.refs, leaves)
     fgdefs = {r["NAME"]: r for r in X.read_tsv(os.path.join(a.refs, "finngen_endpoints_DF12_2023-05-17_public.tsv")) if r.get("NAME")}
@@ -370,20 +372,25 @@ def main():
     # ---- one table of cohorts per indicator: what the plan's candidate tables are built from
     ccols = ["indicator", "verdict", "sex", "finngen_endpoint", "fg_cases_R12", "fg_neff_R12", "mvp_phecode", "mvp_phecode_name",
              "mvp_pairing", "mvp_match", "mvp_note", "mvp_cases_EUR", "mvp_controls_EUR", "mvp_neff_EUR", "allofus_phecodeX",
-             "allofus_match", "neff_finngen_mvp"]
+             "allofus_match", "allofus_cases_EUR", "allofus_controls_EUR", "allofus_neff_EUR", "neff_finngen_mvp", "neff_all_cohorts"]
     with open(os.path.join(os.path.dirname(a.review), "candidate_cohorts.tsv"), "w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=ccols, delimiter="\t")
         wr.writeheader()
         for r in sorted(final, key=lambda r: -((X.num(r["fg_neff"], 0) or 0) + (r["mvp_use_neff"] or 0))):
             nf = X.num(r["fg_neff"], 0) or 0
             nm = r["mvp_use_neff"] or 0
+            ac = aou_n.get(r["phecodeX"])
+            na = X.neff(float(ac[0]), float(ac[1])) if ac else 0
             wr.writerow(dict(indicator=r["indicator"], verdict=r["verdict"], sex=r["fg_sex"], finngen_endpoint=r["endpoint"],
                              fg_cases_R12=r["fg_cases"], fg_neff_R12=r["fg_neff"], mvp_phecode=r["mvp_use"], mvp_phecode_name=r["mvp_use_name"],
                              mvp_pairing="FinnGen's" if r["mvp"] else "ours" if r["own"] else "none",
                              mvp_match=("published" if r["mvp"] else "none" if not r["own"] else "by name" if r["own_j"] is None else grade(r["own_j"])),
                              mvp_note=r["mvp_use_note"], mvp_cases_EUR=X.fmt_int(r["mvp_use_cases"]), mvp_controls_EUR=X.fmt_int(r["mvp_use_controls"]),
                              mvp_neff_EUR=X.fmt_int(nm) if nm else "", allofus_phecodeX=r["phecodeX"],
-                             allofus_match=grade(r["best"]) if r["phecodeX"] else "none", neff_finngen_mvp=X.fmt_int(nf + nm)))
+                             allofus_match=grade(r["best"]) if r["phecodeX"] else "none",
+                             allofus_cases_EUR=ac[0] if ac else "", allofus_controls_EUR=ac[1] if ac else "",
+                             allofus_neff_EUR=X.fmt_int(na) if ac else "", neff_finngen_mvp=X.fmt_int(nf + nm),
+                             neff_all_cohorts=X.fmt_int(nf + nm + na)))
 
     if aou_list:
         px = {c for c in aou_list if re.fullmatch(r"[A-Z]{2}_\d{3}(\.\d+)?", c)}
