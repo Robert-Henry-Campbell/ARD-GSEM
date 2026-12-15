@@ -7,8 +7,9 @@ factors predict age-related disease in UK Biobank? The analysis is planned. The 
 the entry rule, the candidate models and the model-selection rule below were written down before
 any genetic covariance matrix of the candidates was estimated. Pilot analyses of four diseases
 (atrial fibrillation, ischaemic heart disease, type 2 diabetes and gout) preceded these rules and
-are reported as pilots. The FinnGen and MVP data are assembled, and the All of Us data were requested
-on 9 December 2026; nothing from the genetic covariance matrix onwards has been run.
+are reported as pilots. The FinnGen and MVP data are assembled, and the All of Us data, requested
+on 9 December 2026, were received on 15 December 2026 and are not yet checked; nothing from the
+genetic covariance matrix onwards has been run.
 
 ## Data
 
@@ -30,7 +31,7 @@ taken from inside them.
 |---|---|---|---|---|
 | FinnGen, release 12 | Finnish biobank participants | 500,348 | REGENIE; endpoints from national health registers; controls exclude people with related diagnoses | 49 |
 | Million Veteran Program (MVP), published analysis (Verma et al. 2024) | European group by genetically inferred ancestry | up to 451,195 | SAIGE, adjusted for age, sex and 10 principal components; phecodes, with cases having two or more codes and controls none | 43 |
-| All of Us, All by All resource | European genetic-ancestry group | not yet known | Requested on 9 December 2026, not yet in hand; phenotypes matched in advance | 47 |
+| All of Us, All by All resource | European genetic-ancestry group | not yet known | Requested on 9 December 2026, received on 15 December 2026, not yet checked; phenotypes matched in advance | 47 |
 | UK Biobank (held out) | White British genetic-ancestry group, about 333,000; South Asian (8,764) and Black (7,033) participants by self-reported ethnic background | | Pan-UK Biobank European GWAS for replication of the structure; individual-level data for evaluation | |
 
 **Phenotype matching.** FinnGen endpoints define the indicators. A phenotype in another cohort is
@@ -181,9 +182,9 @@ analyses will be fixed before any score is computed.
 - **Entry floor and threshold ladder taken from the earlier analysis,** so that the two analyses
   select diseases by the same rule.
 - **All of Us, and waiting for it.** Its summary statistics were requested through the All of Us
-  Researcher Workbench on 9 December 2026, and approval is pending. The European-group GWAS are
-  taken, not All of Us's meta-analysis across its ancestry groups, for the reason given above for
-  FinnGen's published meta-analysis. The analysis waits for these data, with no cut-off date, so
+  Researcher Workbench on 9 December 2026 and received on 15 December 2026. The European-group GWAS
+  are taken, not All of Us's meta-analysis across its ancestry groups, for the reason given above for
+  FinnGen's published meta-analysis. The analysis waited for these data, with no cut-off date, so
   that the genetic covariance matrix and the factor structure are estimated once, on the complete
   discovery data.
 

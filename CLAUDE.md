@@ -6,10 +6,10 @@ This file applies to every session on this analysis: the folder
 kept where they carry over. Rules about that project's models, GPUs, seeds and checkpoints were left out.
 
 **Hold (Robert, 9 Dec 2026): do not start the analysis until Robert says so.** He sent the All of Us
-large-download request on 9 Dec 2026 and is waiting for All of Us to say by email whether it is approved.
-If All of Us is late, we wait; there is no cut-off date. Until Robert gives the word, run no step that
-produces results: no LD-score regression, meta-analysis, covariance matrix, model or factor GWAS (phases 3
-to 12 of `nonukb/PLAN.md`). Whether code and tests may be prepared meanwhile has not been asked: ask first.
+large-download request on 9 Dec 2026 and had the 47 files on 15 Dec 2026. They go in `data/allofus/`, as
+delivered, never in `aou/`, which links into this repository. The data arriving does not lift the hold.
+Until Robert gives the word, run no step that produces results: no LD-score regression, meta-analysis,
+covariance matrix, model or factor GWAS (phases 3 to 12 of `nonukb/PLAN.md`). Whether code and tests may be prepared meanwhile has not been asked: ask first.
 Remove this block only when Robert says to start.
 
 ## 1. Launch long jobs detached, so they outlive the session
