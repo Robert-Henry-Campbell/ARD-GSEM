@@ -97,7 +97,7 @@ if (rules) {
     if (length(t) >= 6L) {
       e <- subset_covstruc(even, t); R <- pd(rg[t, t]); n <- sum(eigen(R, only.values = TRUE)$values > 1)
       L <- if (n >= 2L) matrix(as.numeric(fa(R, nfactors = n, rotate = cfg$efa$rotation, fm = "minres", n.obs = 1e5)$loadings), length(t), dimnames = list(t, paste0("F", seq_len(n))))
-      d <- if (is.null(L)) list() else assign_domains(L, cfg$efa$loading_min); b <- refit_bifactor(fit_bifactor(e, t), t, d); if (is.null(b$fit)) b$fit <- fit_bifactor(e, t)(list())
+      d <- if (is.null(L)) list() else assign_domains(L, cfg$efa$loading_min); b <- refit_bifactor(function(x) list(even = fit_bifactor(e, t)(x)), t, d); b$fit <- b$fits$even; if (is.null(b$fit)) b$fit <- fit_bifactor(e, t)(list())
       r <- fit_row(b$fit, "m", t); u <- as.data.table(b$fit$results); setnames(u, tolower(names(u))); g <- as.numeric(u[op == "=~" & lhs == "ARD"]$std_all)
       row[, `:=`(ndom = length(b$domains), admissible = r$admissible, CFI = r$CFI, SRMR = r$SRMR, CFIc = noise_corrected(r, inflation(length(t)), length(t) * (length(t) - 1) / 2), share30 = mean(g * sign(sum(g)) >= 0.30))]
     }

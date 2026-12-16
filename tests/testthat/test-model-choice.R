@@ -48,16 +48,15 @@ test_that("each disease joins the factor it loads on most, at the cut or above, 
 
 test_that("a disease whose residual hits its bound leaves its domain and the model is refitted", {
   ind <- paste0("T", 1:7); dom <- list(F1 = ind[1:4], F2 = ind[5:7]); seen <- list()
-  fake <- function(bad) function(d) {                                                         # `bad` sits on its bound while in a domain
-    seen[[length(seen) + 1L]] <<- d
-    list(results = data.frame(lhs = ind, op = "~~", rhs = ind, Unstand_Est = ifelse(ind %in% bad & ind %in% unlist(d), 0.001, 0.4)), modelfit = data.frame(CFI = 1))
-  }
+  one <- function(bad, d) list(results = data.frame(lhs = ind, op = "~~", rhs = ind, Unstand_Est = ifelse(ind %in% bad & ind %in% unlist(d), 0.001, 0.4)), modelfit = data.frame(CFI = 1))
+  fake <- function(bad, bad_full = NULL) function(d) { seen[[length(seen) + 1L]] <<- d; list(even = one(bad, d), full = one(bad_full, d)) }   # `bad` sits on its bound while in a domain
   r <- refit_bifactor(fake("T2"), ind, dom); expect_equal(r$domains, list(F1 = c("T1", "T3", "T4"), F2 = ind[5:7])); expect_length(seen, 2L)
-  expect_equal(bound_traits(r$fit, ind), character(0))
+  expect_equal(bound_traits(r$fits$even, ind), character(0))
+  expect_equal(refit_bifactor(fake("T2", "T6"), ind, dom)$domains, list(F1 = c("T1", "T3", "T4")))     # a bound on the full genome counts too
   expect_equal(refit_bifactor(fake("T6"), ind, dom)$domains, dom["F1"])                       # F2 falls below three and goes
-  expect_null(refit_bifactor(fake(c("T1", "T2", "T6")), ind, dom)$fit)                        # no domain left: one-factor model
-  always <- function(d) list(results = data.frame(lhs = "T1", op = "~~", rhs = "T1", Unstand_Est = 0.001))
-  expect_equal(bound_traits(refit_bifactor(always, ind, list(F2 = ind[5:7]))$fit, ind), "T1") # not in a domain: stays inadmissible
+  expect_null(refit_bifactor(fake(c("T1", "T2", "T6")), ind, dom)$fits)                       # no domain left: one-factor model
+  always <- function(d) list(even = list(results = data.frame(lhs = "T1", op = "~~", rhs = "T1", Unstand_Est = 0.001)))
+  expect_equal(bound_traits(refit_bifactor(always, ind, list(F2 = ind[5:7]))$fits$even, ind), "T1") # not in a domain: stays inadmissible
   expect_equal(bound_traits(NULL, ind), character(0))
 })
 
@@ -189,6 +188,18 @@ test_that("a fit that Genomic SEM gives up on for numerical reasons is recovered
   h <- quiet(fit_usermodel(sharp, model("hierarchical"))); co <- quiet(fit_usermodel(sharp, model("correlated")))
   for (v in c("chisq", "df", "CFI", "SRMR")) expect_equal(h$modelfit[[v]], co$modelfit[[v]], tolerance = .01, info = v)
   expect_true(fit_row(h, "hierarchical", nm)$admissible)
+})
+
+test_that("a model must be admissible on the full genome as well as where it is chosen", {
+  skip_if_not_installed("GenomicSEM"); x <- stage_fixture(); cfg <- x$cfg; out <- x$out; quiet <- function(v) { capture.output(r <- suppressWarnings(v)); r }
+  # on the full genome the third domain is nothing but the general factor: the second-order model has no valid solution there
+  second <- function(b) { l <- c(.8, .7, .75, .8, .7, .75, .8, .7, .75, .7); f <- c(1, 1, 1, 2, 2, 2, 3, 3, 3, 3); R <- tcrossprod(l) * (tcrossprod(b[f]) * outer(f, f, "!=") + outer(f, f, "==")); diag(R) <- 1; colnames(R) <- paste0("T", 1:10); R }
+  ok <- second(c(.8, .7, .75)); edge <- second(c(.8, .7, 1)); quiet(x$put(ok)); for (h in c("odd", "even", "full")) { z <- readRDS(p <- out("ldsc", sprintf("ldsc_%s.rds", h))); z$V <- z$V * 25; if (h == "full") z$S[] <- edge * .05; saveRDS(z, p) }
+  quiet(run_efa(cfg, "bothsex_meta")); m <- quiet(run_cfa(cfg, "bothsex_meta")); f <- m$fit_comparison
+  expect_true(f[model == "hierarchical", admissible_even]); expect_false(f[model == "hierarchical", admissible_full]); expect_false(f[model == "hierarchical", admissible]); expect_true(f[model == "correlated", admissible])
+  expect_false(m$spec$model_type == "hierarchical"); expect_true(fread(out("cfa", "model_locked_full_fit.csv"))$admissible)
+  r <- data.frame(lhs = c("ARD", "F1", "T1"), op = c("=~", "=~", "~~"), rhs = c("F1", "T1", "T1"), Unstand_Est = c(9, .5, .4), STD_All = c(.9997, .6, .5)); fit <- list(results = r, modelfit = data.frame(chisq = 1, df = 1, CFI = 1, SRMR = 0, AIC = 1))
+  expect_true(fit_row(fit, "hierarchical", "T1")$residual_on_bound); fit$results$STD_All[1] <- .98; expect_true(fit_row(fit, "hierarchical", "T1")$admissible)
 })
 
 test_that("when nothing fits, entry is tightened once; then there is no model", {

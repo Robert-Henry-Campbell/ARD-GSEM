@@ -70,20 +70,21 @@ bound_traits <- function(fit, indicators) {
 }
 
 # Bifactor model with the refit rule (plan section 5.3): a disease whose residual sits on its bound leaves its domain,
-# keeps the general factor, and the model is refitted. fit_on(domains) returns a usermodel fit.
-refit_bifactor <- function(fit_on, indicators, domains, min_traits = 3L) {
+# keeps the general factor, and the model is refitted. fits_on(domains) returns a list of fits, one per set of chromosomes; a
+# bound in any of them counts, so that the model chosen on the even half is the one frozen on the full genome.
+refit_bifactor <- function(fits_on, indicators, domains, min_traits = 3L) {
   repeat {
-    fit <- fit_on(domains)
-    out <- intersect(bound_traits(fit, indicators), unlist(domains))
-    if (!length(out)) return(list(fit = fit, domains = domains))
+    fits <- fits_on(domains)
+    out <- intersect(unique(unlist(lapply(fits, bound_traits, indicators))), unlist(domains))
+    if (!length(out)) return(list(fits = fits, domains = domains))
     log_info("cfa", sprintf("residual on its bound, domain loading removed: %s", paste(out, collapse = ", ")))
     domains <- lapply(domains, setdiff, out); domains <- domains[lengths(domains) >= min_traits]
-    if (!length(domains)) return(list(fit = NULL, domains = domains))            # nothing nested is left: the one-factor model
+    if (!length(domains)) return(list(fits = NULL, domains = domains))           # nothing nested is left: the one-factor model
   }
 }
 
-# One row of the model comparison. Admissible: converged, no indicator residual on its 0.001 bound,
-# no standardized loading above 1 (every factor has >= 3 indicators by construction).
+# One row of the model comparison. Admissible: converged, no residual at zero (a disease's on its 0.001 bound, or a domain that the
+# general factor of a second-order model explains completely), no standardized loading above 1.
 fit_row <- function(fit, type, indicators) {
   if (is.null(fit) || is.null(fit$modelfit))
     return(data.table(model = type, converged = FALSE, residual_on_bound = NA, loading_over_one = NA, admissible = FALSE,
@@ -91,47 +92,44 @@ fit_row <- function(fit, type, indicators) {
   mf <- fit$modelfit
   r <- as.data.table(fit$results); setnames(r, tolower(names(r)))
   std <- intersect(c("std_all", "std_genotype"), names(r))[1]   # std_genotype leaves the latent variances of a second-order model above 1
-  on_bound <- length(bound_traits(fit, indicators)) > 0L
-  over_one <- !is.na(std) && r[op == "=~", any(abs(as.numeric(get(std))) > 1, na.rm = TRUE)]
+  l <- if (!is.na(std)) r[op == "=~", .(rhs, std = abs(as.numeric(get(std))))] else data.table(rhs = character(), std = numeric())
+  on_bound <- length(bound_traits(fit, indicators)) > 0L || l[!rhs %in% indicators, any(std^2 > 0.999)]; over_one <- l[, any(std > 1, na.rm = TRUE)]
   data.table(model = type, converged = TRUE, residual_on_bound = on_bound, loading_over_one = over_one,
              admissible = !on_bound && !over_one, CFI = as.numeric(mf$CFI), SRMR = as.numeric(mf$SRMR),
              chisq = as.numeric(mf$chisq), df = as.integer(mf$df), AIC = as.numeric(mf$AIC))
 }
 
-# Fit the candidate models to the same diseases on the even half and apply the rules. Returns the fit table, the choice and
-# what lock_model() needs to refit it.
+# Fit the candidate models to the same diseases and apply the rules: fit is judged on the even half, and a model must be admissible both
+# there and on the full genome, where it is frozen. Returns the fit table, the choice and its full-genome fit for lock_model().
 compare_models <- function(config, sex) {
   dir <- file.path(config$paths$output_dir, sex); min_traits <- config$cfa$min_indicators_per_factor
-  cand_path <- file.path(dir, "efa", "candidate_structures.rds"); even_path <- file.path(dir, "ldsc", "ldsc_even.rds")
-  if (!file.exists(cand_path) || !file.exists(even_path)) log_fatal("cfa", "needs the EFA structure (odd chromosomes) and the even-chromosome LDSC")
-  cand <- readRDS(cand_path); ind <- cand$broad; dom <- cand$domains; even <- readRDS(even_path)
+  cand_path <- file.path(dir, "efa", "candidate_structures.rds"); even_path <- file.path(dir, "ldsc", "ldsc_even.rds"); full_path <- file.path(dir, "ldsc", "ldsc_full.rds")
+  if (!all(file.exists(cand_path, even_path, full_path))) log_fatal("cfa", "needs the EFA structure (odd chromosomes) and the even-chromosome and full LDSC")
+  cand <- readRDS(cand_path); ind <- cand$broad; dom <- cand$domains; ld <- list(even = readRDS(even_path), full = readRDS(full_path))
   full <- if (length(dom)) complete_domains(dom, cand$loadings, ind) else dom
   types <- c("common", if (length(dom) >= 2L) "correlated", if (length(dom) >= 3L) "hierarchical", if (length(dom) >= 1L) "bifactor")
   log_info("cfa", sprintf("even half: %d indicators, %d domain(s) %s; candidate models: %s", length(ind), length(dom),
                           paste(sprintf("%s(%d)", names(dom), lengths(dom)), collapse = ","), paste(types, collapse = ", ")))
 
-  fit_on <- function(covstruc, type, domains = dom) fit_usermodel(covstruc, build_candidate_model(type, ind, domains, full), config$cfa$estimator)
-  bif <- if ("bifactor" %in% types) refit_bifactor(function(d) fit_on(even, "bifactor", d), ind, dom, min_traits)
-  fits <- rbindlist(lapply(types, function(t) fit_row(if (t == "bifactor") bif$fit else fit_on(even, t), t, ind)))
-  fits[, CFI_corrected := corrected_cfi(chisq, df, CFI, length(ind), n_jackknife_blocks(ncol(even$S)))]
+  fits_on <- function(type, domains = dom) parallel::mclapply(ld, function(x) fit_usermodel(subset_covstruc(x, ind), build_candidate_model(type, ind, domains, full), config$cfa$estimator), mc.cores = 2L)
+  bif <- if ("bifactor" %in% types) refit_bifactor(function(d) fits_on("bifactor", d), ind, dom, min_traits)
+  fitted <- lapply(setNames(nm = types), function(t) if (t == "bifactor") bif$fits else fits_on(t))
+  blocks <- n_jackknife_blocks(ncol(ld$even$S)); rows <- function(h) rbindlist(lapply(types, function(t) fit_row(fitted[[t]][[h]], t, ind)))[, CFI_corrected := corrected_cfi(chisq, df, CFI, length(ind), blocks)]
+  fits <- rows("even")[, admissible_even := admissible][, admissible_full := rows("full")$admissible][, admissible := admissible_even & admissible_full]
 
   sel <- config$cfa$selection; pick <- select_model(fits, sel$cfi_min, sel$srmr_max, sel$delta_cfi_min)
   fits[, `:=`(n_indicators = length(ind), chosen = model %in% pick$model, chosen_on = fifelse(model %in% pick$model, pick$index, ""))]
   for (i in seq_len(nrow(fits)))
-    log_info("cfa", with(fits[i], sprintf("  %-12s CFI=%.3f (corrected %.3f) SRMR=%.3f chisq=%.0f df=%s admissible=%s%s", model, CFI, CFI_corrected,
-                                          SRMR, chisq, df, admissible, if (chosen) paste("  <- chosen on", chosen_on) else "")))
-  list(fits = fits, pick = pick, ind = ind, full = full, dom = if (pick$model %in% "bifactor") bif$domains else dom, fit_on = fit_on)
+    log_info("cfa", with(fits[i], sprintf("  %-12s CFI=%.3f (corrected %.3f) SRMR=%.3f chisq=%.0f df=%s admissible: even %s, full genome %s%s", model, CFI, CFI_corrected,
+                                          SRMR, chisq, df, admissible_even, admissible_full, if (chosen) paste("  <- chosen on", chosen_on) else "")))
+  list(fits = fits, pick = pick, ind = ind, full = full, dom = if (pick$model %in% "bifactor") bif$domains else dom,
+       locked = if (!is.na(pick$model)) fitted[[pick$model]]$full, locked_row = rows("full")[model %in% pick$model])
 }
 
-# Refit the chosen model on the full genome and save its specification for the factor GWAS.
+# Save the chosen model's full-genome fit and its specification for the factor GWAS.
 lock_model <- function(config, sex, b, fits) {
-  out_dir <- file.path(config$paths$output_dir, sex, "cfa"); chosen <- b$pick$model
-  full_ld <- readRDS(file.path(config$paths$output_dir, sex, "ldsc", "ldsc_full.rds"))
-  locked <- b$fit_on(full_ld, chosen, b$dom)
-  if (is.null(locked$modelfit)) log_fatal("cfa", sprintf("the chosen %s model failed on the full genome", chosen))
-  row <- fit_row(locked, chosen, b$ind)[, CFI_corrected := corrected_cfi(chisq, df, CFI, length(b$ind), n_jackknife_blocks(ncol(full_ld$S)))]
-  if (!row$admissible) log_warn("cfa", "on the full genome the locked model has a residual at zero or a loading above 1")
-  saveRDS(locked, file.path(out_dir, "model_locked_full.rds")); fwrite(row, file.path(out_dir, "model_locked_full_fit.csv"))
+  out_dir <- file.path(config$paths$output_dir, sex, "cfa"); chosen <- b$pick$model; row <- b$locked_row
+  saveRDS(b$locked, file.path(out_dir, "model_locked_full.rds")); fwrite(row, file.path(out_dir, "model_locked_full_fit.csv"))
 
   factors <- model_factors(chosen, b$dom, b$full)
   spec <- list(model_type = chosen, general_name = "ARD", general_traits = b$ind, domains = if (chosen == "bifactor") b$dom else b$full, factors = factors,

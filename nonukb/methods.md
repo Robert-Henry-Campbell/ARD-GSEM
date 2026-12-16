@@ -85,8 +85,7 @@ ovarian cancer and genital prolapse in women.
 ## Design
 
 The factor model is discovered in FinnGen, MVP and All of Us: explored on the odd chromosomes, confirmed on the
-even, then frozen. Only then is UK Biobank used, to replicate the model in its GWAS and to evaluate polygenic
-scores in its participants. It is the only replication, and every factor of the frozen model is reported
+even, then frozen. Only then is UK Biobank used, to replicate the model and to evaluate polygenic scores. It is the only replication, and every factor of the frozen model is reported
 whatever it shows. No UK Biobank genetic data or result informs a choice made before the freeze. The units
 of analysis are the disease (structure), the variant (factor GWAS) and the participant (evaluation).
 
@@ -109,7 +108,7 @@ results below the floor of 5,000. A disease enters at a heritability *Z* of at l
 matrix positive definite moves a covariance by more than one standard error, the disease with the lowest *Z*
 leaves. Of two diseases that correlate above 0.9, the one with the stronger age trend (Mann–Kendall τ) is kept,
 or the larger sample if τ is equal. A disease whose mean genetic correlation with the others is 0.10 or less is
-then removed and reported, as in a published model of frailty (Foote et al. 2025). With fewer than six left, no
+then removed and reported (the rule of Foote et al. 2025). With fewer than six left, no
 model is fitted.
 
 **Factor structure.** On the odd chromosomes as many factors are extracted as there are eigenvalues above 1
@@ -117,8 +116,8 @@ model is fitted.
 Four models are fitted to the same diseases on the even chromosomes by diagonally weighted least squares: one
 factor, correlated factors, hierarchical and bifactor. A disease without a domain joins that of its largest
 loading in the correlated and hierarchical models, and only the general factor in the bifactor model. There, a
-disease whose residual variance reaches zero leaves its domain and the model is refitted. A model is
-admissible if no residual is at zero and no standardized loading exceeds 1.
+disease whose residual variance reaches zero leaves its domain and the model is refitted. A model is admissible if, on
+the even chromosomes and on the full genome, no residual is at zero and no standardized loading exceeds 1.
 
 **Fit.** The limits are those of the Genomic SEM authors: a comparative fit index (CFI) of at least 0.90
 and a standardized root mean square residual (SRMR) of at most 0.10. The simplest admissible
@@ -136,8 +135,8 @@ can change the model.
 model fixed, and heterogeneity is tested with *Q*SNP. The estimator must first agree with Genomic SEM's own
 on 22,000 variants. Genome-wide significance is *P* < 5 × 10⁻⁸; tests are two-sided.
 
-**Evaluation.** The primary score (LDpred2-auto) is tested against the number of age-related GBD causes per
-participant by negative binomial regression, adjusted for age, age squared, sex, genotyping array and 10
+**Evaluation.** The primary score (LDpred2-auto) is tested against each participant's number of age-related GBD causes
+by negative binomial regression, adjusted for age, age squared, sex, genotyping array and 10
 principal components. Secondary outcomes are each disease, age-related diseases outside the model, new
 diagnoses and death (Cox regression). Injuries are a negative control.
 

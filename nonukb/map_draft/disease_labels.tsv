@@ -1,0 +1,51 @@
+finngen_endpoint	label
+M13_ARTHROSIS	Osteoarthritis
+T2D	Type 2 diabetes
+I9_IHD	Ischaemic heart disease
+K11_HERNIA	Hernia
+CD2_BENIGN_COLORECANI	Benign colorectal neoplasm
+N14_PROSTHYPERPLA	Benign prostatic hyperplasia
+I9_AF	Atrial fibrillation
+J10_COPD	Chronic obstructive pulmonary disease
+N14_CHRONKIDNEYDIS	Chronic kidney disease
+C_STROKE	Stroke
+I9_VHD	Valvular heart disease
+K11_CHOLELITH	Gallstones
+K11_OESSTODUO	Upper digestive disease
+I9_PAD	Peripheral arterial disease
+C3_PROSTATE_EXALLC	Prostate cancer
+N14_CALCUKIDUR	Kidney stones
+M13_GOUT	Gout
+I9_CARDMYO	Cardiomyopathy
+L12_PSORIASIS	Psoriasis
+C3_BREAST_EXALLC	Breast cancer
+N14_FEMGENPROL	Genital prolapse
+F5_DEMENTIA	Dementia
+C3_BRONCHUS_LUNG_EXALLC	Lung cancer
+C3_COLORECTAL_EXALLC	Colorectal cancer
+K11_ILEUS	Intestinal obstruction
+C3_MELANOMA_SKIN_EXALLC	Melanoma
+C3_BLADDER_EXALLC	Bladder cancer
+G6_PARKINSON	Parkinson's disease
+C3_NONHODGKIN_EXALLC	Non-Hodgkin lymphoma
+L12_DECUBITANSULCERANDPRESSURE	Pressure ulcer
+C3_KIDNEY_NOTRENALPELVIS_EXALLC	Kidney cancer
+IPF	Pulmonary fibrosis
+C3_THYROID_GLAND_EXALLC	Thyroid cancer
+C3_ORALCAVITY_EXALLC	Oral cancer
+C3_PANCREAS_EXALLC	Pancreatic cancer
+K11_VASCINT	Vascular bowel disease
+C3_CORPUS_UTERI_EXALLC	Uterine cancer
+C3_BRAIN_EXALLC	Brain cancer
+C3_MULT_MYELOMA_EXALLC	Multiple myeloma
+C3_STOMACH_EXALLC	Stomach cancer
+C3_OESOPHAGUS_EXALLC	Oesophageal cancer
+L12_OTHERCONTACT	Contact dermatitis
+C3_OVARY_EXALLC	Ovarian cancer
+C3_BONE_CARTILAGE_EXALLC	Bone cancer
+G6_ALS	Motor neuron disease
+C3_CERVIX_UTERI_EXALLC	Cervical cancer
+I9_HYPTENSPUL	Pulmonary arterial hypertension
+C3_EYE_ADNEXA_EXALLC	Eye cancer
+C3_MESOTHELIOMA_EXALLC	Mesothelioma
+C3_NASOPHARYNX_EXALLC	Nasopharynx cancer

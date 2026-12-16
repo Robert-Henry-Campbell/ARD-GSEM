@@ -909,6 +909,11 @@ doi:10.1038/s41588-025-02269-0; its supplement read in full on 16 December).
 6. **Refit** (decided). In the bifactor model a disease whose residual variance hits zero leaves its domain, keeps the
    general factor, and the model is refitted.
 7. **Admissible** (decided): the model converges, no residual is at zero and no standardized loading exceeds 1.
+   - *Completed on 16 December, before any real model was fitted (my addition, for you to confirm).* The rules did not say where.
+     A model must be admissible on the even chromosomes, where it is chosen, and on the full genome, where it is frozen; fit is
+     judged on the even chromosomes only. The refit of rule 6 counts a residual at zero in either. In a hierarchical model the rule
+     covers the domains too: a domain that the general factor explains completely has no residual, and its loading has no finite
+     value. On made-up data such a model was chosen on the even half and could not be fitted on the full genome.
 
 **Fit** (decided and coded 16 December)
 
