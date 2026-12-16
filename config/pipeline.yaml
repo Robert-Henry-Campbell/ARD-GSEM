@@ -128,6 +128,7 @@ comparison:
 
 gwas:
   method: closed_form       # validated against userGWAS on the locked model first (plan 5.4); "userGWAS" runs that on every SNP
+  validation_snps: {random: 20000, strongest: 2000}
   smooth_check: true
   output_format: gwas_vcf
   genome_build: GRCh37

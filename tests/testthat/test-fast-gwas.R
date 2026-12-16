@@ -46,7 +46,7 @@ test_that("SNPs whose matrix userGWAS would smooth are found", {
 
 test_that("the GWAS stage validates, fills in smoothed SNPs and writes what the later stages read", {
   skip_if_not_installed("GenomicSEM"); source(file.path(project_root, "R/08_gwas.R")); source(file.path(project_root, "R/13_qc_filters.R"))
-  cfg <- read_config(file.path(project_root, "config/pipeline.yaml")); cfg$paths$output_dir <- tempfile("gw_"); cfg$parallel$n_workers <- 2L; cfg$gwas$chunk_size <- 5L
+  cfg <- read_config(file.path(project_root, "config/pipeline.yaml")); cfg$paths$output_dir <- tempfile("gw_"); cfg$parallel$n_workers <- 2L; cfg$gwas$chunk_size <- 5L; cfg$gwas$validation_snps <- list(random = 6L, strongest = 3L)
   out <- function(...) file.path(cfg$paths$output_dir, "bothsex_meta", ...); for (s in c("ldsc", "cfa", "sumstats")) dir.create(out(s), recursive = TRUE)
   spec <- spec_of("bifactor"); capture.output(fit <- suppressWarnings(GenomicSEM::usermodel(covs, "DWLS", build_candidate_model("bifactor", nm, dom), std.lv = TRUE)))
   x <- snps; x[4, paste0("beta.", nm)] <- .9; saveRDS(covs, out("ldsc/ldsc_full.rds")); saveRDS(fit, out("cfa/model_locked_full.rds")); saveRDS(spec, out("cfa/model_spec.rds")); saveRDS(x, out("sumstats/bothsex_meta_snp_sumstats.rds"))

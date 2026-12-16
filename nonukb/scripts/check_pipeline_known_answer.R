@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Known-answer check of the whole discovery chain (agreement, meta-analysis, munge, LD-score regression, EFA, CFA): writes an
+# Known-answer check of the whole discovery chain (agreement, meta-analysis, munge, LD-score regression, EFA, CFA, factor GWAS): writes an
 # analysis folder of made-up GWAS whose factor structure we know, in the layout of the real one, then compares the result.
 # Z scores follow the LD-score model at 500,000 real HapMap3 variants (position, alleles, frequency and LD score are real,
 # every effect is simulated). Each disease is split over three cohorts with independent errors.
@@ -11,7 +11,7 @@ a <- commandArgs(TRUE); root <- a[2]; ep <- sprintf("X%02d_DISEASE", 1:13)
 # X13 a near-duplicate of X01 with the weaker age trend. In MVP, X02's phenotype is another disease (genetic correlation 0.3).
 g <- c(rep(c(.7, .5, .4), 3), .6, 0, .5, .7); d <- c(rep(c(.35, .5, .7), 3), 0, 0, 0, .35); f <- c(rep(1:3, each = 3), 4:6, 1)
 rg <- tcrossprod(g) + tcrossprod(d) * outer(f, f, "=="); diag(rg) <- 1; rg[1, 13] <- rg[13, 1] <- .97
-h2 <- c(rep(.06, 11), .004, .06)                                     # liability scale is not needed: correlations are compared
+h2 <- c(rep(.06, 11), .0005, .06)                                    # liability scale is not needed: correlations are compared
 n <- rbind(fg = c(25000, 450000), mvp = c(60000, 380000), aou = c(12000, 160000))
 
 if (a[1] == "make") {
@@ -36,7 +36,8 @@ if (a[1] == "make") {
   fwrite(data.table(indicator = ep, age_trend_tau = c(rep(1, 12), .9), finngen_endpoint = ep, fg_cases = n[1, 1], fg_controls = n[1, 2], mvp_phecode = "1", mvp_cases_EUR = n[2, 1],
                     mvp_controls_EUR = n[2, 2], allofus_phecodeX = "A_1", allofus_delivered = "yes", allofus_cases_EUR = n[3, 1], allofus_controls_EUR = n[3, 2], meets_floor = "yes"),
          file.path(root, "map_draft/candidate_cohorts.tsv"), sep = "\t")
-  cfg$project$root <- root; yaml::write_yaml(cfg, file.path(root, "pipeline.yaml"), precision = 15)
+  fwrite(v[, .(SNP, a1 = ALT, g = drop(G[, 1:10] %*% g[1:10]))], file.path(root, "truth_snps.tsv.gz"), sep = "\t")      # a SNP's average effect over the diseases, by loading
+  cfg$project$root <- root; cfg$gwas$validation_snps <- list(random = 400L, strongest = 200L); yaml::write_yaml(cfg, file.path(root, "pipeline.yaml"), precision = 15)
 } else {
   out <- function(...) file.path(root, "output/bothsex_meta", ...); ag <- fread(file.path(root, "data/agreement/cohort_agreement.tsv")); q <- fread(out("ldsc/h2_qc.csv"))
   cat("left out by the agreement rule:", ag[left_out == TRUE, paste(indicator, b)], "(X02 mvp expected)\n")
@@ -51,5 +52,11 @@ if (a[1] == "make") {
   cat("loadings on the general factor, estimated:", sprintf("%.2f", l), "\n                                    truth:", sprintf("%.2f", g[1:10]), "\n")
   stopifnot(identical(ag[left_out == TRUE, paste(indicator, b)], paste(ep[2], "mvp")), setequal(s$general_traits, ep[1:10]), s$model_type == "bifactor", max(abs(l - g[1:10])) < .1,
             q[trait == ep[12], outcome] == "out: Z below the cut", q[trait == ep[13], outcome] == "out: near-duplicate of another")
+  # the factor GWAS: effects on the general factor follow the simulated ones, and the closed form agrees with userGWAS
+  w <- rbindlist(lapply(list.files(out("gwas/chunks"), full.names = TRUE), function(f) as.data.table(readRDS(f)[[1]]))); tr <- fread(file.path(root, "truth_snps.tsv.gz"))
+  w <- merge(w, tr, by = "SNP")[, g := fifelse(A1 == a1, g, -g) * sign(sum(as.numeric(as.data.table(readRDS(out("cfa/model_locked_full.rds"))$results)[op == "=~" & lhs == "ARD"]$Unstand_Est)))]
+  top <- w[order(-abs(g))][1:2000]; cat(sprintf("factor GWAS: %d SNPs; Z against the simulated effect r %.3f; same sign at %.0f%% of the 2,000 largest\n", nrow(w), cor(w$Z_Estimate, w$g), 100 * top[, mean(sign(Z_Estimate) == sign(g))]))
+  print(fread(out("gwas/closed_form_validation.csv"))[, .(factor, snps, slope = round(slope, 4), r_z = round(r_z, 6), q_hits_disagree, pass)])
+  stopifnot(cor(w$Z_Estimate, w$g) > .3, top[, mean(sign(Z_Estimate) == sign(g))] > .9, all(fread(out("gwas/closed_form_validation.csv"))$pass))
   cat("PASSED\n")
 }

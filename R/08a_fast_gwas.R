@@ -1,8 +1,8 @@
 # Closed-form factor GWAS (plan section 5.4). With the measurement model fixed, a SNP's effects on the factors are the only free
 # parameters that its trait effects inform, so the DWLS estimate is a weighted regression of the SNP's effects on the traits on
 # the loadings, the standard error a sandwich from the LDSC intercept matrix, and Q_SNP the residuals of a factor's indicators
-# against their sampling covariance. userGWAS gives the same numbers at thousands of times the cost; it is run on 22,000 SNPs to
-# show that, and on the SNPs whose covariance matrix it would have to smooth.
+# against their sampling covariance. userGWAS gives the same numbers at thousands of times the cost; it is run on gwas$validation_snps
+# to show that, and on the SNPs whose covariance matrix it would have to smooth.
 
 # SNP effect on each trait per unit effect on each factor (trait x factor, unstandardized loadings of the locked model). In a
 # second-order model the effect runs through the domains.
@@ -58,8 +58,8 @@ run_gwas_closed_form <- function(config, sex, ldsc_output, snp_sumstats, spec) {
   user <- function(rows, prefix) run_userGWAS_chunked(cov, snps[rows, ], spec$gwas_model, spec$sub, 5000L, file.path(out_dir, prefix), prefix, cores, estimation = config$cfa$estimator,
                                                       std.lv = config$gwas$std_lv, GC = config$gwas$genomic_control)
 
-  set.seed(16122026); strongest <- order(-do.call(pmax, as.data.frame(abs(fast$est / fast$se))))[seq_len(min(2000L, n))]
-  rows <- setdiff(union(strongest, sample.int(n, min(20000L, n))), smooth); log_info("gwas", sprintf("validation: userGWAS on %d SNPs; %d SNPs need smoothing", length(rows), length(smooth)))
+  set.seed(16122026); top <- config$gwas$validation_snps$strongest; strongest <- order(-do.call(pmax, as.data.frame(abs(fast$est / fast$se))))[seq_len(min(top, n))]
+  rows <- setdiff(union(strongest, sample.int(n, min(config$gwas$validation_snps$random, n))), smooth); log_info("gwas", sprintf("validation: userGWAS on %d SNPs; %d SNPs need smoothing", length(rows), length(smooth)))
   v <- compare_gwas(list(est = fast$est[rows, , drop = FALSE], se = fast$se[rows, , drop = FALSE], q = fast$q[rows, , drop = FALSE], df = fast$df), user(rows, "validation"), spec$factors)
   fwrite(v, file.path(out_dir, "closed_form_validation.csv"))
   for (i in seq_len(nrow(v))) log_info("gwas", with(v[i], sprintf("  %s: slope %.4f, Z correlation %.6f, Q_SNP hits %d and %s, %d disagree: %s", factor, slope, r_z, q_hits_usergwas, q_hits_closed_form, q_hits_disagree, if (pass) "agrees" else "DOES NOT AGREE")))
