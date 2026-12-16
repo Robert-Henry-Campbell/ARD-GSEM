@@ -1044,9 +1044,15 @@ So the factor GWAS no longer sets the schedule. For the new model:
    matches `userGWAS` for all four model types.
 3. Otherwise fall back to `userGWAS` on HM3 SNPs first (enough for LDSC and scores), then the rest.
 
-What the closed form does not give is the per-SNP smoothing check, which only matters when the SNP-augmented
-covariance matrix is not positive definite. Those SNPs are identified by an eigenvalue test and sent to
-`userGWAS`.
+The per-SNP smoothing that `userGWAS` does when the SNP-augmented covariance matrix is not positive definite is reproduced for the SNPs
+that need it (one of 7.2 million).
+
+**What the check found (16 December, 17:12).** On 21,995 SNPs of the locked model the closed form came close (slopes 1.002 to 1.016, Z
+statistics correlated at 0.9998 or above), but for the four domains 3 to 8 SNPs fell on the other side of the Q<sub>SNP</sub> line, so it failed
+and nothing more ran. The cause: a SNP also adds a little to the covariances between the diseases. `userGWAS` counts that and the closed form did not, which
+makes no difference when the model fits perfectly, as in the earlier tests. A few Newton steps from the closed form now add it. On the same SNPs the slopes become 1.0000 and
+the Q<sub>SNP</sub> hits are the same for every factor, and in made-up data the result is never a worse solution than that of `userGWAS`, which stops at a loose
+tolerance. The criteria above are unchanged, and the check is repeated on a new random draw.
 
 ### 5.5 What changes downstream because discovery is not UKB
 

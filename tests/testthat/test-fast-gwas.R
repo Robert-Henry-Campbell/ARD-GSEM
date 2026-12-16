@@ -6,7 +6,7 @@ k <- 9L; nm <- paste0("T", 1:k); dom <- list(F1 = nm[1:3], F2 = nm[4:6], F3 = nm
 S <- (tcrossprod(g) + tcrossprod(d) * kronecker(diag(3), matrix(1, 3, 3))) * .05; diag(S) <- .05; colnames(S) <- nm
 set.seed(4); I <- diag(k) * .97 + .05 + outer(1:k, 1:k) / 2000; I[1, 1] <- .9                  # one intercept below 1
 covs <- list(V = diag(rep(5e-4^2, k * (k + 1) / 2)), S = S, I = I, N = matrix(1e5, 1, k * (k + 1) / 2), m = 1e6)
-n <- 14L; maf <- runif(n, .05, .5); se <- sapply(1:k, function(i) 1 / sqrt(2 * maf * (1 - maf) * 5e4 * i)); fe <- rnorm(n, 0, .06)
+n <- 14L; maf <- runif(n, .05, .5); var_snp <- 2 * maf * (1 - maf); se <- sapply(1:k, function(i) 1 / sqrt(2 * maf * (1 - maf) * 5e4 * i)); fe <- rnorm(n, 0, .06)
 beta <- outer(fe, g * sqrt(.05)) + matrix(rnorm(n * k), n) * se; beta[2, 5] <- beta[2, 5] + .08
 snps <- data.frame(SNP = paste0("rs", 1:n), CHR = 1L, BP = 1:n, MAF = maf, A1 = "A", A2 = "G"); snps[paste0("beta.", nm)] <- beta; snps[paste0("se.", nm)] <- se
 spec_of <- function(type) list(model_type = type, general_name = "ARD", general_traits = nm, factors = model_factors(type, dom), gwas_model = build_candidate_model(type, nm, dom, add_snp = TRUE),
@@ -18,7 +18,7 @@ test_that("the closed form reproduces userGWAS for every model type", {
     spec <- spec_of(type); quiet <- function(x) { capture.output(r <- suppressWarnings(x)); r }
     fit <- quiet(GenomicSEM::usermodel(covs, "DWLS", build_candidate_model(type, nm, dom), std.lv = TRUE)); L <- snp_loadings(fit, spec, nm)
     ref <- quiet(GenomicSEM::userGWAS(covs, snps, "DWLS", spec$gwas_model, sub = spec$sub, parallel = FALSE, smooth_check = TRUE, std.lv = TRUE, Q_SNP = TRUE, printwarn = TRUE)); if (is.data.frame(ref)) ref <- list(ref)
-    fast <- closed_form_gwas(snps[paste0("beta.", nm)], snps[paste0("se.", nm)], L, I)
+    fast <- closed_form_gwas(snps[paste0("beta.", nm)], snps[paste0("se.", nm)], var_snp, L, covs, implied_cov(fit, nm))
     for (i in seq_along(spec$factors)) {
       expect_equal(fast$est[, i], ref[[i]]$est, tolerance = .02, info = paste(type, spec$factors[i])); expect_equal(fast$se[, i], ref[[i]]$SE, tolerance = .02, info = type)
       if (type != "hierarchical") { expect_equal(fast$q[, i], ref[[i]]$Q_SNP, tolerance = .02, info = type); expect_equal(unname(fast$df[i]), ref[[i]]$Q_SNP_df[1], info = type) }
@@ -35,9 +35,26 @@ test_that("the closed form reproduces userGWAS when a disease belongs to two dom
     spec <- list(model_type = type, general_name = "ARD", general_traits = nm, factors = model_factors(type, two), gwas_model = build_candidate_model(type, nm, two, add_snp = TRUE), sub = paste0(model_factors(type, two), " ~ SNP"))
     fit <- quiet(GenomicSEM::usermodel(cv, "DWLS", build_candidate_model(type, nm, two), std.lv = TRUE)); L <- snp_loadings(fit, spec, nm); expect_true(all(L["T4", c("F1", "F2")] != 0))
     ref <- quiet(GenomicSEM::userGWAS(cv, snps, "DWLS", spec$gwas_model, sub = spec$sub, parallel = FALSE, smooth_check = TRUE, std.lv = TRUE, Q_SNP = TRUE, printwarn = TRUE)); m <- smooth_snps(snps[paste0("beta.", nm)], snps[paste0("se.", nm)], maf, cv$S, I)
-    fast <- closed_form_gwas(m$B, m$SE, L, I)
+    fast <- closed_form_gwas(m$B, m$SE, var_snp, L, cv, implied_cov(fit, nm))
     for (i in seq_along(spec$factors)) { expect_equal(fast$est[, i], ref[[i]]$est, tolerance = .02, info = type); expect_equal(fast$se[, i], ref[[i]]$SE, tolerance = .02, info = type); expect_equal(fast$q[, i], ref[[i]]$Q_SNP, tolerance = .02, info = type); expect_equal(unname(fast$df[i]), ref[[i]]$Q_SNP_df[1]) }
     expect_true(all(compare_gwas(fast, ref, spec$factors)$pass), info = type)
+  }
+})
+
+test_that("the fast GWAS reproduces userGWAS when the model fits only approximately, which needs the disease covariances", {
+  skip_if_not_installed("GenomicSEM"); quiet <- function(x) { capture.output(r <- suppressWarnings(x)); r }
+  for (type in c("bifactor", "correlated", "hierarchical", "common")) {
+    set.seed(8); e <- matrix(0, k, k); e[lower.tri(e)] <- rnorm(k * (k - 1) / 2, 0, .003); cv <- covs; cv$S <- cv$S + e + t(e); spec <- spec_of(type)        # gaps of 0.06 in the genetic correlations
+    fit <- quiet(GenomicSEM::usermodel(cv, "DWLS", build_candidate_model(type, nm, dom), std.lv = TRUE)); L <- snp_loadings(fit, spec, nm); imp <- implied_cov(fit, nm)
+    r <- as.data.table(fit$results); res <- setNames(as.numeric(r[op == "~~" & lhs == rhs & lhs %in% nm]$Unstand_Est), r[op == "~~" & lhs == rhs & lhs %in% nm]$lhs); expect_equal(unname(diag(imp)), unname(diag(cv$S)), tolerance = .01); expect_length(res, k)
+    small <- snps; small[paste0("beta.", nm)] <- small[paste0("beta.", nm)] / 3; m <- smooth_snps(small[paste0("beta.", nm)], small[paste0("se.", nm)], maf, cv$S, I); expect_equal(sum(m$z_smooth), 0)     # effects of a realistic size
+    ref <- quiet(GenomicSEM::userGWAS(cv, small, "DWLS", spec$gwas_model, sub = spec$sub, parallel = FALSE, smooth_check = TRUE, std.lv = TRUE, Q_SNP = TRUE, printwarn = TRUE)); if (is.data.frame(ref)) ref <- list(ref)
+    fast <- closed_form_gwas(m$B, m$SE, var_snp, L, cv, imp); without <- closed_form_gwas(m$B, m$SE, var_snp, L, modifyList(cv, list(V = cv$V * 1e8)), imp); expect_false(anyNA(fast$est)); est <- sapply(ref, `[[`, "est"); ok <- which(!is.na(est[, 1])); expect_gte(length(ok), n - 1L)
+    # the DWLS discrepancy that userGWAS minimises, for one SNP: the fast solution is never worse than userGWAS's, which stops at a loose tolerance, and better than without the term
+    W <- matrix(0, k, k); W[lower.tri(W, TRUE)] <- 1 / diag(cv$V); W <- W + t(W); diag(W) <- 0; ii <- pmax(diag(I), 1)
+    F <- function(g) vapply(ok, function(j) { a <- drop(L %*% g[j, ]); sum((m$B[j, ] - a)^2 / (m$SE[j, ]^2 * ii)) + sum((W * (cv$S - imp - var_snp[j] * tcrossprod(a))^2)[lower.tri(W)]) }, 0)
+    expect_true(all(F(fast$est) <= F(est) + 1e-6), info = type); expect_true(all(F(fast$est) <= F(without$est) + 1e-6), info = type); gap <- function(x) max(abs(x$est - est)[ok, ] / fast$se[ok, ])
+    if (type == "bifactor") { expect_gt(max(F(without$est) - F(fast$est)), .001); expect_lt(gap(fast), .15) } else { expect_lt(gap(fast), .001); expect_gt(gap(without), 10 * gap(fast)) }       # in standard errors; userGWAS converges less closely for the bifactor
   }
 })
 
@@ -62,7 +79,7 @@ test_that("SNPs that userGWAS smooths are found and treated the same way, also w
     expect_equal(unname(needs_smoothing(B, maf, S1)), truth); expect_true(all(truth[c(4, 9)])); if (pd) expect_false(all(truth))
     fit <- quiet(GenomicSEM::usermodel(cv, "DWLS", build_candidate_model("bifactor", nm, dom), std.lv = TRUE)); L <- snp_loadings(fit, spec, nm)
     ref <- quiet(GenomicSEM::userGWAS(cv, opposite, "DWLS", spec$gwas_model, sub = spec$sub, parallel = FALSE, smooth_check = TRUE, std.lv = TRUE, Q_SNP = TRUE, printwarn = TRUE))
-    m <- smooth_snps(B, opposite[paste0("se.", nm)], maf, S1, I); fast <- closed_form_gwas(m$B, m$SE, L, I)
+    m <- smooth_snps(B, opposite[paste0("se.", nm)], maf, S1, I); fast <- closed_form_gwas(m$B, m$SE, var_snp, L, modifyList(cv, list(S = S1)), implied_cov(fit, nm))
     expect_equal(m$z_smooth, ref[[1]]$Z_smooth, tolerance = .001); expect_true(all(m$z_smooth[c(4, 9)] > 0))
     for (i in seq_along(spec$factors)) { expect_equal(fast$est[, i], ref[[i]]$est, tolerance = .02); expect_equal(fast$se[, i], ref[[i]]$SE, tolerance = .02); expect_equal(fast$q[, i], ref[[i]]$Q_SNP, tolerance = .02) }
   }
@@ -73,8 +90,9 @@ test_that("the GWAS stage validates and writes what the later stages read", {
   cfg <- read_config(file.path(project_root, "config/pipeline.yaml")); cfg$paths$output_dir <- tempfile("gw_"); cfg$parallel$n_workers <- 2L; cfg$gwas$chunk_size <- 5L
   cfg$gwas$validation_snps <- list(random = 6L, strongest = 3L)
   out <- function(...) file.path(cfg$paths$output_dir, "bothsex_meta", ...); for (s in c("ldsc", "cfa", "sumstats")) dir.create(out(s), recursive = TRUE)
-  spec <- spec_of("bifactor"); cv <- alike(.995); capture.output(fit <- suppressWarnings(GenomicSEM::usermodel(cv, "DWLS", build_candidate_model("bifactor", nm, dom), std.lv = TRUE)))
+  spec <- spec_of("bifactor"); cv <- alike(.95); capture.output(fit <- suppressWarnings(GenomicSEM::usermodel(cv, "DWLS", build_candidate_model("bifactor", nm, dom), std.lv = TRUE)))
   x <- opposite; x[-c(4, 9), paste0("beta.", nm)] <- x[-c(4, 9), paste0("beta.", nm)] / 3                                  # effects of a realistic size
+  x[c(4, 9), paste0("beta.T", 1:2)] <- 1.5 * x[c(4, 9), paste0("beta.T", 1:2)]                                               # large and opposite for two alike diseases: these need smoothing
   saveRDS(cv, out("ldsc/ldsc_full.rds")); saveRDS(fit, out("cfa/model_locked_full.rds")); saveRDS(spec, out("cfa/model_spec.rds")); saveRDS(x, out("sumstats/bothsex_meta_snp_sumstats.rds"))
   capture.output(v <- suppressWarnings(run_gwas(cfg, "bothsex_meta"))); expect_true(all(v$pass)); expect_equal(v$factor, spec$factors); expect_lt(max(v$z_smooth_largest_difference), .01)
   g <- read_factor_gwas(cfg, "bothsex_meta", spec$factors, c("ARD", "F2"), workers = 1L); expect_equal(g$info$SNP, snps$SNP); expect_equal(names(g$factors), c("ARD", "F2"))

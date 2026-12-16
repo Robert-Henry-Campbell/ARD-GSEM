@@ -1,8 +1,9 @@
-# Closed-form factor GWAS (plan section 5.4). With the measurement model fixed, a SNP's effects on the factors are the only free
-# parameters that its trait effects inform, so the DWLS estimate is a weighted regression of the SNP's effects on the traits on
-# the loadings, the standard error a sandwich from the LDSC intercept matrix, and Q_SNP the residuals of a factor's indicators
-# against their sampling covariance. userGWAS gives the same numbers at thousands of times the cost; it is run on gwas$validation_snps
-# to show that.
+# Fast factor GWAS (plan section 5.4). With the measurement model fixed, a SNP's effects on the factors are the only free parameters that its
+# trait effects inform, so the DWLS estimate is a weighted regression of the SNP's effects on the traits on the loadings. A SNP also adds a
+# little to the covariances between the traits, which the model fits only approximately; a few Newton steps from the regression account for
+# that, as userGWAS does. The standard error is a sandwich from the LDSC intercept matrix, and Q_SNP the residuals of a factor's indicators
+# against their sampling covariance. userGWAS gives the same numbers at hundreds of times the cost; it is run on gwas$validation_snps to
+# show that.
 
 # SNP effect on each trait per unit effect on each factor (trait x factor, unstandardized loadings of the locked model). In a
 # second-order model the effect runs through the domains.
@@ -13,12 +14,26 @@ snp_loadings <- function(fit, spec, traits) {
   L[, spec$factors, drop = FALSE]
 }
 
-# B, SE: SNPs x traits (GenomicSEM::sumstats scale); L: snp_loadings(); I: LDSC intercepts. Returns est, se, q (SNPs x factors) and df.
-closed_form_gwas <- function(B, SE, L, I) {
-  B <- as.matrix(B); SE <- as.matrix(SE); ii <- pmax(diag(I), 1); R <- I * sqrt(outer(ii, ii)); diag(R) <- ii     # GC = "standard"; intercepts below 1 count as 1
+# The covariances between the traits that the locked model implies (latent residual variances are 1, as in the model).
+implied_cov <- function(fit, traits) {
+  r <- as.data.table(fit$results)[, est := as.numeric(Unstand_Est)]; x <- c(traits, unique(r[op == "=~"]$lhs)); A <- P <- matrix(0, length(x), length(x), dimnames = list(x, x)); diag(P)[!x %in% traits] <- 1
+  l <- r[op == "=~"]; A[as.matrix(l[, .(rhs, lhs)])] <- l$est; p <- r[op == "~~" & lhs %in% x & rhs %in% x]; P[as.matrix(p[, .(lhs, rhs)])] <- P[as.matrix(p[, .(rhs, lhs)])] <- p$est
+  M <- solve(diag(length(x)) - A); (M %*% P %*% t(M))[traits, traits]
+}
+
+# B, SE: SNPs x traits (GenomicSEM::sumstats scale); v: SNP variances; L: snp_loadings(); cov: covstruc of the traits; implied: implied_cov().
+# Returns est, se, q (SNPs x factors) and df.
+closed_form_gwas <- function(B, SE, v, L, cov, implied) {
+  B <- as.matrix(B); SE <- as.matrix(SE); I <- cov$I; ii <- pmax(diag(I), 1); R <- I * sqrt(outer(ii, ii)); diag(R) <- ii     # GC = "standard"; intercepts below 1 count as 1
+  W <- matrix(0, ncol(B), ncol(B)); W[lower.tri(W, TRUE)] <- 1 / diag(cov$V); W <- W + t(W); diag(W) <- 0; C <- W * unname(cov$S - implied)      # DWLS weights, and weighted misfit, of the covariances
   n <- nrow(B); m <- ncol(L); est <- se <- q <- matrix(NA_real_, n, m, dimnames = list(NULL, colnames(L)))
   for (j in seq_len(n)) {
-    s <- SE[j, ]; LW <- L / (s^2 * ii); A <- solve(crossprod(L, LW)); est[j, ] <- A %*% crossprod(LW, B[j, ])
+    s <- SE[j, ]; d <- 1 / (s^2 * ii); LW <- L * d; A <- solve(crossprod(L, LW)); g <- drop(A %*% crossprod(LW, B[j, ])); u <- v[j]
+    for (k in 1:20) {
+      a <- drop(L %*% g); wa <- drop(W %*% a^2); H <- crossprod(L, (diag(d) - u * C + u^2 * (diag(wa) + 2 * tcrossprod(a) * W)) %*% L)
+      step <- drop(solve(H, crossprod(L, d * (B[j, ] - a) + u * drop(C %*% a) - u^2 * a * wa))); g <- g + step; if (max(abs(step)) < 1e-8) break
+    }
+    if (max(abs(step)) < 1e-8) est[j, ] <- g
     M <- LW * s; se[j, ] <- sqrt(diag(A %*% crossprod(M, R %*% M) %*% A))
   }
   U <- (B - est %*% t(L)) / SE; ind <- lapply(colnames(L), function(f) which(L[, f] != 0))
@@ -55,20 +70,21 @@ compare_gwas <- function(fast, ref, factors) rbindlist(lapply(factors, function(
 run_gwas_closed_form <- function(config, sex, ldsc_output, snp_sumstats, spec) {
   out_dir <- file.path(config$paths$output_dir, sex, "gwas"); chunk_dir <- file.path(out_dir, "chunks"); dir.create(chunk_dir, recursive = TRUE, showWarnings = FALSE)
   cov <- subset_covstruc(ldsc_output, spec$general_traits); traits <- colnames(cov$S); I <- cov$I; dimnames(I) <- list(traits, traits); cores <- config$parallel$n_workers
-  L <- snp_loadings(readRDS(file.path(config$paths$output_dir, sex, "cfa", "model_locked_full.rds")), spec, traits)
+  fit <- readRDS(file.path(config$paths$output_dir, sex, "cfa", "model_locked_full.rds")); L <- snp_loadings(fit, spec, traits); implied <- implied_cov(fit, traits)
   snps <- subset_snps(snp_sumstats, traits); rm(snp_sumstats); n <- nrow(snps); b <- paste0("beta.", traits); s <- paste0("se.", traits)
   size <- as.integer(config$gwas$chunk_size); starts <- seq(1L, n, by = size); rows_of <- function(a) a:min(a + size - 1L, n)
   log_info("gwas", sprintf("closed form: %s SNPs x %d factor(s) [%s] over %d indicators", format(n, big.mark = ","), ncol(L), paste(colnames(L), collapse = ", "), length(traits)))
   S <- cov$S; if (!check_psd(S - diag(1e-12, nrow(S)))) { S <- as.matrix(Matrix::nearPD(S, corr = FALSE)$mat); log_warn("gwas", "the genetic covariance matrix is not positive definite; smoothed as userGWAS does") }
+  used <- list(S = S, V = cov$V, I = I)
   parts <- parallel::mclapply(starts, mc.cores = cores, FUN = function(a) {
-    r <- rows_of(a); x <- smooth_snps(snps[r, b], snps[r, s], snps$MAF[r], S, I); c(closed_form_gwas(x$B, x$SE, L, I), list(z_smooth = x$z_smooth))
+    r <- rows_of(a); x <- smooth_snps(snps[r, b], snps[r, s], snps$MAF[r], S, I); c(closed_form_gwas(x$B, x$SE, 2 * snps$MAF[r] * (1 - snps$MAF[r]), L, used, implied), list(z_smooth = x$z_smooth))
   })
   if (any(bad <- !vapply(parts, is.list, NA))) log_fatal("gwas", paste("closed form failed:", parts[bad][[1]]))
   fast <- lapply(setNames(nm = c("est", "se", "q")), function(x) do.call(rbind, lapply(parts, `[[`, x))); fast$df <- parts[[1]]$df
-  z_smooth <- unlist(lapply(parts, `[[`, "z_smooth")); rm(parts)
+  z_smooth <- unlist(lapply(parts, `[[`, "z_smooth")); rm(parts); if (anyNA(fast$est)) log_warn("gwas", sprintf("no solution for %d SNPs", sum(is.na(fast$est[, 1]))))
   log_info("gwas", sprintf("%d SNPs smoothed (%.2f%%), %d of them with a change in Z above 1.96", sum(z_smooth > 0), 100 * mean(z_smooth > 0), sum(z_smooth > 1.96)))
 
-  set.seed(16122026); top <- config$gwas$validation_snps$strongest; strongest <- order(-do.call(pmax, as.data.frame(abs(fast$est / fast$se))))[seq_len(min(top, n))]
+  set.seed(17122026); top <- config$gwas$validation_snps$strongest; strongest <- order(-do.call(pmax, as.data.frame(abs(fast$est / fast$se))))[seq_len(min(top, n))]
   rows <- union(strongest, sample.int(n, min(config$gwas$validation_snps$random, n))); log_info("gwas", sprintf("validation: userGWAS on %d SNPs, %d of them smoothed", length(rows), sum(z_smooth[rows] > 0)))
   ref <- run_userGWAS_chunked(cov, snps[rows, ], spec$gwas_model, spec$sub, 5000L, file.path(out_dir, "validation"), "validation", cores, estimation = config$cfa$estimator,
                               std.lv = config$gwas$std_lv, GC = config$gwas$genomic_control)
