@@ -25,16 +25,16 @@ diseases (its main level) and subtypes.
 | A FinnGen phenotype matches | 48 |
 | Effective sample size of at least 5,000 | 41 |
 
-A subtype stands for itself only where its disease is not on the list or is an "other" category. No
-disease was added or removed by hand.
+A subtype stands for itself only where its disease is not on the list or is an "other" category. A disease needs its own entry:
+belonging to a catch-all category that passes is not enough. No disease was added or removed by hand.
 
 **From a disease to one phenotype.** A GBD cause is a list of ICD-10 codes (median 9, at most 126). Each
 disease is one FinnGen phenotype, and a participant with any of its codes is a case. The phenotype chosen is
 the one whose codes overlap the cause's most (shared codes over all codes), weighted by how often each is
 recorded in UK Biobank hospital data. The overlap must reach 0.5, and at least 75% of the diagnoses a
 phenotype counts must belong to the cause. The chosen phenotypes capture
-at least 80% of the cause's diagnoses for 38 of the 48 and 50 to 80% for ten. Two
-departures: acute kidney injury was left out of GBD's chronic kidney disease, and peripheral arterial disease uses
+at least 80% of the cause's diagnoses for 38 of the 48 and 50 to 80% for ten. Departures:
+GBD's chronic kidney disease without acute kidney injury, and peripheral arterial disease from
 FinnGen release 13, as release 12 lacks it.
 
 **Cohorts.**
@@ -104,8 +104,7 @@ pooled case fraction as population prevalence.
 matrix positive definite moves a covariance by more than one standard error, the disease with the lowest *Z*
 leaves. Of two diseases that correlate above 0.9, the one with the stronger age trend (Mann–Kendall τ) is kept,
 or the larger sample if τ is equal. A disease whose mean genetic correlation with the others is 0.10 or less is
-removed and reported (the rule of Foote et al. 2025). With fewer than six left, no
-model is fitted.
+removed and reported (Foote et al. 2025).
 
 **Factor structure.** On the odd chromosomes as many factors are extracted as there are eigenvalues above 1
 (promax rotation). Each disease joins every domain it loads on at 0.30 or more in size, so it can belong to several,
@@ -142,7 +141,9 @@ diagnoses and death (Cox regression). Injuries are a negative control.
   and fungal skin disease and endocarditis leave too, though GBD files them by organ. *No symptom or sign, only
   diseases:* pruritus, low back pain and neck pain. *No disease defined by an exposure:* the pneumoconioses, such as
   silicosis and coal workers' lung, pressure ulcer, contact dermatitis and liver disease by cause. *No medical procedure or its after-effects,* such as past treatment or implants.
-  Some ready-made US phenotypes count such codes within a disease: heart implants in ischaemic and valvular heart disease, dialysis in chronic kidney disease. To GBD, hypertension, heart failure and obesity are not causes.
+  Some ready-made US phenotypes count such codes within a disease (heart implants, dialysis).
+- **Its own entry, and one anchor.** Hypertension, heart failure, obesity and hypothyroidism have no entry in GBD. Six diseases that MVP could supply but
+  FinnGen cannot, such as leukaemia, are not added.
 - **Exploratory development of the model.** A first set of candidates confined each disease to one domain (best: bifactor, 20 diseases, CFI
   0.849, SRMR 0.086 on the even chromosomes). Diseases were then allowed several domains, as in Foote et al., because
   omitting a real second loading can inflate the general factor; pressure ulcer and contact dermatitis were excluded as defined by an exposure. Because these changes followed
@@ -163,9 +164,8 @@ Genomic SEM 0.0.5, lavaan 0.6-21, R 4.4.2.
 ## AI use
 
 Claude (Anthropic; Claude Fable 5.2 and Claude Opus 5.5) wrote the code, processed the data, reviewed the
-phenotype matches and drafted this text. Checks run: the meta-analysis code reproduces FinnGen's published
-meta-analysis from its inputs (effects correlate 0.999999); the MVP processing
-reproduces FinnGen's (0.999999); known risk alleles point the expected way in All of Us;
+phenotype matches and drafted this text. Checks run: our meta-analysis and our MVP processing reproduce
+FinnGen's from the same inputs (effects correlate 0.999999); known risk alleles point the expected way in All of Us;
 and the factor code recovers a simulated structure. The author chose the cohorts, the disease rule, the
-hold-out and the evaluation, reviewed every phenotype match, approved the model rules, which Claude proposed, and
+hold-out and the evaluation, approved the model rules, which Claude proposed, and
 decided the later changes. Claude set the agreement rule between cohorts at the author's request.

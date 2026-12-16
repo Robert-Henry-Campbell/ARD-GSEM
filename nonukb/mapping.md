@@ -130,8 +130,12 @@ Every other match was read and raised no concern; the one-line notes are in `map
   "Adverse effects of medical treatment", an injury, so none was on the list and the rule changes nothing now. It cannot reach inside the ready-made US phenotypes, whose GWAS are published as they are.
   Those of three diseases in the model count some: ischaemic heart disease (Z95 and Z98, and T82 in MVP), valvular heart disease (Z95) and chronic kidney disease (Z49, Z91, T82 and Y62 in MVP; FinnGen's
   own phenotype has Z99 and Y84). They mark people who have the disease.
-- **Not on the list by rule:** 13 causes without a usable FinnGen phenotype or without ICD-10 codes, each with its reason
-  in `PLAN.md` section 2.4. Leukaemia is the closest miss: overlap 0.496 against a bar of 0.5.
+- **Its own entry (decided 16 December, evening).** A disease counts only if GBD has an entry for it, at level 3 or 4, that passes our scan. Members of a passing
+  catch-all do not: hypothyroidism, obesity and high cholesterol sit in "endocrine, metabolic, blood, and immune disorders" with no entry of their own. Asthma
+  and inflammatory bowel disease have one, and it fails. Sleep apnoea and diverticular disease appear only in level 2 groups.
+- **FinnGen is the anchor (decided 16 December, evening).** Ten causes on the list have no usable FinnGen phenotype, each with its reason in `PLAN.md` section 2.4.
+  MVP could supply six (pancreatitis, leukaemia, liver cancer, larynx cancer, the myelodysplastic and myeloproliferative group, sarcoma); Robert chose not to add
+  them. Leukaemia is the closest miss: overlap 0.496 against a bar of 0.5.
 - **Below the sample-size floor of 5,000, All of Us included:** cervical cancer (3,498), bone cancer (3,952), motor
   neuron disease (3,889), pulmonary arterial hypertension (2,472, without MVP), eye cancer (2,212), mesothelioma
   (1,765), nasopharyngeal cancer (607).

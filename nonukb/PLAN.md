@@ -82,7 +82,7 @@ heart disease, 672,000 for type 2 diabetes and 449,000 for atrial fibrillation. 
 | 6 | What happens if All of Us is late | Closed: we waited for it (9 December), it arrived (15 and 16 December), and you said to start on 16 December |
 | 7 | MVP for the diseases FinnGen did not pair | Decided: added. Twelve of the 18 can be paired by the rule used for All of Us, worth 1.29 million N<sub>eff</sub>; six have no MVP phenotype (section 3.6). Files downloaded and aligned |
 | 8 | Which MVP analysis | Decided: the published, genetic-ancestry analysis for all 38 MVP phenotypes, through our own script. FinnGen's MVP columns are not used in the main analysis (section 3.1). Breast cancer takes MVP's women-only analysis in place of FinnGen's both-sex pair: you asked for both sexes unless there was good reason, and there is (`mapping.md` section 4) |
-| 9 | Which diseases enter | Decided (16 December): option B, GBD's main disease level, non-communicable causes, with your three exclusions wherever GBD files them: no infectious disease; no symptom or sign, diseases only; no disease defined by an exposure, such as silicosis, coal workers' lung, pressure ulcer or contact dermatitis (the last two after the first models, decisions 32 and 33). One rule and no hand-picking: 48 candidates, 41 above the sample-size floor (sections 2.3 and 2.4) |
+| 9 | Which diseases enter | Decided (16 December): option B, GBD's main disease level, non-communicable causes, with your exclusions wherever GBD files them (a fourth came later: decision 35): no infectious disease; no symptom or sign, diseases only; no disease defined by an exposure, such as silicosis, coal workers' lung, pressure ulcer or contact dermatitis (the last two after the first models, decisions 32 and 33). One rule and no hand-picking: 48 candidates, 41 above the sample-size floor (sections 2.3 and 2.4) |
 | 10 | Diseases inside the map's remainders (hypertension, heart failure and others) | Closed by the rule of row 9: none enter and there is no extended model. The rule is yours; applying it to the seven extended-model diseases is my reading of it (section 2.4) |
 | 11 | Code | Done: branch `fin-first`, worktree in `code/`, sharing the existing R library. Baseline test run there: 613 expectations pass, 3 fail in two tests, one of them a known failure |
 | 12 | Disk and downloads | Done: 82 GB of reformatted, downloaded Neale sex-specific summary statistics deleted from `GSEM/output/male` and `female`; their LDSC, EFA and CFA outputs and prepared SNP tables are kept (4.9 GB). Your REGENIE sex-specific ARD GWAS in `GWAS/` was never involved. Current files: section 4 |
@@ -110,6 +110,7 @@ heart disease, 672,000 for type 2 diabetes and 449,000 for atrial fibrillation. 
 | 35 | Procedures | Decided (16 December, about 19:00): codes that describe a medical procedure or its after-effects, such as past treatment and implants, are excluded, as a fourth criterion beside infections, symptoms and exposures. It changes nothing on the present list |
 | 36 | What counts as age-related | Decided (16 December, evening): our scan of GBD's 285 causes (levels 2 to 4) is the single source of truth, and every choice has to fit it. No other definition and no other data on incidence by age |
 | 37 | Liver disease | Decided (16 December, evening): GBD's three age-related liver diseases are out, since each is named by the exposure that caused it |
+| 38 | Own entry, and the anchor | Decided (16 December, evening). (a) The strict rule: a disease needs its own GBD entry, at level 3 or 4, that passes the scan. Belonging to a catch-all category that passes is not enough, so hypothyroidism, obesity and high cholesterol stay out. (b) FinnGen stays the anchor: the six diseases that pass, have no FinnGen phenotype and could have come from MVP (pancreatitis, leukaemia, liver cancer, larynx cancer, the myelodysplastic and myeloproliferative group, sarcoma) are not added. Both describe the list as it was built, so nothing is refitted: 41 diseases |
 
 ## 1. The design, and the guidance behind it
 
@@ -221,7 +222,7 @@ phecodes, and 15 of the phenotypes span several 3-character codes. FinnGen's pub
 only part of the list and mix definitions. So we run our own GWAS in UK Biobank on the definitions above, and one
 definition serves the replication and the score evaluation: about 41 REGENIE runs, or 19 for the diseases of the model, after the freeze.
 
-### 2.3 The rule (decided 16 December: option B, GBD's main disease level, and your three exclusions)
+### 2.3 The rule (decided 16 December: option B, GBD's main disease level, and your four exclusions)
 
 One rule replaces the hand review of 8 December and its 103 verdicts. `scripts/build_indicator_list.py` applies it
 and writes `map_draft/indicator_list.tsv`.
@@ -245,7 +246,7 @@ and writes `map_draft/indicator_list.tsv`.
 A listed subtype stands for itself only where its level-3 cause is not on the list or is an "other" category
 (benign prostatic hyperplasia, kidney stones, genital prolapse, contact dermatitis, colorectal polyps).
 
-**Your three exclusions (16 December), applied to GBD's whole list wherever it files them.**
+**Your four exclusions (16 December), applied to GBD's whole list wherever it files them.**
 
 1. **No infectious disease.** GBD's communicable branch holds pneumonia, shingles and four more. It files three others by organ:
    bacterial skin disease (with its subtype cellulitis), fungal skin disease and endocarditis, which GBD defines as infective.
@@ -253,7 +254,13 @@ A listed subtype stands for itself only where its level-3 cause is not on the li
 2. **No symptom or sign, diseases only.** Pruritus, low back pain and neck pain. Pruritus was on the list until your review.
    The two pains had already failed the 75% rule below.
 3. **No disease defined by an exposure.** Pneumoconiosis: silicosis, asbestosis, coal workers' lung and the rest. No FinnGen
-   phenotype had matched it. After the first models you added pressure ulcer (pressure) and then contact dermatitis (contact), decisions 32 and 33.
+   phenotype had matched it. After the first models you added pressure ulcer (pressure) and then contact dermatitis (contact), decisions 32 and 33,
+   and then liver disease by cause (decision 37).
+4. **No medical procedure or its after-effects** (decision 35). GBD files them as injuries, so none was on the list.
+
+**Its own entry, from one anchor (decision 38).** A disease is on the list only if GBD has an entry for it, at level 3 or 4, and that entry passes. A
+passing catch-all says nothing about its members: the scan gives hypothyroidism and goitre the same answer. And a disease needs a FinnGen phenotype; MVP and
+All of Us add participants to FinnGen's diseases, not diseases of their own.
 
 **One phenotype per cause.** A cause can hold many small ICD-10 codes (median 9, at most 126). They are never
 analysed singly. The FinnGen phenotype whose codes overlap the cause's most is taken (intersection over union,
@@ -327,7 +334,7 @@ FinnGen only. N<sub>eff</sub> is before the agreement rule, which takes All of U
 **Below the sample-size floor (7).** They are candidates by the rule and too rare to estimate, All of Us included:
 malignant neoplasm of bone and articular cartilage (N<sub>eff</sub> 3,952), motor neuron disease (N<sub>eff</sub> 3,889), cervical cancer (N<sub>eff</sub> 3,498), pulmonary arterial hypertension (N<sub>eff</sub> 2,472, without MVP), eye cancer (N<sub>eff</sub> 2,212), mesothelioma (N<sub>eff</sub> 1,765), nasopharynx cancer (N<sub>eff</sub> 607).
 
-**On the list, with no matching phenotype (13).**
+**On the list, with no matching phenotype (10).**
 
 | Cause | Why |
 |---|---|
