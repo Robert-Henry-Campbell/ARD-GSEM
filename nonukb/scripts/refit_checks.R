@@ -1,8 +1,8 @@
 #!/usr/bin/env Rscript
-# The frozen model refitted in each discovery cohort alone and under the sensitivity analyses (plan section 5.3; R/04b_refits.R).
+# The frozen model refitted in FinnGen alone, in MVP alone and under the sensitivity analyses (plan section 5.3; R/04b_refits.R).
 #   Rscript nonukb/scripts/refit_checks.R <analysis folder> tables <parallel jobs>     HapMap3 table of every disease in the model -> data/hm3/
-#   Rscript nonukb/scripts/refit_checks.R <analysis folder> <fg|mvp|aou|close|ready_made|mvp_r2>     that version's LD-score regression
-#   Rscript nonukb/scripts/refit_checks.R <analysis folder> summary     refits, with maximum likelihood and without one-sex diseases -> output/bothsex_meta/refits/
+#   Rscript nonukb/scripts/refit_checks.R <analysis folder> <fg|mvp|close|ready_made|mvp_r2>     that version's LD-score regression
+#   Rscript nonukb/scripts/refit_checks.R <analysis folder> summary     all refits, also by maximum likelihood, without one-sex and without contested diseases -> output/bothsex_meta/refits/
 suppressPackageStartupMessages({library(data.table); library(GenomicSEM)})
 for (f in c("utils", "01a_meta", "04_cfa", "04b_refits")) source(sprintf("R/%s.R", f)); assert_tempdir()
 a <- commandArgs(TRUE); root <- a[1]; cfg <- read_config("config/pipeline.yaml"); P <- cfg$paths; out <- function(...) file.path(P$output_dir, "bothsex_meta", ...)
@@ -16,14 +16,13 @@ if (a[2] == "tables") {
   if (any(bad <- !vapply(done, isTRUE, NA))) stop(paste(co$finngen_endpoint[bad], unlist(done[bad]), collapse = "; ")); cat(nrow(co), "tables\n")
 } else if (a[2] == "summary") {
   full <- readRDS(out("ldsc/ldsc_full.rds")); one_sex <- co[sex != "both", finngen_endpoint]; keep <- function(x) subset_covstruc(full, x)
-  ld <- c(list(main = full, no_one_sex = keep(setdiff(spec$general_traits, one_sex)), ml = full), lapply(setNames(nm = REFIT_DATA), function(d) readRDS(out("refits", paste0("ldsc_", d, ".rds")))))
+  ld <- c(list(main = full, no_one_sex = keep(setdiff(spec$general_traits, one_sex)), no_contested = keep(setdiff(spec$general_traits, CONTESTED)), ml = full), lapply(setNames(nm = REFIT_DATA), function(d) readRDS(out("refits", paste0("ldsc_", d, ".rds")))))
   res <- lapply(setNames(nm = names(ld)), function(d) refit_frozen(ld[[d]], spec, frozen, if (d == "ml") "ML" else "DWLS"))
   fwrite(rbindlist(lapply(res, `[[`, "fit"), idcol = "data", fill = TRUE), out("refits/refits.csv")); fwrite(rbindlist(lapply(res, `[[`, "loadings"), idcol = "data"), out("refits/loadings.csv"))
   print(fread(out("refits/refits.csv")))
 } else {
   data <- a[2]; stopifnot(data %in% REFIT_DATA); dir <- out("refits", data); dir.create(dir, showWarnings = FALSE); old <- setwd(dir); meta <- list()
-  strong <- fread(file.path(root, "data/agreement/cohort_h2.tsv"))[cohort == "aou" & h2_z >= 4, indicator]
-  for (i in seq_len(nrow(co))) { r <- co[i]; ep <- r$finngen_endpoint; if (data == "aou" && !r$indicator %in% strong) next
+  for (i in seq_len(nrow(co))) { r <- co[i]; ep <- r$finngen_endpoint
     g <- refit_gwas(readRDS(tab(ep)), r, data); if (is.null(g)) next
     fwrite(g$gwas, paste0(ep, ".tsv"), sep = "\t"); munge(paste0(ep, ".tsv"), hm3 = P$hm3_snplist, trait.names = ep, N = g$neff, maf.filter = 0.01, log.name = ep); file.remove(paste0(ep, ".tsv"))
     meta[[ep]] <- data.table(trait = ep, neff = g$neff, K = g$K) }

@@ -19,12 +19,12 @@ test_that("every version of a disease's GWAS is built from the right cohorts", {
   expect_equal(x$snps$SNP, c("rs1", "rs3")); expect_equal(x$snps$mvp_beta, c(NA, .5)); expect_equal(x$snps$mvp_r2, c(NA, .7)); expect_equal(x$snps$aou_beta, c(.6, .9)); expect_equal(x$snps$ready_made_beta, c(.7, .9))
   g <- function(d, r = row) refit_gwas(x, r, d); N <- function(a, b) 4 * a * b / (a + b)
   expect_equal(g("fg")$gwas$effect, c(.1, .3)); expect_equal(g("fg")$neff, N(100, 900)); expect_equal(g("fg")$K, .1)
-  expect_equal(g("mvp")$gwas$SNP, "rs3"); expect_equal(g("mvp")$neff, N(200, 800)); expect_equal(g("aou")$gwas$effect, c(.6, .9))
+  expect_equal(g("mvp")$gwas$SNP, "rs3"); expect_equal(g("mvp")$neff, N(200, 800))
   expect_equal(g("close")$gwas$effect, c(.1, (.3 + .5) / 2)); expect_equal(g("close")$neff, N(100, 900) + N(200, 800))                                          # All of Us's match is partial
   expect_equal(g("mvp_r2")$gwas$effect[2], (.3 / .01 + .9 / .04) / (1 / .01 + 1 / .04)); expect_equal(g("mvp_r2")$neff, N(100, 900) + N(200, 800) + N(50, 950))      # MVP's variant fails r2 0.9
   r <- g("ready_made"); expect_equal(r$gwas$effect[1], (.7 / .0025 + .6 / .04) / (1 / .0025 + 1 / .04)); expect_equal(r$neff, N(100, 900) + N(210, 790) + N(20, 80) + N(50, 950))
   expect_equal(r$K, (100 + 210 + 20 + 50) / (1000 + 1000 + 100 + 1000)); expect_equal(g("fg")$gwas$MAF, c(.3, .5)); expect_false(any(grepl("ukb", names(r$gwas), ignore.case = TRUE)))
-  y <- hm3_table(row, root, c("rs1", "rs3"), data.table(finngen_endpoint = "EP1", cohort = "aou")); expect_null(refit_gwas(y, row, "aou")); expect_equal(refit_gwas(y, row, "ready_made")$gwas$effect, c(.1, .4))     # left out; not FinnGen's pair
+  y <- hm3_table(row, root, c("rs1", "rs3"), data.table(finngen_endpoint = "EP1", cohort = "aou")); expect_equal(names(y$counts), c("fg", "mvp")); expect_equal(refit_gwas(y, row, "ready_made")$gwas$effect, c(.1, .4))     # left out; not FinnGen's pair
 })
 
 test_that("a refit on the same data returns the frozen loadings, and copes with missing diseases", {
@@ -38,4 +38,9 @@ test_that("a refit on the same data returns the frozen loadings, and copes with 
   bad <- S; bad[10, 10] <- -.01; expect_equal(quiet(refit_frozen(cs(bad), spec, frozen))$fit$n_indicators, 9L)                                                           # no positive heritability there
   for (type in c("correlated", "hierarchical", "common")) { sp <- modifyList(spec, list(model_type = type, domains = c(dom[1:2], list(F3 = nm[7:10])))); fz <- quiet(fit_usermodel(cs(S), build_candidate_model(type, nm, sp$domains)))
     r <- quiet(refit_frozen(cs(S), sp, fz)); expect_gt(r$fit$loading_r, .999); expect_equal(r$fit$n_indicators, 10L) }
+})
+
+test_that("a cohort that does not have a disease leaves it out, and the contested diseases are on the list", {
+  x <- list(snps = data.table(SNP = "rs1", A1 = "G", A2 = "A", fg_beta = .1, fg_se = .1, fg_af = .3), counts = list(fg = c(100, 900))); expect_null(refit_gwas(x, row, "mvp")); expect_equal(refit_gwas(x, row, "fg")$gwas$effect, .1)
+  co <- read_cohorts(file.path(project_root, "nonukb/map_draft/candidate_cohorts.tsv")); expect_true(all(CONTESTED %in% co[meets_floor == "yes"]$finngen_endpoint)); expect_length(CONTESTED, 5L)
 })

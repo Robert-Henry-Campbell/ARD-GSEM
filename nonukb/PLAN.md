@@ -61,7 +61,7 @@ participants plus the South Asian and Black samples used before.
 |---|---|---|
 | 1. Map | GBD ARD cause → ICD-10 → FinnGen endpoint → MVP phecode (FinnGen's published pairs), All of Us phecodeX (our pairs, same rule) and UKB phenotype | One indicator per disease, frozen before any genetic correlation is examined |
 | 2. Discover | Our own inverse-variance meta-analysis of European-ancestry cohorts for each disease: FinnGen release 12; MVP European ancestry for 38 of the 43 diseases (26 paired by FinnGen, 12 by us); All of Us European ancestry for 40. Thirty-seven have all three cohorts, four have two and two have FinnGen alone. The agreement rule (section 3.3) then left All of Us out of hernia and stomach cancer. Exploratory factor analysis on odd chromosomes, confirmatory on even | Structure |
-| 3. Replicate | The frozen model refitted in UKB (our own GWAS), after the freeze; refits in each discovery cohort alone are consistency checks, not replications | Structure holds in a cohort that played no part in discovery |
+| 3. Replicate | The frozen model refitted in UKB (our own GWAS), after the freeze; refits in FinnGen alone and in MVP alone are consistency checks, not replications | Structure holds in a cohort that played no part in discovery |
 | 4. Factor GWAS | The discovery data | SNP effects on each factor |
 | 5. Evaluate | UKB individual-level data: scores against each disease, ARD count, new-onset disease, mortality, negative controls | Held-out prediction |
 
@@ -104,7 +104,7 @@ heart disease, 672,000 for type 2 diabetes and 449,000 for atrial fibrillation. 
 | 29 | UK Biobank replication | Decided (16 December): our own GWAS, after the freeze, on FinnGen's definitions (section 2.2) |
 | 30 | GBD release | Confirmed (16 December): GBD 2021 |
 | 25 | Mapping record | Decided (16 December): the maps used and every judgement about a bad match or an implausible code are documented in `mapping.md`, and kept so |
-| 31 | Still open: two sets of refits | Asked on 16 December, not answered. They need no factor GWAS and cannot change the model. (a) The frozen model in FinnGen alone and in MVP alone, under an hour each; All of Us alone to be dropped, since 13 of its 42 GWAS reach h² Z 4. (b) The model without five diseases a reviewer may not accept as chronic diseases of ageing: intestinal obstruction, pressure ulcer, psoriasis, kidney stones and thyroid cancer. The list is fixed here, before any model is seen |
+| 31 | Refits | Decided (16 December), on your condition that they take under a day; together about an hour. They need no factor GWAS and cannot change the model. (a) The frozen model in FinnGen alone and in MVP alone, not in All of Us alone, where 13 of 40 GWAS reach h² Z 4. (b) The model without five diseases a reviewer may not accept as chronic diseases of ageing: intestinal obstruction, pressure ulcer, psoriasis, kidney stones and thyroid cancer. The list is fixed here, before any model is seen |
 
 ## 1. What was weak in the UKB run, and what changes
 
@@ -933,9 +933,12 @@ more complex one gains at least 0.01 in CFI. χ² is reported and decides nothin
 
 - **Freeze.** The chosen model, whatever its type, is refitted on the full-genome matrix and its
   specification saved (`model_spec.rds`, `model_locked_full.rds`) before the factor GWAS.
-- **Consistency checks, not replications.** The frozen model refitted to the `fg` matrix, to MVP alone for
-  the paired indicators and to All of Us alone for indicators whose All of Us GWAS reach h² Z ≥ 4. They
-  share participants with discovery.
+- **Consistency checks, not replications** (`R/04b_refits.R`, `scripts/refit_checks.R`). The frozen model refitted in FinnGen
+  alone and in MVP alone, which share participants with discovery. Not in All of Us alone: too few of its GWAS are strong enough
+  (decision 31).
+- **Sensitivity analyses.** The frozen model refitted with close phenotype matches only (0.8 or more); with FinnGen's published
+  FinnGen–MVP column in place of our two for the diseases FinnGen paired; with MVP variants at imputation r² of at least 0.9; by
+  maximum likelihood; without the six one-sex diseases; and without the five contested diseases of decision 31.
 - **Replication, in UK Biobank only, after the freeze.** The frozen model refitted to our own UK Biobank GWAS (section
   2.2): fit, the correlation of loadings with discovery, `localSRMD`. Every frozen factor is reported,
   whatever this shows.
@@ -1094,8 +1097,8 @@ Sensitivity analyses keep the adjustment for hospital contact introduced in Nove
 - **Structure that follows the data source.** The cohorts differ in how a case and a control are defined,
   in sex mix (MVP is about 90% men) and in LD (Finnish against United States European), and each disease
   draws on them in different proportions. Diseases that lean on the same cohort share its peculiarities,
-  which a factor model can mistake for shared genetics. The checks are the model refitted in each cohort
-  alone, the comparison of factor membership with cohort mix, and replication in UK Biobank. You accepted
+  which a factor model can mistake for shared genetics. The checks are the model refitted in FinnGen
+  alone and in MVP alone, the comparison of factor membership with cohort mix, and replication in UK Biobank. You accepted
   this as a limitation on 15 December.
 - **No discriminant check** (dropped 15 December). Without non-age-related diseases in the model, nothing in
   the genetic model tests whether the general factor is about ageing rather than health-care contact or

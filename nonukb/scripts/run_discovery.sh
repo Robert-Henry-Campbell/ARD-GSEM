@@ -5,8 +5,9 @@
 #   model       munge, LD-score regression, EFA, CFA, locked model      -> output/bothsex_meta/
 #   structure   EFA, CFA and locked model again, from the saved regressions
 #   gwas        SNP table and factor GWAS of the locked model           -> output/bothsex_meta/
-#   refits      the locked model in each cohort alone, and the sensitivity analyses -> output/bothsex_meta/refits/
-# It copies the committed code aside and runs that copy, so later edits cannot touch a running job. Start it detached:
+#   refits      the locked model in FinnGen alone and MVP alone, and the sensitivity analyses -> output/bothsex_meta/refits/
+# It copies the committed code aside and runs that copy, so later edits cannot touch a running job. A second start waits for the
+# first to finish. Start it detached:
 #   setsid nohup bash <code>/nonukb/scripts/run_discovery.sh agreement meta model > /dev/null 2>&1 < /dev/null &
 set -uo pipefail
 ROOT=/mnt/sdg/robert/ardmr/GSEM-fin-first-then-ukb; CORES=30
@@ -19,7 +20,7 @@ export TMPDIR="$ROOT/data/tmp" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_
 export R_LIBS="$(ls -d "$ROOT"/code/renv/library/*/*/* | head -1)"
 say() { echo "$(date -u +%FT%TZ) $*"; }
 fail() { say "FAILED: $*"; say "exit 1"; exit 1; }
-exec 9> "$ROOT/data/logs/run_discovery.lock"; flock -n 9 || { say "another run_discovery.sh is still running; nothing started"; exit 1; }
+exec 9> "$ROOT/data/logs/run_discovery.lock"; flock -n 9 || { say "queued: $* | commit $(basename "$PWD") | waiting for the run in progress"; flock 9; }
 say "start: $* | commit $(basename "$PWD") | $CORES cores"
 (cd "$ROOT" && sha256sum --quiet -c "$ROOT/code/nonukb/checks/frozen_map.sha256") || fail "the disease list is not the frozen one"
 
@@ -41,7 +42,7 @@ for step in "$@"; do
     refits)
       nice -n 10 Rscript --vanilla nonukb/scripts/refit_checks.R "$ROOT" tables 22 || fail "$step: tables"
       mkdir -p "$ROOT/output/bothsex_meta/refits"
-      for d in fg mvp aou close ready_made mvp_r2; do [[ -s "$ROOT/output/bothsex_meta/refits/ldsc_$d.rds" ]] || echo "$d"; done |
+      for d in fg mvp close ready_made mvp_r2; do [[ -s "$ROOT/output/bothsex_meta/refits/ldsc_$d.rds" ]] || echo "$d"; done |
         xargs -r -P 6 -I{} sh -c 'nice -n 10 Rscript --vanilla nonukb/scripts/refit_checks.R "$ROOT" {} > "$ROOT/output/bothsex_meta/refits/{}.log" 2>&1 || echo "  failed: {}"'
       nice -n 10 Rscript --vanilla nonukb/scripts/refit_checks.R "$ROOT" summary || fail "$step" ;;
     gwas)

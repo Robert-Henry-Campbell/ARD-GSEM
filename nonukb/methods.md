@@ -56,13 +56,12 @@ towards their four-character code by the share of them in the group. Both lists 
 with the FinnGen phenotype's; the larger overlap counts (the smaller settles a tie), and the best group is taken if it
 reaches 0.5. FinnGen's own matching to MVP used the same measure with a stricter bar (identical lists, or over 90% of
 participants shared); our rule agrees with 306 of its 327 scorable pairs (94%). Its pairs are used where they
-exist (26 of 38), except that a one-sex disease takes an analysis of that sex. As a sensitivity analysis the
-model is refitted with overlaps of at least 0.8.
+exist (26 of 38), except that a one-sex disease takes an analysis of that sex.
 
 Within a cohort no two diseases may share more than one code. All of Us is therefore left out of intestinal
 obstruction: its phenotype counts obstructed hernias. Upper digestive disease has no match. The author reviewed every
 match, knowing the agreement between cohorts but no correlation between diseases, and rejected two: MVP's pulmonary arterial
-hypertension, about 80 times as common as in national registries, without which the disease is too small, and All of
+hypertension, about 80 times as common as in national registries, and All of
 Us's contact dermatitis, which counts unspecified eczema and is 11 times as common as FinnGen's. In UK Biobank the FinnGen
 phenotype's own ICD-10 list is applied to hospital records (and the cancer registry, for cancers); FinnGen's
 use of drug records for ten diseases is not reproduced.
@@ -70,9 +69,9 @@ use of drug records for ten diseases is not reproduced.
 **Variants.** FinnGen's variants with minor-allele frequency of at least 0.5% (about 11.0 million) define
 the set. Other cohorts are matched by position and alleles, and effects are log odds ratios for
 FinnGen's alternate allele. MVP variants need imputation *r*² of at least 0.6. Variants whose frequency
-differs from FinnGen's by more than 0.2 are removed. MVP publishes odds ratios and *P* values but no
-standard errors, which are recomputed from the two as FinnGen did, or from the confidence interval where
-*P* was reported as zero.
+differs from FinnGen's by more than 0.2 are removed. MVP publishes no standard errors; they are
+recomputed from the odds ratio and *P* value, as FinnGen did, or from the confidence interval where *P* is printed
+as zero.
 
 **Sample sizes.** Effective sample size is 4 / (1/cases + 1/controls), summed over cohorts. Its median is
 100,242 (interquartile range 33,586 to 273,872; range 12,418 to 830,546). There was no power calculation.
@@ -88,9 +87,8 @@ ovarian cancer and genital prolapse in women.
 The factor model is discovered in FinnGen, MVP and All of Us: explored on the odd chromosomes, confirmed on the
 even, then frozen. Only then is UK Biobank used, to replicate the model in its GWAS and to evaluate polygenic
 scores in its participants. It is the only replication, and every factor of the frozen model is reported
-whatever it shows. No UK Biobank genetic data or result informs a choice made before the freeze. The unit of
-analysis is the disease for the structure, the variant for the factor GWAS and the participant for the
-evaluation.
+whatever it shows. No UK Biobank genetic data or result informs a choice made before the freeze. The units
+of analysis are the disease (structure), the variant (factor GWAS) and the participant (evaluation).
 
 The cohorts' shares differ between diseases: FinnGen supplies 16% to 100% of the effective sample, and 17
 diseases are cancers whose FinnGen controls exclude all cancers. Differences in case definition, controls and
@@ -106,8 +104,8 @@ correlation with FinnGen's GWAS is below 0.8.
 SEM, with European LD scores at HapMap3 variants outside the MHC, a sample prevalence of 0.5 and the cohorts'
 pooled case fraction as population prevalence.
 
-**Which diseases enter the model.** The floor of 5,000 follows the LD-score regression authors, who report very
-noisy results below it. A disease enters at a heritability *Z* of at least 4. If making either half-genome
+**Which diseases enter the model.** The authors of LD-score regression report very noisy
+results below the floor of 5,000. A disease enters at a heritability *Z* of at least 4. If making either half-genome
 matrix positive definite moves a covariance by more than one standard error, the disease with the lowest *Z*
 leaves. Of two diseases that correlate above 0.9, the one with the stronger age trend (Mann–Kendall τ) is kept,
 or the larger sample if τ is equal. A disease whose mean genetic correlation with the others is 0.10 or less is
@@ -122,13 +120,17 @@ loading in the correlated and hierarchical models, and only the general factor i
 disease whose residual variance reaches zero leaves its domain and the model is refitted. A model is
 admissible if no residual is at zero and no standardized loading exceeds 1.
 
-**Fit.** The limits are those of the Genomic SEM authors: a comparative fit index (CFI; improvement over a
-model with no genetic correlations, 0 to 1) of at least 0.90 and a standardized root mean square residual
-(SRMR; the typical gap between observed and predicted correlations) of at most 0.10. The simplest admissible
+**Fit.** The limits are those of the Genomic SEM authors: a comparative fit index (CFI) of at least 0.90
+and a standardized root mean square residual (SRMR) of at most 0.10. The simplest admissible
 model meeting them is taken, unless a more complex one gains 0.01 in CFI. If only CFI falls short, it is
 recomputed with both χ² corrected for noise in the estimated sampling covariance (Hartlap et al. 2007), and
 both values are reported. Failing that, the analysis is repeated once with entry at *Z* of at least 6; failing
 that, there is no model and no factor GWAS.
+
+**Checks on the frozen model.** It is refitted in FinnGen alone and in MVP alone; with overlaps of at least 0.8 only; with FinnGen's published meta-analysis, which adds MVP's other ancestry groups; with MVP variants of
+imputation *r*² of at least 0.9; by maximum likelihood; without the six one-sex diseases; and without five arguably not chronic
+diseases of ageing (intestinal obstruction, pressure ulcer, psoriasis, kidney stones, thyroid cancer). None
+can change the model.
 
 **Factor GWAS.** Each variant's effects on the factors are estimated by weighted least squares with the
 model fixed, and heterogeneity is tested with *Q*SNP. The estimator must first agree with Genomic SEM's own
@@ -150,12 +152,11 @@ diagnoses and death (Cox regression). Injuries are a negative control.
   not causes.
 - **The 75% rule.** Set after seeing the matches, before any genetic result, it removes tooth loss and liver
   cancer, whose nearest phenotypes are wider conditions.
-- **European groups only.** LD-score regression assumes one ancestry. FinnGen's published meta-analysis with
-  MVP, which adds other groups, is a sensitivity analysis.
+- **European groups only.** LD-score regression assumes one ancestry.
 - **No correction for FinnGen's controls.** They raise correlations within disease chapters. Pooling with MVP
   more than halved this in the pilot.
-- **Sex-specific diseases kept.** LD-score regression needs neither shared participants nor the same sex. The
-  model is refitted without the six as a sensitivity analysis. Breast cancer is analysed in women, as two of
+- **Sex-specific diseases kept.** LD-score regression needs neither shared participants nor the same sex. Breast
+  cancer is analysed in women, as two of
   its three GWAS have no men.
 - **No test of specificity to ageing.** No unrelated diseases are modelled, so a general factor may partly
   reflect contact with health care.

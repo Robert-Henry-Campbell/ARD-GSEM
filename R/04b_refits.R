@@ -1,10 +1,13 @@
-# Refits of the frozen model (plan section 5.3): in each discovery cohort alone, which are consistency checks and not replications,
+# Refits of the frozen model (plan section 5.3): in FinnGen alone and in MVP alone, which are consistency checks and not replications,
 # and under the sensitivity analyses. They share participants with discovery, and none can change the model.
 
-# fg, mvp, aou: that cohort alone (All of Us: indicators with h2 Z >= 4 there). close: only phenotype matches with overlap >= 0.8.
+# fg, mvp: that cohort alone (not All of Us, where 13 of 40 GWAS reach h2 Z 4). close: only phenotype matches with overlap >= 0.8.
 # ready_made: FinnGen's published meta-analysis with MVP's European, African and Hispanic groups, in place of our FinnGen and MVP, for
 # the diseases FinnGen paired itself. mvp_r2: MVP variants with imputation r2 >= 0.9 only.
-REFIT_DATA <- c("fg", "mvp", "aou", "close", "ready_made", "mvp_r2")
+REFIT_DATA <- c("fg", "mvp", "close", "ready_made", "mvp_r2")
+# Diseases a reviewer may not accept as chronic diseases of ageing: intestinal obstruction, pressure ulcer, psoriasis, kidney stones, thyroid
+# cancer. Agreed with Robert on 16 Dec 2026, before any model was seen.
+CONTESTED <- c("K11_ILEUS", "L12_DECUBITANSULCERANDPRESSURE", "L12_PSORIASIS", "N14_CALCUKIDUR", "C3_THYROID_GLAND_EXALLC")
 
 # One disease's HapMap3 variants with every cohort side by side, so that each version of its GWAS is built from one small table.
 # r: a row of candidate_cohorts.tsv; pair: FinnGen's row for its MVP pair (group sizes), or NULL where our pair is not FinnGen's.
@@ -28,7 +31,7 @@ hm3_table <- function(r, root, snps, left_out, pair = NULL) {
 # A disease's GWAS in one version of the data: table for GenomicSEM::munge, effective sample size, case fraction. NULL if it has none there.
 refit_gwas <- function(x, r, data) {
   has <- setdiff(names(x$counts), "ready_made"); good <- function(v) isTRUE(suppressWarnings(as.numeric(v)) >= 0.795)
-  use <- switch(data, fg = , mvp = , aou = intersect(data, has), close = intersect(c("fg", if (good(r$mvp_overlap)) "mvp", if (good(r$allofus_overlap)) "aou"), has),
+  use <- switch(data, fg = , mvp = intersect(data, has), close = intersect(c("fg", if (good(r$mvp_overlap)) "mvp", if (good(r$allofus_overlap)) "aou"), has),
                 ready_made = if (is.null(x$counts$ready_made)) has else c("ready_made", intersect("aou", has)), mvp_r2 = has)
   if (!length(use)) return(NULL)
   t <- copy(x$snps); if (data == "mvp_r2" && "mvp" %in% use) t[!(mvp_r2 %in% mvp_r2[which(mvp_r2 >= 0.9)]), c("mvp_beta", "mvp_se") := NA_real_]
