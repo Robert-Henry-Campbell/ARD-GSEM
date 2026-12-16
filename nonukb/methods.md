@@ -49,13 +49,14 @@ controls. MVP and All of Us require two recorded codes for a case.
 
 **The same disease in each cohort.** MVP and All
 of Us publish GWAS of ready-made diagnosis groups, phecodes (Phecode Map 1.2) and phecodeX (1.0), each
-with WHO and US code lists. Both lists are compared
+with WHO and US code lists. Codes are compared at four characters, longer US codes counting by their share of the
+group. Both lists are compared
 with the FinnGen phenotype's; the larger overlap counts, and the best group is taken if it
 reaches 0.5. FinnGen's own MVP pairs, made by a stricter rule that agrees with ours on 94% of pairs, are used where they
 exist (25 of 37), except that a one-sex disease takes an analysis of that sex.
 
 Within a cohort no two diseases may share more than one code. All of Us is therefore left out of intestinal
-obstruction: its phenotype counts obstructed hernias. The author reviewed every
+obstruction: its phenotype counts obstructed hernias. Upper digestive disease has no match in either. The author reviewed every
 match before any correlation between diseases was seen and rejected one (MVP's pulmonary arterial hypertension, 80 times too
 common). In UK Biobank each FinnGen
 phenotype's ICD-10 list is applied to hospital and cancer records, without FinnGen's drug records.
@@ -79,7 +80,8 @@ ovarian cancer and genital prolapse in women.
 ## Design
 
 The factor model is discovered in FinnGen, MVP and All of Us: explored on the odd chromosomes, confirmed on the
-even, then frozen. Only then is UK Biobank used, to replicate the model and evaluate polygenic scores. It is the only replication, and every frozen factor is reported whatever it shows. The unit
+even, then frozen. Only then is UK Biobank used, to replicate the model and evaluate polygenic scores; the one exception is its genotypes, without phenotypes, as the LD
+reference for fine-mapping, which informs neither the model nor the scores. It is the only replication, and every frozen factor is reported whatever it shows. The unit
 of analysis is the disease (structure), the variant (GWAS) or the participant (evaluation).
 
 The cohorts' shares differ between diseases: FinnGen supplies 16% to 100% of the effective sample, and its
@@ -97,8 +99,8 @@ pooled case fraction as population prevalence.
 
 **Which diseases enter the model.** A disease enters at a heritability *Z* of at least 4. If making either half-genome
 matrix positive definite moves a covariance by more than one standard error, the disease with the lowest *Z*
-leaves. Of two diseases that correlate above 0.9, the one with the stronger age trend (Mann–Kendall τ) is kept.
-A disease whose mean genetic correlation with the others is 0.10 or less is
+leaves. Of two diseases that correlate above 0.9, the one with the stronger age trend (Mann–Kendall τ) is kept,
+or the larger sample if τ is equal. A disease whose mean genetic correlation with the others is 0.10 or less is
 removed and reported (Foote et al. 2025).
 
 **Factor structure.** On the odd chromosomes as many factors are extracted as there are eigenvalues above 1
@@ -116,7 +118,7 @@ full genome and frozen.
 
 **Checks on the frozen model.** It is refitted in FinnGen alone and in MVP alone; with overlaps of at least 0.8 only; with FinnGen's published meta-analysis; with MVP variants of
 imputation *r*² of at least 0.9; by maximum likelihood; without the six one-sex diseases; and without four arguably not chronic
-diseases of ageing. None
+diseases of ageing (intestinal obstruction, psoriasis, kidney stones, thyroid cancer), a list fixed before any model was seen. None
 can change the model.
 
 **Factor GWAS.** Because the measurement model is fixed, as in Genomic SEM's userGWAS, each variant's estimates solve a weighted

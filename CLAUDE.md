@@ -183,7 +183,8 @@ small and spend the effort on tests.
 - **Every analysis gets a `methods.md` and a `results.md`** in its own folder, kept current. Each
   describes the analysis as it now stands, not its history. Update them in the same step as the decision
   or the result, then commit.
-- **Both are short and scientific.** They hold only what a scientist needs to understand and judge the
+- **Both are short and scientific.** `methods.md` has no word cap (Robert, 16 Dec 2026): add what is
+  needed, kept scientific and concise. They hold only what a scientist needs to understand and judge the
   answer to the analysis's question, at the length of a paper's Methods or Results subsection. They
   leave out the implementation: code, file paths, flags, functions, software set-up, compute and run
   logistics, which belong in the code and the commit messages. Name software and versions only as a
