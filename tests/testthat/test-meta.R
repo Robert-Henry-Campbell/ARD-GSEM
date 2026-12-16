@@ -67,6 +67,8 @@ test_that("the combined file and manifest are what the munge stage reads", {
     expect_true(all(c(co$manifest_n_cases, co$manifest_n_controls) %in% names(row)))
   }
   expect_equal(c(row$n_cases, row$n_controls, row$mvp_n_cases), c(150, 1850, 0))
+  expect_equal(row$neff, 4 * 100 * 900 / 1000 + 4 * 50 * 950 / 1000); expect_true(is.na(row$age_trend_tau))
+  expect_equal(meta_manifest_row("T2D", "Type 2 diabetes", list(fg = c(100, 900)), 0.94)$age_trend_tau, 0.94)
   # summed effective sample size, the number that enters LD-score regression
   expect_equal(unique(per_snp_neff(out[, `:=`(aou_beta = 0.1)], cfg$af_cohorts, as.list(row))), 4 * 100 * 900 / 1000 + 4 * 50 * 950 / 1000)
 })
@@ -83,13 +85,13 @@ test_that("run_meta goes from cohort files to the munge stage's files, ignoring 
   w(cbind(key, rsid = c("rs1", "rs2"), fg_beta = 0.1, fg_sebeta = 0.1, fg_pval = 0.3, fg_af_alt = 0.3, ukbb_beta = 99, ukbb_sebeta = 0.001), "data/slim/EP1.all.tsv.gz")
   w(cbind(key[1], MVP_EUR_beta = 0.3, MVP_EUR_sebeta = 0.1, MVP_EUR_af_alt = 0.3), "data/mvp_aligned/EP1.Phe_250_2.GIA.tsv.gz")
   w(cbind(key[2], AOU_EUR_beta = 0.5, AOU_EUR_sebeta = 0.1, AOU_EUR_af_alt = 0.3), "data/aou_aligned/EP1.EM_202.2.tsv.gz")
-  co <- data.table(indicator = "Disease 1", finngen_endpoint = "EP1", fg_cases = 100, fg_controls = 900, mvp_phecode = "250.2", mvp_cases_EUR = 200,
+  co <- data.table(indicator = "Disease 1", age_trend_tau = 0.9, finngen_endpoint = "EP1", fg_cases = 100, fg_controls = 900, mvp_phecode = "250.2", mvp_cases_EUR = 200,
                    mvp_controls_EUR = 800, allofus_phecodeX = "EM_202.2", allofus_delivered = "yes", allofus_cases_EUR = 50, allofus_controls_EUR = 950)
   m <- run_meta(co, root)
   f <- file.path(root, "data/meta/bothsex_meta/EP1_meta_out.tsv.gz"); d <- fread(f)
   expect_equal(d$beta, c(0.2, 0.3)); expect_equal(d$n_cohorts, c(2, 2))        # UK Biobank's 99 plays no part
   expect_silent(assert_no_ukb_columns(names(d), f))
-  expect_equal(c(m$n_cases, m$n_controls), c(350, 2650))
+  expect_equal(c(m$n_cases, m$n_controls, m$age_trend_tau), c(350, 2650, 0.9))
   expect_equal(get_case_control(list(paths = list(manifest_dir = file.path(root, "data/meta"))), "bothsex_meta", "EP1")$n_cases, 350)
   m2 <- run_meta(co, root, data.table(finngen_endpoint = "EP1", cohort = "aou"))
   expect_equal(c(m2$aou_n_cases, m2$n_cases), c(0, 300)); expect_equal(fread(f)$beta, c(0.2, 0.1))

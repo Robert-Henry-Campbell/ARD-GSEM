@@ -109,6 +109,7 @@ ldsc:
   # matrix positive definite moves a genetic covariance by more than max_smoothing_se standard errors.
   h2_z_threshold: 4.0
   max_smoothing_se: 1.0
+  max_rg: 0.9              # of two diseases above this, the one with the weaker age trend leaves, then the smaller sample
   liability_scale: true
   pop_prev_source: cohort_case_fraction   # case fraction of the cohorts behind each GWAS
   min_factors_required: 2

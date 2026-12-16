@@ -181,10 +181,17 @@ run_ldsc <- function(config, sex) {
   # Entry (plan section 5.3). Genomic SEM smooths a matrix itself where it must; nothing is smoothed beforehand.
   halves <- if (isTRUE(config$ldsc$chr_split)) lapply(c("odd", "even"), function(h) readRDS(file.path(out_dir, sprintf("ldsc_%s.rds", h)))) else list(ldsc_output)
   retained <- entry_set(setNames(h2_table$z, h2_table$trait), halves, config$ldsc$h2_z_threshold, config$ldsc$max_smoothing_se)
+  near <- character(0)
+  if (identical(sex, "bothsex_meta")) {
+    m <- rbindlist(lapply(retained, function(tr) get_case_control(config, sex, tr)$manifest_row[c("phenotype", "age_trend_tau", "neff")]))
+    rg <- cov2cor(S[match(retained, trait_names), match(retained, trait_names)]); dimnames(rg) <- list(retained, retained)
+    near <- setdiff(retained, drop_near_duplicates(rg, setNames(m$age_trend_tau, m$phenotype), setNames(m$neff, m$phenotype), config$ldsc$max_rg))
+    retained <- setdiff(retained, near)
+  }
   h2_table[, pass := trait %in% retained]
   for (i in seq_len(nrow(h2_table)))
     log_info("ldsc", with(h2_table[i], sprintf("  %s: h2=%.4f, SE=%.4f, Z=%.2f [%s]", trait, h2, se, z,
-      if (pass) "enters" else if (z >= config$ldsc$h2_z_threshold) "out: matrix not valid with it" else "out: Z below the cut")))
+      if (pass) "enters" else if (trait %in% near) "out: near-duplicate of another" else if (z >= config$ldsc$h2_z_threshold) "out: matrix not valid with it" else "out: Z below the cut")))
   if (length(retained) < 2L) log_fatal("ldsc", sprintf("fewer than 2 traits enter at h2 Z >= %.2f", config$ldsc$h2_z_threshold))
   log_info("ldsc", sprintf("Traits entering: %d/%d (%s)", length(retained), length(trait_names), paste(retained, collapse = ", ")))
 

@@ -60,12 +60,13 @@ combine_cohorts <- function(fg, others = list()) {
 }
 
 # One manifest row per disease: each cohort's cases and controls (0 for a cohort left out) and their sums.
-# `counts`: named list fg/mvp/aou of c(cases, controls).
-meta_manifest_row <- function(trait, disease, counts) {
+# `counts`: named list fg/mvp/aou of c(cases, controls). The age trend and Neff decide between near-duplicates.
+meta_manifest_row <- function(trait, disease, counts, age_trend_tau = NA_real_) {
   n <- lapply(c(fg = "fg", mvp = "mvp", aou = "aou"), function(co) { v <- counts[[co]]; if (is.null(v) || anyNA(v)) c(0, 0) else as.numeric(v) })
   data.frame(phenotype = trait, disease = disease, n_cases = sum(vapply(n, `[`, 0, 1)), n_controls = sum(vapply(n, `[`, 0, 2)),
              fg_n_cases = n$fg[1], fg_n_controls = n$fg[2], mvp_n_cases = n$mvp[1], mvp_n_controls = n$mvp[2],
-             aou_n_cases = n$aou[1], aou_n_controls = n$aou[2])
+             aou_n_cases = n$aou[1], aou_n_controls = n$aou[2], age_trend_tau = age_trend_tau,
+             neff = sum(vapply(n, function(v) if (all(v > 0)) compute_neff(v[1], v[2]) else 0, 0)))
 }
 
 # --- Files ---------------------------------------------------------------------------------------
@@ -118,7 +119,7 @@ run_meta <- function(cohorts, root, left_out = data.table(finngen_endpoint = cha
     f <- file.path(out_dir, paste0(ep, "_meta_out.tsv.gz"))
     fwrite(combine_cohorts(fg, others), paste0(f, ".part"), sep = "\t", na = "NA", quote = FALSE, compress = "gzip")
     file.rename(paste0(f, ".part"), f)
-    meta_manifest_row(ep, r$indicator, counts)
+    meta_manifest_row(ep, r$indicator, counts, r$age_trend_tau)
   })
   manifest <- do.call(rbind, rows)
   save(manifest, file = file.path(root, "data/meta/bothsex_meta_manifest.rda"))

@@ -1243,6 +1243,18 @@ entry_set <- function(z, halves, z_min = 4, max_shift = 1) {
   keep
 }
 
+# Near-duplicates (decided 15 Dec 2026): of two diseases with rg above max_rg, the one with the weaker age trend leaves,
+# or the smaller sample if the trends are equal; the most correlated pair first. tau, neff: named by disease.
+drop_near_duplicates <- function(rg, tau, neff, max_rg = 0.9) {
+  keep <- rownames(rg)
+  repeat {
+    r <- rg[keep, keep, drop = FALSE]; r[lower.tri(r, diag = TRUE)] <- NA
+    if (!any(r > max_rg, na.rm = TRUE)) return(keep)
+    pair <- keep[arrayInd(which.max(r), dim(r))]
+    keep <- setdiff(keep, pair[order(tau[pair], neff[pair])[1]])
+  }
+}
+
 # Diseases whose mean genetic correlation with the others exceeds min_rg; the rest share too little to inform a common
 # factor (Foote et al. 2025, doi:10.1038/s41588-025-02269-0). One pass, on the odd half.
 related_set <- function(rg, min_rg = 0.10) {

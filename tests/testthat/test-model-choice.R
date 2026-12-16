@@ -21,6 +21,16 @@ test_that("the disease with the lowest Z leaves while making the matrix valid mo
   expect_equal(entry_set(z, list(cov_struc(S, se = 1))), paste0("T", 1:4))                    # within error: nobody leaves
 })
 
+test_that("of two near-duplicates the stronger age trend stays, then the larger sample, worst pair first", {
+  n <- letters[1:4]; rg <- matrix(.3, 4, 4, dimnames = list(n, n)); diag(rg) <- 1; pair <- function(a, b, v) { rg[a, b] <<- rg[b, a] <<- v }
+  tau <- setNames(c(1, .8, .9, 1), n); neff <- setNames(c(10, 90, 50, 20), n)
+  expect_equal(drop_near_duplicates(rg, tau, neff), n)
+  pair("a", "b", .95); expect_equal(drop_near_duplicates(rg, tau, neff), c("a", "c", "d"))    # b has the weaker trend, though the larger sample
+  pair("a", "d", .93); expect_equal(drop_near_duplicates(rg, tau, neff), c("c", "d"))         # then a and d tie on trend: the larger sample stays
+  pair("b", "c", .99); expect_equal(drop_near_duplicates(rg, tau, neff), c("c", "d"))         # b goes in the worst pair, with c
+  expect_equal(drop_near_duplicates(rg, tau, neff, max_rg = .999), n)
+})
+
 test_that("diseases that share too little with the others leave, in one pass", {
   rg <- matrix(.3, 4, 4, dimnames = list(letters[1:4], letters[1:4])); diag(rg) <- 1
   rg["d", c("a", "b", "c")] <- rg[c("a", "b", "c"), "d"] <- c(.10, .05, .15)
@@ -92,4 +102,29 @@ test_that("candidate models share one indicator set and put the SNP paths on the
   expect_false(grepl("SNP", build_candidate_model("common", ind, dom, full)))
   expect_true(all(sprintf("rvv_%s > 0.001", ind) %in% strsplit(build_candidate_model("common", ind, dom, full), "\n")[[1]]))
   expect_error(build_candidate_model("exotic", ind, dom, full), "unknown model type")
+})
+
+test_that("the EFA and CFA stages recover a known structure, lock it, and stop when too few diseases are related", {
+  skip_if_not_installed("GenomicSEM"); source(file.path(project_root, "R/03_efa.R"), local = TRUE)
+  cfg <- read_config(file.path(project_root, "config/pipeline.yaml")); cfg$paths$output_dir <- tempfile("stages_"); on.exit(unlink(cfg$paths$output_dir, recursive = TRUE))
+  out <- function(...) file.path(cfg$paths$output_dir, "bothsex_meta", ...); dir.create(out("ldsc"), recursive = TRUE)
+  put <- function(rg) {
+    for (h in c("odd", "even", "full")) saveRDS(cov_struc(rg * .05, se = 5e-4), out("ldsc", sprintf("ldsc_%s.rds", h)))
+    fwrite(data.table(trait = colnames(rg), pass = TRUE), out("ldsc", "h2_qc.csv"))
+  }
+  # truth: a general factor, three domains of three, T10 on the general factor only, T11 unrelated to everything
+  g <- c(rep(c(.7, .5, .35), 3), .6, 0); d <- c(rep(c(.3, .5, .7), 3), 0, 0); f <- c(rep(1:3, each = 3), 4, 5)
+  rg <- tcrossprod(g) + tcrossprod(d) * outer(f, f, "=="); diag(rg) <- 1; colnames(rg) <- paste0("T", 1:11)
+  put(rg); e <- run_efa(cfg, "bothsex_meta")
+  expect_equal(e$broad, paste0("T", 1:10))
+  expect_equal(unname(lapply(e$domains, setdiff, "T10"))[order(vapply(e$domains, `[`, "", 1L))], list(c("T1", "T2", "T3"), c("T4", "T5", "T6"), c("T7", "T8", "T9")))
+  expect_equal(nrow(fread(out("efa", "eigenvalues.csv"))), 10L)
+  m <- run_cfa(cfg, "bothsex_meta")
+  expect_equal(m$spec$model_type, "bifactor"); expect_equal(m$spec$general_traits, paste0("T", 1:10))
+  expect_equal(m$fit_comparison$model, c("common", "correlated", "hierarchical", "bifactor")); expect_true(all(file.exists(out("cfa", c("model_spec.rds", "model_locked_full.rds")))))
+  l <- as.data.table(readRDS(out("cfa", "model_locked_full.rds"))$results); l <- l[op == "=~" & lhs == "ARD"]
+  expect_equal(abs(as.numeric(l$STD_All[match(paste0("T", 1:10), l$rhs)])), g[1:10], tolerance = .05)
+
+  rg[6:11, ] <- 0; rg[, 6:11] <- 0; diag(rg) <- 1; put(rg)                                    # only five diseases are related
+  expect_error(run_efa(cfg, "bothsex_meta"), "6 needed")
 })

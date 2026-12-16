@@ -22,7 +22,8 @@ run_efa <- function(config, sex, ldsc_results = NULL) {
   ind <- related_set(rg, config$efa$min_mean_rg)
   log_info("efa", sprintf("odd half: %d traits, mean rg %.3f; left out for a mean rg of %.2f or less with the others: %s", length(retained),
                           mean(rg[upper.tri(rg)]), config$efa$min_mean_rg, paste(setdiff(retained, ind), collapse = ", ")))
-  if (length(ind) < 3L) log_fatal("efa", "fewer than 3 traits share enough for a common factor; there is no model to fit")
+  # Two domains of three is the least a nested model needs; three traits fit one factor perfectly whatever the data.
+  if (length(ind) < 6L) log_fatal("efa", sprintf("only %d traits share enough for a common factor (6 needed); there is no model to fit", length(ind)))
   rg <- rg[ind, ind]
   rg_pd <- as.matrix(Matrix::nearPD(rg, corr = TRUE)$mat); dimnames(rg_pd) <- dimnames(rg)
 
