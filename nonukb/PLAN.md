@@ -1373,3 +1373,8 @@ the superseded outputs `first_run`, `second_run`, `gwas_first_attempt_1733` and 
 sha256 and a note (`READY_v1.md`): effective sample size, how the heterogeneity flags are defined for the general factor estimated alone,
 and where the allele frequencies come from. It is never rewritten; a new version gets a new name and a new message. The MR session
 stays paused until that message, and uses at most 8 workers and its own temporary folder.
+
+**Done 16 December, 22:20.** `ARD_general_factor_GWAS_v1.tsv.gz` (sha256 `c86a8d1c…a6d685`; 7,168,606 variants; effective sample size 39,086)
+and `READY_v1.md` are in `output/bothsex_meta/release/`, read-only. Before the handover: the domains' GWAS equal the first run's to the last digit,
+the general factor equals the trial of 20:00, and the general factor alone passed its check against `userGWAS` (slope 1.0000, *Z* correlation
+0.999998, identical heterogeneity calls). The MR session was told to proceed at 22:20.
