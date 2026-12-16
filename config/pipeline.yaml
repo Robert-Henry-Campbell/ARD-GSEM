@@ -369,10 +369,7 @@ prs:
   workers: 10
   # comparator scores built from external summary statistics with the same methods
   external_manifest: code/extdata/comparator_sumstats.tsv
-  # Comparator Bayesian weights are queued after the factor weights (each PRS-CS/LDpred2/SBayesRC fit
-  # takes hours; 7 comparators x 3 methods would hold the chain for a day): the chain runs with [ct],
-  # then `run_post_install.sh prs prs_eval figures` is repeated with the full list below.
-  external_methods: [ct]   # full list: [ct, prscs, ldpred2_auto, sbayesrc]
+  external_methods: [ct, prscs, ldpred2_auto, sbayesrc]   # the same four methods for the seven comparators (decision 44)
 
 twas:
   workers: 30

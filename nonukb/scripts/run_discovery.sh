@@ -8,6 +8,9 @@
 #   refits      the locked model in FinnGen alone and MVP alone, and the sensitivity analyses -> output/bothsex_meta/refits/
 #   loci        after the factor GWAS is checked: QC, loci, annotation
 #   postgwas    VCF, factor LDSC, MAGMA, partitioned heritability, TWAS
+#   release     per-factor VCFs and MR instruments
+#   scores      score weights for the factors and the seven comparators (four methods each); before the freeze
+#   scdrs       single-cell enrichment
 # It copies the committed code aside and runs that copy, so later edits cannot touch a running job. A second start waits for the
 # first to finish. Start it detached:
 #   setsid nohup bash <code>/nonukb/scripts/run_discovery.sh agreement meta model > /dev/null 2>&1 < /dev/null &
@@ -51,6 +54,12 @@ for step in "$@"; do
       nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage sumstats,gwas --threads "$CORES" || fail "$step" ;;
     postgwas)
       nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage vcf,factor_ldsc,magma,sldsc,twas --threads "$CORES" || fail "$step" ;;
+    release)
+      nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage split_vcf,mr_export --threads "$CORES" || fail "$step" ;;
+    scores)
+      nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage prs --threads "$CORES" || fail "$step" ;;
+    scdrs)
+      nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage scdrs --threads "$CORES" || fail "$step" ;;
     loci)
       nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage qc_filters,loci,annotate --threads "$CORES" || fail "$step" ;;
     *) fail "unknown step $step" ;;
