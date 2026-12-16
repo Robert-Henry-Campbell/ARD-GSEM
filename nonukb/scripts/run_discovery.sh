@@ -49,7 +49,9 @@ for step in "$@"; do
     gwas)
       nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage sumstats,gwas --threads "$CORES" || fail "$step" ;;
     postgwas)
-      nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage qc_filters,vcf,factor_ldsc,loci,annotate,magma,sldsc,twas --threads "$CORES" || fail "$step" ;;
+      for part in qc_filters,loci,annotate vcf,factor_ldsc,magma,sldsc twas; do          # the loci first
+        nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage "$part" --threads "$CORES" || fail "$step: $part"; say "done: $part"
+      done ;;
     *) fail "unknown step $step" ;;
   esac
 done
