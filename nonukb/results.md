@@ -3,8 +3,8 @@
 **Answer.** Nineteen of 41 age-related diseases share a general genetic factor, and 17 of them also belong to one or two of four narrower
 factors: Cardio-Renal-Metabolic, Smoking-related, Structural & Arrhythmic Cardiac, and Other. This bifactor model has a
 comparative fit index (CFI) of 0.883 and a standardized root mean square residual (SRMR) of 0.063 on the full genome. The general factor and the first three
-narrower factors appear in FinnGen alone and in the Million Veteran Program (MVP) alone; the factor called Other does not hold in MVP. The model is frozen and its factor
-GWAS is complete. It has not been tested in UK Biobank.
+narrower factors appear in FinnGen alone and in the Million Veteran Program (MVP) alone; the factor called Other does not hold in MVP. The model is frozen. Its factor GWAS finds 335 loci for the general factor, 194 of them without heterogeneity, and
+354 for the four domains, 123 without heterogeneity. It has not been tested in UK Biobank.
 
 **Which variants were used.** The model and all its refits are estimated by LD-score regression from about 1.2 million HapMap3 variants, the standard set for
 that method. The factor GWAS then keeps the model fixed and estimates the effect of each of 7,168,606 variants on the five factors.
@@ -66,10 +66,44 @@ The last column is the correlation of the loadings on the general factor with th
 
 FinnGen and MVP are part of the discovery data, so these are checks of consistency and not replications.
 
-**Check of the factor GWAS** ([tables/gwas_check.csv](tables/gwas_check.csv)). Genomic SEM's own estimates were computed for 21,995 variants (a random 20,000 and the strongest). Against them the effects used here have a slope of 1.0000 and
-*Z* statistics correlated above 0.99999 for every factor, and the same variants are heterogeneous (*Q*SNP *P* < 5 × 10⁻⁸).
+**Check of the factor GWAS** ([tables/gwas_check.csv](tables/gwas_check.csv)). Genomic SEM's own estimates (userGWAS) were computed for about 22,000 variants
+per fit, a random 20,000 and the 2,000 strongest. Against them the direct solution has a slope of 1.0000 and *Z* statistics correlated at 0.999998 or above,
+for the domains estimated with all five factors and for the general factor estimated alone, and the same variants are heterogeneous (*Q*SNP *P* < 5 × 10⁻⁸).
+Genomic SEM's newer analytic option, on the same variants, agrees less closely: slopes 1.001 to 1.016, and up to 43 variants per factor on the other
+side of genome-wide significance, against at most one ([checks/analytic_option_comparison.tsv](checks/analytic_option_comparison.tsv)).
+
+**Why the general factor is estimated alone** ([checks/general_factor_readings.tsv](checks/general_factor_readings.tsv)). Estimated together with the domains,
+the general factor's GWAS had a genetic correlation of 0.68 with the factor of the model, 57% of its genetic signal belonged to single diseases (benign
+colorectal neoplasm 21%, osteoarthritis 14%), and its LD-score correlations with the 19 diseases departed from their loadings by 0.15 on average.
+Estimated alone: 0.82, 12% and 0.08. Its effective sample size rose from 9,532 to 39,086.
+
+**Loci** ([tables/factor_loci.csv](tables/factor_loci.csv)). Loci at *P* < 5 × 10⁻⁸, clumped at *r*² < 0.1 within 500 kb. A locus is heterogeneous if its
+lead variant or a variant in LD with it fails the factor's *Q*SNP test, or, for a domain, the test across all 19 diseases. The last two columns refit
+each locus with each of the factor's diseases left out in turn and give the weakest result.
+
+| Factor | Loci | Without heterogeneity | Of those, *P* < 0.05 whichever disease is left out | Of those, *P* < 5 × 10⁻⁸ whichever disease is left out |
+|---|---|---|---|---|
+| General | 335 | 194 | 194 | 74 |
+| Cardio-Renal-Metabolic | 142 | 70 | 70 | 9 |
+| Smoking-related | 42 | 10 | 10 | 2 |
+| Structural & Arrhythmic Cardiac | 129 | 37 | 37 | 6 |
+| Other | 41 | 6 | 6 | 0 |
+
+- The strongest single-disease loci are heterogeneous for the general factor: *FTO*, *CDKN2B*, *PITX2*, *LPA* and *TCF7L2*. They appear in the domains:
+  *TCF7L2*, *CDKAL1* and *SLC30A8* in Cardio-Renal-Metabolic; *PITX2*, *ZFHX3*, *LPA*, *LDLR* and *PCSK9* in Structural & Arrhythmic Cardiac;
+  *CHRNA5* in Smoking-related. Each of these is also heterogeneous within its domain.
+- The general factor's strongest loci without heterogeneity lie near *MAML3*, *MSANTD1*, *ANAPC4*, *DCAF5*, *KIF18A*, *CRTC1* and *DRD2*
+  (nearest gene, not a causal assignment).
+- The domains' loci without heterogeneity include *IRS1*, *GRB14* and *CDKN1C* (Cardio-Renal-Metabolic), *CHRNA4* and *DBH* (Smoking-related), and *SCN5A*
+  (Structural & Arrhythmic Cardiac).
+
+**Allele orientation.** At the 1,534 A/T and C/G variants where GRCh37 and GRCh38 run on opposite strands, effects were re-signed (Methods). Against allele
+frequencies in 1000 Genomes Europeans, 1,293 of those testable agree after re-signing and 9 do not. Elsewhere, 110 of 931,222 testable A/T and C/G variants
+look inverted, against 26 of 860,226 other variants. The 302 A/T and C/G variants whose frequency disagrees with 1000 Genomes are listed with the release
+files; none is genome-wide significant.
 
 ## What the results do not show
 
 The even chromosomes informed the development of the model, so its fit there is not an independent test; the replication in UK Biobank
-will be. The general factor may partly reflect contact with health care, since no unrelated diseases are in the model. The associated loci are still being defined, and no polygenic score exists.
+will be. The general factor may partly reflect contact with health care, since no unrelated diseases are in the model. Loci are clumped, not yet fine-mapped, and nearest genes are not causal genes. No polygenic score exists yet. The
+factor GWAS lacks variants on stretches where GRCh37 and GRCh38 run on opposite strands, apart from A/T and C/G variants (Methods).
