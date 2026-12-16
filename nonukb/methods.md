@@ -65,7 +65,7 @@ the set. Other cohorts are matched by position and alleles, and effects are log 
 FinnGen's alternate allele. MVP variants need imputation *r*² of at least 0.6. Variants whose frequency
 differs from FinnGen's by more than 0.2 are removed. MVP's standard errors are
 recomputed from the odds ratio and *P* value, as FinnGen did, or from the confidence interval where *P* is zero. Positions are lifted to
-GRCh37; at the 1,534 A/T and C/G variants on stretches where the two builds' strands differ, effects are re-signed.
+GRCh37; where the builds' strands differ, the effects of 1,534 A/T and C/G variants are re-signed and other variants dropped.
 
 **Sample sizes.** Effective sample size is 4 / (1/cases + 1/controls), summed over cohorts. Its median is
 101,549 (interquartile range 39,771 to 273,931; range 12,418 to 830,546). There was no power calculation.
