@@ -145,7 +145,7 @@ ours in UK Biobank Europeans, South Asians and Black participants; those trained
   six diseases that MVP could supply but FinnGen cannot, such as leukaemia, are not added.
 - **Exploratory development of the model.** A first set of candidates confined each disease to one domain (best: bifactor, 20 diseases, CFI
   0.849, SRMR 0.086 on the even chromosomes). Diseases were then allowed several domains, as in Foote et al., because
-  omitting a real second loading can inflate the general factor; pressure ulcer and contact dermatitis were excluded as defined by an exposure. Fit on the even chromosomes therefore
+  omitting a real second loading can inflate the general factor; pressure ulcer and contact dermatitis were excluded as defined by an exposure. Fit on the even chromosomes
   does not test the final model independently; UK Biobank does.
 - **The general factor alone,** decided after the first factor GWAS: estimated with the domains, more than half of its genetic signal
   belonged to single diseases, as only two diseases lie outside every domain.
