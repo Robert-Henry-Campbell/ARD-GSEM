@@ -1,0 +1,10 @@
+refit,diseases,CFI,SRMR,chi_square,df,valid_solution,general_loadings_r_with_main,general_loadings_mean_absolute_difference,general_loadings_largest_difference
+Main model,19,0.883,0.063,1202,132,yes,1,0,0
+FinnGen alone,19,0.9,0.106,519,132,yes,0.68,0.112,0.328
+MVP alone,18,0.904,0.07,527,116,no: a residual variance at zero,0.78,0.065,0.319
+Close phenotype matches only (overlap of 0.8 or more),19,0.875,0.076,1054,132,yes,0.97,0.024,0.11
+FinnGen's published FinnGen-MVP meta-analysis in place of ours,19,0.884,0.065,1210,132,yes,1,0.009,0.029
+MVP variants with imputation r2 of 0.9 or more,19,0.88,0.062,1296,132,yes,0.99,0.011,0.04
+Maximum likelihood,19,0.882,0.063,1212,132,yes,0.93,0.038,0.1
+Without one-sex diseases (benign prostatic hyperplasia),18,0.89,0.064,1083,116,yes,1,0.005,0.014
+Without diseases arguably not chronic diseases of ageing (intestinal obstruction),18,0.889,0.054,1095,116,yes,1,0.006,0.012

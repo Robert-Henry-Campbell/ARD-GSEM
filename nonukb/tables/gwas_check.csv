@@ -1,0 +1,6 @@
+factor,variants,slope_of_effects,correlation_of_z,heterogeneity_hits_genomic_sem,heterogeneity_hits_this_analysis,hits_that_disagree
+General factor,21995,1.00001,0.999999,1997,1997,0
+Cardio-Renal-Metabolic,21995,1.00001,0.999999,1626,1626,0
+Smoking-related,21995,1.00001,1,576,576,0
+Structural & Arrhythmic Cardiac,21995,1.00001,0.999999,1107,1107,0
+Other,21995,1.00001,1,122,122,0

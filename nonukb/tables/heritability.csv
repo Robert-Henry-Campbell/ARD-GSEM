@@ -1,0 +1,42 @@
+disease,finngen_phenotype,cases_finngen,cases_mvp,cases_all_of_us,effective_sample_size,heritability,ci95_low,ci95_high,z,ld_score_intercept,outcome
+Osteoarthritis,M13_ARTHROSIS,101454,184084,42833,830546,0.104,0.098,0.11,34.1,1.253,in the model
+Chronic obstructive pulmonary disease,J10_COPD,24138,103054,11862,446058,0.152,0.142,0.162,29.7,1.233,in the model
+Type 2 diabetes,T2D,82878,154194,24702,756553,0.273,0.255,0.292,28.8,1.613,in the model
+Ischaemic heart disease,I9_IHD,84088,141465,21534,729024,0.142,0.131,0.153,25.8,1.351,in the model
+Peripheral arterial disease,I9_PAD,22244,39519,4719,246707,0.106,0.097,0.116,22.6,1.15,in the model
+Kidney stones,N14_CALCUKIDUR,12999,39380,10886,234632,0.141,0.128,0.153,21.8,1.199,mean genetic correlation with the others 0.10 or less
+Chronic kidney disease,N14_CHRONKIDNEYDIS,12787,63705,13509,316929,0.092,0.084,0.101,21.7,1.179,in the model
+Stroke,C_STROKE,53492,21193,9058,301337,0.053,0.048,0.059,19,1.081,in the model
+Benign prostatic hyperplasia,N14_PROSTHYPERPLA,41137,138928,14325,528508,0.081,0.072,0.089,18.5,1.229,in the model
+Atrial fibrillation,I9_AF,63532,74152,13262,498463,0.173,0.154,0.192,18.1,1.31,in the model
+Gout,M13_GOUT,12342,42034,5028,219115,0.163,0.145,0.181,18.1,1.214,in the model
+Valvular heart disease,I9_VHD,28602,32458,12905,273931,0.065,0.058,0.072,17.2,1.103,in the model
+Upper digestive disease,K11_OESSTODUO,76563,,,259389,0.052,0.046,0.058,16.9,1.07,in the model
+Benign colorectal neoplasm,CD2_BENIGN_COLORECANI,29048,125095,22695,529496,0.06,0.052,0.067,16.2,1.223,in the model
+Genital prolapse,N14_FEMGENPROL,23074,1671,4390,101549,0.148,0.13,0.166,16.1,1.093,mean genetic correlation with the others 0.10 or less
+Cardiomyopathy,I9_CARDMYO,7649,20680,5664,130729,0.084,0.073,0.095,15.5,1.099,in the model
+Lung cancer,C3_BRONCHUS_LUNG_EXALLC,9639,13065,1718,95139,0.079,0.068,0.089,14.4,1.09,in the model
+Gallstones,K11_CHOLELITH,49834,18237,6479,273814,0.081,0.069,0.093,13.4,1.154,in the model
+Prostate cancer,C3_PROSTATE_EXALLC,20368,42997,4978,244584,0.173,0.147,0.199,13,1.296,mean genetic correlation with the others 0.10 or less
+Psoriasis,L12_PSORIASIS,12760,16283,4573,130284,0.112,0.095,0.129,12.8,1.118,mean genetic correlation with the others 0.10 or less
+Breast cancer,C3_BREAST_EXALLC,24270,1919,6247,118246,0.117,0.098,0.136,12.1,1.12,mean genetic correlation with the others 0.10 or less
+Hernia,K11_HERNIA,73682,71035,,486990,0.086,0.072,0.101,11.9,1.195,mean genetic correlation with the others 0.10 or less
+Parkinson's disease,G6_PARKINSON,5861,8704,1299,62468,0.065,0.053,0.077,10.6,1.043,mean genetic correlation with the others 0.10 or less
+Colorectal cancer,C3_COLORECTAL_EXALLC,11790,10436,1781,93557,0.065,0.053,0.077,10.2,1.088,mean genetic correlation with the others 0.10 or less
+Bladder cancer,C3_BLADDER_EXALLC,4852,10664,1343,66136,0.064,0.05,0.077,9.1,1.088,mean genetic correlation with the others 0.10 or less
+Melanoma,C3_MELANOMA_SKIN_EXALLC,5753,10468,3429,77006,0.082,0.063,0.1,8.8,1.076,mean genetic correlation with the others 0.10 or less
+Thyroid cancer,C3_THYROID_GLAND_EXALLC,2859,2370,1671,27401,0.116,0.089,0.144,8.4,1.014,mean genetic correlation with the others 0.10 or less
+Kidney cancer,C3_KIDNEY_NOTRENALPELVIS_EXALLC,3926,5875,1009,42749,0.066,0.049,0.083,7.6,1.042,in the model
+Pulmonary fibrosis,IPF,2700,5815,1532,39771,0.07,0.051,0.088,7.5,1.063,mean genetic correlation with the others 0.10 or less
+Non-Hodgkin lymphoma,C3_NONHODGKIN_EXALLC,5225,5910,1750,50875,0.044,0.03,0.057,6.3,1.044,mean genetic correlation with the others 0.10 or less
+Uterine cancer,C3_CORPUS_UTERI_EXALLC,3490,,846,17101,0.099,0.065,0.133,5.7,1.026,mean genetic correlation with the others 0.10 or less
+Intestinal obstruction,K11_ILEUS,11750,10138,,85258,0.024,0.016,0.032,5.7,1.035,in the model
+Multiple myeloma,C3_MULT_MYELOMA_EXALLC,1608,1638,501,14931,0.076,0.048,0.105,5.2,1.018,mean genetic correlation with the others 0.10 or less
+Oesophageal cancer,C3_OESOPHAGUS_EXALLC,1277,2058,238,14236,0.066,0.037,0.094,4.5,1.03,in the model
+Dementia,F5_DEMENTIA,24864,,1458,100242,0.045,0.022,0.068,3.8,1.109,heritability Z below 4
+Oral cancer,C3_ORALCAVITY_EXALLC,1614,4538,448,26184,0.028,0.011,0.045,3.2,1.022,heritability Z below 4
+Ovarian cancer,C3_OVARY_EXALLC,2339,,796,12419,0.062,0.02,0.104,2.9,1.01,heritability Z below 4
+Pancreatic cancer,C3_PANCREAS_EXALLC,3139,1880,454,21753,0.033,0.01,0.056,2.9,1.038,heritability Z below 4
+Brain cancer,C3_BRAIN_EXALLC,1894,1199,790,15467,0.037,0.01,0.064,2.7,1.013,heritability Z below 4
+Vascular bowel disease,K11_VASCINT,2545,1537,1048,20409,0.02,0,0.04,2,1.018,heritability Z below 4
+Stomach cancer,C3_STOMACH_EXALLC,2296,1152,,13725,0.018,-0.011,0.046,1.2,1.022,heritability Z below 4

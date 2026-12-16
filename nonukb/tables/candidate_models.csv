@@ -1,0 +1,6 @@
+model,chromosomes,diseases,CFI,SRMR,chi_square,df
+One factor,even,19,0.698,0.109,1759,152
+Correlated factors,even,19,0.852,0.077,929,143
+Hierarchical,even,19,0.849,0.083,948,145
+Bifactor,even,19,0.882,0.077,758,132
+Bifactor (frozen),all,19,0.883,0.063,1202,132
