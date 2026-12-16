@@ -67,9 +67,6 @@ indicator	a	b	rg	se	z_below	intercept	n_lead	same_sign	slope	slope_se	left_out
 "Colon and rectum cancer"	"fg"	"aou"	0.7051	0.2572	-0.3401	0.004889	25	23	0.6598	0.07361	FALSE
 "Colon and rectum cancer"	"mvp"	"aou"	0.4607	0.2194	-1.193	0.02478	NA	NA	NA	NA	FALSE
 "Paralytic ileus and intestinal obstruction"	"fg"	"mvp"	0.8849	0.2713	0.3262	0.003062	1	1	0.07978	0.1895	FALSE
-"Pruritus"	"fg"	"mvp"	0.6881	0.1447	-0.7249	-0.00115	0	0	NA	NA	FALSE
-"Pruritus"	"fg"	"aou"	0.1177	0.1962	-2.72	0.007449	0	0	NA	NA	TRUE
-"Pruritus"	"mvp"	"aou"	0.7669	0.2354	-0.1383	0.01718	NA	NA	NA	NA	FALSE
 "Malignant skin melanoma"	"fg"	"mvp"	0.9107	0.1102	1.076	-0.001179	22	22	0.7723	0.01821	FALSE
 "Malignant skin melanoma"	"fg"	"aou"	0.9137	0.1824	0.663	-0.003493	24	21	0.6192	0.03156	FALSE
 "Malignant skin melanoma"	"mvp"	"aou"	0.8335	0.1509	0.2248	0.02522	NA	NA	NA	NA	FALSE
@@ -79,7 +76,6 @@ indicator	a	b	rg	se	z_below	intercept	n_lead	same_sign	slope	slope_se	left_out
 "Parkinson's disease"	"fg"	"mvp"	0.7782	0.119	-0.182	0.001714	6	6	0.5701	0.04452	FALSE
 "Parkinson's disease"	"fg"	"aou"	0.4977	0.2141	-1.215	0.002576	6	6	0.6723	0.1416	FALSE
 "Parkinson's disease"	"mvp"	"aou"	0.7209	0.2413	-0.3112	0.02679	NA	NA	NA	NA	FALSE
-"Contact dermatitis"	"fg"	"aou"	0.6523	0.2418	-0.563	-0.002842	3	1	0.02715	0.05972	FALSE
 "Non-Hodgkin lymphoma"	"fg"	"mvp"	0.7863	0.3218	-0.04222	0.0126	16	14	0.538	0.04061	FALSE
 "Non-Hodgkin lymphoma"	"fg"	"aou"	1.047	0.382	0.7401	-0.0002418	17	16	0.6182	0.06625	FALSE
 "Non-Hodgkin lymphoma"	"mvp"	"aou"	0.9368	0.3462	0.4203	0.01829	NA	NA	NA	NA	FALSE

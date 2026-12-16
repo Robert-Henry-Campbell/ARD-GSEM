@@ -70,9 +70,6 @@ Colon and rectum cancer	MVP	153	Colorectal cancer	0.93	C7A R85 C21 D01 Z85 C26		
 Colon and rectum cancer	All of Us	CA_101.41	Colorectal cancer	0.90	D01 D37 Z85		230 V10	154	0.70	CA_101.411	Malignant neoplasm of colon
 Paralytic ileus and intestinal obstruction	GBD to FinnGen	K11_ILEUS	Paralytic ileus and intestinal obstruction	1.00							
 Paralytic ileus and intestinal obstruction	MVP	560	Intestinal obstruction without mention of hernia	1.00	K51 K50 K59	K56			0.40	560.1	Paralytic ileus
-Pruritus	GBD to FinnGen	L12_PRURITUS	Pruritus	1.00							
-Pruritus	MVP	698	Pruritus and related conditions	1.00					1.00	698	Pruritus and related conditions
-Pruritus	All of Us	DE_679.4	Pruritus	1.00					1.00	DE_679.4	Pruritus
 Malignant skin melanoma	GBD to FinnGen	C3_MELANOMA_SKIN_EXALLC	Malignant melanoma of skin, excluding all cancers (controls excluding all cancers)	1.00							
 Malignant skin melanoma	MVP	172.11	Melanomas of skin	0.73	D03	C43			0.50	172.11	Melanomas of skin
 Malignant skin melanoma	All of Us	CA_103.1	Melanomas of skin	0.73	D03 Z86 Z85		V10		0.10	CA_103.1	Melanomas of skin
@@ -82,8 +79,6 @@ Bladder cancer	All of Us	CA_108.5	Malignant neoplasm of the bladder	0.79	D09 D41
 Parkinson's disease	GBD to FinnGen	G6_PARKINSON	Parkinson's disease	0.89		F02					
 Parkinson's disease	MVP	332	Parkinson's disease	1.00	G21				0.50	332	Parkinson's disease
 Parkinson's disease	All of Us	NS_324.11	Parkinson's disease (Primary)	1.00				332	1.00	NS_324.11	Parkinson's disease (Primary)
-Contact dermatitis	GBD to FinnGen	L12_OTHERCONTACT	Other contact dermatitis	0.82		L23 L22					
-Contact dermatitis	All of Us	DE_668.3	Contact dermatitis	0.81	L23 L30		373	692	0.58	DE_668.3	Contact dermatitis
 Non-Hodgkin lymphoma	GBD to FinnGen	C3_NONHODGKIN_EXALLC	Non-Hodgkin lymphoma, all, excluding all cancers (controls excluding all cancers)	0.98		C86 C96					
 Non-Hodgkin lymphoma	MVP	202.2	Non-Hodgkins lymphoma	1.00	C86 C96 C88	C84	202 V10		0.91	202.2	Non-Hodgkins lymphoma
 Non-Hodgkin lymphoma	All of Us	CA_122.2	Non-Hodgkin lymphoma	1.00	C86 Z85		202		0.84	CA_122.2	Non-Hodgkin lymphoma
@@ -122,5 +117,6 @@ Stomach cancer	All of Us	CA_101.2	Malignant neoplasm of stomach	0.87	D00 D37 Z85
 Esophageal cancer	GBD to FinnGen	C3_OESOPHAGUS_EXALLC	Malignant neoplasm of oesophagus, excluding all cancers (controls excluding all cancers)	1.00							
 Esophageal cancer	MVP	150	Cancer of esophagus	0.99	D00 Z85		230 V10		0.71	150	Cancer of esophagus
 Esophageal cancer	All of Us	CA_101.1	Malignant neoplasm of the esophagus	0.99	D00 Z85		230 V10		0.71	CA_101.1	Malignant neoplasm of the esophagus
+Contact dermatitis	GBD to FinnGen	L12_OTHERCONTACT	Other contact dermatitis	0.82		L23 L22					
 Ovarian cancer	GBD to FinnGen	C3_OVARY_EXALLC	Malignant neoplasm of ovary, excluding all cancers (controls excluding all cancers)	1.00							
 Ovarian cancer	All of Us	CA_106.3	Malignant neoplasm of the ovary	0.88	D39 Z85		236 V10	183	0.58	CA_106.3	Malignant neoplasm of the ovary

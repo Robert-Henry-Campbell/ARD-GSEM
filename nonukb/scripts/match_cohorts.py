@@ -11,7 +11,7 @@ Each group has two published code lists, WHO ICD-10 (FinnGen's and UK Biobank's 
 hospitals record, 5 to 7 characters, brought to 4 by code_sets.us_groups). Both are scored and the larger
 overlap counts: the WHO list misfiles some codes (unspecified knee osteoarthritis under arthropathy NOS), the
 US list adds "history of" and "uncertain behaviour" codes. The smaller overlap settles a tie. A one-sex disease is matched
-to an analysis of that sex. Robert reviewed the matches by hand (16 Dec 2026); REJECT holds the one he turned down. Within a cohort no two
+to an analysis of that sex. Robert reviewed the matches by hand (16 Dec 2026); REJECT holds the two he turned down. Within a cohort no two
 diseases share more than one four-character code: the match with the smaller overlap gives way to its next best, or
 to none. No UK Biobank genotype, GWAS or model is read.
 
@@ -27,7 +27,8 @@ import code_sets as X  # noqa: E402
 
 MIN_OVERLAP, FLOOR = 0.5, 5000     # FLOOR: LDSC authors' rule of thumb, on the Neff summed over cohorts
 MAX_SHARED = 1                     # codes two diseases may share in a cohort (a code can name both, as E11.2 does)
-REJECT = {("Pulmonary Arterial Hypertension", "MVP"): "3,900 per million in MVP against about 50 in registries"}
+REJECT = {("Pulmonary Arterial Hypertension", "MVP"): "3,900 per million in MVP against about 50 in registries",
+          ("Contact dermatitis", "All of Us"): "also counts unspecified eczema (ICD-9 692.9): 7.5% of people against 0.69% in FinnGen"}
 
 def read_csv(path):
     with open(path, encoding="utf-8", errors="replace", newline="") as f:

@@ -191,9 +191,6 @@ Bladder cancer	C3_BLADDER_EXALLC	MVP	3	189	Cancer of urinary organs (incl. kidne
 Bladder cancer	C3_BLADDER_EXALLC	All of Us	1	CA_108.5	Malignant neoplasm of the bladder	0.79	0.71	yes
 Bladder cancer	C3_BLADDER_EXALLC	All of Us	2	CA_108	Malignant neoplasm of the urinary tract	0.36	0.38	
 Bladder cancer	C3_BLADDER_EXALLC	All of Us	3	CA_130	Cancer (solid tumor, excluding BCC)	0.03	0.03	
-Pruritus	L12_PRURITUS	MVP	1	698	Pruritus and related conditions	1.00	1.00	yes
-Pruritus	L12_PRURITUS	All of Us	1	DE_679.4	Pruritus	1.00	1.00	yes
-Pruritus	L12_PRURITUS	All of Us	2	DE_679	Skin symptoms	0.21	0.21	
 Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	MVP	1	189.11	Malignant neoplasm of kidney, except pelvis	1.00	1.00	yes
 Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	MVP	2	189.1	Cancer of kidney and renal pelvis	0.93	0.55	
 Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	MVP	3	189	Cancer of urinary organs (incl. kidney and bladder)	0.14	0.14	
@@ -206,7 +203,7 @@ Uterine cancer	C3_CORPUS_UTERI_EXALLC	All of Us	2	CA_106.2	Malignant neoplasm of
 Uterine cancer	C3_CORPUS_UTERI_EXALLC	All of Us	3	CA_106	Gynecological malignant neoplasms	0.36	0.18	
 Contact dermatitis	L12_OTHERCONTACT	MVP	1	939	Atopic/contact dermatitis due to other or unspecified	0.14	0.14	
 Contact dermatitis	L12_OTHERCONTACT	MVP	2	931	Contact dermatitis and other eczema due to plants [except food]	0.00	0.00	
-Contact dermatitis	L12_OTHERCONTACT	All of Us	1	DE_668.3	Contact dermatitis	0.81	0.81	yes
+Contact dermatitis	L12_OTHERCONTACT	All of Us	1	DE_668.3	Contact dermatitis	0.81	0.81	
 Contact dermatitis	L12_OTHERCONTACT	All of Us	2	DE_668	Dermatitis [eczema]	0.13	0.13	
 Pancreatic cancer	C3_PANCREAS_EXALLC	MVP	1	157	Pancreatic cancer	1.00	1.00	yes
 Pancreatic cancer	C3_PANCREAS_EXALLC	All of Us	1	CA_101.8	Malignant neoplasm of the pancreas	1.00	0.76	yes

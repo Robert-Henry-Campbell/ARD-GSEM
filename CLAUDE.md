@@ -10,11 +10,6 @@ fixed and coded first (`nonukb/PLAN.md` section 5.3) and the disease list frozen
 a rule, a threshold or a match after seeing a result; if one has to change, raise it with Robert and report it as a departure. The
 All of Us files are in `data/allofus/` as delivered (never in `aou/`, which links into this repository).
 
-**Paused before the factor analysis (Robert, 16 Dec 2026: phenotype decisions "before launching the big run").** Everything up to
-the LD-score regressions is done. Do not run the steps `structure`, `gwas` or `refits` of `nonukb/scripts/run_discovery.sh`, and do
-not open the correlations between diseases, until he has signed off the matches (review page, or the chat). Open: All of Us in
-contact dermatitis (`nonukb/mapping.md` section 4). If a match changes, redo `meta` and `model` first. Remove this block then.
-
 **A new model, and no UK Biobank until the evaluation (Robert, 15 Dec 2026).** Discovery is FinnGen, MVP and
 All of Us only. The factors are chosen by EFA and CFA on those data and frozen; UK Biobank then replicates
 and evaluates the frozen model, every frozen factor is reported whatever it shows, and it is the only
@@ -25,9 +20,10 @@ and `tools/` may be read. `assert_no_ukb_discovery()`, the munge header check an
 `tests/testthat/test-no-ukb-discovery.R` enforce this; keep them passing. One use Robert accepted: the
 ICD-10 overlap that matches phenotypes weights codes by UK Biobank diagnosis counts.
 
-**The disease list is a rule, not a choice (Robert, 16 Dec 2026, option B).** GBD's main disease level,
-non-communicable causes, no infections wherever GBD files them, applied by
-`nonukb/scripts/build_indicator_list.py`. Never add or drop a disease by hand: change the rule with Robert, or
+**The disease list is a rule, not a choice (Robert, 16 Dec 2026, option B).** GBD's main disease level, with three exclusions
+wherever GBD files them: no infectious disease; no symptom or sign, diseases only; no disease defined by an exposure (silicosis,
+coal workers' lung and the like). `nonukb/scripts/build_indicator_list.py` applies it. Robert reviewed all 44 matches one by one
+on 16 Dec 2026, before any factor model; 43 diseases remain. Never add or drop a disease by hand: change the rule with Robert, or
 record a departure in the script with its reason.
 
 ## 1. Launch long jobs detached, so they outlive the session

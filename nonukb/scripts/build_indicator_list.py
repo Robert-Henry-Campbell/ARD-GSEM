@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""The candidate diseases, by one rule (Robert, 16 Dec 2026: GBD's main disease level, no infections; PLAN.md section 2.3).
+"""The candidate diseases, by one rule (Robert, 16 Dec 2026; PLAN.md section 2.3).
 
 From GBD's 285 tested causes (map_draft/gbd_causes.tsv) to map_draft/indicator_list.tsv:
   1. age-related: on this project's list (trend q < 0.05 and present in >= 95% of countries);
-  2. non-communicable and not an infection, a disease rather than a broad group, and not one of GBD's "other"
-     categories;
+  2. non-communicable; not an infection, not a symptom or sign, not defined by an exposure (EXCLUDED); a disease rather
+     than a broad group, and not one of GBD's "other" categories;
   3. taken at GBD's main disease level (level 3); a listed subtype stands for itself only where its
      level-3 cause is not on the list or is an "other" category;
   4. represented by the FinnGen phenotype whose ICD-10 codes overlap the cause's most (code_sets.best),
@@ -22,8 +22,12 @@ import code_sets as X  # noqa: E402
 
 MIN_OVERLAP, MIN_WITHIN = 0.5, 0.75
 VARIANTS = ("_INCLAVO", "_EXMORE", "_WIDE", "_STRICT")
-# Infections that GBD files by organ, under non-communicable disease. GBD defines endocarditis as infective endocarditis.
-INFECTIONS = {"Bacterial skin diseases", "Fungal skin diseases", "Endocarditis"}
+# Left out wherever GBD files them, subtypes included (Robert's three criteria, 16 Dec 2026)
+EXCLUDED = {
+    "an infection": {"Bacterial skin diseases", "Fungal skin diseases", "Endocarditis"},  # filed by organ; GBD's endocarditis is infective
+    "a symptom or sign": {"Pruritus", "Low back pain", "Neck pain"},
+    "defined by an exposure": {"Pneumoconiosis"},                                         # silicosis, asbestosis, coal workers' lung
+}
 # cause -> (3-character codes left out of GBD's list, reason)
 CODE_EDIT = {"Chronic kidney disease": ({"N17"}, "GBD's list includes acute kidney injury (N17), which is not chronic kidney disease")}
 # cause -> (FinnGen endpoint, release, reason)
@@ -32,8 +36,9 @@ ENDPOINT = {"Lower extremity peripheral arterial disease": ("I9_PAD", 13,
             "hospitals code it I70.2; release 13's peripheral artery disease covers both (Robert, 15 Dec 2026)")}
 
 
-def is_infection(r):
-    return bool({r["name"], r["parent3"]} & INFECTIONS)        # a subtype too: cellulitis is a bacterial skin disease
+def excluded(r):
+    """Why a cause is left out, or None. A subtype goes with its disease: cellulitis is a bacterial skin disease."""
+    return next((why for why, names in EXCLUDED.items() if {r["name"], r["parent3"]} & names), None)
 
 
 def is_other(name):
@@ -46,7 +51,7 @@ def group_causes(rows):
     main = {n for n, r in listed.items() if r["level"] == "3" and not is_other(n)}
     out = {}
     for n, r in listed.items():
-        if r["group"] != "Non-communicable diseases" or r["level"] == "2" or is_infection(r):
+        if r["group"] != "Non-communicable diseases" or r["level"] == "2" or excluded(r):
             continue
         key = n if n in main else r["parent3"] if r["level"] == "4" and r["parent3"] in main else None if is_other(n) else n
         if key:
@@ -127,10 +132,12 @@ def main():
         wr.writerows(out)
     listed = [r for r in rows if r["selected"] == "TRUE"]
     ncd = [r for r in listed if r["group"] == "Non-communicable diseases"]
-    clean = [r for r in ncd if not is_infection(r)]
-    dis = [r for r in clean if r["level"] != "2"]
-    print("tested %d | trend %d | in >=95%% of countries %d | non-communicable %d | not infections %d | diseases, not broad groups %d" %
-          (len(rows), sum(r["trend"] == "TRUE" for r in rows), len(listed), len(ncd), len(clean), len(dis)))
+    left, steps = ncd, []
+    for why in EXCLUDED:
+        left = [r for r in left if excluded(r) != why]
+        steps.append("not %s %d" % (why, len(left)))
+    print("tested %d | trend %d | in >=95%% of countries %d | non-communicable %d | %s | diseases, not broad groups %d" %
+          (len(rows), sum(r["trend"] == "TRUE" for r in rows), len(listed), len(ncd), " | ".join(steps), sum(r["level"] != "2" for r in left)))
     print("not an 'other' category %d | at the main disease level %d | with ICD-10 codes %d | with a FinnGen phenotype %d" %
           (sum(map(len, groups.values())), len(groups), sum(r["n_icd10"] > 0 for r in out), len(used)))
 

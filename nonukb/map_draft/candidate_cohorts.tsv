@@ -24,11 +24,9 @@ Alzheimer's disease and other dementias	both	0.9747	F5_DEMENTIA	12	24864	469981	
 Tracheal, bronchus, and lung cancer	both	1	C3_BRONCHUS_LUNG_EXALLC	12	9639	378749	37599	165.1	Cancer of bronchus; lung	FinnGen's	0.92	13065	434597	50735	CA_102.1	Malignant neoplasm of the of bronchus and lung	1.00	close	yes	1718	174318	6805	3	95139	yes
 Colon and rectum cancer	both	1	C3_COLORECTAL_EXALLC	12	11790	378749	45736	153	Colorectal cancer	ours	0.93	10436	436330	40769	CA_101.41	Colorectal cancer	0.90	close	yes	1781	173551	7052	3	93557	yes
 Paralytic ileus and intestinal obstruction	both	1	K11_ILEUS	12	11750	394725	45641	560	Intestinal obstruction without mention of hernia	FinnGen's	1.00	10138	429558	39617				none					2	85258	yes
-Pruritus	both	0.9121	L12_PRURITUS	12	4387	432874	17371	698	Pruritus and related conditions	FinnGen's	1.00	11569	417159	45027	DE_679.4	Pruritus	1.00	close	yes	4782	163744	18585	3	80984	yes
 Malignant skin melanoma	both	0.9667	C3_MELANOMA_SKIN_EXALLC	12	5753	378749	22667	172.11	Melanomas of skin	ours	0.73	10468	436283	40891	CA_103.1	Melanomas of skin	0.73	partial	yes	3429	171925	13448	3	77006	yes
 Bladder cancer	both	0.95	C3_BLADDER_EXALLC	12	4852	378749	19162	189.21	Malignant neoplasm of bladder	FinnGen's	1.00	10664	438177	41643	CA_108.5	Malignant neoplasm of the bladder	0.79	partial	yes	1343	174855	5331	3	66136	yes
 Parkinson's disease	both	0.9167	G6_PARKINSON	12	5861	494487	23169	332	Parkinson's disease	FinnGen's	1.00	8704	440252	34141	NS_324.11	Parkinson's disease (Primary)	1.00	close	yes	1299	175015	5158	3	62468	yes
-Contact dermatitis	both	1	L12_OTHERCONTACT	12	3454	432874	13706			none					DE_668.3	Contact dermatitis	0.81	close	yes	12202	151103	45161	2	58867	yes
 Non-Hodgkin lymphoma	both	0.981	C3_NONHODGKIN_EXALLC	12	5225	378749	20615	202.2	Non-Hodgkins lymphoma	FinnGen's	1.00	5910	443358	23329	CA_122.2	Non-Hodgkin lymphoma	1.00	close	yes	1750	174353	6930	3	50874	yes
 Decubitus ulcer	both	1	L12_DECUBITANSULCERANDPRESSURE	12	2121	465673	8445	707.1	Decubitus ulcer	FinnGen's	1.00	8935	434671	35020	DE_686.1	Pressure ulcer	1.00	close	yes	1080	174555	4293	3	47759	yes
 Kidney cancer	both	1	C3_KIDNEY_NOTRENALPELVIS_EXALLC	12	3926	378749	15542	189.11	Malignant neoplasm of kidney, except pelvis	FinnGen's	1.00	5875	443897	23193	CA_108.41	Malignant neoplasm of kidney, except pelvis	1.00	close	yes	1009	175321	4013	3	42748	yes
@@ -42,6 +40,7 @@ Brain and central nervous system cancer	both	0.9833	C3_BRAIN_EXALLC	12	1894	3787
 Multiple myeloma	both	1	C3_MULT_MYELOMA_EXALLC	12	1608	378739	6404	204.4	Multiple myeloma	ours	0.97	1638	449163	6528	CA_123	Multiple myeloma and malignant plasma cell neoplasms	1.00	close	yes	501	175886	1998	3	14931	yes
 Stomach cancer	both	1	C3_STOMACH_EXALLC	12	2296	378749	9128	151	Cancer of stomach	FinnGen's	1.00	1152	449540	4596	CA_101.2	Malignant neoplasm of stomach	0.87	close	yes	240	176214	959	3	14683	yes
 Esophageal cancer	both	1	C3_OESOPHAGUS_EXALLC	12	1277	378749	5090	150	Cancer of esophagus	FinnGen's	0.99	2058	448337	8194	CA_101.1	Malignant neoplasm of the esophagus	0.99	close	yes	238	176285	951	3	14235	yes
+Contact dermatitis	both	1	L12_OTHERCONTACT	12	3454	432874	13706			none								none					1	13706	yes
 Ovarian cancer	female	1	C3_OVARY_EXALLC	12	2339	222078	9258			none					CA_106.3	Malignant neoplasm of the ovary	0.88	close	yes	796	104961	3160	2	12418	yes
 Malignant neoplasm of bone and articular cartilage	both	0.9048	C3_BONE_CARTILAGE_EXALLC	12	648	378749	2587			none					CA_104.1	Malignant neoplam of the bone and/or cartilage	0.59	partial	yes	342	175928	1365	2	3952	no
 Motor neuron disease	both	1	G6_ALS	12	667	216760	2659			none					NS_323	Systemic atrophies primarily affecting the central nervous system	0.61	partial	yes	308	176054	1230	2	3889	no

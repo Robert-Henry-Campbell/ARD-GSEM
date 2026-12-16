@@ -30,6 +30,13 @@ class Rule(unittest.TestCase):
                             cause("Cellulitis", 4, "Bacterial skin diseases"), cause("Psoriasis", 3)])
         self.assertEqual(g, {"Psoriasis": {"Psoriasis"}})
 
+    def test_symptoms_and_diseases_defined_by_an_exposure_never_enter(self):
+        g = B.group_causes([cause("Pruritus", 3), cause("Low back pain", 3), cause("Neck pain", 3), cause("Pneumoconiosis", 3), cause("Silicosis", 4, "Pneumoconiosis"),
+                            cause("Coal workers pneumoconiosis", 4, "Pneumoconiosis"), cause("Interstitial lung disease and pulmonary sarcoidosis", 3)])
+        self.assertEqual(set(g), {"Interstitial lung disease and pulmonary sarcoidosis"})
+        self.assertEqual([B.excluded(cause(*c)) for c in (("Silicosis", 4, "Pneumoconiosis"), ("Pruritus", 3), ("Endocarditis", 3), ("Gout", 3))],
+                         ["defined by an exposure", "a symptom or sign", "an infection", None])
+
     def test_both_thresholds(self):
         self.assertTrue(B.passes({"jw": 0.5, "precision": 0.75}))
         self.assertFalse(B.passes({"jw": 0.499, "precision": 1.0}))
@@ -129,8 +136,8 @@ class CommittedList(unittest.TestCase):
         self.yes = [r for r in self.rows if r["candidate"] == "yes"]
 
     def test_counts(self):
-        self.assertEqual((len(self.rows), len(self.yes)), (67, 51))
-        self.assertFalse({r["indicator"] for r in self.rows} & B.INFECTIONS)
+        self.assertEqual((len(self.rows), len(self.yes)), (63, 50))
+        self.assertFalse({r["indicator"] for r in self.rows} & set().union(*B.EXCLUDED.values()))
 
     def test_every_candidate_passes_and_phenotypes_are_unique(self):
         for r in self.yes:
@@ -154,7 +161,9 @@ class CommittedList(unittest.TestCase):
 
     def test_decisions_of_16_december(self):
         c = self.cohorts(); pah, ileus = c["Pulmonary Arterial Hypertension"], c["Paralytic ileus and intestinal obstruction"]
-        self.assertEqual(sum(r["meets_floor"] == "yes" for r in c.values()), 44)
+        self.assertEqual(sum(r["meets_floor"] == "yes" for r in c.values()), 43)
+        self.assertNotIn("Pruritus", c)
+        self.assertEqual((c["Contact dermatitis"]["allofus_phecodeX"], c["Contact dermatitis"]["neff_all_cohorts"]), ("", c["Contact dermatitis"]["fg_neff"]))
         self.assertEqual((pah["mvp_phecode"], pah["meets_floor"]), ("", "no"))
         self.assertEqual((ileus["mvp_phecode"], ileus["allofus_phecodeX"], ileus["meets_floor"]), ("560", "", "yes"))
         self.assertEqual(c["Malignant skin melanoma"]["mvp_phecode"], "172.11")
