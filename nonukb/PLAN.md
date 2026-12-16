@@ -1384,3 +1384,7 @@ letters, and Genomic SEM matches by letter, so at 1,534 A/T and C/G variants whe
 the complementary allele (1,293 of those testable against 1000 Genomes were inverted; none is genome-wide significant). All 19 diseases share the
 mislabel, so the model and *Q*<sub>SNP</sub> are unaffected. The heterogeneity-filter step now re-signs these variants (commit f30cf6b); the run restarted
 from it at 22:37, and v2 follows its check. v1 is kept in `release/withdrawn/`, with a note.
+
+**v2 handed over at 22:55** (`ARD_general_factor_GWAS_v2.tsv.gz`, sha256 `78984be1…b45ed`). Exactly the 1,534 variants changed (effect sign and
+frequency); everything else equals v1. Against 1000 Genomes, 1,293 of them now agree and 9 still disagree; those 9 lie in duplicated stretches near
+centromeres and are named in `strand_resigned_variants_v2.tsv` as unresolved. The MR session was told to proceed.
