@@ -1,0 +1,24 @@
+with	model	rg_all_factors_at_once	se_all_at_once	rg_general_alone	se_general_alone
+Chronic obstructive pulmonary disease	0.666	0.464	0.023	0.668	0.021
+Peripheral arterial disease	0.612	0.346	0.027	0.737	0.026
+Cardiomyopathy	0.597	0.439	0.031	0.622	0.026
+Stroke	0.595	0.36	0.028	0.687	0.027
+Ischaemic heart disease	0.57	0.32	0.022	0.767	0.023
+Osteoarthritis	0.551	0.646	0.024	0.581	0.018
+Upper digestive disease	0.526	0.354	0.03	0.467	0.024
+Intestinal obstruction	0.503	0.39	0.056	0.413	0.044
+Chronic kidney disease	0.486	0.423	0.026	0.64	0.024
+Type 2 diabetes	0.467	0.361	0.02	0.733	0.022
+Benign colorectal neoplasm	0.44	0.638	0.039	0.41	0.02
+Atrial fibrillation	0.424	0.34	0.021	0.53	0.02
+Gallstones	0.416	0.465	0.039	0.441	0.023
+Gout	0.395	0.563	0.028	0.481	0.019
+Lung cancer	0.334	0.227	0.035	0.376	0.026
+Valvular heart disease	0.323	0.159	0.029	0.408	0.023
+Oesophageal cancer	0.308	0.137	0.066	0.294	0.05
+Kidney cancer	0.306	0.296	0.041	0.256	0.035
+Benign prostatic hyperplasia	0.203	-0.056	0.027	0.222	0.02
+Cardio-Renal-Metabolic	0	-0.453	0.033	0.224	0.022
+Smoking-related	0	-0.51	0.039	0.008	0.02
+Structural & Arrhythmic Cardiac	0	-0.372	0.032	0.148	0.021
+Other	0	-0.451	0.038	-0.029	0.022

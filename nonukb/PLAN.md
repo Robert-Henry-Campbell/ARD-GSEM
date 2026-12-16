@@ -107,10 +107,12 @@ heart disease, 672,000 for type 2 diabetes and 449,000 for atrial fibrillation. 
 | 31 | Refits | Decided (16 December), on your condition that they take under a day; together about an hour. They need no factor GWAS and cannot change the model. (a) The frozen model in FinnGen alone and in MVP alone, not in All of Us alone, where 13 of 40 GWAS reach h² Z 4. (b) The model without five diseases a reviewer may not accept as chronic diseases of ageing: intestinal obstruction, pressure ulcer, psoriasis, kidney stones and thyroid cancer. The list is fixed here, before any model is seen. (Pressure ulcer has since left the list altogether: decision 32) |
 | 32 | After the first models | Decided (16 December, 15:42), after no candidate met the limits (best: bifactor of 20 diseases, CFI 0.849, SRMR 0.086 on the even chromosomes). (a) Pressure ulcer is excluded under the existing rule against diseases defined by an exposure, here pressure; 42 diseases remain. (b) A disease may belong to more than one domain, as in the frailty paper (section 5.3, rule 4). (c) The limits stay. If the model does not reach a CFI of 0.90, it comes back to you before anything else runs |
 | 33 | The model | Decided (16 December, about 16:05). (a) The limits are CFI of at least 0.85 and SRMR of at most 0.08, and the bifactor model of the second run (19 diseases, 0.882 and 0.077) is locked; then the factor GWAS and the refits of decision 31. (b) The write-ups give CFI and SRMR without reference to a threshold, because the model search was exploratory; they therefore call it exploratory too, and leave the test of the model to UK Biobank. (c) Contact dermatitis is excluded under the rule against diseases defined by an exposure; 41 diseases remain, and the model is the same. (d) The domains are named Cardio-Renal-Metabolic, Smoking-related, Structural & Arrhythmic Cardiac, and Other |
+| 34 | Heterogeneity in the domains | **Open, my proposal** (section 5.4): a domain's GWAS is also cleared of the SNPs that are heterogeneous across all 19 diseases, not only across its own |
 | 35 | Procedures | Decided (16 December, about 19:00): codes that describe a medical procedure or its after-effects, such as past treatment and implants, are excluded, as a fourth criterion beside infections, symptoms and exposures. It changes nothing on the present list |
 | 36 | What counts as age-related | Decided (16 December, evening): our scan of GBD's 285 causes (levels 2 to 4) is the single source of truth, and every choice has to fit it. No other definition and no other data on incidence by age |
 | 37 | Liver disease | Decided (16 December, evening): GBD's three age-related liver diseases are out, since each is named by the exposure that caused it |
 | 38 | Own entry, and the anchor | Decided (16 December, evening). (a) The strict rule: a disease needs its own GBD entry, at level 3 or 4, that passes the scan. Belonging to a catch-all category that passes is not enough, so hypothyroidism, obesity and high cholesterol stay out. (b) FinnGen stays the anchor: the six diseases that pass, have no FinnGen phenotype and could have come from MVP (pancreatitis, leukaemia, liver cancer, larynx cancer, the myelodysplastic and myeloproliferative group, sarcoma) are not added. Both describe the list as it was built, so nothing is refitted: 41 diseases |
+| 39 | The general factor's GWAS | **Open, my proposal** (section 5.4): rerun it with the variant acting on the general factor alone. The model, the data, the estimator and the domains' GWAS stay |
 
 ## 1. The design, and the guidance behind it
 
@@ -1066,6 +1068,26 @@ fail that factor's own Q<sub>SNP</sub>. In a bifactor model this misses somethin
 affect, the model pushes the other domains the opposite way. A domain's own Q<sub>SNP</sub> looks only at its own diseases, where the cancelling works, so nothing shows. *SLC2A9*, whose lead variant is at Z = 51 for gout and
 below 4 for every other disease, came out as a Smoking-related locus (Z = −13) with no heterogeneity. The general factor's Q<sub>SNP</sub> covers all 19 diseases and does show it. So a domain also loses the SNPs that are heterogeneous for the
 general factor, with their LD partners. This can only remove loci. Both counts are kept.
+
+**The general factor's GWAS does not measure the general factor well (16 December, 20:30, found in reviewing the loci; my proposal, for you to decide: decision 39).** The factor GWAS
+estimates a variant's effects on all five factors at once, as the Genomic SEM tutorial does. That tells the general factor apart from the domains mainly by the diseases that belong to
+no domain. In the frailty paper these are half of the traits; here they are two of 19, colorectal polyps and kidney cancer, and polyps has by far the larger sample.
+
+| The general factor's GWAS | All factors at once (as run) | General factor alone (trial) |
+|---|---|---|
+| Genetic correlation with the factor the model describes (at most 0.88 for any weights) | 0.68 | 0.82 |
+| Share of its genetic signal from the general factor / the domains / single diseases | 43 / 0 / 57% | 68 / 20 / 12% |
+| Largest single disease | colorectal polyps, 21% | type 2 diabetes, 4% |
+| Mean gap between its LD-score correlation with a disease and that disease's loading | 0.15 | 0.08 |
+| Correlation with the four domains' GWAS (0 in the model) | −0.37 to −0.51 | −0.03 to 0.22 |
+| Effective sample size | 9,532 | 39,086 |
+| Loci / without heterogeneity | 76 / 26 | 335 / 194 |
+| Of those, *P* < 0.05 / < 5 × 10<sup>−8</sup> whichever disease is left out | 24 / 0 | 194 / 74 |
+
+As run, it has a correlation of 0.32 with ischaemic heart disease (loading 0.57) and −0.06 with prostate enlargement (loading 0.20); every disease is in `checks/general_factor_readings.tsv`.
+The trial has a weakness too: it leans towards the diseases with the largest GWAS (ischaemic heart disease 0.77 against a loading of 0.57, type 2 diabetes 0.73 against 0.47). Maximum likelihood with the
+general factor alone comes closer to the modelled factor (0.88) but with a standard error 1.4 times as large, and it would be a second estimator to explain. The choice rests on the first five rows, which do not depend on
+how many loci come out. The domains stay as they are: they need the general factor in the same regression, and of four other ways to estimate them none was better on every check.
 
 ### 5.5 What changes downstream because discovery is not UKB
 
