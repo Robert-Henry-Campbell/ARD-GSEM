@@ -40,7 +40,8 @@ if (a[1] == "make") {
   cfg$project$root <- root; cfg$gwas$validation_snps <- list(random = 400L, strongest = 200L); yaml::write_yaml(cfg, file.path(root, "pipeline.yaml"), precision = 15)
 } else {
   out <- function(...) file.path(root, "output/bothsex_meta", ...); ag <- fread(file.path(root, "data/agreement/cohort_agreement.tsv")); q <- fread(out("ldsc/h2_qc.csv"))
-  cat("left out by the agreement rule:", ag[left_out == TRUE, paste(indicator, b)], "(X02 mvp expected)\n")
+  # X12 has no signal, so its cohorts cannot agree or disagree except by chance (the rule drops such a cohort about 1% of the time)
+  cat("left out by the agreement rule:", ag[left_out == TRUE, paste(indicator, b, collapse = ", ")], "(X02 mvp expected; X12, which has no signal, is not judged)\n"); ag <- ag[indicator != ep[12]]
   cat(sprintf("same disease in two cohorts: median rg %.3f (1 expected); X02 in MVP %.2f (0.3 expected)\n", ag[!(indicator == ep[2]), median(rg)], ag[indicator == ep[2] & a == "fg" & b == "mvp", rg]))
   S <- readRDS(out("ldsc/ldsc_full.rds")); k <- match(ep[1:11], colnames(S$S)); R <- cov2cor(S$S[k, k]); t <- rg[1:11, 1:11]; low <- lower.tri(R)
   cat(sprintf("genetic correlations between diseases: slope on the truth %.3f, r %.4f, largest difference %.3f\n", coef(lm(R[low] ~ t[low]))[2], cor(R[low], t[low]), max(abs(R - t))))

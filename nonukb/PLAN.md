@@ -1114,6 +1114,7 @@ Sensitivity analyses keep the adjustment for hospital contact introduced in Nove
 | Ready-made column against European-only pooling | `scripts/pilot_published_meta.R`; outputs in `pilot/ldsc_published/` |
 | Other biobanks (section 3.7) | Delegated look-up on 8 Dec: the GBMI download manifest, GERA, PLCO and Michigan pages. Not re-checked by me |
 | All of Us dissemination policy | The policy PDF (version of 12 May 2020), read in full |
+| The whole chain, from the cohorts' files to the factor GWAS, returns a known answer: made-up GWAS of 13 diseases in three cohorts, real variants and LD scores; the right model, domains and diseases, loadings within 0.02, and a fast factor GWAS that matches `userGWAS` | `scripts/check_pipeline_known_answer.R`; `checks/pipeline_known_answer.log` (16 Dec) |
 | How many diseases the model can carry; what the factor and fit rules do | `scripts/sim_disease_number.R`; `checks/sim_disease_number.tsv` and `checks/sim_weak_diseases.tsv` (16 Dec). Simulated data |
 | How a published nested Genomic SEM of 30 traits was built | Foote et al. 2025, doi:10.1038/s41588-025-02269-0, full text (PubMed Central) read 16 Dec |
 | How All of Us made its GWAS: phenotypes, case definition, software, covariates, quality control | Lu et al. 2026, medRxiv doi:10.64898/2026.05.08.26350964: supplement read at source on 16 Dec, main text through a delegated reading |

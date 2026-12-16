@@ -1,0 +1,39 @@
+left out by the agreement rule: X02_DISEASE mvp, X12_DISEASE mvp (X02 mvp expected; X12, which has no signal, is not judged)
+same disease in two cohorts: median rg 0.996 (1 expected); X02 in MVP 0.31 (0.3 expected)
+genetic correlations between diseases: slope on the truth 1.001, r 0.9954, largest difference 0.044
+          trait     h2     z                        outcome
+         <char>  <num> <num>                         <char>
+ 1: X01_DISEASE 0.0617  51.3                         enters
+ 2: X02_DISEASE 0.0530  27.8                         enters
+ 3: X03_DISEASE 0.0608  53.7                         enters
+ 4: X04_DISEASE 0.0590  44.6                         enters
+ 5: X05_DISEASE 0.0616  51.3                         enters
+ 6: X06_DISEASE 0.0619  51.1                         enters
+ 7: X07_DISEASE 0.0611  51.5                         enters
+ 8: X08_DISEASE 0.0609  45.9                         enters
+ 9: X09_DISEASE 0.0605  42.7                         enters
+10: X10_DISEASE 0.0593  57.8                         enters
+11: X11_DISEASE 0.0605  48.8                         enters
+12: X12_DISEASE 0.0006   0.4           out: Z below the cut
+13: X13_DISEASE 0.0595  45.1 out: near-duplicate of another
+expected: X12 below the cut, X13 a near-duplicate, the rest enter
+model: bifactor | diseases: X01_DISEASE X02_DISEASE X03_DISEASE X04_DISEASE X05_DISEASE X06_DISEASE X07_DISEASE X08_DISEASE X09_DISEASE X10_DISEASE (X01 to X10 expected)
+ $ F1: chr [1:3] "X07_DISEASE" "X08_DISEASE" "X09_DISEASE"
+ $ F2: chr [1:3] "X04_DISEASE" "X05_DISEASE" "X06_DISEASE"
+ $ F3: chr [1:3] "X01_DISEASE" "X02_DISEASE" "X03_DISEASE"
+   h2_z_cut        model admissible   CFI CFI_corrected  SRMR chosen chosen_on
+      <int>       <char>     <lgcl> <num>         <num> <num> <lgcl>    <char>
+1:        4       common       TRUE 0.870         0.871 0.097  FALSE          
+2:        4   correlated       TRUE 0.960         0.961 0.060  FALSE          
+3:        4 hierarchical       TRUE 0.960         0.961 0.060  FALSE          
+4:        4     bifactor       TRUE 0.999         1.000 0.015   TRUE       CFI
+loadings on the general factor, estimated: 0.70 0.49 0.40 0.72 0.49 0.41 0.71 0.49 0.41 0.62 
+                                    truth: 0.70 0.50 0.40 0.70 0.50 0.40 0.70 0.50 0.40 0.60 
+factor GWAS: 489376 SNPs; Z against the simulated effect r 0.504; same sign at 98% of the 2,000 largest
+   factor  snps  slope      r_z q_hits_disagree   pass
+   <char> <int>  <num>    <num>           <int> <lgcl>
+1:    ARD   600 0.9989 0.999998               0   TRUE
+2:     F1   600 0.9976 0.999996               0   TRUE
+3:     F2   600 0.9979 0.999996               0   TRUE
+4:     F3   600 0.9971 0.999996               0   TRUE
+PASSED
