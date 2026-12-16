@@ -16,7 +16,7 @@ Everything is matched through ICD diagnosis codes. No OMOP or SNOMED map is used
 | FinnGen phenotype to ICD-10 | FinnGen's endpoint definitions | Release 12 (May 2023); release 13 (August 2025) for peripheral arterial disease only | The same files |
 | MVP phenotype to ICD | Phecode Map 1.2: WHO ICD-10 and US ICD-10-CM lists (Wu et al. 2019, doi:10.2196/14325) | PheWAS R package copy | Phecodes from US ICD-9 and ICD-10 codes; FinnGen also used Map 1.2 for them |
 | All of Us phenotype to ICD | PhecodeX: WHO and US lists (Shuey et al. 2023, doi:10.1093/bioinformatics/btad655) | 1.0 | PhecodeX. Their methods do not give the version; their code list has a code that exists only in 1.0 and none that exists only in 1.1 |
-| FinnGen phenotype to MVP phenotype | FinnGen's published pairs | Release 12 | Used for 27 of the 39 MVP matches |
+| FinnGen phenotype to MVP phenotype | FinnGen's published pairs | Release 12 | Used for 26 of the 38 MVP matches |
 | How common each code is (weights) | Counts of hospital diagnoses in UK Biobank, aggregate | | No genotype, GWAS or model of UK Biobank is read |
 
 GBD's list only picks the phenotype. What is analysed is the phenotype's own definition in each biobank.
@@ -40,12 +40,12 @@ confidently below 0.8), and a refit that keeps only close matches, overlap of at
 | Check | Result |
 |---|---|
 | Known answer: FinnGen's 330 published pairs, 327 of which can be scored | Our rule picks the same MVP phenotype for 306 (94%); theirs is in our top three for 325; 304 (93%) score at least 0.5 |
-| Code frequencies from US clinics (MVP case counts) in place of UK hospital counts | The same match is best for 33 of 39 (MVP) and 40 of 42 (All of Us). The differences were read one by one. Three were real and are settled (melanoma, bacterial skin disease, intestinal obstruction); the rest are near-ties, narrower groups (colon without rectum) or rare codes given too much weight |
+| Code frequencies from US clinics (MVP case counts) in place of UK hospital counts | The same match is best for 32 of 38 (MVP) and 38 of 40 (All of Us). The differences were read one by one. Three were real and are settled (melanoma, bacterial skin disease, intestinal obstruction); the rest are near-ties, narrower groups (colon without rectum) or rare codes given too much weight |
 | Codes shared between two diseases in one cohort | No pair shares more than one code, which is now a rule. Three pairs share one code that names both diseases (such as diabetic kidney disease), which is correct |
 | ICD-9, which covers US records before October 2015 | The same diseases, with the additions listed in section 4 |
 | PhecodeX 1.0 against 1.1, which corrects mapping errors | 47 of the 62 All of Us codes considered are unchanged. The rest gain codes introduced since 2023, or gain or lose one or two minor codes |
 | Direction of effect at FinnGen's lead variants | 89% the same over the 90 files checked (MVP 92%, All of Us 87%), dropped matches included |
-| Genetic correlation with FinnGen's GWAS of the same disease (16 December; `checks/cohort_agreement.tsv`) | 81 comparisons, median 0.83 (MVP 0.81, All of Us 0.85); five could not be estimated. Three are confidently below 0.8 and are left out (section 4). MVP and All of Us agree with each other more closely than either does with FinnGen, whose controls exclude related diagnoses |
+| Genetic correlation with FinnGen's GWAS of the same disease (16 December; `checks/cohort_agreement.tsv`) | 78 comparisons, median 0.84 (MVP 0.81, All of Us 0.86); five could not be estimated. Two are confidently below 0.8 and are left out (section 4). MVP and All of Us agree with each other more closely than either does with FinnGen, whose controls exclude related diagnoses |
 
 Tables: `checks/mapping_finngen_pairs.tsv`, `checks/mapping_codes.tsv` (every code category added or left out, for every
 disease and cohort), `checks/mapping_shared_codes.tsv`, `checks/aligned_files.tsv`. All but the last come from
@@ -53,9 +53,20 @@ disease and cohort), `checks/mapping_shared_codes.tsv`, `checks/aligned_files.ts
 
 ## 4. Judgements
 
-**Robert's manual review.** Asked for on 16 December (00:48) with case counts and prevalence for every match; presented on a review
-page the same day. He settled the doubtful matches in the chat, but has not signed off the 44 rows. The run was stopped before the
-factor analysis so that he can, with no model seen by anyone.
+**Robert's manual review (16 December 2026).** Robert went through all 44 matches one by one on a review page that gave, for each
+biobank, the phenotype, its cases and prevalence, the code overlap and the genetic correlation with FinnGen. He agreed with 43 and
+dropped one, pruritus. Agreeing on contact dermatitis meant leaving All of Us out of it. His answers are in
+`map_draft/review_decisions.tsv`. Known at the time: each disease's
+heritability and the agreement between cohorts. Not seen by anyone: a factor, a model, or a correlation between diseases beyond the
+four-disease pilot.
+
+**Robert's exclusion criteria (16 December 2026),** applied to GBD's whole list wherever GBD files the cause:
+
+1. No infectious disease.
+2. No symptom or sign: diseases only.
+3. No disease defined by an exposure, such as silicosis or coal workers' lung.
+
+What each removes is under "Diseases" below; `scripts/build_indicator_list.py` applies them.
 
 **Status:** *decided* by Robert; *proposed* by Claude and waiting for Robert; *accepted*: a known imperfection, kept and
 disclosed; *follows from the rule*: what a rule fixed beforehand gives.
@@ -89,22 +100,28 @@ disclosed; *follows from the rule*: what a rule fixed beforehand gives.
 | 16 Dec | Benign bowel tumours, both US cohorts | Add colon polyps (K63.5), which FinnGen codes separately | Accepted |
 | 16 Dec | Dementia, uterine and ovarian cancer | MVP withheld or did not release them | Accepted |
 | 16 Dec | Hernia, All of Us | Left out by the agreement rule: genetic correlation with FinnGen 0.60 (SE 0.05). It was 11% of the sample. MVP's (0.74, SE 0.05) stays: its upper limit is above 0.8 | Follows from the rule |
-| 16 Dec | Pruritus, All of Us | Left out by the agreement rule: 0.12 (SE 0.20). It was 23% of the sample | Follows from the rule |
+| 16 Dec | Pruritus | Dropped: a symptom, not a disease (criterion 2). Its All of Us version had also failed the agreement rule (genetic correlation 0.12, SE 0.20) | Decided |
 | 16 Dec | Stomach cancer, All of Us | Left out by the agreement rule, on the line: -0.40 (SE 0.52). It was 7% of a sample too small for the model in any case (heritability Z of 1.6 in FinnGen) | Follows from the rule |
-| 16 Dec | Contact dermatitis, All of Us | Looked at again, as noted above. The agreement rule keeps it (genetic correlation 0.65, SE 0.24), but it looks like another condition: 7.5% of All of Us against 0.69% of FinnGen, and at FinnGen's three lead regions its effects are 0.03 of FinnGen's, where the median match shows 0.63 and the next lowest 0.31. Leave All of Us out. FinnGen alone (effective sample 13,706, heritability *Z* 2.5) is probably too weak to enter the model | Proposed, waiting |
+| 16 Dec | Contact dermatitis, All of Us | Looked at again, as noted above. The agreement rule keeps it (genetic correlation 0.65, SE 0.24), but it looks like another condition: 7.5% of All of Us against 0.69% of FinnGen, and at FinnGen's three lead regions its effects are 0.03 of FinnGen's, where the median match shows 0.63 and the next lowest 0.31. All of Us left out. FinnGen alone (effective sample 13,706, heritability *Z* 2.5) is probably too weak to enter the model | Decided |
 
 Every other match was read and raised no concern; the one-line notes are in `map_draft/review_suggestions.tsv`.
 
 ### Diseases
 
-- **Infections (decided 16 December).** Left out wherever GBD files them. Its communicable branch was already out, but it
-  files three infections by organ: bacterial skin disease (with its subtype cellulitis), fungal skin disease and
-  endocarditis (GBD's definition is infective endocarditis). Two had poor matches as well. All of Us's "Infection of the
-  skin", matched to the bacterial disease, also held ringworm and nail fungus. And 60% of what FinnGen's endocarditis
-  counts, by how often the codes are recorded, is I38, "valve unspecified", which ICD-10 also uses for ordinary valve
-  disease. The test is infection, not "chronic", which would need a judgement for stroke, kidney stones, intestinal
+- **No infectious disease (decided 16 December).** GBD's communicable branch was already out: pneumonia, shingles, encephalitis,
+  tetanus, rabies and acute hepatitis C. It files three more infections by organ: bacterial skin disease (with its subtype
+  cellulitis), fungal skin disease and endocarditis (GBD's definition is infective endocarditis). Two had poor matches as well.
+  All of Us's "Infection of the skin", matched to the bacterial disease, also held ringworm and nail fungus. And 60% of what
+  FinnGen's endocarditis counts, by how often the codes are recorded, is I38, "valve unspecified", which ICD-10 also uses for
+  ordinary valve disease. The test is infection, not "chronic", which would need a judgement for stroke, kidney stones, intestinal
   obstruction and pressure ulcer.
-- **Not on the list by rule:** 16 causes without a usable FinnGen phenotype or without ICD-10 codes, each with its reason
+- **No symptom or sign (decided 16 December).** Pruritus, low back pain and neck pain. Only pruritus was still on the list; the two
+  pains had already failed the 75% rule.
+- **No disease defined by an exposure (decided 16 December).** Pneumoconiosis, with its subtypes silicosis, asbestosis and coal
+  workers' pneumoconiosis. No FinnGen phenotype had matched it. Two causes that GBD defines by what brought them on, liver disease
+  due to alcohol and due to hepatitis C, are out already because GBD gives them no ICD-10 codes. Contact dermatitis is arguably
+  defined by an exposure too; Robert kept it in the review, on FinnGen alone, and the criterion has not been stretched to it.
+- **Not on the list by rule:** 13 causes without a usable FinnGen phenotype or without ICD-10 codes, each with its reason
   in `PLAN.md` section 2.4. Leukaemia is the closest miss: overlap 0.496 against a bar of 0.5.
 - **Below the sample-size floor of 5,000, All of Us included:** cervical cancer (3,498), bone cancer (3,952), motor
   neuron disease (3,889), pulmonary arterial hypertension (2,472, without MVP), eye cancer (2,212), mesothelioma

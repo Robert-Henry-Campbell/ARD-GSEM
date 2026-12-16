@@ -2,14 +2,13 @@
 
 **Question.** Do common age-related diseases share genetic factors when these are estimated from
 genome-wide association studies (GWAS) without UK Biobank participants, which variants act through the
-factors, and do polygenic scores for them predict disease in UK Biobank? The analysis is planned: the
-rules below were fixed before any genetic covariance matrix was estimated. Pilots in four diseases
-preceded them.
+factors, and do polygenic scores for them predict disease in UK Biobank? The analysis is planned: its
+rules were fixed before any genetic correlation between diseases was seen, a pilot in four apart.
 
 ## Data
 
 **Diseases.** The Global Burden of Disease study (GBD 2021) arranges causes of ill health as broad groups,
-diseases (its main level) and subtypes. One rule takes GBD's causes to the diseases analysed.
+diseases (its main level) and subtypes.
 
 | Step | Left |
 |---|---|
@@ -18,31 +17,33 @@ diseases (its main level) and subtypes. One rule takes GBD's causes to the disea
 | Trend present in at least 95% of 204 countries | 123 |
 | Non-communicable | 116 |
 | Not an infection | 112 |
-| A disease or subtype, not a broad group or an "other" category | 100 |
-| Subtypes folded into their disease | 67 |
-| GBD publishes ICD-10 codes | 64 |
-| A FinnGen phenotype matches | 51 |
-| Effective sample size of at least 5,000 | 44 |
+| Not a symptom or sign | 109 |
+| Not defined by an exposure | 104 |
+| A disease or subtype, not a broad group or an "other" category | 92 |
+| Subtypes folded into their disease | 63 |
+| GBD publishes ICD-10 codes | 60 |
+| A FinnGen phenotype matches | 50 |
+| Effective sample size of at least 5,000 | 43 |
 
 A subtype stands for itself only where its disease is not on the list or is an "other" category. No
 disease was added or removed by hand.
 
-**From a disease to one phenotype.** A GBD cause is a list of ICD-10 codes (median 10, at most 126). Each
+**From a disease to one phenotype.** A GBD cause is a list of ICD-10 codes (median 9, at most 126). Each
 disease is one FinnGen phenotype, and a participant with any of its codes is a case. The phenotype chosen is
 the one whose codes overlap the cause's most (shared codes over all codes), weighted by how often each is
 recorded in UK Biobank hospital data. The overlap must reach 0.5, and at least 75% of the diagnoses a
-phenotype counts must belong to the cause. GBD's list only picks the phenotype. The chosen phenotypes capture
-at least 80% of the cause's diagnoses for 41 of the 51 and 50 to 80% for ten. The rule was departed from
+phenotype counts must belong to the cause. The chosen phenotypes capture
+at least 80% of the cause's diagnoses for 40 of the 50 and 50 to 80% for ten. The rule was departed from
 twice: acute kidney injury was left out of GBD's chronic kidney disease, and peripheral arterial disease uses
-FinnGen release 13 (same participants), because release 12 has no such phenotype.
+FinnGen release 13 (same participants), as release 12 lacks it.
 
 **Cohorts.**
 
 | Cohort | Population group | Participants | Diseases |
 |---|---|---|---|
-| FinnGen, release 12 | Finnish | 500,348 | 44 |
-| Million Veteran Program (MVP; Verma et al. 2024) | European, by genetic ancestry | up to 451,195 | 39 |
-| All of Us, release 8 (Lu et al. 2026) | European, by genetic similarity | up to 176,523 | 42 |
+| FinnGen, release 12 | Finnish | 500,348 | 43 |
+| Million Veteran Program (MVP; Verma et al. 2024) | European, by genetic ancestry | up to 451,195 | 38 |
+| All of Us, release 8 (Lu et al. 2026) | European, by genetic similarity | up to 176,523 | 40 |
 | UK Biobank (held out) | White British, about 333,000; South Asian, 8,764; Black, 7,033 | | after the model is frozen |
 
 FinnGen takes diagnoses from national registers and excludes people with related diagnoses from its
@@ -50,21 +51,21 @@ controls. MVP and All of Us require two recorded codes for a case, and analyse a
 
 **The same disease in each cohort.** Phenotypes are matched through ICD codes, not OMOP concepts. MVP and All
 of Us publish GWAS of ready-made diagnosis groups, phecodes (Phecode Map 1.2) and phecodeX (1.0), each
-with a published WHO and US list of codes. Codes are compared at four characters; longer US sub-codes count
-towards their four-character code by the share of them in the group. Both lists of each group are compared
-with the FinnGen phenotype's, the larger overlap counts (the smaller settles a tie), and the group with the largest is
-taken if it reaches 0.5. FinnGen's own matching to MVP used the same measure with a stricter bar (identical lists, or over 90% of
+with WHO and US code lists. Codes are compared at four characters; longer US sub-codes count
+towards their four-character code by the share of them in the group. Both lists are compared
+with the FinnGen phenotype's; the larger overlap counts (the smaller settles a tie), and the best group is taken if it
+reaches 0.5. FinnGen's own matching to MVP used the same measure with a stricter bar (identical lists, or over 90% of
 participants shared); our rule agrees with 306 of its 327 scorable pairs (94%). Its pairs are used where they
-exist (27 of 39), except that a one-sex disease takes an analysis of that sex. As a sensitivity analysis the
+exist (26 of 38), except that a one-sex disease takes an analysis of that sex. As a sensitivity analysis the
 model is refitted with overlaps of at least 0.8.
 
-Within a cohort no two diseases may share more than one code, so that no diagnosis counts as two diseases. All
-of Us is therefore left out of intestinal obstruction: its phenotype counts obstructed hernias. Upper
-digestive disease has no match in either cohort. Every match was read, and the author decided the doubtful
-ones, before any genetic result was seen. One was rejected: MVP's pulmonary arterial hypertension, about 80
-times as common as in national registries, without which the disease is too small. In UK Biobank the FinnGen
+Within a cohort no two diseases may share more than one code. All of Us is therefore left out of intestinal
+obstruction: its phenotype counts obstructed hernias. Upper digestive disease has no match. The author reviewed every
+match, knowing the agreement between cohorts but no correlation between diseases, and rejected two: MVP's pulmonary arterial
+hypertension, about 80 times as common as in national registries, without which the disease is too small, and All of
+Us's contact dermatitis, which counts unspecified eczema and is 11 times as common as FinnGen's. In UK Biobank the FinnGen
 phenotype's own ICD-10 list is applied to hospital records (and the cancer registry, for cancers); FinnGen's
-use of drug records for eight diseases is not reproduced.
+use of drug records for ten diseases is not reproduced.
 
 **Variants.** FinnGen's variants with minor-allele frequency of at least 0.5% (about 11.0 million) define
 the set. Other cohorts are matched by position and alleles, and effects are log odds ratios for
@@ -74,7 +75,7 @@ standard errors, which are recomputed from the two as FinnGen did, or from the c
 *P* was reported as zero.
 
 **Sample sizes.** Effective sample size is 4 / (1/cases + 1/controls), summed over cohorts. Its median is
-97,691 (interquartile range 42,004 to 273,842; range 12,418 to 830,546). There was no power calculation.
+100,242 (interquartile range 33,586 to 273,872; range 12,418 to 830,546). There was no power calculation.
 
 **Ethics and population groups.** Discovery uses summary statistics from cohorts that each obtained
 ethical approval and consent. UK Biobank has approval from the North West Multi-centre Research Ethics
@@ -92,8 +93,8 @@ analysis is the disease for the structure, the variant for the factor GWAS and t
 evaluation.
 
 The cohorts' shares differ between diseases: FinnGen supplies 16% to 100% of the effective sample, and 17
-diseases are cancers whose FinnGen controls exclude all cancers. A limitation: differences in case definition,
-controls and linkage disequilibrium could appear as shared structure.
+diseases are cancers whose FinnGen controls exclude all cancers. Differences in case definition, controls and
+linkage disequilibrium could therefore appear as shared structure.
 
 ## Statistical analysis
 
@@ -101,7 +102,7 @@ controls and linkage disequilibrium could appear as shared structure.
 heterogeneity. A cohort is left out of a disease if the upper 95% confidence limit (Fieller's) of its genetic
 correlation with FinnGen's GWAS is below 0.8.
 
-**Genetic covariance.** Heritabilities and genetic covariances are estimated by LD-score regression in Genomic
+**Genetic covariance.** Heritabilities and genetic covariances come from LD-score regression in Genomic
 SEM, with European LD scores at HapMap3 variants outside the MHC, a sample prevalence of 0.5 and the cohorts'
 pooled case fraction as population prevalence.
 
@@ -127,7 +128,7 @@ model with no genetic correlations, 0 to 1) of at least 0.90 and a standardized 
 model meeting them is taken, unless a more complex one gains 0.01 in CFI. If only CFI falls short, it is
 recomputed with both χ² corrected for noise in the estimated sampling covariance (Hartlap et al. 2007), and
 both values are reported. Failing that, the analysis is repeated once with entry at *Z* of at least 6; failing
-that, there is no model and no factor GWAS. Simulation compared these rules with others beforehand.
+that, there is no model and no factor GWAS.
 
 **Factor GWAS.** Each variant's effects on the factors are estimated by weighted least squares with the
 model fixed, and heterogeneity is tested with *Q*SNP. The estimator must first agree with Genomic SEM's own
@@ -142,11 +143,13 @@ diagnoses and death (Cox regression). Injuries are a negative control.
 
 - **GBD's main disease level.** One indicator per disease. The cost is detail: reflux, gastritis and ulcer
   become one, and stroke includes subarachnoid haemorrhage.
-- **Non-communicable causes only, and no infections.** This removes pneumonia and shingles, and three infections
-  that GBD files by organ: bacterial and fungal skin disease, and endocarditis. Hypertension, heart
-  failure and obesity are risk factors or impairments to GBD, not causes.
-- **The 75% rule.** Set after seeing the matches, before any genetic result, it removes neck pain, low back
-  pain, tooth loss and liver cancer, whose nearest phenotypes are wider conditions.
+- **Three exclusions, wherever GBD files them.** *No infectious disease:* pneumonia and shingles leave with GBD's
+  communicable causes, and bacterial and fungal skin disease and endocarditis with them. *No symptom or sign, only
+  diseases:* pruritus, low back pain and neck pain. *No disease defined by an exposure:* the pneumoconioses, such as
+  silicosis and coal workers' lung. Hypertension, heart failure and obesity are risk factors or impairments to GBD,
+  not causes.
+- **The 75% rule.** Set after seeing the matches, before any genetic result, it removes tooth loss and liver
+  cancer, whose nearest phenotypes are wider conditions.
 - **European groups only.** LD-score regression assumes one ancestry. FinnGen's published meta-analysis with
   MVP, which adds other groups, is a sensitivity analysis.
 - **No correction for FinnGen's controls.** They raise correlations within disease chapters. Pooling with MVP
@@ -168,5 +171,5 @@ phenotype matches and drafted this text. Checks run: the meta-analysis code repr
 meta-analysis from its inputs (11.0 million variants; effects correlate 0.999999); the MVP processing
 reproduces FinnGen's (8.5 million variants; 0.999999); known risk alleles point the expected way in All of Us;
 and the factor code recovers a simulated structure. The author chose the cohorts, the disease rule, the
-hold-out and the evaluation, and approved the model rules, which Claude proposed, before the analysis
+hold-out and the evaluation, reviewed every phenotype match, and approved the model rules, which Claude proposed, before the analysis
 began. Claude set the agreement rule between cohorts at the author's request.

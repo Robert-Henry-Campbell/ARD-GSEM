@@ -1,0 +1,45 @@
+indicator	finngen_endpoint	suggestion_shown	robert_decision	robert_note	answered_2026-12-16_utc
+Contact dermatitis	L12_OTHERCONTACT	Leave All of Us out. The disease then rests on FinnGen alone and is probably too weak to enter the model	agree		14:02:17
+Osteoarthritis	M13_ARTHROSIS	keep	agree		14:02:29
+Diabetes mellitus	T2D	keep	agree		14:02:36
+Ischemic heart disease	I9_IHD	keep	agree		14:02:41
+Inguinal, femoral, and abdominal hernia	K11_HERNIA	keep	agree		14:02:46
+Benign and in situ intestinal neoplasms	CD2_BENIGN_COLORECANI	keep	agree		14:02:52
+Benign prostatic hyperplasia	N14_PROSTHYPERPLA	keep	agree		14:02:57
+Atrial fibrillation and flutter	I9_AF	keep	agree		14:03:24
+Chronic obstructive pulmonary disease	J10_COPD	keep	agree		14:03:28
+Chronic kidney disease	N14_CHRONKIDNEYDIS	keep	agree		14:03:35
+Stroke	C_STROKE	keep	agree		14:03:37
+Non-rheumatic valvular heart disease	I9_VHD	keep	agree		14:03:46
+Gallbladder and biliary diseases	K11_CHOLELITH	keep	agree		14:04:03
+Upper digestive system diseases	K11_OESSTODUO	keep	agree		14:04:40
+Lower extremity peripheral arterial disease	I9_PAD	keep	agree		14:04:48
+Prostate cancer	C3_PROSTATE_EXALLC	keep	agree		14:04:51
+Urolithiasis	N14_CALCUKIDUR	keep	agree		14:04:59
+Gout	M13_GOUT	keep	agree		14:05:05
+Cardiomyopathy and myocarditis	I9_CARDMYO	keep	agree		14:05:07
+Psoriasis	L12_PSORIASIS	keep	agree		14:05:41
+Breast cancer	C3_BREAST_EXALLC	keep	agree		14:05:44
+Genital prolapse	N14_FEMGENPROL	keep	agree		14:05:52
+Alzheimer's disease and other dementias	F5_DEMENTIA	keep	agree		14:06:01
+Tracheal, bronchus, and lung cancer	C3_BRONCHUS_LUNG_EXALLC	keep	agree		14:06:06
+Colon and rectum cancer	C3_COLORECTAL_EXALLC	keep	agree		14:06:08
+Paralytic ileus and intestinal obstruction	K11_ILEUS	keep	agree		14:06:11
+Pruritus	L12_PRURITUS	keep	drop	we drop because it's a symptom not disease	14:06:39
+Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	keep	agree		14:08:06
+Bladder cancer	C3_BLADDER_EXALLC	keep	agree		14:08:09
+Parkinson's disease	G6_PARKINSON	keep	agree		14:08:10
+Non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	keep	agree		14:08:12
+Decubitus ulcer	L12_DECUBITANSULCERANDPRESSURE	keep	agree		14:08:15
+Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	keep	agree		14:08:18
+Interstitial lung disease and pulmonary sarcoidosis	IPF	keep	agree		14:08:20
+Thyroid cancer	C3_THYROID_GLAND_EXALLC	keep	agree		14:08:22
+Lip and oral cavity cancer	C3_ORALCAVITY_EXALLC	keep	agree		14:08:23
+Pancreatic cancer	C3_PANCREAS_EXALLC	keep	agree		14:08:26
+Vascular intestinal disorders	K11_VASCINT	keep	agree		14:08:29
+Uterine cancer	C3_CORPUS_UTERI_EXALLC	keep	agree		14:08:35
+Brain and central nervous system cancer	C3_BRAIN_EXALLC	keep	agree		14:08:38
+Multiple myeloma	C3_MULT_MYELOMA_EXALLC	keep	agree		14:08:39
+Stomach cancer	C3_STOMACH_EXALLC	keep	agree		14:08:42
+Esophageal cancer	C3_OESOPHAGUS_EXALLC	keep	agree		14:08:44
+Ovarian cancer	C3_OVARY_EXALLC	keep	agree		14:08:47
