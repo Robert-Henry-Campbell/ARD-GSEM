@@ -20,9 +20,9 @@ and `tools/` may be read. `assert_no_ukb_discovery()`, the munge header check an
 `tests/testthat/test-no-ukb-discovery.R` enforce this; keep them passing. One use Robert accepted: the
 ICD-10 overlap that matches phenotypes weights codes by UK Biobank diagnosis counts.
 
-**The disease list is a rule, not a choice (Robert, 16 Dec 2026, option B).** GBD's main disease level, with three exclusions
+**The disease list is a rule, not a choice (Robert, 16 Dec 2026, option B).** GBD's main disease level, with four exclusions
 wherever GBD files them: no infectious disease; no symptom or sign, diseases only; no disease defined by an exposure (silicosis,
-coal workers' lung, pressure ulcer, contact dermatitis). `nonukb/scripts/build_indicator_list.py` applies it. Robert reviewed all 44 matches one by one
+coal workers' lung, pressure ulcer, contact dermatitis); no medical procedure or its after-effects (past treatment, implants). `nonukb/scripts/build_indicator_list.py` applies it. Robert reviewed all 44 matches one by one
 on 16 Dec 2026, before any factor model; 41 diseases remain. Never add or drop a disease by hand: change the rule with Robert, or
 record a departure in the script with its reason.
 

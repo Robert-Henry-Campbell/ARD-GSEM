@@ -126,6 +126,10 @@ Every other match was read and raised no concern; the one-line notes are in `map
   which no candidate fitted within the limits, and we knew that it accounted for 12% of the misfit on the odd chromosomes. The reason given is its
   definition, not the fit. Contact dermatitis followed by the same reading (Robert, 16 December, about 16:05): 41 diseases. That changes no model, because
   its heritability is too weak to enter (*Z* 2.6).
+- **No medical procedure or its after-effects (decided 16 December, about 19:00).** Codes for past treatment, implants and absent organs. GBD files them under
+  "Adverse effects of medical treatment", an injury, so none was on the list and the rule changes nothing now. It cannot reach inside the ready-made US phenotypes, whose GWAS are published as they are.
+  Those of three diseases in the model count some: ischaemic heart disease (Z95 and Z98, and T82 in MVP), valvular heart disease (Z95) and chronic kidney disease (Z49, Z91, T82 and Y62 in MVP; FinnGen's
+  own phenotype has Z99 and Y84). They mark people who have the disease.
 - **Not on the list by rule:** 13 causes without a usable FinnGen phenotype or without ICD-10 codes, each with its reason
   in `PLAN.md` section 2.4. Leukaemia is the closest miss: overlap 0.496 against a bar of 0.5.
 - **Below the sample-size floor of 5,000, All of Us included:** cervical cancer (3,498), bone cancer (3,952), motor

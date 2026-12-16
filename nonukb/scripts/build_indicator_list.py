@@ -3,7 +3,7 @@
 
 From GBD's 285 tested causes (map_draft/gbd_causes.tsv) to map_draft/indicator_list.tsv:
   1. age-related: on this project's list (trend q < 0.05 and present in >= 95% of countries);
-  2. non-communicable; not an infection, not a symptom or sign, not defined by an exposure (EXCLUDED); a disease rather
+  2. non-communicable; not an infection, a symptom or sign, defined by an exposure, or a medical procedure (EXCLUDED); a disease rather
      than a broad group, and not one of GBD's "other" categories;
   3. taken at GBD's main disease level (level 3); a listed subtype stands for itself only where its
      level-3 cause is not on the list or is an "other" category;
@@ -22,11 +22,12 @@ import code_sets as X  # noqa: E402
 
 MIN_OVERLAP, MIN_WITHIN = 0.5, 0.75
 VARIANTS = ("_INCLAVO", "_EXMORE", "_WIDE", "_STRICT")
-# Left out wherever GBD files them, subtypes included (Robert's three criteria, 16 Dec 2026)
+# Left out wherever GBD files them, subtypes included (Robert's four criteria, 16 Dec 2026)
 EXCLUDED = {
     "an infection": {"Bacterial skin diseases", "Fungal skin diseases", "Endocarditis"},  # filed by organ; GBD's endocarditis is infective
     "a symptom or sign": {"Pruritus", "Low back pain", "Neck pain"},
     "defined by an exposure": {"Pneumoconiosis", "Decubitus ulcer", "Contact dermatitis"},  # silicosis, asbestosis, coal workers' lung; pressure; contact
+    "a medical procedure or its after-effect": {"Adverse effects of medical treatment"},   # past treatment, implants, absent organs; GBD files it with injuries, so it is out already
 }
 # cause -> (3-character codes left out of GBD's list, reason)
 CODE_EDIT = {"Chronic kidney disease": ({"N17"}, "GBD's list includes acute kidney injury (N17), which is not chronic kidney disease")}

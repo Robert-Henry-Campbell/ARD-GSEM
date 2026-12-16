@@ -139,10 +139,11 @@ diagnoses and death (Cox regression). Injuries are a negative control.
 
 - **GBD's main disease level.** One indicator per disease, at a cost in detail: reflux, gastritis and ulcer
   become one.
-- **Three exclusions, wherever GBD files them.** *No infectious disease:* bacterial
+- **Four exclusions, wherever GBD files them.** *No infectious disease:* bacterial
   and fungal skin disease and endocarditis leave too, though GBD files them by organ. *No symptom or sign, only
   diseases:* pruritus, low back pain and neck pain. *No disease defined by an exposure:* the pneumoconioses, such as
-  silicosis and coal workers' lung, pressure ulcer and contact dermatitis. To GBD, hypertension, heart failure and obesity are not causes.
+  silicosis and coal workers' lung, pressure ulcer and contact dermatitis. *No medical procedure or its after-effects,* such as past treatment or implants.
+  Some ready-made US phenotypes count such codes within a disease: heart implants in ischaemic and valvular heart disease, dialysis in chronic kidney disease. To GBD, hypertension, heart failure and obesity are not causes.
 - **Exploratory development of the model.** A first set of candidates confined each disease to one domain (best: bifactor, 20 diseases, CFI
   0.849, SRMR 0.086 on the even chromosomes). Diseases were then allowed several domains, as in Foote et al., because
   omitting a real second loading can inflate the general factor; pressure ulcer and contact dermatitis were excluded as defined by an exposure. Because these changes followed
