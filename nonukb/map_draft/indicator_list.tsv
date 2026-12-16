@@ -47,9 +47,6 @@ Eye cancer	3	Neoplasms	Other eye cancers	1	4.29e-07	1	9	yes		C3_EYE_ADNEXA_EXALL
 Mesothelioma	3	Neoplasms		0.9619	1.49e-06	1	5	yes		C3_MESOTHELIOMA_EXALLC	Mesothelioma, excluding all cancers (controls excluding all cancers)	12	both	1.00	1.00	1.00	442	378749	1765	
 Pulmonary Arterial Hypertension	3	Cardiovascular diseases		1	1.19e-05	1	1	yes		I9_HYPTENSPUL	Hypertension, Pulmonary Arterial	12	both	1.00	1.00	1.00	301	345634	1202	415.21
 Nasopharynx cancer	3	Neoplasms		1	3.36e-05	1	6	yes		C3_NASOPHARYNX_EXALLC	Malignant neoplasm of nasopharynx, excluding all cancers (controls excluding all cancers)	12	both	1.00	1.00	1.00	152	378749	607	
-Cirrhosis and other chronic liver diseases due to alcohol use	4	Digestive diseases		0.8	2.59e-05	1	0	no	GBD gives no ICD-10 codes for it											
-Cirrhosis and other chronic liver diseases due to hepatitis C	4	Digestive diseases		1	4.29e-07	1	0	no	GBD gives no ICD-10 codes for it											
-Cirrhosis and other chronic liver diseases due to other causes	4	Digestive diseases		0.8833	3.93e-06	0.9755	0	no	GBD gives no ICD-10 codes for it											
 Edentulism	4	Other non-communicable diseases		1	1.19e-05	1	4	no	no FinnGen phenotype matches it; the nearest, Other disorders of teeth and supporting structures, overlaps 0.65 with 65% inside the cause											
 Endocrine, metabolic, blood, and immune disorders	3	Other non-communicable diseases		0.7833	3.56e-05	1	299	no	no FinnGen phenotype matches it; the nearest, Disorders of lipoprotein metabolism and other lipidaemias, overlaps 0.40 with 100% inside the cause											
 Gallbladder and biliary tract cancer	3	Neoplasms		1	4.29e-07	1	5	no	no FinnGen phenotype matches it; the nearest, Malignant neoplasm of intrahepatic ducts, biliary tract and gallbladder, excluding all cancers (controls excluding all cancers), overlaps 0.30 with 30% inside the cause											

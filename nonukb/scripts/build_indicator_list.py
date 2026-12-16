@@ -26,7 +26,8 @@ VARIANTS = ("_INCLAVO", "_EXMORE", "_WIDE", "_STRICT")
 EXCLUDED = {
     "an infection": {"Bacterial skin diseases", "Fungal skin diseases", "Endocarditis"},  # filed by organ; GBD's endocarditis is infective
     "a symptom or sign": {"Pruritus", "Low back pain", "Neck pain"},
-    "defined by an exposure": {"Pneumoconiosis", "Decubitus ulcer", "Contact dermatitis"},  # silicosis, asbestosis, coal workers' lung; pressure; contact
+    "defined by an exposure": {"Pneumoconiosis", "Decubitus ulcer", "Contact dermatitis",   # silicosis, asbestosis, coal workers' lung; pressure; contact
+                               "Cirrhosis and other chronic liver diseases"},               # GBD's subtypes are named by their cause: alcohol, hepatitis C, other
     "a medical procedure or its after-effect": {"Adverse effects of medical treatment"},   # past treatment, implants, absent organs; GBD files it with injuries, so it is out already
 }
 # cause -> (3-character codes left out of GBD's list, reason)

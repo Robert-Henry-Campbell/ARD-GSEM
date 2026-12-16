@@ -118,8 +118,8 @@ Every other match was read and raised no concern; the one-line notes are in `map
 - **No symptom or sign (decided 16 December).** Pruritus, low back pain and neck pain. Only pruritus was still on the list; the two
   pains had already failed the 75% rule.
 - **No disease defined by an exposure (decided 16 December).** Pneumoconiosis, with its subtypes silicosis, asbestosis and coal
-  workers' pneumoconiosis. No FinnGen phenotype had matched it. Two causes that GBD defines by what brought them on, liver disease
-  due to alcohol and due to hepatitis C, are out already because GBD gives them no ICD-10 codes. In the review Robert had kept contact dermatitis, on FinnGen alone;
+  workers' pneumoconiosis. No FinnGen phenotype had matched it. GBD's three age-related liver diseases (due to alcohol, to hepatitis C and to other
+  causes) are named by what caused them, so they are out under this criterion too (Robert, 16 December, evening); GBD gives them no ICD-10 codes either. In the review Robert had kept contact dermatitis, on FinnGen alone;
   it left later, as below.
 - **Pressure ulcer is defined by an exposure: pressure (decided 16 December at 15:42, after the first models).** Robert judged that the
   criterion above covers it, and it left the list, which now holds 42 diseases. This came after a result: it was one of the 20 diseases of the first models,

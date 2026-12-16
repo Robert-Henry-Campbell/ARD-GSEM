@@ -22,9 +22,11 @@ ICD-10 overlap that matches phenotypes weights codes by UK Biobank diagnosis cou
 
 **The disease list is a rule, not a choice (Robert, 16 Dec 2026, option B).** GBD's main disease level, with four exclusions
 wherever GBD files them: no infectious disease; no symptom or sign, diseases only; no disease defined by an exposure (silicosis,
-coal workers' lung, pressure ulcer, contact dermatitis); no medical procedure or its after-effects (past treatment, implants). `nonukb/scripts/build_indicator_list.py` applies it. Robert reviewed all 44 matches one by one
+coal workers' lung, pressure ulcer, contact dermatitis, liver disease by cause); no medical procedure or its after-effects (past treatment, implants). `nonukb/scripts/build_indicator_list.py` applies it. Robert reviewed all 44 matches one by one
 on 16 Dec 2026, before any factor model; 41 diseases remain. Never add or drop a disease by hand: change the rule with Robert, or
-record a departure in the script with its reason.
+record a departure in the script with its reason. **The one source of truth for what is age-related is our own scan of GBD's 285 causes, levels 2
+to 4** (`nonukb/map_draft/gbd_causes.tsv`; Robert, 16 Dec 2026, evening). Every choice has to fit it. Do not look up other definitions of
+age-related disease, and do not bring in other data on incidence by age.
 
 ## 1. Launch long jobs detached, so they outlive the session
 

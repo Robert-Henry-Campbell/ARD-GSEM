@@ -136,7 +136,7 @@ class CommittedList(unittest.TestCase):
         self.yes = [r for r in self.rows if r["candidate"] == "yes"]
 
     def test_counts(self):
-        self.assertEqual((len(self.rows), len(self.yes)), (61, 48))
+        self.assertEqual((len(self.rows), len(self.yes)), (58, 48))
         self.assertFalse({r["indicator"] for r in self.rows} & set().union(*B.EXCLUDED.values()))
 
     def test_every_candidate_passes_and_phenotypes_are_unique(self):

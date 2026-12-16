@@ -108,6 +108,8 @@ heart disease, 672,000 for type 2 diabetes and 449,000 for atrial fibrillation. 
 | 32 | After the first models | Decided (16 December, 15:42), after no candidate met the limits (best: bifactor of 20 diseases, CFI 0.849, SRMR 0.086 on the even chromosomes). (a) Pressure ulcer is excluded under the existing rule against diseases defined by an exposure, here pressure; 42 diseases remain. (b) A disease may belong to more than one domain, as in the frailty paper (section 5.3, rule 4). (c) The limits stay. If the model does not reach a CFI of 0.90, it comes back to you before anything else runs |
 | 33 | The model | Decided (16 December, about 16:05). (a) The limits are CFI of at least 0.85 and SRMR of at most 0.08, and the bifactor model of the second run (19 diseases, 0.882 and 0.077) is locked; then the factor GWAS and the refits of decision 31. (b) The write-ups give CFI and SRMR without reference to a threshold, because the model search was exploratory; they therefore call it exploratory too, and leave the test of the model to UK Biobank. (c) Contact dermatitis is excluded under the rule against diseases defined by an exposure; 41 diseases remain, and the model is the same. (d) The domains are named Cardio-Renal-Metabolic, Smoking-related, Structural & Arrhythmic Cardiac, and Other |
 | 35 | Procedures | Decided (16 December, about 19:00): codes that describe a medical procedure or its after-effects, such as past treatment and implants, are excluded, as a fourth criterion beside infections, symptoms and exposures. It changes nothing on the present list |
+| 36 | What counts as age-related | Decided (16 December, evening): our scan of GBD's 285 causes (levels 2 to 4) is the single source of truth, and every choice has to fit it. No other definition and no other data on incidence by age |
+| 37 | Liver disease | Decided (16 December, evening): GBD's three age-related liver diseases are out, since each is named by the exposure that caused it |
 
 ## 1. The design, and the guidance behind it
 
@@ -232,11 +234,11 @@ and writes `map_draft/indicator_list.tsv`.
 | Non-communicable (drops pneumonia, shingles, four other infections and adverse effects of treatment) | 116 |
 | Not an infection (below) | 112 |
 | Not a symptom or sign (below) | 109 |
-| Not defined by an exposure (below) | 102 |
-| A disease or subtype, not a broad group | 95 |
-| Not one of GBD's "other" categories | 90 |
-| Subtypes folded into their disease at GBD's main level (level 3) | 61 |
-| GBD publishes ICD-10 codes (three liver-disease causes have none) | 58 |
+| Not defined by an exposure (below) | 99 |
+| A disease or subtype, not a broad group | 92 |
+| Not one of GBD's "other" categories | 87 |
+| Subtypes folded into their disease at GBD's main level (level 3) | 58 |
+| GBD publishes ICD-10 codes | 58 |
 | A FinnGen phenotype matches | 48 |
 | N<sub>eff</sub> ≥ 5,000 over the cohorts | 41 |
 
@@ -329,9 +331,6 @@ malignant neoplasm of bone and articular cartilage (N<sub>eff</sub> 3,952), moto
 
 | Cause | Why |
 |---|---|
-| Cirrhosis and other chronic liver diseases due to alcohol use | GBD gives no ICD-10 codes for it |
-| Cirrhosis and other chronic liver diseases due to hepatitis C | GBD gives no ICD-10 codes for it |
-| Cirrhosis and other chronic liver diseases due to other causes | GBD gives no ICD-10 codes for it |
 | Edentulism | no FinnGen phenotype matches it; the nearest, Other disorders of teeth and supporting structures, overlaps 0.65 with 65% inside the cause |
 | Endocrine, metabolic, blood, and immune disorders | no FinnGen phenotype matches it; the nearest, Disorders of lipoprotein metabolism and other lipidaemias, overlaps 0.40 with 100% inside the cause |
 | Gallbladder and biliary tract cancer | no FinnGen phenotype matches it; the nearest, Malignant neoplasm of intrahepatic ducts, biliary tract and gallbladder, excluding all cancers (controls excluding all cancers), overlaps 0.30 with 30% inside the cause |

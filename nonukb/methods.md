@@ -19,10 +19,9 @@ diseases (its main level) and subtypes.
 | Non-communicable | 116 |
 | Not an infection | 112 |
 | Not a symptom or sign | 109 |
-| Not defined by an exposure | 102 |
-| A disease or subtype, not a broad group or an "other" category | 90 |
-| Subtypes folded into their disease | 61 |
-| GBD publishes ICD-10 codes | 58 |
+| Not defined by an exposure | 99 |
+| A disease or subtype, not a broad group or an "other" category | 87 |
+| Subtypes folded into their disease | 58 |
 | A FinnGen phenotype matches | 48 |
 | Effective sample size of at least 5,000 | 41 |
 
@@ -142,7 +141,7 @@ diagnoses and death (Cox regression). Injuries are a negative control.
 - **Four exclusions, wherever GBD files them.** *No infectious disease:* bacterial
   and fungal skin disease and endocarditis leave too, though GBD files them by organ. *No symptom or sign, only
   diseases:* pruritus, low back pain and neck pain. *No disease defined by an exposure:* the pneumoconioses, such as
-  silicosis and coal workers' lung, pressure ulcer and contact dermatitis. *No medical procedure or its after-effects,* such as past treatment or implants.
+  silicosis and coal workers' lung, pressure ulcer, contact dermatitis and liver disease by cause. *No medical procedure or its after-effects,* such as past treatment or implants.
   Some ready-made US phenotypes count such codes within a disease: heart implants in ischaemic and valvular heart disease, dialysis in chronic kidney disease. To GBD, hypertension, heart failure and obesity are not causes.
 - **Exploratory development of the model.** A first set of candidates confined each disease to one domain (best: bifactor, 20 diseases, CFI
   0.849, SRMR 0.086 on the even chromosomes). Diseases were then allowed several domains, as in Foote et al., because
