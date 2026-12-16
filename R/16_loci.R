@@ -103,7 +103,7 @@ run_loci <- function(config, sex) {
     log_info(stage, sprintf("--- factor %s ---", f))
     dt <- load_postgwas(config, sex, f, "full",
                         cols = c("SNP", "CHR", "BP", "A1", "A2", "P", "LOG10P", "beta", "SE",
-                                 "Q_SNP_pval", "Q_LOG10P", "qsnp_hit", "qsnp_ld", "pass_qfilter",
+                                 "Q_SNP_pval", "Q_LOG10P", "qsnp_hit", "qsnp_ld", "pass_qfilter", "pass_own_q",
                                  "is_mhc", "in_1000g"))
     gws <- dt[P < p_gws | LOG10P > -log10(p_gws)]
     if (!nrow(gws)) {
@@ -132,7 +132,7 @@ run_loci <- function(config, sex) {
                  lead_beta = lead$beta, lead_se = lead$SE, lead_q_log10p = lead$Q_LOG10P,
                  n_hits = nrow(h), hits = paste(h$SNP, collapse = ","),
                  n_gws = nrow(in_locus), n_gws_qfail = sum(!in_locus$pass_qfilter),
-                 lead_qsnp_hit = lead$qsnp_hit, lead_qsnp_ld = lead$qsnp_ld,
+                 lead_qsnp_hit = lead$qsnp_hit, lead_qsnp_ld = lead$qsnp_ld, lead_pass_own_q = lead$pass_own_q,
                  mhc = iv$chr[i] == m$chr & iv$end[i] >= m$start & iv$start[i] <= m$end,
                  chrX = iv$chr[i] == 23L)
     }))
@@ -175,11 +175,11 @@ run_loci <- function(config, sex) {
     fwrite(ql, file.path(out_dir, paste0(f, "_qsnp_loci.tsv")), sep = "\t")
     regions[[f]] <- loci
     summ[[f]] <- data.table(factor = f, n_gws = nrow(gws), n_hits = nrow(hits), n_loci = nrow(loci),
-                            n_heterogeneous = sum(loci$heterogeneous), n_unique = sum(loci$unique),
+                            n_heterogeneous = sum(loci$heterogeneous), n_heterogeneous_own_q = sum(!loci$lead_pass_own_q), n_unique = sum(loci$unique),
                             n_finemap_eligible = sum(loci$finemap_eligible), n_mhc = sum(loci$mhc),
                             n_qsnp_loci = nrow(ql))
-    log_info(stage, sprintf("%s: %d loci (%d heterogeneous, %d unique vs indicators, %d MHC); %d Q_SNP loci",
-                            f, nrow(loci), sum(loci$heterogeneous), sum(loci$unique), sum(loci$mhc), nrow(ql)))
+    log_info(stage, sprintf("%s: %d loci (%d heterogeneous, %d by its own Q_SNP alone; %d unique vs indicators, %d MHC); %d Q_SNP loci",
+                            f, nrow(loci), sum(loci$heterogeneous), sum(!loci$lead_pass_own_q), sum(loci$unique), sum(loci$mhc), nrow(ql)))
   }
 
   r <- rbindlist(regions)

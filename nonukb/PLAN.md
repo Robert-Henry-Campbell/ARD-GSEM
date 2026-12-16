@@ -1054,6 +1054,12 @@ makes no difference when the model fits perfectly, as in the earlier tests. A fe
 the Q<sub>SNP</sub> hits are the same for every factor, and in made-up data the result is never a worse solution than that of `userGWAS`, which stops at a loose
 tolerance. The criteria above are unchanged, and the check is repeated on a new random draw.
 
+**Heterogeneity in the domains (16 December, after the factor GWAS; my proposal, for you to decide: decision 34).** The plan was to drop from each factor the SNPs that
+fail that factor's own Q<sub>SNP</sub>. In a bifactor model this misses something. A SNP that acts on one disease pushes the general factor, and to cancel that in the diseases it does not
+affect, the model pushes the other domains the opposite way. A domain's own Q<sub>SNP</sub> looks only at its own diseases, where the cancelling works, so nothing shows. *SLC2A9*, whose lead variant is at Z = 51 for gout and
+below 4 for every other disease, came out as a Smoking-related locus (Z = −13) with no heterogeneity. The general factor's Q<sub>SNP</sub> covers all 19 diseases and does show it. So a domain also loses the SNPs that are heterogeneous for the
+general factor, with their LD partners. This can only remove loci. Both counts are kept.
+
 ### 5.5 What changes downstream because discovery is not UKB
 
 - **Build.** FinnGen is GRCh38. It is lifted to GRCh37 at the munge stage (existing function), so every

@@ -58,6 +58,13 @@ test_that("the fast GWAS reproduces userGWAS when the model fits only approximat
   }
 })
 
+test_that("a SNP that acts on one disease moves the other domains of a bifactor model, which only the general factor's Q_SNP shows", {
+  source(file.path(project_root, "R/13_qc_filters.R")); spec <- spec_of("bifactor"); L <- cbind(ARD = g, sapply(dom, function(x) d * (nm %in% x))) * sqrt(.05); rownames(L) <- nm; s <- rep(.005, k)
+  one <- closed_form_gwas(rbind(c(.1, rep(0, k - 1L))), rbind(s), .4, L, covs, tcrossprod(L) + diag(.05 - rowSums(L^2)))                          # acts on T1, of domain F1, at 20 standard errors
+  z <- (one$est / one$se)[1, ]; p <- pchisq(one$q[1, ], one$df, lower.tail = FALSE); expect_gt(z[["ARD"]], 4); expect_true(all(z[c("F2", "F3")] < -4)); expect_true(all(p[c("F2", "F3")] > 5e-8)); expect_lt(p[["ARD"]], 5e-8)
+  expect_equal(filter_hits("a", "F2", spec, c("a", "b")), c("a", "b")); expect_equal(filter_hits("a", "ARD", spec, "a"), "a"); expect_equal(filter_hits("a", "F2", spec_of("correlated"), "b"), "a")
+})
+
 test_that("the comparison with userGWAS fails when it should", {
   fast <- list(est = cbind(ARD = fe), se = cbind(ARD = rep(.01, n)), q = cbind(ARD = rep(5, n)), df = c(8L)); ref <- list(data.frame(est = fe, SE = .01, Q_SNP = 5, Q_SNP_df = 8))
   ref[[1]] <- ref[[1]][rep(1, n), ]; ref[[1]]$est <- fe; expect_true(compare_gwas(fast, ref, "ARD")$pass)

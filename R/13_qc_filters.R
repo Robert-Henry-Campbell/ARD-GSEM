@@ -10,7 +10,8 @@
 #                SNPs at some Q_SNP_pval threshold ... along with any SNPs that are in LD with
 #                Q_SNP significant results"). Partners: r2 > qfilter_r2 within qfilter_kb in
 #                1000G EUR; hits without LD information (chrX, absent from the panel) lose a
-#                +-nold_window_kb window instead.
+#                +-nold_window_kb window instead. In a bifactor model a domain also loses the SNPs that are
+#                heterogeneous for the general factor (filter_hits).
 # A factor named in postgwas$excluded_factors is not processed; the registry records why.
 
 # Per-SNP lavaan messages -> class. "fail" SNPs have no usable estimate; "gradient" (NLMINB
@@ -108,6 +109,11 @@ choose_marker <- function(load_tab, fac, rule = "max_std") {
   else if (rule %in% lt$indicator) lt[indicator == rule]
   else stop("marker_indicator must be 'max_std' or an indicator of ", fac)
 }
+
+# The heterogeneous SNPs that factor f is cleared of: its own, and for a domain of a bifactor model the general factor's too. A SNP that acts
+# on one disease moves the general factor and, to cancel that in the other diseases, the domains the opposite way; a domain's own Q_SNP covers
+# only its own diseases and does not see it (found 16 Dec 2026: SLC2A9, gout, as a Smoking-related locus).
+filter_hits <- function(own, f, spec, general) if (identical(spec$model_type, "bifactor") && f != spec$general_name) union(own, general) else own
 
 # Flag Q_SNP LD partners (exact r2 in 1000G EUR) and window-flag hits that have no LD info.
 flag_qsnp_partners <- function(config, dt, hits, bfile, r2, kb, nold_kb, prefix) {
@@ -224,13 +230,13 @@ run_qc_filters <- function(config, sex) {
     log_info(stage, sprintf("N_hat_std = %.0f; marker %s (lambda %.4f, std %.3f) -> N_hat_marker = %.0f",
                             n_hat_std, mk$indicator, mk$lambda, mk$std, n_hat_marker))
 
-    hits <- dt[full & !is.na(Q_SNP_pval) & Q_SNP_pval < qsnp_p, SNP]
-    dt[, qsnp_hit := SNP %in% hits]
-    fl <- flag_qsnp_partners(config, dt, hits, bfile, as.numeric(qc$qfilter_r2 %||% 0.1),
-                             as.integer(qc$qfilter_kb %||% 1000L), as.integer(qc$nold_window_kb %||% 500L),
-                             file.path(work, paste0(f, "_qsnp")))
-    dt[, `:=`(qsnp_ld = fl$qsnp_ld, qsnp_ld_method = fl$qsnp_ld_method)]
+    own <- dt[full & !is.na(Q_SNP_pval) & Q_SNP_pval < qsnp_p, SNP]; if (identical(f, spec$general_name)) general <- own
+    hits <- filter_hits(own, f, spec, general); dt[, qsnp_hit := SNP %in% hits]
+    partners <- function(h, tag) flag_qsnp_partners(config, dt, h, bfile, as.numeric(qc$qfilter_r2 %||% 0.1), as.integer(qc$qfilter_kb %||% 1000L),
+                                                    as.integer(qc$nold_window_kb %||% 500L), file.path(work, paste0(f, tag)))
+    fl <- partners(hits, "_qsnp"); dt[, `:=`(qsnp_ld = fl$qsnp_ld, qsnp_ld_method = fl$qsnp_ld_method)]
     dt[, pass_qfilter := pass_full & !qsnp_hit & !qsnp_ld]
+    dt[, pass_own_q := if (setequal(own, hits)) pass_qfilter else pass_full & !SNP %in% own & !partners(own, "_own_qsnp")$qsnp_ld]      # by its own Q_SNP only, for comparison
     log_info(stage, sprintf("Q_SNP (df %s; GenomicSEM df %s): %s hits, %s LD partners (%d hits by r2, %d by window); qfilter keeps %s of %s",
                             df_eff, paste(df_gsem, collapse = "/"), format(length(hits), big.mark = ","),
                             format(sum(fl$qsnp_ld), big.mark = ","), fl$n_ld_hits, fl$n_window_hits,
@@ -241,7 +247,7 @@ run_qc_filters <- function(config, sex) {
                       "Q_SNP", "Q_SNP_df", "Q_SNP_df_eff", "Q_SNP_pval_gsem", "Q_SNP_pval", "Q_LOG10P",
                       "Z_smooth", "warn_class", "fail_fit", "flag_error", "flag_smooth",
                       "qsnp_hit", "qsnp_ld", "qsnp_ld_method", "is_mhc", "is_chrX", "in_1000g",
-                      "pass_full", "pass_qfilter"))
+                      "pass_full", "pass_qfilter", "pass_own_q"))
     setorder(dt, CHR, BP)
     saveRDS(dt, qc_rds_path(config, sex, f), compress = FALSE)
     write_bgz_tsv(dt, file.path(out_dir, paste0(f, ".qc.tsv.gz")))
@@ -260,7 +266,7 @@ run_qc_filters <- function(config, sex) {
       factor = f, n_snps = n, n_fail_fit = sum(dt$fail_fit), n_error = sum(dt$flag_error),
       n_gradient_warning = sum(dt$warn_class == "gradient"), n_smooth = sum(dt$flag_smooth),
       n_full = sum(full), n_qsnp_hit = length(hits), n_qsnp_ld = sum(dt$qsnp_ld),
-      n_qfilter = sum(dt$pass_qfilter), lambda_gc_full = compute_lambda_gc(dt$P[full]),
+      n_qfilter = sum(dt$pass_qfilter), n_own_q = sum(dt$pass_own_q), lambda_gc_full = compute_lambda_gc(dt$P[full]),
       mean_chisq_full = mean(dt$Z[full]^2), n_gws_full = sum(gws),
       n_gws_qfilter = sum(gws & dt$pass_qfilter), N_hat_std = n_hat_std, marker = mk$indicator,
       marker_lambda = mk$lambda, N_hat_marker = n_hat_marker)

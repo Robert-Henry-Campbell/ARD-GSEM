@@ -6,7 +6,8 @@
 #   structure   EFA, CFA and locked model again, from the saved regressions
 #   gwas        SNP table and factor GWAS of the locked model           -> output/bothsex_meta/
 #   refits      the locked model in FinnGen alone and MVP alone, and the sensitivity analyses -> output/bothsex_meta/refits/
-#   postgwas    after the factor GWAS is checked: QC, VCF, factor LDSC, loci, annotation, MAGMA, partitioned heritability, TWAS
+#   loci        after the factor GWAS is checked: QC, loci, annotation
+#   postgwas    VCF, factor LDSC, MAGMA, partitioned heritability, TWAS
 # It copies the committed code aside and runs that copy, so later edits cannot touch a running job. A second start waits for the
 # first to finish. Start it detached:
 #   setsid nohup bash <code>/nonukb/scripts/run_discovery.sh agreement meta model > /dev/null 2>&1 < /dev/null &
@@ -49,9 +50,9 @@ for step in "$@"; do
     gwas)
       nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage sumstats,gwas --threads "$CORES" || fail "$step" ;;
     postgwas)
-      for part in qc_filters,loci,annotate vcf,factor_ldsc,magma,sldsc twas; do          # the loci first
-        nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage "$part" --threads "$CORES" || fail "$step: $part"; say "done: $part"
-      done ;;
+      nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage vcf,factor_ldsc,magma,sldsc,twas --threads "$CORES" || fail "$step" ;;
+    loci)
+      nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage qc_filters,loci,annotate --threads "$CORES" || fail "$step" ;;
     *) fail "unknown step $step" ;;
   esac
 done
