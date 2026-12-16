@@ -1285,17 +1285,73 @@ refused automated download.
 | # | Step | What it produces | Status |
 |---|---|---|---|
 | 1 | Methods: the direct solution, and why not Genomic SEM's analytic option | `methods.md` (Factor GWAS); `checks/analytic_option_comparison.tsv` | Done |
-| 2 | Inventory of the old work, read-only: every post-GWAS analysis and the benchmarking, in `GSEM` and wherever else they ran (`results/`, `ARD-Mendelian-Randomization`): code, settings, write-ups, outputs | Section 9.1: one row per analysis, with what it did, its inputs and where its code and outputs are | |
+| 2 | Inventory of the old work, read-only: every post-GWAS analysis and the benchmarking, in `GSEM` and wherever else they ran (`results/`, `ARD-Mendelian-Randomization`): code, settings, write-ups, outputs | Section 9.1: one row per analysis, with what it did, its inputs and where its code and outputs are | Done |
 | 3 | Mark stale in place: a `STALE.md` note in each folder of the old model's results and write-ups; the memory notes marked. This analysis's own superseded outputs (`first_run`, `second_run`, `gwas_first_attempt_1733`, `gwas_all_at_once_20261216`) go into `output/bothsex_meta/stale/`, with a note | The folders marked, listed in section 9.1 | |
-| 4 | Rerun plan: for each analysis, keep, adapt or drop for the new model, and why; inputs that change (LD panels, fine-mapping, UK Biobank use); order and time; decisions for you, marked as proposals | Section 9.2; decisions in the table | |
+| 4 | Rerun plan: for each analysis, keep, adapt or drop for the new model, and why; inputs that change (LD panels, fine-mapping, UK Biobank use); order and time; decisions for you, marked as proposals | Section 9.2; decisions P1 to P5 | Done; P1 to P5 open |
 | 5 | Run: (a) the post-GWAS stages now running (VCF, factor LD-score regression, MAGMA, partitioned heritability, TWAS), then the others kept in step 4; (b) score weights; (c) freeze; (d) UK Biobank replication and benchmarking | Outputs in this folder; `methods.md` and `results.md` kept current | (a) running since 20:57 |
 
 **Running now.** `run_discovery.sh gwas loci postgwas`, started at 20:57 from commit 57614b4: the factor GWAS with the general factor alone (decision 39) and its check against `userGWAS`, then loci, then VCF, factor LD-score regression, MAGMA, partitioned heritability and TWAS.
 
-### 9.1 Inventory of the old work (step 2)
+### 9.1 Inventory of the old work (step 2, done 16 December, 22:05)
 
-To be written.
+Read from my notes of the old build, `GSEM/docs/methods.md` (design only) and folder listings; no result was read or carried
+over. Everything ran in `/mnt/sdg/robert/ardmr/GSEM` (branch `postgwas-build`), outputs in `GSEM/output/bothsex/<stage>/`, on
+three factors of the UK Biobank model. The comparator runs finished on 10 December. Outside `GSEM` one analysis reads its
+outputs: the ageing-outcome analysis of the MR project (`ageing_outcomes.tsv`). `GSEM-finn-ukb-mvp` holds only a readme.
+
+| # | Analysis | What it did | Code (same in this repository) | Status for the new model |
+|---|---|---|---|---|
+| 1 | Heterogeneity filter | *Q*<sub>SNP</sub> hits and their LD partners removed | `R/13_qc_filters.R` | Redone in the run of 20:57 (decisions 34, 39) |
+| 2 | Loci and annotation | Clumping; Ensembl VEP | `R/16_loci.R`, `R/18_annotate.R` | Run of 20:57 |
+| 3 | Release files | GWAS-VCF per factor | `R/09_write_vcf.R`, `R/14_split_vcf.R` | VCF in the run of 20:57; splitting to add |
+| 4 | MR instruments | Instruments per factor in the MR project's format | `R/17_mr_export.R` | To run |
+| 5 | Factor LD-score regression | Intercepts, heritability, genetic correlations between factors and with the diseases | `R/12_factor_ldsc.R` | Run of 20:57 |
+| 6 | Partitioned heritability | Tissue annotations from GTEx | `R/26_sldsc.R` | Run of 20:57 |
+| 7 | Gene and gene-set analysis | MAGMA: genes, gene sets, tissues | `R/25_magma.R` | Run of 20:57 |
+| 8 | TWAS | FUSION, GTEx v8 weights, 49 tissues | `R/27_twas.R` | Run of 20:57 |
+| 9 | Single-cell enrichment | scDRS and MAGMA, 177 cell types | `R/28_scdrs.R` | To run |
+| 10 | Fine-mapping and conditional analysis | SuSiE and GCTA-COJO with LD from the UK Biobank genotypes, which were the discovery sample | `R/19_ld_panel.R`, `R/20_finemap.R`, `R/21_cojo.R` | Decision P1: there is no in-sample LD for our discovery |
+| 11 | QTL lookup and colocalisation | eQTL Catalogue, eQTLGen, UKB-PPP protein QTLs (Synapse token); ABF and SuSiE-coloc on credible sets | `R/22_qtl_lookup.R`, `R/23_coloc.R` | Follows P1; UKB-PPP is decision P2 |
+| 12 | Gene prioritisation | Combines 7, 8, 10 and 11 | `R/24_gene_priority.R` | After 10 and 11 |
+| 13 | Score weights | C+T, PRS-CS, LDpred2-auto, SBayesRC, with the published LD panels | `R/29_prs.R` | To run on the new factors, then the freeze |
+| 14 | Comparator weights (the benchmark) | The same four methods for seven published scores: mvAge, parental lifespan, longevity beyond the 90th and 99th percentiles, healthspan, GrimAge acceleration, mvARD | `R/29_prs_external.R`; inputs in `GSEM/extdata` | Decision P3 |
+| 15 | Evaluation and benchmarking | UK Biobank South Asian (8,764) and Black (7,033) participants: count of indicator diagnoses (negative binomial), cause count, death, injuries; FinnGen summary-level check | `R/31_prs_eval*.R` | After the freeze, by section 6 (decision P4). The FinnGen check is dropped: FinnGen is discovery data (decision 19) |
+| 16 | Figures and summaries | Nature-format figures; factor summary | `R/30_postgwas_plots.R`, `R/32_figures*.R`, `R/11_factor_summary.R` | New report scripts: `R/32_*` names the old factors |
+| 17 | Write-ups | `GSEM/docs/methods.md`, `results.md`, `legends/` | | Stale; ours are in `nonukb/` |
+| 18 | One-sex models and their comparison | `GSEM/output/male`, `female`, `comparison` | | Stale; not redone (decision 13 keeps one-sex diseases as indicators) |
+| 19 | Ageing-outcome MR and genetic correlations with ageing GWAS (MR project) | `results/mr_phewas/0-Ageing-GWAS`: the ARD factor as an outcome, and its correlations with mvAge, lifespan and others | `ARD-Mendelian-Randomization` | Its ARD rows are stale; decision P5 |
 
 ### 9.2 Rerun plan (step 4)
 
-To be written.
+**Order.** Each phase starts when the one before has passed its checks; all outputs go to this folder.
+
+| Phase | What | Needs | Time on our 30 cores | UK Biobank data |
+|---|---|---|---|---|
+| A | Factor GWAS, loci, VCF, factor LD-score regression, MAGMA, partitioned heritability, TWAS (rows 1–3, 5–8) | Running since 20:57 | This evening and night | None |
+| B | Splitting the VCF, MR instruments, scDRS (rows 3, 4, 9); genetic correlations of the five factors with the seven ageing GWAS (part of row 19, LD-score regression only) | A | About a day (scDRS is the long one) | None |
+| C | Score weights for the five factors, four methods (row 13); comparator weights (row 14) | A; P3 | 2 to 3 days, the comparators in parallel | None (published LD panels only) |
+| D | **Freeze**: checksums of the model, the factor GWAS and every score weight, committed before any UK Biobank participant is read | C | Minutes | None |
+| E | UK Biobank: replication GWAS of the 19 diseases and refit of the frozen model (decision 29); evaluation and benchmarking (row 15) | D; P4 | 2 to 3 days | Yes, from here on |
+| F | Fine-mapping, QTL colocalisation and gene prioritisation, as decided in P1 and P2 (rows 10–12); figures; write-ups | E for anything that uses UK Biobank genotypes | 1 to 2 days | Only if P1 says so |
+
+**Decisions for you (my proposals).**
+- **P1, fine-mapping.** SuSiE and COJO need LD from the people in the GWAS. For a meta-analysis of FinnGen, MVP and All of Us no
+  such panel exists, and UK Biobank genotypes may not be read before the freeze. Proposal: report the clumped loci now, and after
+  the freeze fine-map with UK Biobank Europeans as an out-of-sample reference, keeping only regions that pass SuSiE's check for LD
+  mismatch. Simpler alternative: no fine-mapping, with colocalisation done per locus (ABF needs no LD).
+- **P2, UKB-PPP protein QTLs.** They are UK Biobank summary statistics. They choose nothing in the model, but the hold-out rule
+  allows UK Biobank only for replication. Proposal: use them after the freeze; until then, expression QTLs only. They also need your
+  Synapse token again.
+- **P3, comparator weights.** They do not depend on any ARD model, but they are files of the old run, which this analysis does not
+  reuse. Proposal: recompute them here with the committed code (about two days, alongside phase C).
+- **P4, who is compared where.** Our scores can now be tested in UK Biobank Europeans too, since discovery left them out. A comparator
+  whose GWAS included UK Biobank (to be checked for each; probably mvAge, lifespan, healthspan and mvARD) would be scored on people it
+  was trained on, so it is compared with ours only in the South Asian and Black participants. A comparator free of UK Biobank is
+  compared in all three groups.
+- **P5, the ageing-outcome MR.** Its ARD rows need the new general factor. Proposal: the genetic correlations go in phase B here; the
+  MR itself is rerun in the MR project once phase A is final, with its outputs archived first, as you asked on 9 December.
+
+**Marking stale (step 3).** `STALE.md` notes go into `GSEM/output/` and `GSEM/docs/` (nothing in `GSEM` is moved, edited or committed)
+and into `results/mr_phewas/0-Ageing-GWAS/` (for its ARD rows); my memory notes on the old build are marked stale. In this folder,
+the superseded outputs `first_run`, `second_run`, `gwas_first_attempt_1733` and `gwas_all_at_once_20261216` move into
+`output/bothsex_meta/stale/`, with a note.
