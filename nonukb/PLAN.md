@@ -7,7 +7,7 @@ stopped before the factor analysis for your review of the matches, and restarted
 phenotype list in `aou/`, pilots on four diseases (sections 3.3, 3.4, 3.5 and 5.4) and the downloads of
 section 4.
 
-Your five requests map to sections as follows: (a) critique of the UKB run, section 1; (b) non-UKB summary
+Your five requests map to sections as follows: (a) the design and the guidance behind it, section 1; (b) non-UKB summary
 statistics and whether they can be pooled, section 3; (c) the map, section 2; (d) downloads and disk,
 section 4; (e) the pipeline end to end, sections 5 and 6.
 
@@ -19,7 +19,7 @@ Veteran Program; LDSC, LD-score regression; rg, genetic correlation; N<sub>eff</
 
 **Aim.** Estimate the factor structure of age-related disease and run the factor GWAS in data with no UKB
 participants. Then test both in UKB, where we hold individual-level data for 333,000 European-ancestry
-participants plus the South Asian and Black samples used before.
+participants plus the South Asian and Black samples.
 
 **Seven findings that shape the plan** (evidence in sections 2.4, 3, 5.4 and 8).
 
@@ -106,36 +106,27 @@ heart disease, 672,000 for type 2 diabetes and 449,000 for atrial fibrillation. 
 | 25 | Mapping record | Decided (16 December): the maps used and every judgement about a bad match or an implausible code are documented in `mapping.md`, and kept so |
 | 31 | Refits | Decided (16 December), on your condition that they take under a day; together about an hour. They need no factor GWAS and cannot change the model. (a) The frozen model in FinnGen alone and in MVP alone, not in All of Us alone, where 13 of 40 GWAS reach h² Z 4. (b) The model without five diseases a reviewer may not accept as chronic diseases of ageing: intestinal obstruction, pressure ulcer, psoriasis, kidney stones and thyroid cancer. The list is fixed here, before any model is seen |
 
-## 1. What was weak in the UKB run, and what changes
+## 1. The design, and the guidance behind it
 
-**Background only (your rule of 15 December).** This section explains why the analysis is redone. No
-number, threshold, factor or file of the 2026 UK Biobank analysis is an input to the new one.
+Sources: Grotzinger et al. 2019 (Nat Hum Behav; "G19" below) and the GenomicSEM wiki ("wiki", cloned 8 December).
 
-Checked against Grotzinger et al. 2019 (Nat Hum Behav; local copy in `GSEM/reference/`, "G19" below), the
-GenomicSEM wiki (cloned today, "wiki") and our own outputs, which I re-read today rather than relying on
-the methods draft.
-
-| # | What we did | Evidence in our run | Guidance | Change |
-|---|---|---|---|---|
-| 1 | Discovered and evaluated in the same cohort | Pan-UKB European discovery; scores testable only in 8,764 South Asian and 7,033 Black participants | G19 re-estimated its model on GWAS without the target cohort "to prevent overlap between discovery and target samples" | All discovery data are non-UKB |
-| 2 | One cohort, one record system | General-factor loadings were highest for administrative and symptom codes: Z90 0.87, R07 0.85, Z88 0.83, Z92 0.79. The score–count association fell from IRR 1.090 to 1.032 after adjusting for hospital contact, and the first negative control (chapters S and T) was itself associated | Not covered: LDSC intercepts absorb sample overlap, not a heritable tendency to be admitted and coded | Disease endpoints from three health systems; no Z or R codes; negative controls and the hospital-contact test in the UKB evaluation (section 6) |
-| 3 | Indicators were ICD-10 codes, several per disease | I20, I21, I25 and Z95 are all ischaemic heart disease, with rg(I20, I25) 1.02 and rg(I21, I25) 0.98; in the upper-gut group rg(K21, K44) is 0.94. The "Cardiometabolic" factor loaded 0.78–0.85 on those codes and 0.22 and 0.15 on diabetes and obesity. I25's residual sat on its 0.001 bound in every SNP fit. Seven of 34 indicators were R or Z codes; the 34 indicators cover 22 GBD units | Wiki: a Heywood case gives estimates "that could not exist in the population" | One indicator per GBD cause |
-| 4 | Traits chosen on in-sample power | 171 codes with N<sub>eff</sub> ≥ 5,000; 43 kept by Pan-UKB h² Z ≥ 4, a cut also set by the jackknife-block ceiling. Stroke, dementia, kidney disease, heart failure and most cancers never entered | G19: the choice of phenotypes depends on "the researcher's objectives" | Indicator list fixed from the GBD list and the map; power rules written down first; coverage of the GBD list reported |
-| 5 | Smoothed the genetic covariance matrix inside the pipeline | The raw matrix had 9 negative eigenvalues of 43 and two rg above 1. Smoothing moved rg(D12, K63) from 0.997 to 0.829 and 23 of 561 pairs by more than 0.05; an adaptive rule raised the h² threshold until the change was small enough | Wiki: a smoothing change above 0.025 "may be cause for concern" and "often occurs when low powered traits are included"; rerun without them | No pre-smoothing. Fewer, better-powered, non-duplicate indicators; if making the matrix valid moves a covariance by more than one standard error, the weakest disease leaves (section 5.3) |
-| 6 | Ran at the trait ceiling | 43 traits gave 991 jackknife blocks of about 1,180 SNPs | Wiki: above 18 traits the block count rises automatically | One indicator per disease; the 43 candidates need 991 blocks (section 2.4). Standard errors checked against a run with fewer |
-| 7 | Chose the number of factors by hand | Criteria run with a sample size the matrix does not have disagreed: parallel analysis 17, Kaiser 12, BIC 10, MAP 3, VSS 1. Four factors were taken, three kept, with thresholds set in the same session | Wiki recommends `paLDSC`, which draws its null from the sampling covariance matrix | One rule, fixed beforehand, on the odd-chromosome matrix; thresholds and candidate models in section 5.3 |
-| 8 | Hold-out was the even chromosomes of the same GWAS | Even-chromosome fit CFI 0.938, SRMR 0.086 | Wiki describes odd/even as "a hold-out sample"; we followed it | Kept. It guards against sampling noise but not against anything shared by the cohort and its records, so replication in other cohorts is added |
-| 9 | Compared few models | Bifactor against one factor was the only like-for-like comparison; the other models were fitted to 15 indicators. Final fit was acceptable, not good (CFI 0.933, SRMR 0.073). DWLS only | G19: compare "competing models of the same data"; WLS can be "dominated by ... the most well powered GWASs" | All candidate models on the same indicators by DWLS, with ML as a sensitivity analysis; residual correlations inspected |
-| 10 | Sent an unidentified factor into a 17-day GWAS | Osteoarthritis had two indicators; its M17 loading could be anything from 0.21 to 0.28 | — | Identification check and a pilot GWAS before the full run |
-| 11 | The factors did not carry their strongest loci | 19,706 SNPs with significant Q<sub>SNP</sub> for the general factor; removing them and their LD partners took out a third of its genome-wide significant SNPs. 9p21, SORT1, APOE, LDLR and PCSK9 were heterogeneous for Cardiometabolic | G19 used Q<sub>SNP</sub> to choose between models (69 hits under one factor, 20 under three) | The model is chosen by fit (section 5.3). Q<sub>SNP</sub> is reported for every factor, and loci are counted with and without the SNPs that fail it |
-| 12 | Factor scale decided by a code path | The GWAS ran with unit-variance factors although the config said otherwise; N̂ was rescaled afterwards | Wiki: do not use `std.lv = TRUE` if N̂ is needed | Scale chosen in the config and reported on both scales |
-| 13 | INFO ≥ 0.8 for LDSC | — | G19: 0.9 | FinnGen's files are already filtered at imputation r² ≥ 0.6 in both cohorts and LDSC uses HM3 SNPs only; 0.9 on the MVP column is a sensitivity analysis |
-| 14 | Population prevalence = UKB case fraction | `pop_prev_source: ukb_cohort` | Wiki: prevalence from epidemiological studies; sum of N<sub>eff</sub> with sample prevalence 0.5 (done) | The pooled case fraction of the cohorts behind each GWAS (section 3.3); standardised results do not depend on it |
-| 15 | Could not iterate | 5.6 core-seconds per SNP: 17 days on 30 cores | — | A closed-form estimator that reproduces `userGWAS` at 0.0004 core-seconds per SNP (section 5.4); nothing long runs before the checks in section 5.2 pass |
-
-What held up and is kept: unpruned HM3 SNPs with matched European LD scores; N<sub>eff</sub> with sample
-prevalence 0.5; LDSC intercepts near 1 (0.99–1.06); Q<sub>SNP</sub> filtering with LD partners; the
-smoothing check per SNP; chunked, resumable GWAS; the post-GWAS code.
+| # | Choice | Guidance |
+|---|---|---|
+| 1 | Nothing from UK Biobank in discovery, so that it can test the model | G19 re-estimated its model on GWAS without the target cohort "to prevent overlap between discovery and target samples" |
+| 2 | Disease phenotypes from three health systems; no symptom or administrative code | LDSC intercepts absorb sample overlap, not a heritable tendency to be admitted and coded. Negative controls and a test for hospital contact are in the evaluation (section 6) |
+| 3 | One indicator per GBD cause, so that no two are versions of one disease | Wiki: a Heywood case gives estimates "that could not exist in the population" |
+| 4 | Indicators fixed from the GBD list and the map, with the power rules written down first; coverage of the list is reported | G19: the choice of phenotypes depends on "the researcher's objectives" |
+| 5 | The covariance matrix is not smoothed beforehand. If making it valid moves a covariance by more than one standard error, the weakest disease leaves (section 5.3) | Wiki: a smoothing change above 0.025 "may be cause for concern" and "often occurs when low powered traits are included"; rerun without them |
+| 6 | 991 jackknife blocks for the 43 candidates (section 2.4) | Wiki: above 18 traits the block count rises automatically |
+| 7 | One rule for the number of factors, fixed beforehand, on the odd-chromosome matrix (section 5.3) | Wiki recommends `paLDSC`, which draws its null from the sampling covariance matrix; the rule used is that of the closest published analysis |
+| 8 | Exploratory analysis on odd chromosomes, confirmatory on even; then replication in another cohort | Wiki describes odd and even as "a hold-out sample". It guards against sampling noise, not against anything the cohorts and their records share, hence the replication |
+| 9 | All candidate models on the same indicators by DWLS, with ML as a sensitivity analysis; residual correlations inspected | G19: compare "competing models of the same data"; WLS can be "dominated by ... the most well powered GWASs" |
+| 10 | Every factor must be identified before the GWAS, which is first checked on 22,000 SNPs | — |
+| 11 | The model is chosen by fit. Q<sub>SNP</sub> is reported for every factor, and loci are counted with and without the SNPs that fail it | G19 used Q<sub>SNP</sub> to choose between models (69 hits under one factor, 20 under three) |
+| 12 | The factor's scale is chosen in the settings and results are reported on both scales | Wiki: do not use `std.lv = TRUE` if N̂ is needed |
+| 13 | FinnGen's files are already filtered at imputation r² ≥ 0.6 and LDSC uses HM3 SNPs only | G19: INFO ≥ 0.9 |
+| 14 | N<sub>eff</sub> summed over cohorts with sample prevalence 0.5; population prevalence is the pooled case fraction of the cohorts behind each GWAS (section 3.3). Standardised results do not depend on it | Wiki: prevalence from epidemiological studies; sum of N<sub>eff</sub> with sample prevalence 0.5 |
+| 15 | A closed-form estimator that reproduces `userGWAS` (section 5.4), so that a factor GWAS takes about an hour | — |
 
 ## 2. The map
 
@@ -875,8 +866,7 @@ About three weeks elapsed, most of it review, post-GWAS and evaluation, not coun
 ### 5.3 Structure: rules fixed in advance
 
 Coded in `R/02_ldsc.R`, `R/03_efa.R`, `R/04_cfa.R` and `R/utils.R` and tested on 16 December, before the
-analysis began (tests in `tests/testthat/test-model-choice.R`). Until that day three cut-offs, 0.30, 0.40 and 1.3, were those of the inherited
-code, so of the 2026 model too. They are gone, and nothing of that model is left. The guide is now the closest published
+analysis began (tests in `tests/testthat/test-model-choice.R`). No cut-off comes from the 2026 model. The guide is the closest published
 analysis, a nested Genomic SEM of 30 frailty traits by a group that includes the method's developer (Foote et al. 2025,
 doi:10.1038/s41588-025-02269-0; its supplement read in full on 16 December).
 
@@ -1035,7 +1025,7 @@ covariance matrix is not positive definite. Those SNPs are identified by an eige
   downstream reference stays as it is.
 - **Alleles and frequencies.** Taken from the discovery data, not from Pan-UKB.
 - **Clumping and Q<sub>SNP</sub> partners.** 1000 Genomes Europeans, as now.
-- **Fine-mapping.** The UKB in-sample LD we used is not valid for a FinnGen and MVP GWAS. SuSiE is run only
+- **Fine-mapping.** UKB in-sample LD is not valid for a GWAS of FinnGen, MVP and All of Us. SuSiE is run only
   for a FinnGen-only factor GWAS, with FinnGen's public LD queried remotely; for the meta-analysed GWAS loci are
   described by clumping. I would leave this until the factors exist.
 - **Score LD panels.** The UKB-based panels for PRS-CS, LDpred2 and SBayesRC remain valid: they carry LD,
@@ -1065,8 +1055,8 @@ UK Biobank enters only to replicate and evaluate the frozen model.
 ## 6. Evaluation in UKB
 
 **Samples.** The 333,000 European-ancestry participants with imputed genotypes on disk, reduced to an
-unrelated set, split once into 20% for any tuning and 80% for testing. The South Asian (8,764) and Black
-(7,033) samples as before.
+unrelated set, split once into 20% for any tuning and 80% for testing; and the South Asian (8,764) and Black
+(7,033) samples.
 
 **Structure, from GWAS.** Section 5.3.
 
@@ -1076,19 +1066,17 @@ unrelated set, split once into 20% for any tuning and 80% for testing. The South
 |---|---|---|
 | Each indicator disease, defined by the FinnGen phenotype's ICD-10 list (section 2.2) | Logistic and Cox | Does a factor score predict its own diseases, and how does it compare with the single-disease score built from the same discovery data? |
 | ARD diseases that were not indicators | Logistic | Does the general factor predict age-related disease it was never fitted to? This is the strongest test of a general liability |
-| Number of GBD ARD causes (the phenotype built for the GWAS project) | Negative binomial | Primary outcome, as before |
+| Number of GBD ARD causes (the phenotype built for the GWAS project) | Negative binomial | Primary outcome |
 | New causes after the baseline visit | Negative binomial, Cox | Prediction, not description |
 | All-cause mortality | Cox | |
 | Injuries (chapter S); non-age-related diseases | Same | Negative controls |
 
 Primary analysis (LDpred2-auto confirmed 15 December): factor score from LDpred2-auto, which needs no tuning, against the count of GBD
 causes in the European test set, adjusted for age, age², sex, genotyping array and 10 principal components.
-Sensitivity analyses keep the adjustment for hospital contact introduced in November.
+A sensitivity analysis adjusts for hospital contact.
 
 ## 7. Risks and open questions
 
-- **The general factor may shrink.** Administrative codes carried the highest loadings in UKB. If a factor
-  built from diseases is weaker, that is a finding, and the design is what lets us say so.
 - **FinnGen's controls.** Without the correction, a domain factor built from FinnGen-only indicators that
   share an exclusion set (osteoarthritis with gout; the cancers) is reported with that caveat.
 - **MVP coverage.** Five of the 43 diseases have no MVP phenotype, dementia and upper digestive disease among them, and MVP
@@ -1162,7 +1150,6 @@ Sensitivity analyses keep the adjustment for hospital contact introduced in Nove
 | FinnGen endpoint and control definitions | DF12 and DF13 files from finngen.fi/en/researchers/clinical-endpoints, in `refs/` |
 | Release 13: same participants, +5.7% cases | `refs/finngen_R13_manifest.tsv` against `refs/finngen_R12_manifest.tsv`, 589 endpoints with ≥ 5,000 cases |
 | MVP access, counts, case definition, withheld phecodes | dbGaP `phs002453/analyses` listing, README and data dictionary (`refs/mvp_gwphewas_GIA_counts_20240719.tsv`); NCBI Insights notice of 22 Jul 2024 |
-| Old-run figures in section 1 | `GSEM/output/bothsex/ldsc`, `efa`, `cfa`; `GSEM/docs`; GWAS log of 31 Jul 2026 |
 | GenomicSEM guidance | `GSEM/reference/nihms-1522525.pdf`; wiki pages 2, 2.1, 3, 5, 8 |
 | `paLDSC` and `localSRMD` available | Installed GenomicSEM 0.0.5 |
 | Disk | `df` on 8 Dec 2026 |
