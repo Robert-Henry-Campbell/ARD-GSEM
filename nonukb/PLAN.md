@@ -828,7 +828,7 @@ Working space for GenomicSEM inputs, SNP tables, GWAS output and scores: about 1
 | Munge | `R/01_munge.R`: liftover to GRCh37, per-SNP N<sub>eff</sub>, build and polarity checks, N<sub>eff</sub> floor | Reads the meta-analysed GWAS, never a column that contains UKB |
 | LDSC | `R/02_ldsc.R`: full, odd and even matrices; h² table | Pre-smoothing and the adaptive threshold removed (16 December); the entry rules of section 5.3; prevalence from the manifest |
 | EFA | `R/03_efa.R` | The factor rules of section 5.3 |
-| CFA | `R/04_cfa.R`, model builders in `R/utils.R` | All candidate models on the same indicators; the refit rule; the check that a model is admissible; the steps if fit falls short (section 5.3). Not yet coded: ML as a sensitivity analysis |
+| CFA | `R/04_cfa.R`, model builders in `R/utils.R` | All candidate models on the same indicators; the refit rule; the check that a model is admissible; the steps if fit falls short (section 5.3) |
 | Replication | `subset_covstruc()`, `usermodel` | New small stage; `localSRMD` for invariance |
 | SNP table | `R/07_sumstats.R` | None |
 | Factor GWAS | `R/07b_gwas_smoke.R`, `run_userGWAS_chunked()` | Fast estimator with validation (section 5.4) |

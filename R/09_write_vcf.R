@@ -229,9 +229,9 @@ write_gwas_vcf <- function(gwas_list, snp_sumstats, output_path, metadata) {
   )
 }
 
-# --- GWAS-VCF from the post-GWAS QC artefacts (bifactor path) ------------------------------
+# --- GWAS-VCF from the post-GWAS QC artefacts ----------------------------------------------
 # REF/ALT follow GRCh37: the factor GWAS effect allele A1 is usually the reference allele, so
-# ES is the ALT-allele effect (-beta when A1 is REF) and AF is the ALT frequency (Pan-UKB EUR).
+# ES is the ALT-allele effect (-beta when A1 is REF) and AF is the ALT frequency in the discovery cohorts.
 # One multi-sample VCF (a sample per factor) plus single-sample VCFs per factor (ardmr reads
 # only the first sample column).
 
@@ -253,8 +253,8 @@ postgwas_vcf_header <- function(config, sex, factors, reg, fai, sample_desc) {
     "##source=ARD-GSEM_post-GWAS_pipeline",
     "##reference=GRCh37 (hg19)",
     sprintf("##contig=<ID=%s,length=%s,assembly=GRCh37>", contigs$id, contigs$len),
-    "##gsem_model=bifactor: general factor ARD + orthogonal domain factors (GenomicSEM userGWAS, DWLS, fix_measurement)",
-    "##gsem_inputs=Pan-UKB EUR both-sexes ICD-10 GWAS (SAIGE logistic; liability-scaled by GenomicSEM sumstats)",
+    sprintf("##gsem_model=%s (Genomic SEM, DWLS, measurement model fixed)", reg[[factors[1]]]$model),
+    "##gsem_inputs=fixed-effect meta-analysis of FinnGen, MVP and All of Us GWAS (European ancestry), one per disease; no UK Biobank participants",
     "##gsem_scale=std.lv: SNP effects per SD of the latent genetic factor",
     sprintf("##gsem_tiers=full: converged and |Z_smooth|<=%s; qfilter: full minus Q_SNP p<%s and their LD partners (r2>%s within %s kb, 1000G EUR)",
             config$qc_filters$zsmooth_threshold %||% 1.96, pg$qsnp_p %||% 5e-8,

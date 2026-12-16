@@ -124,13 +124,14 @@ test_that("post-GWAS VCF orients REF/ALT to GRCh37 and flips ES/AF when A1 is RE
                    beta = c(0.1, 0.2), SE = c(0.01, 0.02), LOG10P = c(20, 5), Q_SNP = c(1, 2),
                    Q_SNP_pval = c(0.5, 0.4), pass_full = c(TRUE, TRUE), pass_qfilter = c(TRUE, FALSE))
   saveRDS(dt, file.path(qd, "F1.qc.rds"))
-  jsonlite::write_json(list(F1 = list(role = "general", indicators = c("a", "b"), N_hat_std = 1000,
+  jsonlite::write_json(list(F1 = list(role = "general", model = "correlated", indicators = c("a", "b"), N_hat_std = 1000,
                                       marker = "a", marker_lambda = 0.2, N_hat_marker = 25000,
                                       qsnp_df_gsem = 1, qsnp_df_eff = 1, lambda_gc_full = 1.01)),
                        file.path(qd, "factor_registry.json"), auto_unbox = TRUE)
   res <- write_postgwas_vcf(cfg, "bothsex", file.path(tmp, "vcf"))
   x <- readLines(gzfile(res$paths[1]))
   expect_true(any(grepl("^##gsem_excluded_factor=F2", x)))
+  expect_true(any(grepl("^##gsem_model=correlated ", x))); expect_match(grep("^##gsem_inputs=", x, value = TRUE), "FinnGen, MVP and All of Us"); expect_false(any(grepl("Pan-UKB", x)))
   body <- strsplit(grep("^[^#]", x, value = TRUE), "\t")
   expect_identical(body[[1]][4:5], c("A", "G"))                         # A1 is REF
   expect_identical(strsplit(body[[1]][10], ":")[[1]][c(1, 4)], c("-0.1", "0.7"))

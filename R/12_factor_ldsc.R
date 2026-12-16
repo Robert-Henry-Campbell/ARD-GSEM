@@ -3,7 +3,7 @@
 #   an intercept near 1 means the factor's lambda_GC is polygenic signal, not inflation
 # - LDSC of the Q_SNP statistics (intercept = calibration, slope = genetic signal in
 #   heterogeneity), as in Grotzinger et al. 2019
-# - rg between factors (the bifactor makes them orthogonal: rg should be ~0) and between
+# - rg between factors (orthogonal in a bifactor model: rg should be ~0) and between
 #   each factor and its indicators (should track the standardised loadings)
 # N for every factor file is N_hat_std (std.lv scale); intercept, ratio and rg do not
 # depend on N, and h2 on the marker scale is h2_std * N_hat_std / N_hat_marker.

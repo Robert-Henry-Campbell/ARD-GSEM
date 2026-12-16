@@ -332,7 +332,7 @@ finemap:
   min_abs_corr: 0.5
   refine: true
   max_iter: 1000
-  max_af_diff: 0.1     # drop SNPs whose UKB-panel A1 frequency differs from Pan-UKB's by more
+  max_af_diff: 0.1     # drop SNPs whose LD-panel A1 frequency differs from the discovery cohorts' by more
   workers: 12
 
 cojo:

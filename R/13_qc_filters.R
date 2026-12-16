@@ -264,7 +264,7 @@ run_qc_filters <- function(config, sex) {
       mean_chisq_full = mean(dt$Z[full]^2), n_gws_full = sum(gws),
       n_gws_qfilter = sum(gws & dt$pass_qfilter), N_hat_std = n_hat_std, marker = mk$indicator,
       marker_lambda = mk$lambda, N_hat_marker = n_hat_marker)
-    registry[[f]] <- list(role = if (f == spec$general_name %||% "ARD") "general" else "specific",
+    registry[[f]] <- list(role = if (f == spec$general_name %||% "ARD") "general" else "specific", model = spec$model_type,
                           identified = TRUE, excluded = FALSE,
                           indicators = if (f == (spec$general_name %||% "ARD")) spec$general_traits else spec$domains[[f]],
                           std_lv = isTRUE(pg$std_lv %||% TRUE), marker = mk$indicator,
