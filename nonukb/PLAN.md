@@ -119,7 +119,7 @@ heart disease, 672,000 for type 2 diabetes and 449,000 for atrial fibrillation. 
 | 43 | UKB-PPP protein QTLs (P2) | Decided (16 December, about 22:10): used for the lookups and colocalisation. Needs a new Synapse token from you |
 | 44 | Comparator scores (P3) | Decided (16 December, about 22:10): refreshed here, in coordination with the MR-PheWAS session so that nothing is done twice or overwritten |
 | 45 | Where scores are compared (P4) | Decided (16 December, about 22:10): UK Biobank Europeans first, then South Asian, then Black participants, every comparator in every group. Comparators whose GWAS included UK Biobank have an in-sample advantage in the European group, noted with each result |
-| 46 | Ageing-outcome MR (P5) | Decided (16 December, about 22:10): a full refresh with the new results, done by whichever session owns it, without doubling the MR-PheWAS session's work. That session is paused until this session tells it what to do |
+| 46 | Ageing-outcome MR (P5) | Decided (16 December, about 22:10): a full refresh with the new results, done by whichever session owns it, without doubling the MR-PheWAS session's work. Agreed with that session at 22:15: it owns the whole ageing-outcome analysis, including the general factor's genetic correlations with the ageing GWAS (its Table 4), and starts when this session hands over the general factor's GWAS (section 9.3) |
 
 ## 1. The design, and the guidance behind it
 
@@ -1333,7 +1333,7 @@ outputs: the ageing-outcome analysis of the MR project (`ageing_outcomes.tsv`). 
 | Phase | What | Needs | Time on our 30 cores | UK Biobank data |
 |---|---|---|---|---|
 | A | Factor GWAS, loci, VCF, factor LD-score regression, MAGMA, partitioned heritability, TWAS (rows 1–3, 5–8) | Running since 20:57 | This evening and night | None |
-| B | Splitting the VCF, MR instruments, scDRS (rows 3, 4, 9); genetic correlations of the five factors with the seven ageing GWAS (part of row 19, LD-score regression only) | A | About a day (scDRS is the long one) | None |
+| B | Splitting the VCF, MR instruments, scDRS (rows 3, 4, 9); handover of the general factor's GWAS to the MR session (section 9.3) | A | About a day (scDRS is the long one) | None |
 | C | Score weights for the five factors, four methods (row 13); comparator weights (row 14) | A; P3 | 2 to 3 days, the comparators in parallel | None (published LD panels only) |
 | D | **Freeze**: checksums of the model, the factor GWAS and every score weight, committed before any UK Biobank participant is read | C | Minutes | None |
 | E | UK Biobank: replication GWAS of the 19 diseases and refit of the frozen model (decision 29); evaluation and benchmarking (row 15) | D; P4 | 2 to 3 days | Yes, from here on |
@@ -1360,3 +1360,16 @@ outputs: the ageing-outcome analysis of the MR project (`ageing_outcomes.tsv`). 
 and into `results/mr_phewas/0-Ageing-GWAS/` (for its ARD rows); my memory notes on the old build are marked stale. In this folder,
 the superseded outputs `first_run`, `second_run`, `gwas_first_attempt_1733` and `gwas_all_at_once_20261216` move into
 `output/bothsex_meta/stale/`, with a note.
+
+### 9.3 Who does what (agreed with the MR-PheWAS session, 16 December, 22:15)
+
+| Work | Owner | Where it writes |
+|---|---|---|
+| Factor GWAS, all post-GWAS analyses (rows 1–16), MR instrument export, score weights for our factors and the seven comparators, freeze, UK Biobank replication and benchmarking, fine-mapping and colocalisation, write-ups | This session | `/mnt/sdg/robert/ardmr/GSEM-fin-first-then-ukb` only |
+| The ageing-outcome analysis (row 19), rerun in full: MR on 11 ageing outcomes, Tables 1–4 (Table 4 = LD-score correlations, including the general factor's with the ageing GWAS), the two Manhattans, its write-ups | MR-PheWAS session | `results/mr_phewas/0-Ageing-GWAS` only (plus a pointer line in `results/mr_phewas/methods.md`) |
+| The 19-batch MR-PheWAS | Nobody | It never reads the ARD factor or the comparators, so it needs no refresh |
+
+**Handover.** An immutable copy of the general factor's GWAS, `output/bothsex_meta/release/ARD_general_factor_GWAS_v1.tsv.gz`, with its
+sha256 and a note (`READY_v1.md`): effective sample size, how the heterogeneity flags are defined for the general factor estimated alone,
+and where the allele frequencies come from. It is never rewritten; a new version gets a new name and a new message. The MR session
+stays paused until that message, and uses at most 8 workers and its own temporary folder.
