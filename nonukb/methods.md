@@ -31,8 +31,7 @@ A subtype stands for itself only where its disease is not on the list or is an "
 disease is one FinnGen phenotype, and a participant with any of its codes is a case. The phenotype chosen is
 the one whose codes overlap the cause's most (shared codes over all codes), weighted by how often each is
 recorded in UK Biobank hospital data. The overlap must reach 0.5, and at least 75% of the diagnoses a
-phenotype counts must belong to the cause. The chosen phenotypes capture
-at least 80% of the cause's diagnoses for 38 of the 48 and 50 to 80% for ten. Departures:
+phenotype counts must belong to the cause. Departures:
 GBD's chronic kidney disease without acute kidney injury, and peripheral arterial disease from
 FinnGen release 13, as release 12 lacks it.
 
@@ -46,7 +45,7 @@ FinnGen release 13, as release 12 lacks it.
 | UK Biobank (held out) | White British, about 333,000; South Asian, 8,764; Black, 7,033 | | after the model is frozen |
 
 FinnGen takes diagnoses from national registers and excludes people with related diagnoses from its
-controls. MVP and All of Us require two recorded codes for a case, and analyse a one-sex disease in that sex.
+controls. MVP and All of Us require two recorded codes for a case.
 
 **The same disease in each cohort.** MVP and All
 of Us publish GWAS of ready-made diagnosis groups, phecodes (Phecode Map 1.2) and phecodeX (1.0), each
@@ -64,8 +63,9 @@ phenotype's ICD-10 list is applied to hospital and cancer records, without FinnG
 **Variants.** FinnGen's variants with minor-allele frequency of at least 0.5% (about 11.0 million) define
 the set. Other cohorts are matched by position and alleles, and effects are log odds ratios for
 FinnGen's alternate allele. MVP variants need imputation *r*² of at least 0.6. Variants whose frequency
-differs from FinnGen's by more than 0.2 are removed. MVP's standard errors, not published, are
-recomputed from the odds ratio and *P* value, as FinnGen did, or from the confidence interval where *P* is zero.
+differs from FinnGen's by more than 0.2 are removed. MVP's standard errors are
+recomputed from the odds ratio and *P* value, as FinnGen did, or from the confidence interval where *P* is zero. Positions are lifted to
+GRCh37; at the 1,534 A/T and C/G variants on stretches where the two builds' strands differ, effects are re-signed.
 
 **Sample sizes.** Effective sample size is 4 / (1/cases + 1/controls), summed over cohorts. Its median is
 101,549 (interquartile range 39,771 to 273,931; range 12,418 to 830,546). There was no power calculation.
@@ -88,8 +88,7 @@ linkage disequilibrium could appear as shared structure.
 
 ## Statistical analysis
 
-**Meta-analysis.** Cohorts are combined by fixed-effect inverse-variance weighting, with Cochran's *Q* for
-heterogeneity. A cohort is left out of a disease if the upper 95% confidence limit (Fieller's) of its genetic
+**Meta-analysis.** Cohorts are combined by fixed-effect inverse-variance weighting. A cohort is left out of a disease if the upper 95% confidence limit (Fieller's) of its genetic
 correlation with FinnGen's GWAS is below 0.8.
 
 **Genetic covariance.** Heritabilities and genetic covariances come from LD-score regression in Genomic
@@ -117,7 +116,7 @@ full genome and frozen.
 
 **Checks on the frozen model.** It is refitted in FinnGen alone and in MVP alone; with overlaps of at least 0.8 only; with FinnGen's published meta-analysis; with MVP variants of
 imputation *r*² of at least 0.9; by maximum likelihood; without the six one-sex diseases; and without four arguably not chronic
-diseases of ageing (intestinal obstruction, psoriasis, kidney stones, thyroid cancer). None
+diseases of ageing. None
 can change the model.
 
 **Factor GWAS.** Because the measurement model is fixed, as in Genomic SEM's userGWAS, each variant's estimates solve a weighted
@@ -131,7 +130,8 @@ heterogeneous across all 19 diseases. Genome-wide significance is *P* < 5 × 10�
 **Evaluation.** The primary score (LDpred2-auto) is tested against each participant's number of age-related GBD causes
 by negative binomial regression, adjusted for age, age squared, sex, genotyping array and 10
 principal components. Secondary outcomes are each disease, age-related diseases outside the model, new
-diagnoses and death (Cox regression). Injuries are a negative control.
+diagnoses and death (Cox regression). Injuries are a negative control. Seven published scores, built the same way, are compared with
+ours in UK Biobank Europeans, South Asians and Black participants; those trained partly in UK Biobank are favoured in Europeans.
 
 ## Decisions
 
@@ -145,15 +145,15 @@ diagnoses and death (Cox regression). Injuries are a negative control.
   six diseases that MVP could supply but FinnGen cannot, such as leukaemia, are not added.
 - **Exploratory development of the model.** A first set of candidates confined each disease to one domain (best: bifactor, 20 diseases, CFI
   0.849, SRMR 0.086 on the even chromosomes). Diseases were then allowed several domains, as in Foote et al., because
-  omitting a real second loading can inflate the general factor; pressure ulcer and contact dermatitis were excluded as defined by an exposure. Because these changes followed
-  a fit on the even chromosomes, fit there is not an independent test of the final model. UK Biobank is.
+  omitting a real second loading can inflate the general factor; pressure ulcer and contact dermatitis were excluded as defined by an exposure. Fit on the even chromosomes therefore
+  does not test the final model independently; UK Biobank does.
 - **The general factor alone,** decided after the first factor GWAS: estimated with the domains, more than half of its genetic signal
   belonged to single diseases, as only two diseases lie outside every domain.
 - **The 75% rule.** Set after seeing the matches, before any genetic result, it removes tooth loss and liver
   cancer, whose nearest phenotypes are wider conditions.
 - **European groups only.** LD-score regression assumes one ancestry.
-- **No correction for FinnGen's controls.** They raise correlations within disease chapters. Pooling with MVP
-  more than halved this in the pilot.
+- **No correction for FinnGen's controls.** They raise correlations within disease chapters, which
+  pooling with MVP more than halved in the pilot.
 - **Sex-specific diseases kept.** LD-score regression needs neither shared participants nor the same sex.
 - **No test of specificity to ageing.** No unrelated diseases are modelled, so a general factor may partly
   reflect contact with health care.

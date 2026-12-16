@@ -1378,3 +1378,9 @@ stays paused until that message, and uses at most 8 workers and its own temporar
 and `READY_v1.md` are in `output/bothsex_meta/release/`, read-only. Before the handover: the domains' GWAS equal the first run's to the last digit,
 the general factor equals the trial of 20:00, and the general factor alone passed its check against `userGWAS` (slope 1.0000, *Z* correlation
 0.999998, identical heterogeneity calls). The MR session was told to proceed at 22:20.
+
+**v1 withdrawn at 22:40.** The MR session found an allele-frequency inversion at rs72704264. Cause: the GRCh38 to GRCh37 lift kept GRCh38's allele
+letters, and Genomic SEM matches by letter, so at 1,534 A/T and C/G variants where the builds' strands differ, effects and frequencies belonged to
+the complementary allele (1,293 of those testable against 1000 Genomes were inverted; none is genome-wide significant). All 19 diseases share the
+mislabel, so the model and *Q*<sub>SNP</sub> are unaffected. The heterogeneity-filter step now re-signs these variants (commit f30cf6b); the run restarted
+from it at 22:37, and v2 follows its check. v1 is kept in `release/withdrawn/`, with a note.
