@@ -21,3 +21,4 @@ tools/
 extdata/*
 !extdata/README.md
 !extdata/comparator_sumstats.tsv
+tests/testthat/_problems/
