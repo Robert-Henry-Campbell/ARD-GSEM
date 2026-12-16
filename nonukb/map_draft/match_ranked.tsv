@@ -65,14 +65,6 @@ Gallbladder and biliary diseases	K11_CHOLELITH	All of Us	4	GI_552	Other diseases
 Benign prostatic hyperplasia	N14_PROSTHYPERPLA	MVP	1	600	Hyperplasia of prostate	1.00	0.99	yes
 Benign prostatic hyperplasia	N14_PROSTHYPERPLA	All of Us	1	GU_602.1	Benign prostatic hyperplasia	1.00	1.00	yes
 Benign prostatic hyperplasia	N14_PROSTHYPERPLA	All of Us	2	GU_602	Disorders of prostate	0.82	0.82	
-Bacterial skin diseases	L12_INFECT_SKIN	MVP	1	681	Superficial cellulitis and abscess	0.64	0.70	yes
-Bacterial skin diseases	L12_INFECT_SKIN	MVP	2	681.3	Cellulitis and abscess of arm/hand	0.48	0.29	
-Bacterial skin diseases	L12_INFECT_SKIN	MVP	3	681.5	Cellulitis and abscess of leg, except foot	0.48	0.22	
-Bacterial skin diseases	L12_INFECT_SKIN	MVP	4	681.6	Cellulitis and abscess of foot, toe	0.48	0.00	
-Bacterial skin diseases	L12_INFECT_SKIN	All of Us	1	DE_660	Infection of the skin	0.91	0.90	yes
-Bacterial skin diseases	L12_INFECT_SKIN	All of Us	2	DE_660.6	Cellulitis and abscess	0.82	0.70	
-Bacterial skin diseases	L12_INFECT_SKIN	All of Us	3	DE_660.4	Carbuncle and furuncle	0.00	0.12	
-Bacterial skin diseases	L12_INFECT_SKIN	All of Us	4	DE_682.2	Pilonidal cyst	0.03	0.03	
 Benign and in situ intestinal neoplasms	CD2_BENIGN_COLORECANI	MVP	1	208	Benign neoplasm of colon	0.63	0.58	yes
 Benign and in situ intestinal neoplasms	CD2_BENIGN_COLORECANI	All of Us	1	CA_136.4	Benign neoplasm of colon, rectum, anus and anal canal	0.52	0.52	yes
 Benign and in situ intestinal neoplasms	CD2_BENIGN_COLORECANI	All of Us	2	CA_136.41	Benign neoplasm of the colon	0.52	0.52	
@@ -160,7 +152,7 @@ Paralytic ileus and intestinal obstruction	K11_ILEUS	MVP	1	560	Intestinal obstru
 Paralytic ileus and intestinal obstruction	K11_ILEUS	MVP	2	560.4	Other intestinal obstruction	0.76	0.50	
 Paralytic ileus and intestinal obstruction	K11_ILEUS	MVP	3	560.3	Peritoneal or intestinal adhesions	0.19	0.19	
 Paralytic ileus and intestinal obstruction	K11_ILEUS	MVP	4	560.1	Paralytic ileus	0.16	0.16	
-Paralytic ileus and intestinal obstruction	K11_ILEUS	All of Us	1	GI_514.2	Intestinal obstruction	0.53	0.43	yes
+Paralytic ileus and intestinal obstruction	K11_ILEUS	All of Us	1	GI_514.2	Intestinal obstruction	0.53	0.43	
 Paralytic ileus and intestinal obstruction	K11_ILEUS	All of Us	2	GI_514	Gastrointestinal obstruction	0.51	0.43	
 Paralytic ileus and intestinal obstruction	K11_ILEUS	All of Us	3	GI_514.3	Ileus	0.16	0.16	
 Paralytic ileus and intestinal obstruction	K11_ILEUS	All of Us	4	GI_535	Intestinal or peritoneal adhesions	0.11	0.11	
@@ -193,14 +185,6 @@ Non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	All of Us	1	CA_122.2	Non-Hodgkin lymph
 Non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	All of Us	2	CA_122	Lymphoma	0.87	0.65	
 Non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	All of Us	3	CA_120.21	Mature B-cell	0.53	0.50	
 Non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	All of Us	4	CA_120.2	Lymphoid	0.52	0.44	
-Fungal skin diseases	AB1_DERMATOPHYTOSIS	MVP	1	110.1	Dermatophytosis	0.82	1.00	yes
-Fungal skin diseases	AB1_DERMATOPHYTOSIS	MVP	2	110	Dermatophytosis / Dermatomycosis	0.80	0.80	
-Fungal skin diseases	AB1_DERMATOPHYTOSIS	MVP	3	110.12	Athlete's foot	0.42	0.42	
-Fungal skin diseases	AB1_DERMATOPHYTOSIS	MVP	4	110.11	Dermatophytosis of nail	0.33	0.33	
-Fungal skin diseases	AB1_DERMATOPHYTOSIS	All of Us	1	DE_660.12	Dermatophytosis	1.00	1.00	yes
-Fungal skin diseases	AB1_DERMATOPHYTOSIS	All of Us	2	DE_660.1	Fungal infection of the skin	0.68	0.68	
-Fungal skin diseases	AB1_DERMATOPHYTOSIS	All of Us	3	DE_660.123	Dermatophytosis of foot [Athlete's foot]	0.42	0.42	
-Fungal skin diseases	AB1_DERMATOPHYTOSIS	All of Us	4	DE_660.122	Dermatophytosis of nail	0.33	0.33	
 Bladder cancer	C3_BLADDER_EXALLC	MVP	1	189.21	Malignant neoplasm of bladder	1.00	0.88	yes
 Bladder cancer	C3_BLADDER_EXALLC	MVP	2	189.2	Cancer of bladder	0.79	0.71	
 Bladder cancer	C3_BLADDER_EXALLC	MVP	3	189	Cancer of urinary organs (incl. kidney and bladder)	0.37	0.39	
@@ -280,13 +264,6 @@ Esophageal cancer	C3_OESOPHAGUS_EXALLC	MVP	1	150	Cancer of esophagus	0.99	0.74	y
 Esophageal cancer	C3_OESOPHAGUS_EXALLC	All of Us	1	CA_101.1	Malignant neoplasm of the esophagus	0.99	0.74	yes
 Esophageal cancer	C3_OESOPHAGUS_EXALLC	All of Us	2	CA_101	Malignant neoplasm of the digestive organs	0.08	0.08	
 Esophageal cancer	C3_OESOPHAGUS_EXALLC	All of Us	3	CA_130	Cancer (solid tumor, excluding BCC)	0.02	0.02	
-Endocarditis	I9_ENDOCARD	MVP	1	420.3	Endocarditis	0.71	0.98	yes
-Endocarditis	I9_ENDOCARD	MVP	2	420	Carditis	0.23	0.26	
-Endocarditis	I9_ENDOCARD	MVP	3	395	Heart valve disorders	0.00	0.00	
-Endocarditis	I9_ENDOCARD	All of Us	1	CV_410.2	Endocarditis	0.99	0.97	yes
-Endocarditis	I9_ENDOCARD	All of Us	2	CV_410	Inflammation of the heart [Carditis]	0.63	0.61	
-Endocarditis	I9_ENDOCARD	All of Us	3	CV_413.4	Pulmonary valve disorders	0.00	0.00	
-Endocarditis	I9_ENDOCARD	All of Us	4	CV_413	Heart valve disorders	0.00	0.00	
 Cervical cancer	C3_CERVIX_UTERI_EXALLC	MVP	1	180	Cervical cancer and dysplasia	0.14	0.10	
 Cervical cancer	C3_CERVIX_UTERI_EXALLC	All of Us	1	CA_106.13	Malignant neoplasm of the cervix	0.38	0.13	
 Cervical cancer	C3_CERVIX_UTERI_EXALLC	All of Us	2	CA_106.1	Malignant neoplasm of external female genital organs and cervix	0.26	0.12	
@@ -306,7 +283,7 @@ Mesothelioma	C3_MESOTHELIOMA_EXALLC	MVP	3	195	Cancer, suspected or other	0.01	0.
 Mesothelioma	C3_MESOTHELIOMA_EXALLC	MVP	4	159	Malignant neoplasm of other and ill-defined sites within the digestive organs and peritoneum	0.00	0.00	
 Mesothelioma	C3_MESOTHELIOMA_EXALLC	All of Us	1	CA_112	Malignant neoplasm of other and ill-defined sites	0.02	0.10	
 Mesothelioma	C3_MESOTHELIOMA_EXALLC	All of Us	2	CA_130	Cancer (solid tumor, excluding BCC)	0.00	0.00	
-Pulmonary Arterial Hypertension	I9_HYPTENSPUL	MVP	1	415.21	Primary pulmonary hypertension	1.00	1.00	yes
+Pulmonary Arterial Hypertension	I9_HYPTENSPUL	MVP	1	415.21	Primary pulmonary hypertension	1.00	1.00	
 Pulmonary Arterial Hypertension	I9_HYPTENSPUL	MVP	2	415.2	Chronic pulmonary heart disease	0.58	0.22	
 Pulmonary Arterial Hypertension	I9_HYPTENSPUL	MVP	3	415	Pulmonary heart disease	0.07	0.04	
 Pulmonary Arterial Hypertension	I9_HYPTENSPUL	All of Us	1	CV_406.11	Primary pulmonary hypertension	1.00	1.00	yes

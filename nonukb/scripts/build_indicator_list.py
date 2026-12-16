@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""The candidate diseases, by one rule (Robert, 15 Dec 2026: GBD's main disease level; PLAN.md section 2.4).
+"""The candidate diseases, by one rule (Robert, 16 Dec 2026: GBD's main disease level, no infections; PLAN.md section 2.3).
 
 From GBD's 285 tested causes (map_draft/gbd_causes.tsv) to map_draft/indicator_list.tsv:
   1. age-related: on this project's list (trend q < 0.05 and present in >= 95% of countries);
-  2. non-communicable, a disease rather than a broad group, and not one of GBD's "other" categories;
+  2. non-communicable and not an infection, a disease rather than a broad group, and not one of GBD's "other"
+     categories;
   3. taken at GBD's main disease level (level 3); a listed subtype stands for itself only where its
      level-3 cause is not on the list or is an "other" category;
   4. represented by the FinnGen phenotype whose ICD-10 codes overlap the cause's most (code_sets.best),
      if the overlap is >= 0.5 and >= 75% of what the phenotype counts belongs to the cause.
-No disease is added or removed by hand. The two departures are CODE_EDIT and ENDPOINT, each with its reason.
+No disease is added or removed by hand. The two departures are CODE_EDIT and ENDPOINT, each with its reason (both
+Robert, 16 Dec 2026).
 FinnGen's variants of an endpoint (primary care added, controls narrowed) are not used.
 
   python3 -I scripts/build_indicator_list.py --refs refs --gwas /mnt/sdg/robert/ardmr/GWAS --out map_draft
@@ -20,12 +22,18 @@ import code_sets as X  # noqa: E402
 
 MIN_OVERLAP, MIN_WITHIN = 0.5, 0.75
 VARIANTS = ("_INCLAVO", "_EXMORE", "_WIDE", "_STRICT")
+# Infections that GBD files by organ, under non-communicable disease. GBD defines endocarditis as infective endocarditis.
+INFECTIONS = {"Bacterial skin diseases", "Fungal skin diseases", "Endocarditis"}
 # cause -> (3-character codes left out of GBD's list, reason)
 CODE_EDIT = {"Chronic kidney disease": ({"N17"}, "GBD's list includes acute kidney injury (N17), which is not chronic kidney disease")}
 # cause -> (FinnGen endpoint, release, reason)
 ENDPOINT = {"Lower extremity peripheral arterial disease": ("I9_PAD", 13,
             "release 12 has no phenotype for the disease: its best match by codes (I73) holds 3,153 cases because Finnish "
             "hospitals code it I70.2; release 13's peripheral artery disease covers both (Robert, 15 Dec 2026)")}
+
+
+def is_infection(r):
+    return bool({r["name"], r["parent3"]} & INFECTIONS)        # a subtype too: cellulitis is a bacterial skin disease
 
 
 def is_other(name):
@@ -38,7 +46,7 @@ def group_causes(rows):
     main = {n for n, r in listed.items() if r["level"] == "3" and not is_other(n)}
     out = {}
     for n, r in listed.items():
-        if r["group"] != "Non-communicable diseases" or r["level"] == "2":
+        if r["group"] != "Non-communicable diseases" or r["level"] == "2" or is_infection(r):
             continue
         key = n if n in main else r["parent3"] if r["level"] == "4" and r["parent3"] in main else None if is_other(n) else n
         if key:
@@ -119,9 +127,10 @@ def main():
         wr.writerows(out)
     listed = [r for r in rows if r["selected"] == "TRUE"]
     ncd = [r for r in listed if r["group"] == "Non-communicable diseases"]
-    dis = [r for r in ncd if r["level"] != "2"]
-    print("tested %d | trend %d | in >=95%% of countries %d | non-communicable %d | diseases, not broad groups %d" %
-          (len(rows), sum(r["trend"] == "TRUE" for r in rows), len(listed), len(ncd), len(dis)))
+    clean = [r for r in ncd if not is_infection(r)]
+    dis = [r for r in clean if r["level"] != "2"]
+    print("tested %d | trend %d | in >=95%% of countries %d | non-communicable %d | not infections %d | diseases, not broad groups %d" %
+          (len(rows), sum(r["trend"] == "TRUE" for r in rows), len(listed), len(ncd), len(clean), len(dis)))
     print("not an 'other' category %d | at the main disease level %d | with ICD-10 codes %d | with a FinnGen phenotype %d" %
           (sum(map(len, groups.values())), len(groups), sum(r["n_icd10"] > 0 for r in out), len(used)))
 

@@ -6,9 +6,7 @@ Inguinal, femoral, and abdominal hernia	both	0.9636	K11_HERNIA	12	73682	251325	5
 Benign and in situ intestinal neoplasms	both	1	CD2_BENIGN_COLORECANI	12	29048	109446	208	Benign neoplasm of colon	FinnGen's	0.63	125095	270155	342012	CA_136.4	Benign neoplasm of colon, rectum, anus and anal canal	0.52	partial	yes	22695	138993	78038	3	529496	yes
 Benign prostatic hyperplasia	male	0.9054	N14_PROSTHYPERPLA	12	41137	129783	600	Hyperplasia of prostate	ours	1.00	138928	243435	353799	GU_602.1	Benign prostatic hyperplasia	1.00	close	yes	14325	52004	44925	3	528507	yes
 Atrial fibrillation and flutter	both	0.9958	I9_AF	12	63532	203090	427.2	Atrial fibrillation and flutter	FinnGen's	1.00	74152	363596	246364	CV_416.2	Atrial fibrillation and flutter	1.00	close	yes	13262	160863	49008	3	498462	yes
-Bacterial skin diseases	both	0.7833	L12_INFECT_SKIN	12	29841	112245	681	Superficial cellulitis and abscess	ours	0.70	72843	328574	238498	DE_660	Infection of the skin	0.91	close	yes	29836	127934	96775	3	447518	yes
 Chronic obstructive pulmonary disease	both	0.9833	J10_COPD	12	24138	91172	496	Chronic airway obstruction	ours	0.84	103054	315450	310710	RE_474	Chronic obstructive pulmonary disease [COPD]	0.98	close	yes	11862	160120	44175	3	446058	yes
-Fungal skin diseases	both	1	AB1_DERMATOPHYTOSIS	12	5071	20075	110.1	Dermatophytosis	ours	1.00	95136	306081	290310	DE_660.12	Dermatophytosis	1.00	close	yes	10752	156486	40243	3	350628	yes
 Chronic kidney disease	both	0.978	N14_CHRONKIDNEYDIS	12	12787	49822	585.3	Chronic renal failure [CKD]	FinnGen's	0.98	63705	368937	217299	GU_582.2	Chronic kidney disease	0.89	close	yes	13509	159154	49808	3	316929	yes
 Stroke	both	1	C_STROKE	12	53492	186310	433.2	Occlusion of cerebral arteries	ours	0.54	21193	419332	80694	CV_431	Stroke and transient cerebral ischemic attacks	0.78	partial	yes	9058	163748	34333	3	301337	yes
 Non-rheumatic valvular heart disease	both	1	I9_VHD	12	28602	106307	395	Heart valve disorders	FinnGen's	0.77	32458	394581	119964	CV_413	Heart valve disorders	0.52	partial	yes	12905	155335	47660	3	273931	yes
@@ -24,9 +22,9 @@ Psoriasis	both	0.9444	L12_PSORIASIS	12	12760	49724	696.4	Psoriasis	FinnGen's	0.9
 Breast cancer	female	0.95	C3_BREAST_EXALLC	12	24270	87515	174.11	Malignant neoplasm of female breast	ours	0.60	1919	30790	7226	CA_105.1	Malignant neoplasm of the breast, female	0.50	partial	yes	6247	98954	23504	3	118245	yes
 Genital prolapse	female	0.8667	N14_FEMGENPROL	12	23074	78398	618	Genital prolapse	ours	0.97	1671	30186	6333	GU_623	Pelvic organ prolapse and fistulas	0.96	close	yes	4390	99490	16818	3	101549	yes
 Alzheimer's disease and other dementias	both	0.9747	F5_DEMENTIA	12	24864	94458			none					NS_328.1	Dementias	0.64	partial	yes	1458	174141	5784	2	100242	yes
-Paralytic ileus and intestinal obstruction	both	1	K11_ILEUS	12	11750	45641	560	Intestinal obstruction without mention of hernia	FinnGen's	1.00	10138	429558	39617	GI_514.2	Intestinal obstruction	0.53	partial	yes	3040	170699	11947	3	97205	yes
 Tracheal, bronchus, and lung cancer	both	1	C3_BRONCHUS_LUNG_EXALLC	12	9639	37599	165.1	Cancer of bronchus; lung	FinnGen's	0.92	13065	434597	50735	CA_102.1	Malignant neoplasm of the of bronchus and lung	1.00	close	yes	1718	174318	6805	3	95139	yes
 Colon and rectum cancer	both	1	C3_COLORECTAL_EXALLC	12	11790	45736	153	Colorectal cancer	ours	0.93	10436	436330	40769	CA_101.41	Colorectal cancer	0.90	close	yes	1781	173551	7052	3	93557	yes
+Paralytic ileus and intestinal obstruction	both	1	K11_ILEUS	12	11750	45641	560	Intestinal obstruction without mention of hernia	FinnGen's	1.00	10138	429558	39617				none					2	85258	yes
 Pruritus	both	0.9121	L12_PRURITUS	12	4387	17371	698	Pruritus and related conditions	FinnGen's	1.00	11569	417159	45027	DE_679.4	Pruritus	1.00	close	yes	4782	163744	18585	3	80984	yes
 Bladder cancer	both	0.95	C3_BLADDER_EXALLC	12	4852	19162	189.21	Malignant neoplasm of bladder	FinnGen's	1.00	10664	438177	41643	CA_108.5	Malignant neoplasm of the bladder	0.79	partial	yes	1343	174855	5331	3	66136	yes
 Parkinson's disease	both	0.9167	G6_PARKINSON	12	5861	23169	332	Parkinson's disease	FinnGen's	1.00	8704	440252	34141	NS_324.11	Parkinson's disease (Primary)	1.00	close	yes	1299	175015	5158	3	62468	yes
@@ -37,7 +35,6 @@ Kidney cancer	both	1	C3_KIDNEY_NOTRENALPELVIS_EXALLC	12	3926	15542	189.11	Malign
 Interstitial lung disease and pulmonary sarcoidosis	both	1	IPF	12	2700	10741	502	Postinflammatory pulmonary fibrosis	FinnGen's	0.96	5815	438251	22955	RE_481.4	Pulmonary fibrosis	0.80	close	yes	1532	173365	6074	3	39771	yes
 Thyroid cancer	both	0.956	C3_THYROID_GLAND_EXALLC	12	2859	11350	193	Thyroid cancer	FinnGen's	1.00	2370	448487	9430	CA_110.1	Malignant neoplasm of the thyroid	0.94	close	yes	1671	174547	6621	3	27401	yes
 Lip and oral cavity cancer	both	1	C3_ORALCAVITY_EXALLC	12	1614	6428	145	Cancer of mouth	ours	0.73	4538	444158	17968	CA_100.1	Malignant neoplasm of the oral cavity	1.00	close	yes	448	176009	1787	3	26184	yes
-Endocarditis	both	1	I9_ENDOCARD	12	1276	5086	420.3	Endocarditis	FinnGen's	0.98	3358	443352	13331	CV_410.2	Endocarditis	0.99	close	yes	1082	174588	4301	3	22718	yes
 Pancreatic cancer	both	1	C3_PANCREAS_EXALLC	12	3139	12452	157	Pancreatic cancer	FinnGen's	1.00	1880	448753	7489	CA_101.8	Malignant neoplasm of the pancreas	1.00	close	yes	454	175930	1811	3	21752	yes
 Vascular intestinal disorders	both	0.95	K11_VASCINT	12	2545	10114	441	Vascular insufficiency of intestine	FinnGen's	0.56	1537	447835	6127	GI_517	Vascular disorders of intestine	1.00	close	yes	1048	174422	4167	3	20408	yes
 Uterine cancer	female	0.956	C3_CORPUS_UTERI_EXALLC	12	3490	13744			none					CA_106.21	Malignant neoplasm of endometrium	1.00	close	yes	846	105142	3357	2	17101	yes
@@ -46,10 +43,10 @@ Multiple myeloma	both	1	C3_MULT_MYELOMA_EXALLC	12	1608	6404	204.4	Multiple myelo
 Stomach cancer	both	1	C3_STOMACH_EXALLC	12	2296	9128	151	Cancer of stomach	FinnGen's	1.00	1152	449540	4596	CA_101.2	Malignant neoplasm of stomach	0.87	close	yes	240	176214	959	3	14683	yes
 Esophageal cancer	both	1	C3_OESOPHAGUS_EXALLC	12	1277	5090	150	Cancer of esophagus	FinnGen's	0.99	2058	448337	8194	CA_101.1	Malignant neoplasm of the esophagus	0.99	close	yes	238	176285	951	3	14235	yes
 Ovarian cancer	female	1	C3_OVARY_EXALLC	12	2339	9258			none					CA_106.3	Malignant neoplasm of the ovary	0.88	close	yes	796	104961	3160	2	12418	yes
-Pulmonary Arterial Hypertension	both	1	I9_HYPTENSPUL	12	301	1202	415.21	Primary pulmonary hypertension	FinnGen's	1.00	1745	446529	6953	CV_406.11	Primary pulmonary hypertension	1.00	close	yes	318	175881	1270	3	9425	yes
 Malignant neoplasm of bone and articular cartilage	both	0.9048	C3_BONE_CARTILAGE_EXALLC	12	648	2587			none					CA_104.1	Malignant neoplam of the bone and/or cartilage	0.59	partial	yes	342	175928	1365	2	3952	no
 Motor neuron disease	both	1	G6_ALS	12	667	2659			none					NS_323	Systemic atrophies primarily affecting the central nervous system	0.61	partial	yes	308	176054	1230	2	3889	no
 Cervical cancer	female	0.7333	C3_CERVIX_UTERI_EXALLC	12	878	3498			none								none					1	3498	no
+Pulmonary Arterial Hypertension	both	1	I9_HYPTENSPUL	12	301	1202			none					CV_406.11	Primary pulmonary hypertension	1.00	close	yes	318	175881	1270	2	2472	no
 Eye cancer	both	1	C3_EYE_ADNEXA_EXALLC	12	554	2212			none								none					1	2212	no
 Mesothelioma	both	0.9619	C3_MESOTHELIOMA_EXALLC	12	442	1765			none								none					1	1765	no
 Nasopharynx cancer	both	1	C3_NASOPHARYNX_EXALLC	12	152	607			none								none					1	607	no

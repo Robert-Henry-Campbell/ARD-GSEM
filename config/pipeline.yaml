@@ -94,7 +94,6 @@ munge:
   polarity_sentinel:
     rsid: rs429358
     a1: C
-  smoothing_frob_halt: 0.05
   info_threshold: 0.8
 
 discover:
@@ -106,9 +105,10 @@ ldsc:
   # GenomicSEM raises n.blocks to (k+1)(k+2)/2+1 once n.traits > 18.
   h2_z_source: computed
   max_jackknife_blocks: 1000    # GenomicSEM guardrail; caps k (1000 -> <=43 traits)
-  h2_z_threshold: 4.0      # post-ldsc gate on the run's OWN h2-Z; raised adaptively if Frobenius > halt
-  h2_z_step: 0.5             # increment per adaptive retry
-  h2_z_max: 10.0             # give up if threshold exceeds this
+  # Entry (plan 5.3): h2 Z >= h2_z_threshold; then the disease with the lowest Z leaves while making a half-genome
+  # matrix positive definite moves a genetic covariance by more than max_smoothing_se standard errors.
+  h2_z_threshold: 4.0
+  max_smoothing_se: 1.0
   liability_scale: true
   pop_prev_source: cohort_case_fraction   # case fraction of the cohorts behind each GWAS
   min_factors_required: 2
@@ -117,19 +117,11 @@ ldsc:
   # structure on odd; 04_cfa confirms it on the held-out even half. Adds ~2 LDSC runs.
   chr_split: true
 
+# The rules of the published frailty model (Foote et al. 2025, doi:10.1038/s41588-025-02269-0); plan 5.3.
 efa:
   rotation: promax
-  # Number of factors: parallel analysis as in GenomicSEM's paLDSC, on the odd-chromosome matrix.
-  pa_reps: 500
-  pa_quantile: 0.95
-  seed: 20261215
-  # Broad general-factor membership: a trait joins the ARD general factor if its
-  # 1-factor loading (odd half) is >= this. Genetically-peripheral traits fall out.
-  general_loading_min: 0.30
-  # Domain (specific-factor) assignment: dominant loading >= this AND >= cross_load_ratio
-  # x the next-largest loading (no forced cross-loaders).
-  specific_loading_min: 0.40
-  cross_load_ratio: 1.30
+  min_mean_rg: 0.10       # a disease whose mean rg with the others (odd half) is at or below this leaves before the EFA
+  loading_min: 0.30       # a disease joins the factor it loads on most, at this loading or more
 
 cfa:
   estimator: DWLS

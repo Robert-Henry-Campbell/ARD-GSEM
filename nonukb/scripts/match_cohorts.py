@@ -11,7 +11,9 @@ Each group has two published code lists, WHO ICD-10 (FinnGen's and UK Biobank's 
 hospitals record, 5 to 7 characters, brought to 4 by code_sets.us_groups). Both are scored and the larger
 overlap counts: the WHO list misfiles some codes (unspecified knee osteoarthritis under arthropathy NOS), the
 US list adds "history of" and "uncertain behaviour" codes. A one-sex disease is matched to an analysis of that
-sex. Robert reviews every match by hand before use. No UK Biobank genotype, GWAS or model is read.
+sex. Robert reviewed the matches by hand (16 Dec 2026); REJECT holds the one he turned down. Within a cohort no two
+diseases share more than one four-character code: the match with the smaller overlap gives way to its next best, or
+to none. No UK Biobank genotype, GWAS or model is read.
 
 Writes map_draft/candidate_cohorts.tsv and map_draft/match_ranked.tsv (the runners-up).
 
@@ -24,6 +26,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import code_sets as X  # noqa: E402
 
 MIN_OVERLAP, FLOOR = 0.5, 5000     # FLOOR: LDSC authors' rule of thumb, on the Neff summed over cohorts
+MAX_SHARED = 1                     # codes two diseases may share in a cohort (a code can name both, as E11.2 does)
+REJECT = {("Pulmonary Arterial Hypertension", "MVP"): "3,900 per million in MVP against about 50 in registries"}
 
 def read_csv(path):
     with open(path, encoding="utf-8", errors="replace", newline="") as f:
@@ -63,6 +67,17 @@ def rank(target, who, us, w):
     return sorted(out, key=lambda x: (-x[0], x[1]))
 
 
+def drop_shared(ranked, codes, limit=MAX_SHARED):
+    """{disease: matches, best first} -> {disease: match or ""}, no two sharing more than `limit` codes."""
+    left = {k: list(v) for k, v in ranked.items()}
+    while True:
+        top = {k: v[0] for k, v in left.items() if v}
+        clash = [(a, b) for a in top for b in top if a < b and len(codes(top[a][1]) & codes(top[b][1])) > limit]
+        if not clash:
+            return {k: v[0][1] if v else "" for k, v in left.items()}
+        left[min(clash[0], key=lambda k: top[k][0])].pop(0)
+
+
 def grade(j):
     return "" if j is None else ("close" if j >= 0.795 else "partial" if j >= 0.495 else "weak")
 
@@ -90,23 +105,24 @@ def main():
             "mvp_pairing", "mvp_overlap", "mvp_cases_EUR", "mvp_controls_EUR", "mvp_neff_EUR", "allofus_phecodeX", "allofus_name",
             "allofus_overlap", "allofus_match", "allofus_delivered", "allofus_cases_EUR", "allofus_controls_EUR", "allofus_neff_EUR",
             "n_cohorts", "neff_all_cohorts", "meets_floor"]
-    rows, ranked = [], []
+    rows, ranked, rk = [], [], {"MVP": {}, "All of Us": {}}
     for r in items:
         k, tgt = r["indicator"], fg[r["finngen_endpoint"]]["codes"]
-        # MVP: FinnGen's published pair, else our best match (FinnGen paired its female-only breast cancer with
-        # MVP's both-sex analysis; a one-sex phenotype takes our match, which MVP ran in the affected sex)
-        rm = rank(tgt, mvp_who, mvp_us, w)
-        jm = {x[1]: x[0] for x in rm}
-        if r["mvp_phecode_published"] in mvp and r["sex"] == "both":
-            m, pairing = r["mvp_phecode_published"], "FinnGen's"
-        else:
-            m, pairing = (rm[0][1], "ours") if rm and rm[0][0] >= MIN_OVERLAP else ("", "none")
-        ra = [x for x in rank(tgt, who, us, w) if r["sex"] in ("both", sex.get(x[1]))]
-        ja = ra[0][0] if ra else 0.0
-        p = ra[0][1] if ja >= MIN_OVERLAP else ""
-        for coh, rk, nm, pick in (("MVP", rm, lambda g: mvp[g]["name"], m), ("All of Us", ra, lambda g: label.get(g, {}).get("description", ""), p)):
-            ranked.extend([k, r["finngen_endpoint"], coh, i + 1, g, nm(g), "%.2f" % jw, "%.2f" % ju, "yes" if g == pick else ""]
-                          for i, (_, g, jw, ju) in enumerate(rk[:4]))
+        rk["MVP"][k] = rank(tgt, mvp_who, mvp_us, w)
+        rk["All of Us"][k] = [x for x in rank(tgt, who, us, w) if r["sex"] in ("both", sex.get(x[1]))]
+    # MVP: FinnGen's published pair first, else our best match (FinnGen paired its female-only breast cancer with MVP's
+    # both-sex analysis; a one-sex phenotype takes our match, which MVP ran in the affected sex)
+    pairs = {r["indicator"]: r["mvp_phecode_published"] for r in items if r["mvp_phecode_published"] in mvp and r["sex"] == "both"}
+    use = {c: {k: [] if (k, c) in REJECT else [x for x in v if x[0] >= MIN_OVERLAP] for k, v in d.items()} for c, d in rk.items()}
+    use["MVP"].update({k: [x for x in rk["MVP"][k] if x[1] == p] for k, p in pairs.items() if (k, "MVP") not in REJECT})
+    pick = {"MVP": drop_shared(use["MVP"], lambda g: set(mvp_us.get(g, ()))), "All of Us": drop_shared(use["All of Us"], lambda g: set(us.get(g, ())))}
+    for r in items:
+        k, m, p = r["indicator"], pick["MVP"][r["indicator"]], pick["All of Us"][r["indicator"]]
+        pairing = "none" if not m else "FinnGen's" if m == pairs.get(k) else "ours"
+        jm, ja = {x[1]: x[0] for x in rk["MVP"][k]}, {x[1]: x[0] for x in rk["All of Us"][k]}.get(p, 0.0)
+        for coh, nm, chosen in (("MVP", lambda g: mvp[g]["name"], m), ("All of Us", lambda g: label.get(g, {}).get("description", ""), p)):
+            ranked.extend([k, r["finngen_endpoint"], coh, i + 1, g, nm(g), "%.2f" % jw, "%.2f" % ju, "yes" if g == chosen else ""]
+                          for i, (_, g, jw, ju) in enumerate(rk[coh][k][:4]))
         d = got.get(p)
         nf, nm = float(r["fg_neff"]), mvp[m]["neff"] if m else 0
         na = X.neff(float(d["n_cases"]), float(d["n_controls"])) if d else 0

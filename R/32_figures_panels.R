@@ -264,13 +264,13 @@ fig_ed_sldsc_all_annotations <- function(config, sex) {
 # --- Extended data: EFA ------------------------------------------------------------------------
 
 fig_ed_scree <- function(config, sex) {
-  p1 <- file.path(config$paths$output_dir, sex, "efa", "parallel_analysis.csv"); if (!file.exists(p1)) return(NULL)
+  p1 <- file.path(config$paths$output_dir, sex, "efa", "eigenvalues.csv"); if (!file.exists(p1)) return(NULL)
   s <- fread(p1)
-  d <- data.table(k = s$component, eigenvalue = s$observed, null_95th_percentile = s$null_quantile)
+  d <- data.table(k = s$component, eigenvalue = s$eigenvalue)
   p <- ggplot2::ggplot(d, ggplot2::aes(k, eigenvalue)) + ggplot2::geom_line(linewidth = NATURE_LWD, colour = OKABE_ITO[["blue"]]) +
     ggplot2::geom_point(size = 0.9, colour = OKABE_ITO[["blue"]]) +
-    ggplot2::geom_line(ggplot2::aes(y = null_95th_percentile), linetype = "dashed", colour = INK[["muted"]], linewidth = 0.25) +
-    ggplot2::labs(x = "Factor", y = "Eigenvalue (odd-chromosome genetic covariance matrix)") + theme_nature(base_family = figure_font(config), grid = "y")
+    ggplot2::geom_hline(yintercept = 1, linetype = "dashed", colour = INK[["muted"]], linewidth = 0.25) +
+    ggplot2::labs(x = "Factor", y = "Eigenvalue (odd-chromosome genetic correlation matrix)") + theme_nature(base_family = figure_font(config), grid = "y")
   with_source_data(p, d)
 }
 

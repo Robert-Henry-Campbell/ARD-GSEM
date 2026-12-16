@@ -25,6 +25,11 @@ class Rule(unittest.TestCase):
         g = B.group_causes([cause("Cardiovascular diseases", 2), cause("Pneumonia", 3, group="Communicable"), cause("Asthma", 3, selected=False)])
         self.assertEqual(g, {})
 
+    def test_infections_never_enter_not_even_through_a_subtype(self):
+        g = B.group_causes([cause("Endocarditis", 3), cause("Fungal skin diseases", 3), cause("Bacterial skin diseases", 3),
+                            cause("Cellulitis", 4, "Bacterial skin diseases"), cause("Psoriasis", 3)])
+        self.assertEqual(g, {"Psoriasis": {"Psoriasis"}})
+
     def test_both_thresholds(self):
         self.assertTrue(B.passes({"jw": 0.5, "precision": 0.75}))
         self.assertFalse(B.passes({"jw": 0.499, "precision": 1.0}))
@@ -65,6 +70,14 @@ class Rule(unittest.TestCase):
         w = {"M17": 6.0, "M19": 4.0}
         r = M.rank({"M17", "M19"}, {"hip": {"M19"}, "all": {"M17"}}, {"all": {"M17": 1.0, "M19": 1.0}, "none": {"X99": 1.0}}, w)
         self.assertEqual([(x[1], round(x[0], 3), round(x[2], 3), round(x[3], 3)) for x in r], [("all", 1.0, 0.6, 1.0), ("hip", 0.4, 0.4, 0.0)])
+
+    def test_no_two_diseases_share_more_than_one_code(self):
+        codes = {"hernia": {"K400", "K409", "K429"}, "obstruction": {"K400", "K429", "K566"}, "ileus": {"K567"}, "t2d": {"E112", "E119"}, "ckd": {"E112", "N189"}}
+        r = {"Hernia": [(1.0, "hernia")], "Obstruction": [(0.6, "obstruction"), (0.5, "ileus")], "Diabetes": [(1.0, "t2d")], "Kidney": [(0.9, "ckd")], "Empty": []}
+        self.assertEqual(M.drop_shared(r, codes.get), {"Hernia": "hernia", "Obstruction": "ileus", "Diabetes": "t2d", "Kidney": "ckd", "Empty": ""})
+        r["Obstruction"].pop()
+        self.assertEqual(M.drop_shared(r, codes.get)["Obstruction"], "")          # nothing left: no match in this cohort
+        self.assertEqual(M.drop_shared(r, codes.get, limit=0)["Kidney"], "")      # the weaker overlap gives way
 
     def test_code_list_parser(self):
         leaves = {"I350", "I351", "I270", "G12"}
@@ -110,7 +123,8 @@ class CommittedList(unittest.TestCase):
         self.yes = [r for r in self.rows if r["candidate"] == "yes"]
 
     def test_counts(self):
-        self.assertEqual((len(self.rows), len(self.yes)), (70, 54))
+        self.assertEqual((len(self.rows), len(self.yes)), (67, 51))
+        self.assertFalse({r["indicator"] for r in self.rows} & B.INFECTIONS)
 
     def test_every_candidate_passes_and_phenotypes_are_unique(self):
         for r in self.yes:
@@ -118,9 +132,22 @@ class CommittedList(unittest.TestCase):
             self.assertGreaterEqual(float(r["endpoint_within_cause"]), 0.75, r["indicator"])
         self.assertEqual(len({r["finngen_endpoint"] for r in self.yes}), len(self.yes))
 
-    def test_one_sex_diseases_take_one_sex_analyses(self):
+    def cohorts(self):
         with open(os.path.join(HERE, "..", "map_draft", "candidate_cohorts.tsv"), newline="") as f:
-            got = {r["indicator"]: (r["mvp_phecode"], r["allofus_phecodeX"]) for r in csv.DictReader(f, delimiter="\t") if r["sex"] != "both" and r["meets_floor"] == "yes"}
+            return {r["indicator"]: r for r in csv.DictReader(f, delimiter="\t")}
+
+    def test_decisions_of_16_december(self):
+        c = self.cohorts(); pah, ileus = c["Pulmonary Arterial Hypertension"], c["Paralytic ileus and intestinal obstruction"]
+        self.assertEqual(sum(r["meets_floor"] == "yes" for r in c.values()), 44)
+        self.assertEqual((pah["mvp_phecode"], pah["meets_floor"]), ("", "no"))
+        self.assertEqual((ileus["mvp_phecode"], ileus["allofus_phecodeX"], ileus["meets_floor"]), ("560", "", "yes"))
+
+    def test_no_shared_codes_in_the_tracked_check(self):
+        with open(os.path.join(HERE, "..", "checks", "mapping_shared_codes.tsv"), newline="") as f:
+            self.assertLessEqual(max(int(r["n_four_character_codes"]) for r in csv.DictReader(f, delimiter="\t")), M.MAX_SHARED)
+
+    def test_one_sex_diseases_take_one_sex_analyses(self):
+        got = {k: (r["mvp_phecode"], r["allofus_phecodeX"]) for k, r in self.cohorts().items() if r["sex"] != "both" and r["meets_floor"] == "yes"}
         self.assertEqual(got, {"Benign prostatic hyperplasia": ("600", "GU_602.1"), "Prostate cancer": ("185", "CA_107.2"), "Genital prolapse": ("618", "GU_623"),
                                "Breast cancer": ("174.11", "CA_105.1"), "Uterine cancer": ("", "CA_106.21"), "Ovarian cancer": ("", "CA_106.3")})
 

@@ -178,78 +178,15 @@ run_ldsc <- function(config, sex) {
     se = sqrt(diag(V)[se_idx])
   )
   h2_table[, z := h2 / se]
-  h2_table[, pass := z >= config$ldsc$h2_z_threshold]
-
-
-  for (i in seq_len(nrow(h2_table))) {
-    row <- h2_table[i]
-    status <- ifelse(row$pass, "pass", "FAIL")
-    log_info("ldsc", sprintf("  %s: h2=%.4f, SE=%.4f, Z=%.2f [%s]",
-                             row$trait, row$h2, row$se, row$z, status))
-    if (!row$pass) {
-      log_warn("ldsc", sprintf("%s h2_z=%.2f < threshold %.1f; dropping from model",
-                               row$trait, row$z, config$ldsc$h2_z_threshold))
-    }
-  }
-
-  halt_thresh <- config$munge$smoothing_frob_halt %||% 0.025
-  z_thresh    <- config$ldsc$h2_z_threshold
-  z_step      <- config$ldsc$h2_z_step %||% 0.5
-  z_max       <- config$ldsc$h2_z_max  %||% 10.0
-
-  smoothed   <- FALSE
-  keep_idx   <- NULL
-  S_filtered <- NULL
-  S_raw      <- NULL
-
-  repeat {
-    retained   <- h2_table[z >= z_thresh]$trait
-    keep_idx   <- which(trait_names %in% retained)
-    S_filtered <- S[keep_idx, keep_idx, drop = FALSE]
-    S_raw      <- S_filtered
-
-    if (length(retained) < 2) {
-      log_fatal("ldsc", sprintf(
-        "Fewer than 2 traits pass h2_z_threshold=%.2f; cannot proceed", z_thresh))
-    }
-
-    if (check_psd(S_filtered)) {
-      log_info("ldsc", sprintf("S matrix (%dx%d): all eigenvalues positive (PSD confirmed) at z_thresh=%.2f",
-                               nrow(S_filtered), ncol(S_filtered), z_thresh))
-      break
-    }
-
-    log_warn("ldsc", "S matrix is NOT positive semi-definite; applying Matrix::nearPD smoothing")
-    smoothed_result <- Matrix::nearPD(S_filtered, corr = FALSE, keepDiag = TRUE,
-                                       ensureSymmetry = TRUE)
-    S_filtered  <- as.matrix(smoothed_result$mat)
-    frob_delta  <- sqrt(sum((S_filtered - S_raw)^2))
-    log_info("ldsc", sprintf("nearPD smoothing: Frobenius-norm delta = %.4g; %d iterations",
-                             frob_delta, smoothed_result$iterations))
-    log_warn("ldsc",
-             "PSD smoothing applied to S only; V (sampling-covariance matrix of vech(S)) is unchanged. Downstream sandwich SEs in userGWAS may be slightly biased -- see GenomicSEM wiki on Matrix::nearPD use.")
-
-    if (frob_delta <= halt_thresh) {
-      smoothed <- TRUE
-      break
-    }
-
-    new_thresh <- z_thresh + z_step
-    if (new_thresh > z_max) {
-      log_fatal("ldsc", sprintf(
-        "Frobenius-norm smoothing delta %.4g > halt threshold %.4g even after raising h2_z_threshold to %.2f (z_max=%.2f). Consider lowering smoothing_frob_halt or checking input data.",
-        frob_delta, halt_thresh, z_thresh, z_max))
-    }
-    log_warn("ldsc", sprintf(
-      "Frobenius-norm delta %.4g > halt threshold %.4g; raising h2_z_threshold %.2f -> %.2f and retrying",
-      frob_delta, halt_thresh, z_thresh, new_thresh))
-    z_thresh <- new_thresh
-  }
-
-  h2_table[, pass := z >= z_thresh]
-  log_info("ldsc", sprintf("Traits retained: %d/%d (%s) [final h2_z_threshold=%.2f]",
-                           length(retained), length(trait_names),
-                           paste(retained, collapse = ", "), z_thresh))
+  # Entry (plan section 5.3). Genomic SEM smooths a matrix itself where it must; nothing is smoothed beforehand.
+  halves <- if (isTRUE(config$ldsc$chr_split)) lapply(c("odd", "even"), function(h) readRDS(file.path(out_dir, sprintf("ldsc_%s.rds", h)))) else list(ldsc_output)
+  retained <- entry_set(setNames(h2_table$z, h2_table$trait), halves, config$ldsc$h2_z_threshold, config$ldsc$max_smoothing_se)
+  h2_table[, pass := trait %in% retained]
+  for (i in seq_len(nrow(h2_table)))
+    log_info("ldsc", with(h2_table[i], sprintf("  %s: h2=%.4f, SE=%.4f, Z=%.2f [%s]", trait, h2, se, z,
+      if (pass) "enters" else if (z >= config$ldsc$h2_z_threshold) "out: matrix not valid with it" else "out: Z below the cut")))
+  if (length(retained) < 2L) log_fatal("ldsc", sprintf("fewer than 2 traits enter at h2 Z >= %.2f", config$ldsc$h2_z_threshold))
+  log_info("ldsc", sprintf("Traits entering: %d/%d (%s)", length(retained), length(trait_names), paste(retained, collapse = ", ")))
 
   if (!is.null(I)) {
     max_offdiag <- max(abs(I[upper.tri(I)]))
@@ -265,10 +202,6 @@ run_ldsc <- function(config, sex) {
     log_debug("ldsc", sprintf("Full intercept matrix saved to %s", intercept_path))
   }
 
-  if (smoothed) {
-    ldsc_output$S[keep_idx, keep_idx] <- S_filtered
-  }
-
   categories <- load_trait_categories(config, sex)
   survival <- check_chapter_survival(
     retained, categories,
@@ -281,9 +214,6 @@ run_ldsc <- function(config, sex) {
   saveRDS(ldsc_output, file.path(out_dir, "ldsc_full.rds"))
   saveRDS(S, file.path(out_dir, "S.rds"))
   saveRDS(V, file.path(out_dir, "V.rds"))
-  if (smoothed) {
-    saveRDS(S_raw, file.path(out_dir, "S_filtered_raw.rds"))
-  }
   fwrite(h2_table, file.path(out_dir, "h2_qc.csv"))
 
   write_stage_manifest("ldsc", sex, config, list.files(out_dir, full.names = TRUE))

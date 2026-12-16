@@ -1,14 +1,54 @@
 # Structure discovery and model choice on the new data (03_efa, 04_cfa; plan section 5.3).
+source(file.path(project_root, "R/04_cfa.R"))
 
-test_that("parallel analysis finds two factors in a two-block matrix and none in pure noise", {
-  k <- 8L; R <- diag(k); R[1:4, 1:4] <- 0.7; R[5:8, 5:8] <- 0.7; diag(R) <- 1
-  p <- k * (k + 1L) / 2L
-  pa <- n_factors_pa(R, diag(1e-4, p), reps = 200L, seed = 1L)
-  expect_equal(pa$k, 2L)
-  expect_length(pa$observed, k)
-  expect_length(pa$null_quantile, k)
-  expect_equal(n_factors_pa(R, diag(4, p), reps = 200L, seed = 1L)$k, 0L)   # noise swamps the structure
-  expect_equal(n_factors_pa(R, diag(1e-4, p), reps = 200L, seed = 1L)$null_quantile, pa$null_quantile)  # seeded
+cov_struc <- function(S, se = 0.001) {   # covstruc in GenomicSEM's element order, independent errors
+  k <- nrow(S); p <- k * (k + 1L) / 2L; dimnames(S) <- list(NULL, colnames(S) %||% paste0("T", seq_len(k)))
+  list(V = diag(rep_len(se, p)^2, p), S = S, I = diag(k), N = matrix(1e5, 1L, p), m = 1e6)
+}
+
+test_that("diseases enter at the heritability cut, and only with a positive estimate in both halves", {
+  S <- diag(c(.05, .04, .03, .02)); odd <- cov_struc(S); even <- cov_struc(S); z <- setNames(c(9, 4, 3.99, 12), paste0("T", 1:4))
+  expect_equal(entry_set(z, list(odd, even)), c("T1", "T2", "T4"))
+  even$S[4, 4] <- -0.001
+  expect_equal(entry_set(z, list(odd, even)), c("T1", "T2"))
+  expect_equal(entry_set(z, list(odd, even), z_min = 6), "T1")
+})
+
+test_that("the disease with the lowest Z leaves while making the matrix valid moves a covariance beyond its error", {
+  S <- diag(4) * .05; S[1, 2] <- S[2, 1] <- .049; S[1, 3] <- S[3, 1] <- .049; S[2, 3] <- S[3, 2] <- -.02      # impossible triple
+  z <- setNames(c(9, 8, 5, 7), paste0("T", 1:4)); expect_false(check_psd(S))
+  expect_equal(entry_set(z, list(cov_struc(S, se = .001))), c("T1", "T2", "T4"))              # T3 is the weakest of the three
+  expect_equal(entry_set(z, list(cov_struc(S, se = 1))), paste0("T", 1:4))                    # within error: nobody leaves
+})
+
+test_that("diseases that share too little with the others leave, in one pass", {
+  rg <- matrix(.3, 4, 4, dimnames = list(letters[1:4], letters[1:4])); diag(rg) <- 1
+  rg["d", c("a", "b", "c")] <- rg[c("a", "b", "c"), "d"] <- c(.10, .05, .15)
+  expect_equal(related_set(rg), c("a", "b", "c"))                                             # mean .10 is not above .10
+  expect_equal(related_set(rg, 0.09), letters[1:4])
+  expect_length(related_set(diag(5) |> `dimnames<-`(list(1:5, 1:5))), 0L)                     # unrelated diseases: nothing to model
+})
+
+test_that("each disease joins the factor it loads on most, at the cut or above, and small domains go", {
+  L <- matrix(c(.6, .5, -.7, .1, .29, .2, .35,  .2, .55, .1, .6, .1, .30, .8), ncol = 2L, dimnames = list(paste0("T", 1:7), c("F1", "F2")))
+  expect_equal(assign_domains(L, min_traits = 2L), list(F1 = c("T1", "T3"), F2 = c("T2", "T4", "T6", "T7")))
+  expect_equal(names(assign_domains(L)), "F2")
+  expect_length(assign_domains(L, smin = .9), 0L)
+})
+
+test_that("a disease whose residual hits its bound leaves its domain and the model is refitted", {
+  ind <- paste0("T", 1:7); dom <- list(F1 = ind[1:4], F2 = ind[5:7]); seen <- list()
+  fake <- function(bad) function(d) {                                                         # `bad` sits on its bound while in a domain
+    seen[[length(seen) + 1L]] <<- d
+    list(results = data.frame(lhs = ind, op = "~~", rhs = ind, Unstand_Est = ifelse(ind %in% bad & ind %in% unlist(d), 0.001, 0.4)), modelfit = data.frame(CFI = 1))
+  }
+  r <- refit_bifactor(fake("T2"), ind, dom); expect_equal(r$domains, list(F1 = c("T1", "T3", "T4"), F2 = ind[5:7])); expect_length(seen, 2L)
+  expect_equal(bound_traits(r$fit, ind), character(0))
+  expect_equal(refit_bifactor(fake("T6"), ind, dom)$domains, dom["F1"])                       # F2 falls below three and goes
+  expect_null(refit_bifactor(fake(c("T1", "T2", "T6")), ind, dom)$fit)                        # no domain left: one-factor model
+  always <- function(d) list(results = data.frame(lhs = "T1", op = "~~", rhs = "T1", Unstand_Est = 0.001))
+  expect_equal(bound_traits(refit_bifactor(always, ind, list(F2 = ind[5:7]))$fit, ind), "T1") # not in a domain: stays inadmissible
+  expect_equal(bound_traits(NULL, ind), character(0))
 })
 
 test_that("select_model keeps the simplest acceptable model unless a more complex one is clearly better", {

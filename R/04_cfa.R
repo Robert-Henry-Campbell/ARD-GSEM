@@ -28,6 +28,26 @@ extract_fit <- function(model_result) {
   )
 }
 
+# Indicators whose residual variance sits on its 0.001 bound.
+bound_traits <- function(fit, indicators) {
+  if (is.null(fit$results)) return(character(0))
+  r <- as.data.table(fit$results); setnames(r, tolower(names(r)))
+  r[op == "~~" & lhs == rhs & lhs %in% indicators & abs(as.numeric(unstand_est) - 0.001) < 1e-5]$lhs
+}
+
+# Bifactor model with the refit rule (plan section 5.3): a disease whose residual sits on its bound leaves its domain,
+# keeps the general factor, and the model is refitted. fit_on(domains) returns a usermodel fit.
+refit_bifactor <- function(fit_on, indicators, domains, min_traits = 3L) {
+  repeat {
+    fit <- fit_on(domains)
+    out <- intersect(bound_traits(fit, indicators), unlist(domains))
+    if (!length(out)) return(list(fit = fit, domains = domains))
+    log_info("cfa", sprintf("residual on its bound, domain loading removed: %s", paste(out, collapse = ", ")))
+    domains <- lapply(domains, setdiff, out); domains <- domains[lengths(domains) >= min_traits]
+    if (!length(domains)) return(list(fit = NULL, domains = domains))            # nothing nested is left: the one-factor model
+  }
+}
+
 # One row of the model comparison. Admissible: converged, no indicator residual on its 0.001 bound,
 # no standardized loading above 1 (every factor has >= 3 indicators by construction).
 fit_row <- function(fit, type, indicators) {
@@ -37,7 +57,7 @@ fit_row <- function(fit, type, indicators) {
   mf <- fit$modelfit
   r <- as.data.table(fit$results); setnames(r, tolower(names(r)))
   std <- grep("std_genotype$|std_all$", names(r), value = TRUE)[1]
-  on_bound <- r[op == "~~" & lhs == rhs & lhs %in% indicators, any(abs(as.numeric(unstand_est) - 0.001) < 1e-5)]
+  on_bound <- length(bound_traits(fit, indicators)) > 0L
   over_one <- !is.na(std) && r[op == "=~", any(abs(as.numeric(get(std))) > 1, na.rm = TRUE)]
   data.table(model = type, converged = TRUE, residual_on_bound = on_bound, loading_over_one = over_one,
              admissible = !on_bound && !over_one, CFI = as.numeric(mf$CFI), SRMR = as.numeric(mf$SRMR),
@@ -64,12 +84,14 @@ run_cfa_bakeoff <- function(config, sex) {
                           paste(types, collapse = ", ")))
 
   est <- config$cfa$estimator %||% "DWLS"
-  fit_on <- function(covstruc, type) tryCatch(
-    suppressWarnings(GenomicSEM::usermodel(covstruc = covstruc, model = build_candidate_model(type, ind, dom, full),
+  fit_on <- function(covstruc, type, domains = dom) tryCatch(
+    suppressWarnings(GenomicSEM::usermodel(covstruc = covstruc, model = build_candidate_model(type, ind, domains, full),
                                            estimation = est, std.lv = TRUE)),
     error = function(e) { log_warn("cfa", sprintf("%s failed: %s", type, conditionMessage(e))); NULL })
   ld_even <- readRDS(even_path)
-  tab <- rbindlist(lapply(types, function(t) fit_row(fit_on(ld_even, t), t, ind)), fill = TRUE)
+  bif <- if ("bifactor" %in% types) refit_bifactor(function(d) fit_on(ld_even, "bifactor", d), ind, dom, config$cfa$min_indicators_per_factor %||% 3L)
+  tab <- rbindlist(lapply(types, function(t) fit_row(if (t == "bifactor") bif$fit else fit_on(ld_even, t), t, ind)), fill = TRUE)
+  if (!is.null(bif)) dom <- bif$domains
 
   sel <- config$cfa$selection %||% list()
   pick <- select_model(tab, cfi_min = sel$cfi_min %||% 0.90, srmr_max = sel$srmr_max %||% 0.10,

@@ -157,12 +157,6 @@ linear_to_logor <- function(beta, se, K,
   list(beta = beta / scale, se = se / scale, scale = scale, warn = warn)
 }
 
-harmonic_neff <- function(neffs) {
-  neffs <- neffs[!is.na(neffs) & neffs > 0]
-  if (length(neffs) == 0L) return(NA_real_)
-  length(neffs) / sum(1 / neffs)
-}
-
 # --- Trait summary + Neff filtering (munge) ---
 
 # Path of the case/control manifest for a sex (mirrors get_case_control()).
@@ -1236,21 +1230,31 @@ complete_domains <- function(domains, L, indicators) {
   domains
 }
 
-# Number of factors by parallel analysis, the rule of GenomicSEM's paLDSC (which plots but does not
-# return it): null matrices keep S's diagonal, zero its covariances and add sampling noise drawn from V;
-# the count is the number of leading eigenvalues of S above the q-th quantile of the null eigenvalues.
-n_factors_pa <- function(S, V, reps = 500L, q = 0.95, seed = 1L) {
-  k <- nrow(S); low <- lower.tri(S, diag = TRUE)
-  set.seed(seed)
-  draws <- MASS::mvrnorm(reps, mu = diag(diag(S))[low], Sigma = V)
-  null_eig <- apply(draws, 1, function(v) {
-    M <- matrix(0, k, k); M[low] <- v; M <- M + t(M) - diag(diag(M))
-    eigen(M, symmetric = TRUE, only.values = TRUE)$values
-  })
-  obs <- eigen(S, symmetric = TRUE, only.values = TRUE)$values
-  below <- which(obs < apply(null_eig, 1, quantile, probs = q))
-  list(k = if (length(below)) below[1] - 1L else k, observed = obs,
-       null_quantile = apply(null_eig, 1, quantile, probs = q))
+# Which diseases enter (plan section 5.3): h2 Z >= z_min on the full genome. Then, while making a half-genome matrix
+# positive definite moves a genetic covariance by more than max_shift standard errors (Genomic SEM's own measure of
+# smoothing), the disease with the lowest Z leaves. z: named h2 Z; halves: the odd and even covstrucs.
+entry_set <- function(z, halves, z_min = 4, max_shift = 1) {
+  keep <- names(z)[z >= z_min & Reduce(`&`, lapply(halves, function(x) diag(x$S)[match(names(z), colnames(x$S))] > 0))]
+  shift <- function(x) {
+    x <- subset_covstruc(x, keep); d <- abs(as.matrix(Matrix::nearPD(x$S, corr = FALSE)$mat) - x$S)
+    max(d[lower.tri(d, diag = TRUE)] / sqrt(diag(x$V)))
+  }
+  while (length(keep) >= 2L && max(vapply(halves, shift, numeric(1))) > max_shift) keep <- setdiff(keep, names(which.min(z[keep])))
+  keep
+}
+
+# Diseases whose mean genetic correlation with the others exceeds min_rg; the rest share too little to inform a common
+# factor (Foote et al. 2025, doi:10.1038/s41588-025-02269-0). One pass, on the odd half.
+related_set <- function(rg, min_rg = 0.10) {
+  diag(rg) <- NA
+  rownames(rg)[rowMeans(rg, na.rm = TRUE) > min_rg]
+}
+
+# EFA loadings (diseases x factors) -> domains: each disease on the factor it loads on most, at smin or more.
+assign_domains <- function(L, smin = 0.30, min_traits = 3L) {
+  top <- apply(abs(L), 1, which.max); keep <- abs(L)[cbind(seq_len(nrow(L)), top)] >= smin
+  d <- split(rownames(L)[keep], factor(colnames(L)[top[keep]], levels = colnames(L)))
+  d[lengths(d) >= min_traits]
 }
 
 # Model choice on the held-out half (plan section 5.3): among admissible models whose fit is
