@@ -949,6 +949,8 @@ more complex one gains at least 0.01 in CFI. χ² is reported and decides nothin
 |---|---|---|---|
 | 15:16 | As fixed before the start, 43 diseases; entry at h² Z ≥ 4 | Bifactor of 20 diseases: CFI 0.849 (0.855 corrected for noise), SRMR 0.086 | CFI misses |
 | 15:16 | The one retry, entry at h² Z ≥ 6 | Bifactor of 18 diseases: CFI 0.821 (0.825), SRMR 0.074 | CFI misses; nothing locked, no factor GWAS |
+| 15:55 | Decision 32: 42 diseases, several domains allowed; entry at h² Z ≥ 4 | Bifactor of 19 diseases: CFI 0.882 (0.887), SRMR 0.077. All four candidates are now admissible | CFI misses |
+| 15:55 | The one retry, entry at h² Z ≥ 6 | Bifactor of 17 diseases: CFI 0.850 (0.853), SRMR 0.073 | CFI misses; back to you |
 
 A refit written separately from the pipeline gives the same numbers, and the genetic correlations show the patterns known from the
 literature, so neither the code nor a data file explains it. I then explored on the odd chromosomes only, which the even ones can still test
@@ -956,6 +958,11 @@ literature, so neither the code nor a data file explains it. I then explored on 
 structure and not chance. Intestinal obstruction and pressure ulcer each account for 12% of it. No alternative reached 0.90 there; the best was every
 loading of 0.30 or more kept, without the five contested diseases (0.896, SRMR 0.059). The published procedure in full, with domains that correlate
 with each other, has no valid solution on our data. Decision 32 followed.
+
+*After the second run* (`scripts/explore_variations.R`, `checks/variations_odd_half.txt`; odd chromosomes only). The model just tested reaches 0.894 there. A
+loading cut-off of 0.25 gives 0.896, leaving out intestinal obstruction 0.896, and both together 0.893. Letting the domains correlate has no valid solution, or
+one with a loading above 1. So no variation I tried gives a valid model at 0.90, and the threshold is what is left to decide. **Open, decision 33.** My
+proposal, made at 15:35 before the second run: accept a model with CFI of at least 0.85 and SRMR of at most 0.08, and report that 0.90 was the limit set first and was missed.
 
 *What the Genomic SEM authors say about the limits.* CFI of 0.90 and SRMR of 0.10 are their "acceptable" level; they advise weighing the indices
 together, and warn that CFI can be low when many correlations are near zero (Grotzinger et al. 2019). In the same paper a model with CFI 0.848 and SRMR 0.212

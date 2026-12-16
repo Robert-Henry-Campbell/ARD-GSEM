@@ -1,0 +1,15 @@
+even half, as tested: CFI 0.882 SRMR 0.077
+ARD  Chronic obstructive pulmonary disease 0.67 (0.03), Cardiomyopathy 0.62 (0.04), Osteoarthritis 0.56 (0.03), Stroke 0.56 (0.04), Peripheral arterial disease 0.55 (0.03), Upper digestive disease 0.55 (0.04), Intestinal obstruction 0.54 (0.08), Ischaemic heart disease 0.54 (0.03), Benign colorectal neoplasm 0.46 (0.03), Chronic kidney disease 0.46 (0.03), Atrial fibrillation 0.45 (0.02), Type 2 diabetes 0.45 (0.02), Gout 0.39 (0.03), Gallstones 0.37 (0.03), Kidney cancer 0.36 (0.06), Valvular heart disease 0.34 (0.03), Lung cancer 0.31 (0.04), Oesophageal cancer 0.31 (0.09), Benign prostatic hyperplasia 0.20 (0.03)
+F1   Chronic kidney disease 0.59 (0.04), Type 2 diabetes 0.58 (0.04), Peripheral arterial disease 0.49 (0.04), Ischaemic heart disease 0.42 (0.04), Stroke 0.32 (0.04), Gout 0.28 (0.03), Gallstones 0.17 (0.04)
+F2   Chronic obstructive pulmonary disease 0.68 (0.08), Lung cancer 0.68 (0.09), Oesophageal cancer 0.40 (0.13), Peripheral arterial disease 0.21 (0.04)
+F3   Valvular heart disease 0.64 (0.06), Cardiomyopathy 0.52 (0.06), Atrial fibrillation 0.46 (0.04), Ischaemic heart disease 0.40 (0.04), Stroke 0.34 (0.05)
+F4   Intestinal obstruction 0.42 (0.17), Osteoarthritis 0.34 (0.08), Upper digestive disease 0.33 (0.09), Benign prostatic hyperplasia 0.30 (0.08)
+
+ODD half
+as tested (0.30, domains unrelated)                                        19 dis. 20 loadings  CFI 0.894 SRMR 0.063 valid
+domains may correlate with each other (Foote et al.)                       19 dis. 20 loadings  CFI NA SRMR NA no solution
+cut-off 0.25 (Grotzinger et al., their second example)                     19 dis. 22 loadings  CFI 0.896 SRMR 0.06 valid
+cut-off 0.25, domains may correlate                                        19 dis. 22 loadings  CFI 0.926 SRMR 0.055 not valid (loading above 1)
+without intestinal obstruction, 0.30                                       18 dis. 19 loadings  CFI 0.896 SRMR 0.059 valid
+without intestinal obstruction, 0.30, domains may correlate                18 dis. 19 loadings  CFI NA SRMR NA no solution
+without intestinal obstruction, 0.25                                       18 dis. 23 loadings  CFI 0.893 SRMR 0.058 valid
