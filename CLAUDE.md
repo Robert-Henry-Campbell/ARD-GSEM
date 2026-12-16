@@ -71,8 +71,10 @@ closed chat.
 ## 3. Data governance
 
 - **UK Biobank (application 15181) is the hold-out.** No UK Biobank individual-level data are touched
-  before the model and the score weights are frozen. UK Biobank summary statistics are used only to
-  replicate a frozen model, never to choose diseases, thresholds or the number of factors. No file or
+  before the model and the score weights are frozen. One exception (Robert, 16 Dec 2026, decision 42): UK Biobank genotypes, no
+  phenotypes, give the LD reference for fine-mapping, which feeds neither the scores nor the benchmarking. UK Biobank summary statistics are used only to
+  replicate a frozen model, never to choose diseases, thresholds or the number of factors; the UKB-PPP protein QTLs also serve
+  colocalisation (decision 43). No file or
   column that contains UK Biobank enters discovery; in FinnGen's files these are `ukbb_*`,
   `all_inv_var_meta_*`, `leave_fg_*` and `leave_MVP_*`.
 - **What may leave a run:** never print, return or commit an identifier, a genotype or a phenotype
