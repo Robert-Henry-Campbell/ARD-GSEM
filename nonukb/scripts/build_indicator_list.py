@@ -26,7 +26,7 @@ VARIANTS = ("_INCLAVO", "_EXMORE", "_WIDE", "_STRICT")
 EXCLUDED = {
     "an infection": {"Bacterial skin diseases", "Fungal skin diseases", "Endocarditis"},  # filed by organ; GBD's endocarditis is infective
     "a symptom or sign": {"Pruritus", "Low back pain", "Neck pain"},
-    "defined by an exposure": {"Pneumoconiosis"},                                         # silicosis, asbestosis, coal workers' lung
+    "defined by an exposure": {"Pneumoconiosis", "Decubitus ulcer"},                      # silicosis, asbestosis, coal workers' lung; pressure ulcer (pressure)
 }
 # cause -> (3-character codes left out of GBD's list, reason)
 CODE_EDIT = {"Chronic kidney disease": ({"N17"}, "GBD's list includes acute kidney injury (N17), which is not chronic kidney disease")}

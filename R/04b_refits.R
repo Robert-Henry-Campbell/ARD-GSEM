@@ -5,9 +5,9 @@
 # ready_made: FinnGen's published meta-analysis with MVP's European, African and Hispanic groups, in place of our FinnGen and MVP, for
 # the diseases FinnGen paired itself. mvp_r2: MVP variants with imputation r2 >= 0.9 only.
 REFIT_DATA <- c("fg", "mvp", "close", "ready_made", "mvp_r2")
-# Diseases a reviewer may not accept as chronic diseases of ageing: intestinal obstruction, pressure ulcer, psoriasis, kidney stones, thyroid
-# cancer. Agreed with Robert on 16 Dec 2026, before any model was seen.
-CONTESTED <- c("K11_ILEUS", "L12_DECUBITANSULCERANDPRESSURE", "L12_PSORIASIS", "N14_CALCUKIDUR", "C3_THYROID_GLAND_EXALLC")
+# Diseases a reviewer may not accept as chronic diseases of ageing: intestinal obstruction, psoriasis, kidney stones, thyroid cancer. Agreed
+# with Robert on 16 Dec 2026, before any model was seen, together with pressure ulcer, which has since left the list under the exposure rule.
+CONTESTED <- c("K11_ILEUS", "L12_PSORIASIS", "N14_CALCUKIDUR", "C3_THYROID_GLAND_EXALLC")
 
 # One disease's HapMap3 variants with every cohort side by side, so that each version of its GWAS is built from one small table.
 # r: a row of candidate_cohorts.tsv; pair: FinnGen's row for its MVP pair (group sizes), or NULL where our pair is not FinnGen's.

@@ -1,0 +1,25 @@
+#!/usr/bin/env Rscript
+# Exploratory, after the first run of the rules of plan section 5.3 found no model (16 Dec 2026, 43 diseases): where the misfit lies, and what published alternatives
+# give. ODD chromosomes only, the half the factors were sought on; the even half is not read, so that it can still confirm a choice.
+#   Rscript nonukb/scripts/explore_misfit.R > nonukb/checks/misfit_odd_half.md
+suppressPackageStartupMessages(library(data.table)); for (f in c("utils", "01a_meta", "04_cfa")) source(sprintf("R/%s.R", f)); hush <- function(x) { utils::capture.output(v <- suppressMessages(suppressWarnings(x))); v }
+cfg <- read_config("config/pipeline.yaml"); o <- function(...) file.path(cfg$paths$output_dir, "bothsex_meta", ...); odd <- readRDS(o("ldsc/ldsc_odd.rds")); h <- fread(o("first_run/cfa/first_attempt_h2_qc.csv"))
+lab <- fread("nonukb/map_draft/disease_labels.tsv"); name <- function(x) fifelse(x %in% lab$finngen_endpoint, lab$label[match(x, lab$finngen_endpoint)], x); contested <- c("K11_ILEUS", "L12_DECUBITANSULCERANDPRESSURE", "L12_PSORIASIS", "N14_CALCUKIDUR", "C3_THYROID_GLAND_EXALLC")
+pd <- function(m) if (min(eigen(m, TRUE, TRUE)$values) <= 0) as.matrix(Matrix::nearPD(m, corr = FALSE)$mat) else m
+structure_of <- function(drop = NULL) {                                  # the rules of 03_efa.R
+  cs <- subset_covstruc(odd, setdiff(h[pass == TRUE]$trait, drop)); rg <- cov2cor(cs$S); dimnames(rg) <- list(colnames(cs$S), colnames(cs$S)); ind <- related_set(rg, cfg$efa$min_mean_rg)
+  P <- as.matrix(Matrix::nearPD(rg[ind, ind], corr = TRUE)$mat); k <- sum(eigen(P, TRUE, TRUE)$values > 1); L <- matrix(as.numeric(hush(psych::fa(P, nfactors = k, rotate = cfg$efa$rotation, fm = "minres", n.obs = 1e5))$loadings), length(ind), dimnames = list(ind, paste0("F", 1:k)))
+  list(ind = ind, cs = subset_covstruc(odd, ind), one = Filter(function(x) length(x) >= 3L, lapply(setNames(nm = colnames(L)), function(f) ind[max.col(abs(L), "first") == match(f, colnames(L)) & abs(L[, f]) >= cfg$efa$loading_min])), all = Filter(function(x) length(x) >= 3L, lapply(setNames(nm = colnames(L)), function(f) ind[L[, f] >= cfg$efa$loading_min])))
+}
+row <- function(what, s, model) { r <- fit_row(hush(fit_usermodel(s$cs, model)), "bifactor", s$ind); cat(sprintf("| %s | %d | %s | %s | %s |\n", what, length(s$ind), if (is.na(r$CFI)) "" else sprintf("%.3f", r$CFI), if (is.na(r$SRMR)) "" else sprintf("%.3f", r$SRMR), if (isTRUE(r$admissible)) "yes" else if (isTRUE(r$converged)) "no" else "no solution")) }
+nested <- function(s, d, correlated = FALSE) { m <- build_candidate_model("bifactor", s$ind, d, d); if (correlated) paste(grep("^F[0-9]+ ~~ 0\\*F", strsplit(m, "\n")[[1]], value = TRUE, invert = TRUE), collapse = "\n") else m }
+A <- structure_of(); B <- structure_of(contested)
+cat("**Exploratory fits on the odd chromosomes.** In-sample: the domains come from the same half.\n\n| Model | Diseases | CFI | SRMR | Valid solution |\n|---|---|---|---|---|\n")
+row("Bifactor, one domain per disease (our rule)", A, nested(A, A$one)); row("Bifactor, every loading of 0.30 or more", A, nested(A, A$all)); row("The same, domains correlated (as Foote et al.)", A, nested(A, A$all, TRUE))
+row("Without the five contested: our rule", B, nested(B, B$one)); row("Without the five contested: every loading of 0.30 or more", B, nested(B, B$all)); row("The same, domains correlated (as Foote et al.)", B, nested(B, B$all, TRUE))
+l <- as.data.table(hush(fit_usermodel(A$cs, build_candidate_model("common", A$ind, list())))$results)[op == "=~", .(rhs, s = as.numeric(STD_All))]; k <- l[s >= .5]$rhs; C <- list(ind = k, cs = subset_covstruc(odd, k)); row("One factor, diseases loading 0.50 or more (as Karlsson Linnér et al.)", C, build_candidate_model("common", k, list()))
+cat("\nDomains with every loading of 0.30 or more, without the five contested:\n\n"); for (f in names(B$all)) cat(sprintf("- %s: %s\n", sub("F", "domain ", f), paste(name(B$all[[f]]), collapse = ", ")))
+r <- as.data.table(hush(fit_usermodel(A$cs, nested(A, A$one)))$results)[op == "=~", .(lhs, rhs, s = as.numeric(STD_All))]; W <- matrix(0, length(A$ind), uniqueN(r$lhs), dimnames = list(A$ind, unique(r$lhs))); W[as.matrix(r[, .(rhs, lhs)])] <- r$s
+R <- cov2cor(pd(A$cs$S)); dimnames(R) <- list(A$ind, A$ind); D <- R - tcrossprod(W); diag(D) <- 0; w <- as.data.table(as.table(D))[as.character(V1) < as.character(V2)][order(-abs(N))][1:10]; share <- sort(colSums(D^2) / sum(D^2), decreasing = TRUE)
+cat("\n**Largest gaps between the observed and the modelled genetic correlation** (our rule, 20 diseases).\n\n| Pair | Observed | Modelled |\n|---|---|---|\n"); invisible(w[, cat(sprintf("| %s, %s | %.2f | %.2f |\n", name(as.character(V1)), tolower(name(as.character(V2))), R[cbind(as.character(V1), as.character(V2))], R[cbind(as.character(V1), as.character(V2))] - N), sep = "")])
+cat(sprintf("\nShare of the squared gaps by disease: %s. Root mean square standard error of a genetic correlation on this half: %.3f.\n", paste(sprintf("%s %.0f%%", tolower(name(names(share)[1:5])), 100 * share[1:5]), collapse = ", "), sqrt(mean(genetic_correlations(A$cs)$se^2))))

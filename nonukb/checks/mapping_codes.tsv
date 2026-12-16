@@ -82,9 +82,6 @@ Parkinson's disease	All of Us	NS_324.11	Parkinson's disease (Primary)	1.00				33
 Non-Hodgkin lymphoma	GBD to FinnGen	C3_NONHODGKIN_EXALLC	Non-Hodgkin lymphoma, all, excluding all cancers (controls excluding all cancers)	0.98		C86 C96					
 Non-Hodgkin lymphoma	MVP	202.2	Non-Hodgkins lymphoma	1.00	C86 C96 C88	C84	202 V10		0.91	202.2	Non-Hodgkins lymphoma
 Non-Hodgkin lymphoma	All of Us	CA_122.2	Non-Hodgkin lymphoma	1.00	C86 Z85		202		0.84	CA_122.2	Non-Hodgkin lymphoma
-Decubitus ulcer	GBD to FinnGen	L12_DECUBITANSULCERANDPRESSURE	Decubitus ulcer and pressure area	1.00							
-Decubitus ulcer	MVP	707.1	Decubitus ulcer	1.00			707		1.00	707.1	Decubitus ulcer
-Decubitus ulcer	All of Us	DE_686.1	Pressure ulcer	1.00			707		1.00	DE_686.1	Pressure ulcer
 Kidney cancer	GBD to FinnGen	C3_KIDNEY_NOTRENALPELVIS_EXALLC	Malignant neoplasm of kidney, except renal pelvis, excluding all cancers (controls excluding all cancers)	0.93		C65					
 Kidney cancer	MVP	189.11	Malignant neoplasm of kidney, except pelvis	1.00					1.00	189.11	Malignant neoplasm of kidney, except pelvis
 Kidney cancer	All of Us	CA_108.41	Malignant neoplasm of kidney, except pelvis	1.00					1.00	CA_108.41	Malignant neoplasm of kidney, except pelvis

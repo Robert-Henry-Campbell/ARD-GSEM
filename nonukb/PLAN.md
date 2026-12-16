@@ -104,7 +104,8 @@ heart disease, 672,000 for type 2 diabetes and 449,000 for atrial fibrillation. 
 | 29 | UK Biobank replication | Decided (16 December): our own GWAS, after the freeze, on FinnGen's definitions (section 2.2) |
 | 30 | GBD release | Confirmed (16 December): GBD 2021 |
 | 25 | Mapping record | Decided (16 December): the maps used and every judgement about a bad match or an implausible code are documented in `mapping.md`, and kept so |
-| 31 | Refits | Decided (16 December), on your condition that they take under a day; together about an hour. They need no factor GWAS and cannot change the model. (a) The frozen model in FinnGen alone and in MVP alone, not in All of Us alone, where 13 of 40 GWAS reach h² Z 4. (b) The model without five diseases a reviewer may not accept as chronic diseases of ageing: intestinal obstruction, pressure ulcer, psoriasis, kidney stones and thyroid cancer. The list is fixed here, before any model is seen |
+| 31 | Refits | Decided (16 December), on your condition that they take under a day; together about an hour. They need no factor GWAS and cannot change the model. (a) The frozen model in FinnGen alone and in MVP alone, not in All of Us alone, where 13 of 40 GWAS reach h² Z 4. (b) The model without five diseases a reviewer may not accept as chronic diseases of ageing: intestinal obstruction, pressure ulcer, psoriasis, kidney stones and thyroid cancer. The list is fixed here, before any model is seen. (Pressure ulcer has since left the list altogether: decision 32) |
+| 32 | After the first models | Decided (16 December, 15:42), after no candidate met the limits (best: bifactor of 20 diseases, CFI 0.849, SRMR 0.086 on the even chromosomes). (a) Pressure ulcer is excluded under the existing rule against diseases defined by an exposure, here pressure; 42 diseases remain. (b) A disease may belong to more than one domain, as in the frailty paper (section 5.3, rule 4). (c) The limits stay. If the model does not reach a CFI of 0.90, it comes back to you before anything else runs |
 
 ## 1. The design, and the guidance behind it
 
@@ -890,13 +891,16 @@ doi:10.1038/s41588-025-02269-0; its supplement read in full on 16 December).
 
 **Structure**
 
-4. **Factors and domains** (decided 16 December). On the odd chromosomes, as many factors as there are eigenvalues above 1,
-   with promax rotation. Each disease joins the domain it loads on most, at 0.30 or more; a domain needs three diseases.
+4. **Factors and domains** (decided 16 December; the second sentence changed the same day, decision 32). On the odd chromosomes, as many
+   factors as there are eigenvalues above 1, with promax rotation. Each disease joins every domain it loads on at 0.30 or more in size, so that
+   it can belong to more than one; a domain needs three diseases. This is what the frailty paper does, and it cites a simulation in which leaving out
+   a substantial second loading inflated the general factor and the usual fit indices did not show it. Until the first models were fitted a disease
+   joined only the domain of its largest loading. That was my proposal, stricter than the paper I said we were following, and I had not pointed it out.
 5. **Candidate models** (decided), all on the same diseases, fitted on the even chromosomes by DWLS: one factor;
    correlated factors; hierarchical (needs three domains); bifactor. A disease without a domain goes to that of its
    largest loading in the correlated and hierarchical models, and loads on the general factor only in the bifactor.
-   Maximum likelihood is a sensitivity analysis, not yet coded.
-6. **Refit** (decided). In the bifactor model a disease whose residual variance hits zero leaves its domain, keeps the
+   Maximum likelihood is a sensitivity analysis.
+6. **Refit** (decided). In the bifactor model a disease whose residual variance hits zero leaves its domains, keeps the
    general factor, and the model is refitted.
 7. **Admissible** (decided): the model converges, no residual is at zero and no standardized loading exceeds 1.
    - *Completed on 16 December, before any real model was fitted (my addition, for you to confirm).* The rules did not say where.
@@ -939,7 +943,27 @@ more complex one gains at least 0.01 in CFI. χ² is reported and decides nothin
   whatever this shows.
 - **No discriminant check** (dropped 15 December).
 
-**What the rules do on data whose structure we know** (simulation, no real genetic data; `scripts/sim_disease_number.R`).
+**What happened** (16 December)
+
+| Time | Rules | Best candidate on the even chromosomes | Outcome |
+|---|---|---|---|
+| 15:16 | As fixed before the start, 43 diseases; entry at h² Z ≥ 4 | Bifactor of 20 diseases: CFI 0.849 (0.855 corrected for noise), SRMR 0.086 | CFI misses |
+| 15:16 | The one retry, entry at h² Z ≥ 6 | Bifactor of 18 diseases: CFI 0.821 (0.825), SRMR 0.074 | CFI misses; nothing locked, no factor GWAS |
+
+A refit written separately from the pipeline gives the same numbers, and the genetic correlations show the patterns known from the
+literature, so neither the code nor a data file explains it. I then explored on the odd chromosomes only, which the even ones can still test
+(`scripts/explore_misfit.R`, `checks/misfit_odd_half.md`). The first bifactor falls short there too (0.865), so the misfit is
+structure and not chance. Intestinal obstruction and pressure ulcer each account for 12% of it. No alternative reached 0.90 there; the best was every
+loading of 0.30 or more kept, without the five contested diseases (0.896, SRMR 0.059). The published procedure in full, with domains that correlate
+with each other, has no valid solution on our data. Decision 32 followed.
+
+*What the Genomic SEM authors say about the limits.* CFI of 0.90 and SRMR of 0.10 are their "acceptable" level; they advise weighing the indices
+together, and warn that CFI can be low when many correlations are near zero (Grotzinger et al. 2019). In the same paper a model with CFI 0.848 and SRMR 0.212
+is called adequate, one with 0.893 and 0.109 good, and both went on to a factor GWAS. The frailty paper calls 0.89 and 0.07 a good fit. The externalizing GWAS
+(Karlsson Linnér et al. 2021, doi:10.1038/s41593-021-00908-3) preregistered CFI above 0.9 and SRMR below 0.08; every model of its 11 traits failed, and it kept the
+limits and cut the traits to the seven that loaded at least 0.50 on one factor (0.957, 0.079).
+
+**What the rules do on data whose structure we know** (simulation, with one domain per disease, the rule until decision 32; no real genetic data; `scripts/sim_disease_number.R`).
 The 44 candidates of that morning have their real sample sizes. Heritabilities (median 5%) and loadings are assumed, so the numbers
 compare rules; they do not predict our result.
 

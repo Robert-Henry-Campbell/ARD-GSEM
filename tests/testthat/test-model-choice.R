@@ -39,11 +39,21 @@ test_that("diseases that share too little with the others leave, in one pass", {
   expect_length(related_set(diag(5) |> `dimnames<-`(list(1:5, 1:5))), 0L)                     # unrelated diseases: nothing to model
 })
 
-test_that("each disease joins the factor it loads on most, at the cut or above, and small domains go", {
+test_that("each disease joins every factor it loads on at the cut or above, and small domains go", {
   L <- matrix(c(.6, .5, -.7, .1, .29, .2, .35,  .2, .55, .1, .6, .1, .30, .8), ncol = 2L, dimnames = list(paste0("T", 1:7), c("F1", "F2")))
-  expect_equal(assign_domains(L, min_traits = 2L), list(F1 = c("T1", "T3"), F2 = c("T2", "T4", "T6", "T7")))
-  expect_equal(names(assign_domains(L)), "F2")
+  expect_equal(assign_domains(L), list(F1 = c("T1", "T2", "T3", "T7"), F2 = c("T2", "T4", "T6", "T7")))         # T2 and T7 are in both; T3's loading is negative; T5 is in neither
+  expect_length(assign_domains(L, smin = .56), 0L)                                                               # two each: too few for a domain
+  expect_equal(assign_domains(L, smin = .56, min_traits = 2L), list(F1 = c("T1", "T3"), F2 = c("T4", "T7")))
   expect_length(assign_domains(L, smin = .9), 0L)
+})
+
+test_that("a disease that belongs to two domains is recovered as such, and leaving out its second loading inflates the general factor", {
+  ind <- paste0("T", 1:9); dom <- list(F1 = ind[1:4], F2 = ind[4:6], F3 = ind[7:9]); one <- list(F1 = ind[1:4], F2 = ind[5:6], F3 = ind[7:9])
+  g <- rep(.5, 9); l <- matrix(0, 9, 3); l[1:4, 1] <- c(.6, .5, .55, .45); l[4:6, 2] <- c(.5, .6, .55); l[7:9, 3] <- c(.5, .6, .4)
+  rg <- tcrossprod(g) + tcrossprod(l); diag(rg) <- 1; dimnames(rg) <- list(ind, ind); x <- cov_struc(rg * .05, se = 5e-4)
+  fit <- function(d) { f <- suppressWarnings(fit_usermodel(x, build_candidate_model("bifactor", ind, d, d))); r <- as.data.table(f$results)[op == "=~"]; list(row = fit_row(f, "bifactor", ind), l = setNames(abs(as.numeric(r$STD_All)), paste(r$lhs, r$rhs))) }
+  a <- fit(dom); expect_true(a$row$admissible); expect_gt(a$row$CFI, .999); expect_equal(unname(a$l[paste("ARD", ind)]), g, tolerance = .02); expect_equal(unname(a$l[c("F1 T4", "F2 T4")]), c(.45, .5), tolerance = .03)
+  b <- fit(one["F1"] |> c(one["F3"])); expect_lt(b$row$CFI, a$row$CFI); expect_gt(b$l[["ARD T4"]], a$l[["ARD T4"]] + .05)
 })
 
 test_that("a disease whose residual hits its bound leaves its domain and the model is refitted", {
@@ -143,6 +153,11 @@ stage_fixture <- function(envir = parent.frame()) {
 # Truth: a general factor, three domains of three, T10 on the general factor only, T11 unrelated to everything
 loads <- list(g = c(rep(c(.7, .5, .35), 3), .6, 0), d = c(rep(c(.3, .5, .7), 3), 0, 0), f = c(rep(1:3, each = 3), 4, 5))
 truth <- with(loads, tcrossprod(g) + tcrossprod(d) * outer(f, f, "==")); diag(truth) <- 1; colnames(truth) <- paste0("T", 1:11)
+
+test_that("a disease taken off the list after the regressions ran does not enter", {
+  x <- stage_fixture(); x$put(truth); f <- file.path(x$cfg$paths$manifest_dir, "bothsex_meta_manifest.rda"); load(f); manifest <- manifest[manifest$phenotype != "T4", ]; save(manifest, file = f)
+  expect_equal(run_entry(x$cfg, "bothsex_meta", 4), paste0("T", c(1:3, 5:11))); expect_equal(fread(x$out("ldsc", "h2_qc.csv"))$trait, paste0("T", c(1:3, 5:11)))
+})
 
 test_that("the entry table says who enters and why the others do not", {
   x <- stage_fixture(); rg <- truth; rg[1, 2] <- rg[2, 1] <- .95; even <- rg; even[4, 4] <- -.1

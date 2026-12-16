@@ -22,8 +22,8 @@ ICD-10 overlap that matches phenotypes weights codes by UK Biobank diagnosis cou
 
 **The disease list is a rule, not a choice (Robert, 16 Dec 2026, option B).** GBD's main disease level, with three exclusions
 wherever GBD files them: no infectious disease; no symptom or sign, diseases only; no disease defined by an exposure (silicosis,
-coal workers' lung and the like). `nonukb/scripts/build_indicator_list.py` applies it. Robert reviewed all 44 matches one by one
-on 16 Dec 2026, before any factor model; 43 diseases remain. Never add or drop a disease by hand: change the rule with Robert, or
+coal workers' lung, pressure ulcer). `nonukb/scripts/build_indicator_list.py` applies it. Robert reviewed all 44 matches one by one
+on 16 Dec 2026, before any factor model; 42 diseases remain. Never add or drop a disease by hand: change the rule with Robert, or
 record a departure in the script with its reason.
 
 ## 1. Launch long jobs detached, so they outlive the session

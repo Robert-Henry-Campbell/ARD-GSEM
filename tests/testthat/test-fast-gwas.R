@@ -28,6 +28,19 @@ test_that("the closed form reproduces userGWAS for every model type", {
   }
 })
 
+test_that("the closed form reproduces userGWAS when a disease belongs to two domains", {
+  skip_if_not_installed("GenomicSEM"); quiet <- function(x) { capture.output(r <- suppressWarnings(x)); r }
+  two <- list(F1 = nm[1:4], F2 = nm[4:6], F3 = nm[7:9]); l <- sapply(two, function(x) d * (nm %in% x)); cv <- covs; cv$S <- (tcrossprod(g) + tcrossprod(l)) * .05; diag(cv$S) <- .05; colnames(cv$S) <- nm
+  for (type in c("correlated", "bifactor")) {
+    spec <- list(model_type = type, general_name = "ARD", general_traits = nm, factors = model_factors(type, two), gwas_model = build_candidate_model(type, nm, two, add_snp = TRUE), sub = paste0(model_factors(type, two), " ~ SNP"))
+    fit <- quiet(GenomicSEM::usermodel(cv, "DWLS", build_candidate_model(type, nm, two), std.lv = TRUE)); L <- snp_loadings(fit, spec, nm); expect_true(all(L["T4", c("F1", "F2")] != 0))
+    ref <- quiet(GenomicSEM::userGWAS(cv, snps, "DWLS", spec$gwas_model, sub = spec$sub, parallel = FALSE, smooth_check = TRUE, std.lv = TRUE, Q_SNP = TRUE, printwarn = TRUE)); m <- smooth_snps(snps[paste0("beta.", nm)], snps[paste0("se.", nm)], maf, cv$S, I)
+    fast <- closed_form_gwas(m$B, m$SE, L, I)
+    for (i in seq_along(spec$factors)) { expect_equal(fast$est[, i], ref[[i]]$est, tolerance = .02, info = type); expect_equal(fast$se[, i], ref[[i]]$SE, tolerance = .02, info = type); expect_equal(fast$q[, i], ref[[i]]$Q_SNP, tolerance = .02, info = type); expect_equal(unname(fast$df[i]), ref[[i]]$Q_SNP_df[1]) }
+    expect_true(all(compare_gwas(fast, ref, spec$factors)$pass), info = type)
+  }
+})
+
 test_that("the comparison with userGWAS fails when it should", {
   fast <- list(est = cbind(ARD = fe), se = cbind(ARD = rep(.01, n)), q = cbind(ARD = rep(5, n)), df = c(8L)); ref <- list(data.frame(est = fe, SE = .01, Q_SNP = 5, Q_SNP_df = 8))
   ref[[1]] <- ref[[1]][rep(1, n), ]; ref[[1]]$est <- fe; expect_true(compare_gwas(fast, ref, "ARD")$pass)

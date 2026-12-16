@@ -1219,10 +1219,10 @@ related_set <- function(rg, min_rg = 0.10) {
   rownames(rg)[rowMeans(rg, na.rm = TRUE) > min_rg]
 }
 
-# EFA loadings (diseases x factors) -> domains: each disease on the factor it loads on most, at smin or more.
+# EFA loadings (diseases x factors) -> domains: each disease on every factor it loads on at smin or more in size, as in Foote et al. 2025
+# (Robert, 16 Dec 2026, after the first models; before, only the factor of its largest loading).
 assign_domains <- function(L, smin = 0.30, min_traits = 3L) {
-  top <- apply(abs(L), 1, which.max); keep <- abs(L)[cbind(seq_len(nrow(L)), top)] >= smin
-  d <- split(rownames(L)[keep], factor(colnames(L)[top[keep]], levels = colnames(L)))
+  d <- lapply(setNames(nm = colnames(L)), function(f) rownames(L)[abs(L[, f]) >= smin])
   d[lengths(d) >= min_traits]
 }
 

@@ -42,5 +42,5 @@ test_that("a refit on the same data returns the frozen loadings, and copes with 
 
 test_that("a cohort that does not have a disease leaves it out, and the contested diseases are on the list", {
   x <- list(snps = data.table(SNP = "rs1", A1 = "G", A2 = "A", fg_beta = .1, fg_se = .1, fg_af = .3), counts = list(fg = c(100, 900))); expect_null(refit_gwas(x, row, "mvp")); expect_equal(refit_gwas(x, row, "fg")$gwas$effect, .1)
-  co <- read_cohorts(file.path(project_root, "nonukb/map_draft/candidate_cohorts.tsv")); expect_true(all(CONTESTED %in% co[meets_floor == "yes"]$finngen_endpoint)); expect_length(CONTESTED, 5L)
+  co <- read_cohorts(file.path(project_root, "nonukb/map_draft/candidate_cohorts.tsv")); expect_true(all(CONTESTED %in% co[meets_floor == "yes"]$finngen_endpoint)); expect_length(CONTESTED, 4L)
 })

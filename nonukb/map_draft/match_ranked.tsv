@@ -233,10 +233,6 @@ Stomach cancer	C3_STOMACH_EXALLC	MVP	1	151	Cancer of stomach	1.00	0.68	yes
 Stomach cancer	C3_STOMACH_EXALLC	All of Us	1	CA_101.2	Malignant neoplasm of stomach	0.87	0.62	yes
 Stomach cancer	C3_STOMACH_EXALLC	All of Us	2	CA_101	Malignant neoplasm of the digestive organs	0.05	0.05	
 Stomach cancer	C3_STOMACH_EXALLC	All of Us	3	CA_130	Cancer (solid tumor, excluding BCC)	0.01	0.01	
-Decubitus ulcer	L12_DECUBITANSULCERANDPRESSURE	MVP	1	707.1	Decubitus ulcer	1.00	1.00	yes
-Decubitus ulcer	L12_DECUBITANSULCERANDPRESSURE	MVP	2	707	Chronic ulcer of skin	0.60	0.56	
-Decubitus ulcer	L12_DECUBITANSULCERANDPRESSURE	All of Us	1	DE_686.1	Pressure ulcer	1.00	1.00	yes
-Decubitus ulcer	L12_DECUBITANSULCERANDPRESSURE	All of Us	2	DE_686	Chronic ulcer of skin	0.60	0.60	
 Brain and central nervous system cancer	C3_BRAIN_EXALLC	MVP	1	191.11	Cancer of brain	1.00	0.58	yes
 Brain and central nervous system cancer	C3_BRAIN_EXALLC	MVP	2	191.1	Cancer of brain and nervous system	0.94	0.39	
 Brain and central nervous system cancer	C3_BRAIN_EXALLC	MVP	3	191	Manlignant and unknown neoplasms of brain and nervous system	0.73	0.35	

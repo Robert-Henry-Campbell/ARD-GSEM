@@ -69,7 +69,7 @@ bound_traits <- function(fit, indicators) {
   r[op == "~~" & lhs == rhs & lhs %in% indicators & abs(as.numeric(unstand_est) - 0.001) < 1e-5]$lhs
 }
 
-# Bifactor model with the refit rule (plan section 5.3): a disease whose residual sits on its bound leaves its domain,
+# Bifactor model with the refit rule (plan section 5.3): a disease whose residual sits on its bound leaves its domains,
 # keeps the general factor, and the model is refitted. fits_on(domains) returns a list of fits, one per set of chromosomes; a
 # bound in any of them counts, so that the model chosen on the even half is the one frozen on the full genome.
 refit_bifactor <- function(fits_on, indicators, domains, min_traits = 3L) {

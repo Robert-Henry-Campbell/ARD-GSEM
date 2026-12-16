@@ -33,6 +33,7 @@ run_ldsc <- function(config, sex) {
 run_entry <- function(config, sex, z_min) {
   out_dir <- file.path(config$paths$output_dir, sex, "ldsc")
   ld <- lapply(setNames(nm = c("full", "odd", "even")), function(h) readRDS(file.path(out_dir, sprintf("ldsc_%s.rds", h))))
+  load(file.path(config$paths$manifest_dir, "bothsex_meta_manifest.rda")); ld <- lapply(ld, subset_covstruc, intersect(colnames(ld$full$S), manifest$phenotype))   # only diseases still on the list
   S <- ld$full$S; traits <- colnames(S)
   h2 <- data.table(trait = traits, h2 = diag(S), se = sqrt(diag(ld$full$V)[vech_diag_index(length(traits))]), h2_odd = diag(ld$odd$S), h2_even = diag(ld$even$S))[, z := h2 / se]
   entered <- entry_set(setNames(h2$z, traits), ld[c("odd", "even")], z_min, config$ldsc$max_smoothing_se)

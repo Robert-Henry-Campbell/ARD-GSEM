@@ -1,7 +1,7 @@
 # EFA stage: structure discovery on the odd-chromosome half (plan section 5.3; 04_cfa confirms on the even half), by
 # the rules of the published frailty model (Foote et al. 2025). Diseases that share too little with the rest leave first
-# (related_set); then as many factors as eigenvalues above 1, promax rotation, and each disease on the factor it loads
-# on most, at loading_min or more. A domain needs min_indicators_per_factor diseases.
+# (related_set); then as many factors as eigenvalues above 1, promax rotation, and each disease on every factor it loads
+# on at loading_min or more. A domain needs min_indicators_per_factor diseases.
 
 run_efa <- function(config, sex, ldsc_results = NULL) {
   log_info("efa", sprintf("=== EFA stage: %s ===", sex))

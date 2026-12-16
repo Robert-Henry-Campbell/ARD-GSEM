@@ -40,12 +40,12 @@ confidently below 0.8), and a refit that keeps only close matches, overlap of at
 | Check | Result |
 |---|---|
 | Known answer: FinnGen's 330 published pairs, 327 of which can be scored | Our rule picks the same MVP phenotype for 306 (94%); theirs is in our top three for 325; 304 (93%) score at least 0.5 |
-| Code frequencies from US clinics (MVP case counts) in place of UK hospital counts | The same match is best for 32 of 38 (MVP) and 38 of 40 (All of Us). The differences were read one by one. Three were real and are settled (melanoma, bacterial skin disease, intestinal obstruction); the rest are near-ties, narrower groups (colon without rectum) or rare codes given too much weight |
+| Code frequencies from US clinics (MVP case counts) in place of UK hospital counts | The same match is best for 31 of 37 (MVP) and 37 of 39 (All of Us). The differences were read one by one. Three were real and are settled (melanoma, bacterial skin disease, intestinal obstruction); the rest are near-ties, narrower groups (colon without rectum) or rare codes given too much weight |
 | Codes shared between two diseases in one cohort | No pair shares more than one code, which is now a rule. Three pairs share one code that names both diseases (such as diabetic kidney disease), which is correct |
 | ICD-9, which covers US records before October 2015 | The same diseases, with the additions listed in section 4 |
 | PhecodeX 1.0 against 1.1, which corrects mapping errors | 47 of the 62 All of Us codes considered are unchanged. The rest gain codes introduced since 2023, or gain or lose one or two minor codes |
 | Direction of effect at FinnGen's lead variants | 89% the same over the 90 files checked (MVP 92%, All of Us 87%), dropped matches included |
-| Genetic correlation with FinnGen's GWAS of the same disease (16 December; `checks/cohort_agreement.tsv`) | 78 comparisons, median 0.84 (MVP 0.81, All of Us 0.86); five could not be estimated. Two are confidently below 0.8 and are left out (section 4). MVP and All of Us agree with each other more closely than either does with FinnGen, whose controls exclude related diagnoses |
+| Genetic correlation with FinnGen's GWAS of the same disease (16 December; `checks/cohort_agreement.tsv`) | 76 comparisons, median 0.84 (MVP 0.81, All of Us 0.86); three could not be estimated. Two are confidently below 0.8 and are left out (section 4). MVP and All of Us agree with each other more closely than either does with FinnGen, whose controls exclude related diagnoses |
 
 Tables: `checks/mapping_finngen_pairs.tsv`, `checks/mapping_codes.tsv` (every code category added or left out, for every
 disease and cohort), `checks/mapping_shared_codes.tsv`, `checks/aligned_files.tsv`. All but the last come from
@@ -121,6 +121,11 @@ Every other match was read and raised no concern; the one-line notes are in `map
   workers' pneumoconiosis. No FinnGen phenotype had matched it. Two causes that GBD defines by what brought them on, liver disease
   due to alcohol and due to hepatitis C, are out already because GBD gives them no ICD-10 codes. Contact dermatitis is arguably
   defined by an exposure too; Robert kept it in the review, on FinnGen alone, and the criterion has not been stretched to it.
+- **Pressure ulcer is defined by an exposure: pressure (decided 16 December at 15:42, after the first models).** Robert judged that the
+  criterion above covers it, and it left the list, which now holds 42 diseases. This came after a result: it was one of the 20 diseases of the first models,
+  which no candidate fitted within the limits, and we knew that it accounted for 12% of the misfit on the odd chromosomes. The reason given is its
+  definition, not the fit. By the same reading contact dermatitis would leave too; that is open, and changes no model, because its heritability is too weak
+  to enter (*Z* 2.6).
 - **Not on the list by rule:** 13 causes without a usable FinnGen phenotype or without ICD-10 codes, each with its reason
   in `PLAN.md` section 2.4. Leukaemia is the closest miss: overlap 0.496 against a bar of 0.5.
 - **Below the sample-size floor of 5,000, All of Us included:** cervical cancer (3,498), bone cancer (3,952), motor

@@ -37,7 +37,6 @@ Interstitial lung disease and pulmonary sarcoidosis	3	Chronic respiratory diseas
 Vascular intestinal disorders	3	Digestive diseases		0.95	8.65e-07	1	6	yes		K11_VASCINT	Vascular disorders of the intestines	12	both	1.00	1.00	1.00	2545	394725	10114	441
 Ovarian cancer	3	Neoplasms		1	6.39e-07	1	1	yes		C3_OVARY_EXALLC	Malignant neoplasm of ovary, excluding all cancers (controls excluding all cancers)	12	female	1.00	1.00	1.00	2339	222078	9258	
 Stomach cancer	3	Neoplasms		1	6.39e-07	1	9	yes		C3_STOMACH_EXALLC	Malignant neoplasm of stomach, excluding all cancers (controls excluding all cancers)	12	both	1.00	1.00	1.00	2296	378749	9128	151
-Decubitus ulcer	3	Skin and subcutaneous diseases		1	4.29e-07	1	5	yes		L12_DECUBITANSULCERANDPRESSURE	Decubitus ulcer and pressure area	12	both	1.00	1.00	1.00	2121	465673	8445	707.1
 Brain and central nervous system cancer	3	Neoplasms		0.9833	4.29e-07	1	21	yes		C3_BRAIN_EXALLC	Malignant neoplasm of brain, excluding all cancers (controls excluding all cancers)	12	both	0.94	0.94	1.00	1894	378749	7538	191.11
 Lip and oral cavity cancer	3	Neoplasms		1	6.39e-07	1	39	yes		C3_ORALCAVITY_EXALLC	Malignant neoplasm of oral cavity, excluding all cancers (controls excluding all cancers)	12	both	0.77	0.77	1.00	1614	378749	6428	
 Multiple myeloma	3	Neoplasms		1	6.39e-07	1	11	yes		C3_MULT_MYELOMA_EXALLC	Multiple myeloma, excluding all cancers (controls excluding all cancers)	12	both	0.84	0.84	1.00	1608	378739	6404	

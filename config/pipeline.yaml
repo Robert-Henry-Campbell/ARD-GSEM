@@ -114,7 +114,7 @@ ldsc:
 efa:
   rotation: promax
   min_mean_rg: 0.10       # a disease whose mean rg with the others (odd half) is at or below this leaves before the EFA
-  loading_min: 0.30       # a disease joins the factor it loads on most, at this loading or more
+  loading_min: 0.30       # a disease joins every factor it loads on at this or more
 
 cfa:
   estimator: DWLS
