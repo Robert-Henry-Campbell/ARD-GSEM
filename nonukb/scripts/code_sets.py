@@ -1,18 +1,13 @@
 #!/usr/bin/env python3
-"""Draft crosswalk: GBD age-related-disease unit -> ICD-10 -> FinnGen endpoint / MVP phecode /
-FinnGen's published UKB pairing (kept for the replication of the frozen model).
+"""ICD-10 code sets and the overlap rule that matches phenotypes across GBD, FinnGen, MVP and All of Us.
 
-DRAFT for the plan in ../PLAN.md (section 2). It ranks candidates by ICD-10 code-set overlap,
-intersection over union of the two code sets (the rule FinnGen used to pair its endpoints with MVP
-phecodes, refs/README_mvp_ukbb.txt), each code weighted by how often it is recorded: aggregate counts of
-UK Biobank hospital diagnoses from the GWAS project. Without the weights, rare sub-codes count as much as
-common ones and the picks go wrong (stroke -> intracerebral haemorrhage, low back pain -> sciatica).
-No UK Biobank genotype, GWAS or model result is read.
-
-Standard library only. Run:
-  python3 -I scripts/build_draft_crosswalk.py --refs refs --gwas /mnt/sdg/robert/ardmr/GWAS --out map_draft
+overlap(): intersection over union of two code sets, the rule FinnGen used to pair its endpoints with MVP
+phecodes (refs/README_mvp_ukbb.txt), each code weighted by how often it is recorded: aggregate counts of UK
+Biobank hospital diagnoses from the GWAS project. Without the weights, rare sub-codes count as much as common
+ones and the picks go wrong (stroke -> intracerebral haemorrhage). No UK Biobank genotype, GWAS or model
+result is read. Standard library only; imported by build_indicator_list.py and match_cohorts.py.
 """
-import argparse, csv, os, re, sys, collections
+import csv, os, re, collections
 
 csv.field_size_limit(10 ** 9)
 
@@ -110,7 +105,8 @@ def load_gbd_units(gwas, leaves):
 # FinnGen endpoints: hospital-discharge ICD-10 regex (+ recursive INCLUDE, - exclusions);
 # cancer endpoints fall back to the cancer-registry topography code.
 # ---------------------------------------------------------------------------------------------
-def load_finngen(refs, leaves):
+def load_finngen(refs, leaves, also_r13=()):
+    """Release 12 endpoints -> name, ICD-10 set, cases, controls, Neff; `also_r13` adds endpoints of release 13."""
     rows = read_tsv(os.path.join(refs, "finngen_endpoints_DF12_2023-05-17_public.tsv"))
     defs = {r["NAME"]: r for r in rows if r.get("NAME")}
     leaf_list = sorted(leaves)
@@ -162,6 +158,13 @@ def load_finngen(refs, leaves):
         eps[nm] = {"name": r["phenotype"], "codes": cs, "cases12": ca, "controls12": co,
                    "neff12": neff(ca, co), "cases13": num(r13["num_cases"]) if r13 else None,
                    "defined": base(nm) in defs}
+    for nm in also_r13:
+        r = man13[nm]
+        ca, co = num(r["num_cases"]), num(r["num_controls"])
+        eps[nm] = {"name": r["phenotype"], "codes": codes(base(nm)), "cases12": ca, "controls12": co, "neff12": neff(ca, co),
+                   "cases13": ca, "defined": base(nm) in defs}
+    for nm, e in eps.items():
+        e["sex"] = {"1": "male", "2": "female"}.get((defs.get(base(nm), {}).get("SEX") or "").strip(), "both")
     return eps, bad
 
 
@@ -245,109 +248,3 @@ def fmt(x, d=2):
 
 def fmt_int(x):
     return "" if x is None else "%d" % round(x)
-
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--refs", required=True)
-    ap.add_argument("--gwas", required=True)
-    ap.add_argument("--out", required=True)
-    ap.add_argument("--min-neff", type=float, default=5000.0)
-    a = ap.parse_args()
-    os.makedirs(a.out, exist_ok=True)
-
-    leaves, w, title = load_universe(a.gwas)
-    units = load_gbd_units(a.gwas, leaves)
-    fg, bad = load_finngen(a.refs, leaves)
-    mvp, pheinfo = load_phecodes(a.refs, leaves)
-    fg_mvp = {r["fg_phenotype"]: r for r in read_tsv(os.path.join(a.refs, "FinnGen_R12_MVP_UKBB_mapping.tsv"))}
-    fg_ukb = {r["fg_phenotype"]: r for r in read_tsv(os.path.join(a.refs, "finngen_R12_meta_analysis_mapping_with_definitions.tsv"))}
-
-    sys.stderr.write("universe leaves %d | GBD units %d | FinnGen R12 endpoints %d (%d with an ICD-10 set; %d bad regex) | "
-                     "MVP EUR phecodes %d (%d with an ICD-10 set) | FinnGen-MVP pairs %d | FinnGen-UKB pairs %d\n" %
-                     (len(leaves), len(units), len(fg), sum(bool(e["codes"]) for e in fg.values()), len(bad),
-                      len(mvp), sum(bool(p["codes"]) for p in mvp.values()), len(fg_mvp), len(fg_ukb)))
-
-    def describe_fg(tgt):
-        """Best FinnGen R12 endpoint for an ICD-10 code set, with its published MVP and UKB partners."""
-        bf = best(tgt, fg, w, a.min_neff, "neff12", prefer=(fg_mvp, fg_ukb))
-        d = {}
-        if not bf:
-            return d, None
-        jw, ep, o, _ = bf[0]
-        e = fg[ep]
-        d.update(finngen_endpoint=ep, finngen_name=e["name"], fg_jaccard_w=fmt(jw), fg_recall=fmt(o["recall"]),
-                 fg_precision=fmt(o["precision"]), fg_cases_R12=fmt_int(e["cases12"]), fg_cases_R13=fmt_int(e["cases13"]),
-                 fg_neff_R12=fmt_int(e["neff12"]),
-                 finngen_alt="; ".join("%s (%.2f)" % (t[1], t[0]) for t in bf[1:3]))
-        ne = e["neff12"] or 0.0
-        pub = fg_mvp.get(ep)
-        if pub:
-            ca, co = num(pub["MVP_EUR_n_cases"]), num(pub["MVP_EUR_n_controls"])
-            d.update(mvp_phecode_fg_published=phe_norm(pub["mvp_phenotype"]), mvp_cases_EUR=fmt_int(ca),
-                     mvp_neff_EUR=fmt_int(neff(ca, co)))
-            ne += neff(ca, co) or 0.0
-        ukb = fg_ukb.get(ep) or (pub if pub and pub.get("ukbb_phenotype") not in (None, "", "NA") else None)
-        if ukb:
-            d.update(ukb_replication_pheno=ukb["ukbb_phenotype"], ukb_cases=ukb["ukbb_n_cases"])
-        d["discovery_neff_sum"] = fmt_int(ne)
-        return d, jw
-
-    def describe_mvp(tgt):
-        bm = best(tgt, mvp, w, a.min_neff, "neff")
-        if not bm:
-            return {}
-        jw, pc, o, _ = bm[0]
-        return dict(mvp_phecode_own=pc, mvp_own_name=mvp[pc]["name"], mvp_own_jaccard_w=fmt(jw),
-                    mvp_own_neff_EUR=fmt_int(mvp[pc]["neff"]))
-
-    # ---------------- Table 1: one row per GBD unit ----------------
-    cols = ["gbd_unit", "gbd_unit_id", "gbd_level", "gbd_parent_l2", "residual_unit", "n_icd10_codes",
-            "icd10_3char_top", "n_icd10_3char",
-            "finngen_endpoint", "finngen_name", "fg_jaccard_w", "fg_recall", "fg_precision",
-            "fg_cases_R12", "fg_cases_R13", "fg_neff_R12", "finngen_alt",
-            "mvp_phecode_fg_published", "mvp_cases_EUR", "mvp_neff_EUR",
-            "mvp_phecode_own", "mvp_own_name", "mvp_own_jaccard_w", "mvp_own_neff_EUR",
-            "ukb_replication_pheno", "ukb_cases", "discovery_neff_sum", "tier"]
-    rows1 = []
-    for name, u in units.items():
-        tgt = u["codes"]
-        wt = sum(w.get(c, 0.0) for c in tgt)
-        cats = collections.Counter()
-        for c in tgt:
-            cats[c[:3]] += w.get(c, 0.0)
-        top = ", ".join("%s (%d%%)" % (k, round(100 * v / wt)) for k, v in cats.most_common(3) if wt > 0)
-        row = dict.fromkeys(cols, "")
-        row.update(gbd_unit=name, gbd_unit_id=u["unit_id"], gbd_level=u["level"], gbd_parent_l2=u["parent2"],
-                   residual_unit=u["residual"], n_icd10_codes=len(tgt), icd10_3char_top=top, n_icd10_3char=len(cats))
-        d, jw = describe_fg(tgt)
-        row.update(d)
-        row.update(describe_mvp(tgt))
-        fj = jw or 0.0
-        row["tier"] = ("A" if fj >= 0.8 else "B" if fj >= 0.5 else "C" if fj > 0 else "D")
-        rows1.append(row)
-    with open(os.path.join(a.out, "gbd_unit_crosswalk_draft.tsv"), "w", newline="") as f:
-        wr = csv.DictWriter(f, fieldnames=cols, delimiter="\t")
-        wr.writeheader()
-        wr.writerows(rows1)
-
-    # ---------------- Summary ----------------
-    def n(pred):
-        return sum(1 for r in rows1 if pred(r))
-    nonres = [r for r in rows1 if r["residual_unit"].upper() != "TRUE"]
-    lines = ["GBD both-sex ARD units: %d (%d specific causes, %d residual level-2 units)" %
-             (len(rows1), len(nonres), len(rows1) - len(nonres)),
-             "tier A (weighted Jaccard >= 0.8 with a FinnGen R12 endpoint, Neff >= %d): %d" % (a.min_neff, n(lambda r: r["tier"] == "A")),
-             "tier B (0.5-0.8): %d" % n(lambda r: r["tier"] == "B"),
-             "tier C (< 0.5; endpoint is a component or a superset): %d" % n(lambda r: r["tier"] == "C"),
-             "tier D (no endpoint with Neff >= %d): %d" % (a.min_neff, n(lambda r: r["tier"] == "D")),
-             "tier A+B with a FinnGen-published MVP phecode: %d" % n(lambda r: r["tier"] in "AB" and r["mvp_phecode_fg_published"]),
-             "tier A+B with a FinnGen-published UKB phenotype: %d" % n(lambda r: r["tier"] in "AB" and r["ukb_replication_pheno"]),
-             "tier A+B with FinnGen Neff >= 20,000: %d" % n(lambda r: r["tier"] in "AB" and (num(r["fg_neff_R12"], 0) or 0) >= 20000)]
-    with open(os.path.join(a.out, "crosswalk_draft_summary.txt"), "w") as f:
-        f.write("\n".join(lines) + "\n")
-    sys.stderr.write("\n".join(lines) + "\n")
-
-
-if __name__ == "__main__":
-    main()

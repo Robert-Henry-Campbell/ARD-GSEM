@@ -8,7 +8,7 @@ project:
 
 paths:
   sumstats_dir: data/meta             # discovery GWAS, written by our meta-analysis stage (plan 3.3)
-  manifest_dir: code/nonukb/manifests
+  manifest_dir: data/meta
   meta_dir: output/meta
   reference_dir: /mnt/sdg/robert/ardmr/GSEM/reference
   output_dir: output
@@ -43,13 +43,12 @@ panukb:
     info: info
     af: af_EUR
 
-# The discovery GWAS: our own European-ancestry meta-analysis of FinnGen, MVP and All of Us (plan 3.3).
-# The meta-analysis stage is not written yet. When it is, it fills in the manifests, the effect columns
-# (beta, se, pval: munge has no defaults for them) and one af_cohorts entry per cohort; until then munge
-# and setup stop. No UK Biobank column may appear here (assert_no_ukb_discovery).
+# The discovery GWAS: our own European-ancestry meta-analysis of FinnGen, MVP and All of Us (plan 3.3;
+# R/01a_meta.R, written by nonukb/scripts/run_meta.R). No UK Biobank column may appear here
+# (assert_no_ukb_discovery).
 bothsex_meta:
-  manifest: data/meta/discovery_manifest.tsv
-  manifest_rda: data/meta/discovery_manifest.rda
+  manifest: data/meta/bothsex_meta_manifest.tsv
+  manifest_rda: data/meta/bothsex_meta_manifest.rda
   chain_file: /mnt/sdg/robert/ardmr/GSEM/reference/chains/hg38ToHg19.over.chain
   genome_build: GRCh38           # source build, before liftover
   columns:
@@ -59,7 +58,13 @@ bothsex_meta:
     alt: ALT
     snp: SNP
     rsid: rsid
-  af_cohorts: []
+    beta: beta
+    se: se
+    pval: pval
+  af_cohorts:
+    - {name: fg, af_col: fg_af_alt, beta_col: fg_beta, manifest_n_cases: fg_n_cases, manifest_n_controls: fg_n_controls}
+    - {name: mvp, af_col: mvp_af_alt, beta_col: mvp_beta, manifest_n_cases: mvp_n_cases, manifest_n_controls: mvp_n_controls}
+    - {name: aou, af_col: aou_af_alt, beta_col: aou_beta, manifest_n_cases: aou_n_cases, manifest_n_controls: aou_n_controls}
   fg_only_columns:               # raw FinnGen single-cohort GWAS schema
     chr: "#chrom"
     pos: pos

@@ -1,50 +1,55 @@
-indicator	verdict	sex	finngen_endpoint	fg_cases_R12	fg_neff_R12	mvp_phecode	mvp_phecode_name	mvp_pairing	mvp_match	mvp_note	mvp_cases_EUR	mvp_controls_EUR	mvp_neff_EUR	allofus_phecodeX	allofus_match	allofus_cases_EUR	allofus_controls_EUR	allofus_neff_EUR	neff_finngen_mvp	neff_all_cohorts
-Diabetes mellitus	keep	both	T2D	82878	275021	250.2	Type 2 diabetes	FinnGen's	published		154194	278454	396960	EM_202.2	close	24702	146744	84572	671981	756552
-Ischemic heart disease	keep	both	I9_IHD	84088	279825	411	Ischemic Heart Disease	FinnGen's	published		141465	275809	374021	CV_404	partial	21534	147728	75178	653846	729024
-Gastroesophageal reflux disease	keep	both	K11_REFLUX	36025	132810	530.11	GERD	FinnGen's	published		175991	236737	403787	GI_511	close	43055	120062	126762	536597	663360
-Inguinal, femoral, and abdominal hernia	keep	both	K11_HERNIA	73682	251325	550	Abdominal hernia	FinnGen's	published		71035	345335	235664	GI_520	close	16514	150261	59515	486989	546504
-Benign prostatic hyperplasia	keep	male	N14_PROSTHYPERPLA	41137	129783	600	Hyperplasia of prostate	ours	close		138928	243435	353799	GU_602.1	close	14325	52004	44925	483582	528507
-Benign and in situ intestinal neoplasms	keep	both	CD2_BENIGN_COLORECANI	29048	109446	208	Benign neoplasm of colon	FinnGen's	published		125095	270155	342012	CA_136.4	partial	22695	138993	78038	451458	529496
-Atrial fibrillation and flutter	keep	both	I9_AF	63532	203090	427.2	Atrial fibrillation and flutter	FinnGen's	published		74152	363596	246364	CV_416.2	close	13262	160863	49008	449454	498462
-Lower respiratory infections	keep, flagged	both	J10_PNEUMONIA	78791	265534	480	Pneumonia	FinnGen's	published		43748	378802	156874	RE_468	close	12024	156468	44664	422408	467072
-Chronic obstructive pulmonary disease	keep	both	J10_COPD	24138	91172	496	Chronic airway obstruction	ours	close		103054	315450	310710	RE_474	close	11862	160120	44175	401882	446058
-Chronic kidney disease	keep, other endpoint	both	N14_CHRONKIDNEYDIS	12787	49822	585.3	Chronic renal failure [CKD]	FinnGen's	published		63705	368937	217299	GU_582.2	close	13509	159154	49808	267121	316929
-Gallbladder and biliary diseases	keep	both	K11_CHOLELITH	49834	178948	574.1	Cholelithiasis	FinnGen's	published		18237	421370	69922	GI_550.1	close	6479	166102	24943	248870	273813
-Non-rheumatic valvular heart disease	keep	both	I9_VHD	28602	106307	395	Heart valve disorders	FinnGen's	published		32458	394581	119964	CV_413	partial	12905	155335	47660	226271	273931
-Prostate cancer	keep	male	C3_PROSTATE_EXALLC	20368	72098	185	Cancer of prostate	ours	close		42997	368045	153997	CA_107.2	close	4978	64634	18488	226095	244583
-Low back pain	keep, flagged	both	M13_LOWBACKPAINORANDSCIATICA	60099	211520			none	none					MS_718.4	partial	32801	127488	104355	211520	315875
-Stroke	keep, other endpoint	both	I9_STR	34110	126827	433.2	Occlusion of cerebral arteries	ours	close		21193	419332	80694	CV_431.1	partial	5124	169278	19894	207521	227415
-Osteoarthritis knee	keep	both	M13_ARTHROSIS_KNEE	61356	205425			none	none						none				205425	205425
-Gout	keep	both	M13_GOUT	12342	47507	274.1	Gout	FinnGen's	published		42034	397989	152075	MS_703.1	close	5028	169555	19533	199582	219114
-Urolithiasis	keep, flagged	both	N14_CALCUKIDUR	12999	50641	594	Urinary calculus	FinnGen's	published		39380	394076	143209	GU_585	partial	10886	160690	40781	193850	234631
-Malignant skin melanoma	keep if powered	both	C3_MELANOMA_SKIN_EXALLC	5753	22667	172.1	Melanomas of skin, dx or hx	ours	partial		45274	389597	162242	CA_103.1	partial	3429	171925	13448	184909	198357
-Lower extremity peripheral arterial disease	keep, other endpoint	both	I9_ATHSCLE	19807	75978	440	Atherosclerosis	ours	close		20858	405668	79352	CV_436.2	partial	1430	173828	5673	155330	161003
-Gastritis and duodenitis	keep, flagged	both	K11_OTHGASTR	10062	39314	535	Gastritis and duodenitis	ours	close		20797	394987	79027	GI_522.9	partial	6549	160355	25168	118341	143509
-Psoriasis	keep, flagged	both	L12_PSORIASIS	12760	49724	696.4	Psoriasis	FinnGen's	published		16283	428468	62747	DE_664.4	close	4573	170007	17813	112471	130284
-Osteoarthritis hip	keep	both	M13_ARTHTROSIS_COX	30802	112237			none	none						none				112237	112237
-Peptic ulcer disease	keep	both	K11_GASTRODUOULC	12074	46958	531	Peptic ulcer (excl. esophageal)	FinnGen's	published		16413	422212	63195	GI_513	partial	4010	168997	15668	110153	125822
-Cardiomyopathy and myocarditis	keep if powered	both	I9_CARDMYO	7649	29984	425	Cardiomyopathy	FinnGen's	published		20680	418334	78823	CV_414	close	5664	168862	21921	108807	130728
-Breast cancer	keep	female	C3_BREAST_EXALLC	24270	87515	174.1	Breast cancer [female]	FinnGen's	published	FinnGen's endpoint is female-only; 174.1 is the female-only analysis of FinnGen's pair, 174, and exists only in MVP's published run	2053	30661	7697	CA_105.1	close	6247	98954	23504	95212	118716
-Alzheimer's disease and other dementias	keep, other endpoint	both	F5_DEMENTIA	24864	94458			none	none					NS_328.1	partial	1458	174141	5784	94458	100242
-Tracheal, bronchus, and lung cancer	keep	both	C3_BRONCHUS_LUNG_EXALLC	9639	37599	165.1	Cancer of bronchus; lung	FinnGen's	published		13065	434597	50735	CA_102.1	close	1718	174318	6805	88334	95139
-Colon and rectum cancer	keep	both	C3_COLORECTAL_EXALLC	11790	45736	153	Colorectal cancer	ours	close		10436	436330	40769	CA_101.41	close	1781	173551	7052	86505	93557
-Paralytic ileus and intestinal obstruction	keep, flagged	both	K11_ILEUS	11750	45641	560	Intestinal obstruction without mention of hernia	FinnGen's	published		10138	429558	39617	GI_514.2	partial	3040	170699	11947	85258	97205
-Genital prolapse	keep	female	N14_FEMGENPROL	23074	78398	618	Genital prolapse	ours	close		1671	30186	6333	GU_623	close	4390	99490	16818	84731	101549
-Varicella and herpes zoster	keep, flagged	both	AB1_ZOSTER	7132	28110	053	Herpes zoster	FinnGen's	published		11523	421571	44866	ID_052.32	close	3401	168263	13334	72976	86310
-Pancreatitis	keep, flagged	both	K11_ACUTPANC	8446	33144	577.1	Acute pancreatitis	FinnGen's	published		7613	439644	29934	GI_554.11	close	1892	173737	7486	63078	70564
-Bladder cancer	keep if powered	both	C3_BLADDER_EXALLC	4852	19162	189.21	Malignant neoplasm of bladder	FinnGen's	published		10664	438177	41643	CA_108.5	partial	1343	174855	5331	60805	66136
-Parkinson's disease	keep	both	G6_PARKINSON	5861	23169	332	Parkinson's disease	FinnGen's	published		8704	440252	34141	NS_324.11	close	1299	175015	5158	57310	62468
-Other non-Hodgkin lymphoma	keep if powered	both	C3_NONHODGKIN_EXALLC	5225	20615	202.2	Non-Hodgkins lymphoma	FinnGen's	published		5910	443358	23329	CA_122.2	close	1750	174353	6930	43944	50874
-Kidney cancer	keep if powered	both	C3_KIDNEY_NOTRENALPELVIS_EXALLC	3926	15542	189.11	Malignant neoplasm of kidney, except pelvis	FinnGen's	published		5875	443897	23193	CA_108.41	close	1009	175321	4013	38735	42748
-Interstitial lung disease and pulmonary sarcoidosis	keep if powered	both	IPF	2700	10741	502	Postinflammatory pulmonary fibrosis	FinnGen's	published		5815	438251	22955	RE_481.4	close	1532	173365	6074	33696	39771
-Subarachnoid hemorrhage	keep if powered	both	I9_SAHANEUR	6849	26988	430.1	Subarachnoid hemorrhage	ours	partial		737	449997	2943	CV_430.1	partial	392	175919	1565	29931	31496
-Lip and oral cavity cancer	keep if powered	both	C3_ORALCAVITY_EXALLC	1614	6428	145	Cancer of mouth	ours	partial		4538	444158	17968	CA_100.1	close	448	176009	1787	24396	26184
-Thyroid cancer	keep if powered	both	C3_THYROID_GLAND_EXALLC	2859	11350	193	Thyroid cancer	FinnGen's	published		2370	448487	9430	CA_110.1	close	1671	174547	6621	20780	27401
-Pancreatic cancer	keep if powered	both	C3_PANCREAS_EXALLC	3139	12452	157	Pancreatic cancer	FinnGen's	published		1880	448753	7489	CA_101.8	close	454	175930	1811	19941	21752
-Vascular intestinal disorders	keep if powered	both	K11_VASCINT	2545	10114	441	Vascular insufficiency of intestine	FinnGen's	published		1537	447835	6127	GI_517	close	1048	174422	4167	16241	20408
-Uterine cancer	keep if powered	female	C3_CORPUS_UTERI_EXALLC	3490	13744			none	none					CA_106.21	close	846	105142	3357	13744	17101
-Stomach cancer	keep if powered	both	C3_STOMACH_EXALLC	2296	9128	151	Cancer of stomach	FinnGen's	published		1152	449540	4596	CA_101.2	close	240	176214	959	13724	14683
-Esophageal cancer	keep if powered	both	C3_OESOPHAGUS_EXALLC	1277	5090	150	Cancer of esophagus	FinnGen's	published		2058	448337	8194	CA_101.1	close	238	176285	951	13284	14235
-Multiple myeloma	keep if powered	both	CD2_MULTIPLE_MYELOMA_PLASMA_CELL_EXALLC	1593	6345	204.4	Multiple myeloma	ours	close		1638	449163	6528	CA_123	close	501	175886	1998	12873	14872
-Brain and central nervous system cancer	keep if powered	both	C3_BRAIN_EXALLC	1894	7538	191.11	Cancer of brain	FinnGen's	published		1199	449265	4783	CA_109.3	close	790	175386	3146	12321	15467
-Ovarian cancer	keep if powered	female	C3_OVARY_EXALLC	2339	9258			none	none					CA_106.3	close	796	104961	3160	9258	12418
+indicator	sex	age_trend_tau	finngen_endpoint	finngen_release	fg_cases	fg_neff	mvp_phecode	mvp_name	mvp_pairing	mvp_overlap	mvp_cases_EUR	mvp_controls_EUR	mvp_neff_EUR	allofus_phecodeX	allofus_name	allofus_overlap	allofus_match	allofus_delivered	allofus_cases_EUR	allofus_controls_EUR	allofus_neff_EUR	n_cohorts	neff_all_cohorts	meets_floor	why
+Diabetes mellitus	both	0.9444	T2D	12	82878	275021	250.2	Type 2 diabetes	FinnGen's	0.85	154194	278454	396960	EM_202.2	Type 2 diabetes	1.00	close	yes	24702	146744	84572	3	756552	yes	
+Ischemic heart disease	both	1	I9_IHD	12	84088	279825	411	Ischemic Heart Disease	FinnGen's	0.87	141465	275809	374021	CV_404	Ischemic heart disease	0.65	partial	yes	21534	147728	75178	3	729024	yes	
+Osteoarthritis	both	0.9297	M13_ARTHROSIS	12	101454	306980	740	Osteoarthrosis	ours	0.23	184084	216083	397608	MS_708	Osteoarthritis	1.00	close	no				3	704588	yes	MVP: 740 is MVP's osteoarthritis; the overlap misjudges it because the WHO map of phecodes files unspecified knee osteoarthritis (M17.9) under arthropathy NOS, while MVP's cases come from ICD-9-CM and ICD-10-CM codes
+Inguinal, femoral, and abdominal hernia	both	0.9636	K11_HERNIA	12	73682	251325	550	Abdominal hernia	FinnGen's	1.00	71035	345335	235664	GI_520	Hernia	1.00	close	yes	16514	150261	59515	3	546504	yes	
+Benign and in situ intestinal neoplasms	both	1	CD2_BENIGN_COLORECANI	12	29048	109446	208	Benign neoplasm of colon	FinnGen's	0.63	125095	270155	342012	CA_136.4	Benign neoplasm of colon, rectum, anus and anal canal	0.52	partial	yes	22695	138993	78038	3	529496	yes	
+Benign prostatic hyperplasia	male	0.9054	N14_PROSTHYPERPLA	12	41137	129783	600	Hyperplasia of prostate	ours	1.00	138928	243435	353799	GU_602.1	Benign prostatic hyperplasia	1.00	close	yes	14325	52004	44925	3	528507	yes	
+Atrial fibrillation and flutter	both	0.9958	I9_AF	12	63532	203090	427.2	Atrial fibrillation and flutter	FinnGen's	1.00	74152	363596	246364	CV_416.2	Atrial fibrillation and flutter	1.00	close	yes	13262	160863	49008	3	498462	yes	
+Chronic obstructive pulmonary disease	both	0.9833	J10_COPD	12	24138	91172	496	Chronic airway obstruction	ours	0.84	103054	315450	310710	RE_474	Chronic obstructive pulmonary disease [COPD]	0.98	close	yes	11862	160120	44175	3	446058	yes	
+Bacterial skin diseases	both	0.7833	L12_INFECT_SKIN	12	29841	112245	681	Superficial cellulitis and abscess	ours	0.64	72843	328574	238498	DE_660	Infection of the skin	0.91	close	no				3	350743	yes	
+Chronic kidney disease	both	0.978	N14_CHRONKIDNEYDIS	12	12787	49822	585.3	Chronic renal failure [CKD]	FinnGen's	0.98	63705	368937	217299	GU_582.2	Chronic kidney disease	0.89	close	yes	13509	159154	49808	3	316929	yes	
+Fungal skin diseases	both	1	AB1_DERMATOPHYTOSIS	12	5071	20075	110.1	Dermatophytosis	ours	0.82	95136	306081	290310	DE_660.12	Dermatophytosis	1.00	close	no				3	310385	yes	
+Non-rheumatic valvular heart disease	both	1	I9_VHD	12	28602	106307	395	Heart valve disorders	FinnGen's	0.34	32458	394581	119964	CV_413	Heart valve disorders	0.52	partial	yes	12905	155335	47660	3	273931	yes	
+Gallbladder and biliary diseases	both	1	K11_CHOLELITH	12	49834	178948	574.1	Cholelithiasis	FinnGen's	0.87	18237	421370	69922	GI_550.1	Gallstones [Cholelithiasis]	1.00	close	yes	6479	166102	24943	3	273813	yes	
+Stroke	both	1	C_STROKE	12	53492	186310	433.2	Occlusion of cerebral arteries	ours	0.54	21193	419332	80694	CV_431	Stroke and transient cerebral ischemic attacks	0.78	partial	no				3	267004	yes	
+Upper digestive system diseases	both	1	K11_OESSTODUO	12	76563	259389			none								none					1	259389	yes	
+Prostate cancer	male	0.9619	C3_PROSTATE_EXALLC	12	20368	72098	185	Cancer of prostate	ours	0.96	42997	368045	153997	CA_107.2	Malignant neoplasm of the prostate	0.95	close	yes	4978	64634	18488	3	244583	yes	
+Urolithiasis	both	0.9444	N14_CALCUKIDUR	12	12999	50641	594	Urinary calculus	FinnGen's	0.72	39380	394076	143209	GU_585	Kidney stone disease	0.72	partial	yes	10886	160690	40781	3	234631	yes	
+Lower extremity peripheral arterial disease	both	0.9437	I9_PAD	13	22244	84876	443.9	Peripheral vascular disease, unspecified	ours	0.65	39519	388133	143468	CV_448.9	Peripheral vascular disease NOS [includes PAD]	0.65	partial	no				3	228344	yes	
+Gout	both	1	M13_GOUT	12	12342	47507	274.1	Gout	FinnGen's	1.00	42034	397989	152075	MS_703.1	Gout	1.00	close	yes	5028	169555	19533	3	219114	yes	
+Malignant skin melanoma	both	0.9667	C3_MELANOMA_SKIN_EXALLC	12	5753	22667	172.1	Melanomas of skin, dx or hx	ours	0.73	45274	389597	162242	CA_103.1	Melanomas of skin	0.73	partial	yes	3429	171925	13448	3	198357	yes	
+Cardiomyopathy and myocarditis	both	0.9667	I9_CARDMYO	12	7649	29984	425	Cardiomyopathy	FinnGen's	1.00	20680	418334	78823	CV_414	Cardiomyopathy	0.84	close	yes	5664	168862	21921	3	130728	yes	
+Psoriasis	both	0.9444	L12_PSORIASIS	12	12760	49724	696.4	Psoriasis	FinnGen's	0.76	16283	428468	62747	DE_664.4	Psoriasis	1.00	close	yes	4573	170007	17813	3	130284	yes	
+Breast cancer	female	0.95	C3_BREAST_EXALLC	12	24270	87515	174.1	Breast cancer [female]	ours	0.55	2053	30661	7697	CA_105.1	Malignant neoplasm of the breast, female	1.00	close	yes	6247	98954	23504	3	118716	yes	MVP: FinnGen's phenotype is female-only; 174.1 is the female-only form of FinnGen's pair, 174; All of Us: female breast cancer is its own code only in the ICD-10-CM map; FinnGen's phenotype is female-only
+Genital prolapse	female	0.8667	N14_FEMGENPROL	12	23074	78398	618	Genital prolapse	ours	0.97	1671	30186	6333	GU_623	Pelvic organ prolapse and fistulas	0.96	close	yes	4390	99490	16818	3	101549	yes	
+Alzheimer's disease and other dementias	both	0.9747	F5_DEMENTIA	12	24864	94458			none					NS_328.1	Dementias	0.64	partial	yes	1458	174141	5784	2	100242	yes	
+Paralytic ileus and intestinal obstruction	both	1	K11_ILEUS	12	11750	45641	560	Intestinal obstruction without mention of hernia	FinnGen's	1.00	10138	429558	39617	GI_514.2	Intestinal obstruction	0.53	partial	yes	3040	170699	11947	3	97205	yes	
+Tracheal, bronchus, and lung cancer	both	1	C3_BRONCHUS_LUNG_EXALLC	12	9639	37599	165.1	Cancer of bronchus; lung	FinnGen's	0.80	13065	434597	50735	CA_102.1	Malignant neoplasm of the of bronchus and lung	1.00	close	yes	1718	174318	6805	3	95139	yes	
+Colon and rectum cancer	both	1	C3_COLORECTAL_EXALLC	12	11790	45736	153	Colorectal cancer	ours	0.93	10436	436330	40769	CA_101.41	Colorectal cancer	0.90	close	yes	1781	173551	7052	3	93557	yes	
+Bladder cancer	both	0.95	C3_BLADDER_EXALLC	12	4852	19162	189.21	Malignant neoplasm of bladder	FinnGen's	1.00	10664	438177	41643	CA_108.5	Malignant neoplasm of the bladder	0.79	partial	yes	1343	174855	5331	3	66136	yes	
+Parkinson's disease	both	0.9167	G6_PARKINSON	12	5861	23169	332	Parkinson's disease	FinnGen's	1.00	8704	440252	34141	NS_324.11	Parkinson's disease (Primary)	1.00	close	yes	1299	175015	5158	3	62468	yes	
+Pruritus	both	0.9121	L12_PRURITUS	12	4387	17371	698	Pruritus and related conditions	FinnGen's	1.00	11569	417159	45027	DE_679.4	Pruritus	1.00	close	no				3	62398	yes	
+Non-Hodgkin lymphoma	both	0.981	C3_NONHODGKIN_EXALLC	12	5225	20615	202.2	Non-Hodgkins lymphoma	FinnGen's	1.00	5910	443358	23329	CA_122.2	Non-Hodgkin lymphoma	1.00	close	yes	1750	174353	6930	3	50874	yes	
+Decubitus ulcer	both	1	L12_DECUBITANSULCERANDPRESSURE	12	2121	8445	707.1	Decubitus ulcer	FinnGen's	1.00	8935	434671	35020	DE_686.1	Pressure ulcer	1.00	close	no				3	43465	yes	
+Kidney cancer	both	1	C3_KIDNEY_NOTRENALPELVIS_EXALLC	12	3926	15542	189.11	Malignant neoplasm of kidney, except pelvis	FinnGen's	1.00	5875	443897	23193	CA_108.41	Malignant neoplasm of kidney, except pelvis	1.00	close	yes	1009	175321	4013	3	42748	yes	
+Interstitial lung disease and pulmonary sarcoidosis	both	1	IPF	12	2700	10741	502	Postinflammatory pulmonary fibrosis	FinnGen's	0.96	5815	438251	22955	RE_481.4	Pulmonary fibrosis	1.00	close	yes	1532	173365	6074	3	39771	yes	All of Us: pulmonary fibrosis (J84.1) is its own code only in the ICD-10-CM map
+Thyroid cancer	both	0.956	C3_THYROID_GLAND_EXALLC	12	2859	11350	193	Thyroid cancer	FinnGen's	1.00	2370	448487	9430	CA_110.1	Malignant neoplasm of the thyroid	0.94	close	yes	1671	174547	6621	3	27401	yes	
+Lip and oral cavity cancer	both	1	C3_ORALCAVITY_EXALLC	12	1614	6428	145	Cancer of mouth	ours	0.73	4538	444158	17968	CA_100.1	Malignant neoplasm of the oral cavity	1.00	close	yes	448	176009	1787	3	26184	yes	
+Pancreatic cancer	both	1	C3_PANCREAS_EXALLC	12	3139	12452	157	Pancreatic cancer	FinnGen's	1.00	1880	448753	7489	CA_101.8	Malignant neoplasm of the pancreas	1.00	close	yes	454	175930	1811	3	21752	yes	
+Vascular intestinal disorders	both	0.95	K11_VASCINT	12	2545	10114	441	Vascular insufficiency of intestine	FinnGen's	0.56	1537	447835	6127	GI_517	Vascular disorders of intestine	1.00	close	yes	1048	174422	4167	3	20408	yes	
+Endocarditis	both	1	I9_ENDOCARD	12	1276	5086	420.3	Endocarditis	FinnGen's	0.71	3358	443352	13331	CV_410.2	Endocarditis	0.99	close	no				3	18417	yes	
+Uterine cancer	female	0.956	C3_CORPUS_UTERI_EXALLC	12	3490	13744			none					CA_106.21	Malignant neoplasm of endometrium	1.00	close	yes	846	105142	3357	2	17101	yes	
+Brain and central nervous system cancer	both	0.9833	C3_BRAIN_EXALLC	12	1894	7538	191.11	Cancer of brain	FinnGen's	1.00	1199	449265	4783	CA_109.3	Malignant neoplasm of brain	0.80	close	yes	790	175386	3146	3	15467	yes	
+Multiple myeloma	both	1	C3_MULT_MYELOMA_EXALLC	12	1608	6404	204.4	Multiple myeloma	ours	0.85	1638	449163	6528	CA_123	Multiple myeloma and malignant plasma cell neoplasms	1.00	close	yes	501	175886	1998	3	14931	yes	
+Stomach cancer	both	1	C3_STOMACH_EXALLC	12	2296	9128	151	Cancer of stomach	FinnGen's	1.00	1152	449540	4596	CA_101.2	Malignant neoplasm of stomach	0.87	close	yes	240	176214	959	3	14683	yes	
+Esophageal cancer	both	1	C3_OESOPHAGUS_EXALLC	12	1277	5090	150	Cancer of esophagus	FinnGen's	0.99	2058	448337	8194	CA_101.1	Malignant neoplasm of the esophagus	0.99	close	yes	238	176285	951	3	14235	yes	
+Contact dermatitis	both	1	L12_OTHERCONTACT	12	3454	13706			none					DE_668.3	Contact dermatitis	0.81	close	no				2	13706	yes	
+Ovarian cancer	female	1	C3_OVARY_EXALLC	12	2339	9258			none					CA_106.3	Malignant neoplasm of the ovary	0.88	close	yes	796	104961	3160	2	12418	yes	
+Pulmonary Arterial Hypertension	both	1	I9_HYPTENSPUL	12	301	1202	415.21	Primary pulmonary hypertension	FinnGen's	1.00	1745	446529	6953	CV_406.11	Primary pulmonary hypertension	1.00	close	no				3	8155	yes	
+Cervical cancer	female	0.7333	C3_CERVIX_UTERI_EXALLC	12	878	3498			none								none					1	3498	no	
+Motor neuron disease	both	1	G6_ALS	12	667	2659			none					NS_323	Systemic atrophies primarily affecting the central nervous system	0.61	partial	no				2	2659	no	
+Malignant neoplasm of bone and articular cartilage	both	0.9048	C3_BONE_CARTILAGE_EXALLC	12	648	2587			none					CA_104.1	Malignant neoplam of the bone and/or cartilage	0.59	partial	no				2	2587	no	
+Eye cancer	both	1	C3_EYE_ADNEXA_EXALLC	12	554	2212			none								none					1	2212	no	
+Mesothelioma	both	0.9619	C3_MESOTHELIOMA_EXALLC	12	442	1765			none								none					1	1765	no	
+Nasopharynx cancer	both	1	C3_NASOPHARYNX_EXALLC	12	152	607			none								none					1	607	no	

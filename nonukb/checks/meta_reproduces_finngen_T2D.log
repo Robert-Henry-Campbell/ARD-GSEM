@@ -1,0 +1,4 @@
+T2D.all.tsv.gz: 11031264 variants with a published value; 11031264 of them computed here
+effect: r 0.9999987, median |difference| 9.3e-06, largest 1.0e-03
+standard error: median ratio 1.00000, 1st to 99th percentile 0.99627 to 1.00375
+heterogeneity P: r 0.999993 over 8932294 variants

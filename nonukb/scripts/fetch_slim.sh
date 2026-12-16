@@ -2,7 +2,7 @@
 # Stream one FinnGen release 12 summary-statistics file from the public FinnGen bucket and keep only the
 # columns the plan uses. The raw file (0.8 to 2.2 GB) is never written to disk.
 #
-#   fetch_slim.sh <FinnGen endpoint> <output dir> [hm3|all] [fg_mvp|fg_ukb|fg]
+#   fetch_slim.sh <FinnGen endpoint> <output dir> [hm3|all] [fg_mvp|fg_ukb|fg|fg_r13]
 #
 #   hm3  keep HapMap3 SNPs only (LD-score regression pilots; about 70 MB per endpoint)
 #   all  keep variants with FinnGen minor-allele frequency >= 0.5% (the pipeline; about 0.6 GB)
@@ -10,7 +10,8 @@
 #   fg_mvp  FinnGen + MVP + UKB file (330 endpoints): per-cohort results (FinnGen; MVP European, African and
 #           Hispanic ancestry; UKB) and FinnGen's own leave-UKB-out meta-analysis (leave_ukbb_*)
 #   fg_ukb  FinnGen + UKB file (864 endpoints): FinnGen and UKB columns
-#   fg      FinnGen's own file: FinnGen columns only
+#   fg      FinnGen's own file: FinnGen columns only (the kind for every new download; no UKB column)
+#   fg_r13  the same from release 13
 #
 # Never kept: all_inv_var_meta_* and the other leave-one-out columns, all of which contain UKB.
 # The ukbb_* columns are kept for replication only and must not enter discovery.
@@ -39,6 +40,10 @@ case "$KIND" in
     DST="#CHR POS REF ALT rsid fg_beta fg_sebeta fg_pval fg_af_alt ukbb_beta ukbb_sebeta ukbb_pval ukbb_af_alt" ;;
   fg)
     URL="${BASE}/summary_stats/release/finngen_R12_${EP}.gz"
+    SRC="#chrom pos ref alt rsids beta sebeta pval af_alt"
+    DST="#CHR POS REF ALT rsid fg_beta fg_sebeta fg_pval fg_af_alt" ;;
+  fg_r13)
+    URL="https://storage.googleapis.com/finngen-public-data-r13/summary_stats/finngen_R13_${EP}.gz"
     SRC="#chrom pos ref alt rsids beta sebeta pval af_alt"
     DST="#CHR POS REF ALT rsid fg_beta fg_sebeta fg_pval fg_af_alt" ;;
   *) echo "unknown kind: $KIND" >&2; exit 2 ;;

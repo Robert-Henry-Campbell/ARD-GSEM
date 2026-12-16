@@ -11,7 +11,8 @@ delivered (never in `aou/`, which links into this repository) and pass the file 
 the hold.
 Until Robert gives the word, run no step that produces results: no LD-score regression, meta-analysis,
 covariance matrix, model or factor GWAS (phases 3 to 12 of `nonukb/PLAN.md`). Robert ordered a set of code
-fixes on 15 Dec 2026 (done); for other pipeline code during the hold, ask first.
+fixes on 15 Dec 2026 (done), and on 16 Dec 2026 the code that aligns All of Us and combines the cohorts,
+written and tested but not run (`nonukb/scripts/run_meta.R`). For other pipeline code during the hold, ask.
 Remove this block only when Robert says to start.
 
 **A new model, and no UK Biobank until the evaluation (Robert, 15 Dec 2026).** Discovery is FinnGen, MVP and
@@ -23,6 +24,10 @@ its results, thresholds, factors, loadings, indicator lists or files (`GSEM/outp
 and `tools/` may be read. `assert_no_ukb_discovery()`, the munge header check and
 `tests/testthat/test-no-ukb-discovery.R` enforce this; keep them passing. One use Robert accepted: the
 ICD-10 overlap that matches phenotypes weights codes by UK Biobank diagnosis counts.
+
+**The disease list is a rule, not a choice (Robert, 16 Dec 2026, option B).** GBD's main disease level,
+non-communicable causes, applied by `nonukb/scripts/build_indicator_list.py`. Never add or drop a disease by
+hand: change the rule with Robert, or record a departure in the script with its reason.
 
 ## 1. Launch long jobs detached, so they outlive the session
 

@@ -1,0 +1,12 @@
+2026-12-16 00:09:17 FinnGen file: 11033415 variants 
+2026-12-16 00:10:10 MVP file: 20035117 variants, 13323486 with r2 >= 0.6; cases 42535, controls 404397 
+2026-12-16 00:10:14 standard error from the confidence interval / from the p-value, at 4184 variants with 0 < p < 1e-30: median 1.1088, range 1.0118 to 1.1812 
+2026-12-16 00:10:16 standard errors recomputed from p-values: 13202428 variants; 187 had p = 0 and were dropped 
+2026-12-16 00:10:39 matched to FinnGen variants: 8527432 (exact 8451, swapped 8518981, other strand 0); effect allele was FinnGen's reference at 8518981 
+2026-12-16 00:10:39 allele frequency against FinnGen: correlation 0.9846; differs by more than 0.2 at 11040 variants (0.129%) 
+2026-12-16 00:10:43 VALIDATION against FinnGen's own MVP columns 
+2026-12-16 00:10:43   variants with an MVP effect: FinnGen's file 8514512, this script 8527432, both 8514512 
+2026-12-16 00:10:44   only in FinnGen's file: 0; only from this script: 12920 (of which frequency differs from FinnGen's by > 0.2: 9626) 
+2026-12-16 00:10:44   effect: correlation 0.999999, slope 1.00000, same sign 100.0000%, median |difference| 7.55e-06, largest 4.89e-03 
+2026-12-16 00:10:47   standard error: correlation 0.999999, median ratio 1.00000, 1st and 99th percentile of ratio 0.9960, 1.0040 
+2026-12-16 00:10:48   allele frequency: correlation 1.000000, largest difference 0.0000 
