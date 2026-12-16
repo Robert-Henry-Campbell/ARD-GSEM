@@ -91,7 +91,7 @@ each locus with each of the factor's diseases left out in turn and give the weak
 
 - The strongest single-disease loci are heterogeneous for the general factor: *FTO*, *CDKN2B*, *PITX2*, *LPA* and *TCF7L2*. They appear in the domains:
   *TCF7L2*, *CDKAL1* and *SLC30A8* in Cardio-Renal-Metabolic; *PITX2*, *ZFHX3*, *LPA*, *LDLR* and *PCSK9* in Structural & Arrhythmic Cardiac;
-  *CHRNA5* in Smoking-related. Each of these is also heterogeneous within its domain.
+  *CHRNA5* in Smoking-related. Each of these also fails its domain's own heterogeneity test.
 - The general factor's strongest loci without heterogeneity lie near *MAML3*, *MSANTD1*, *ANAPC4*, *DCAF5*, *KIF18A*, *CRTC1* and *DRD2*
   (nearest gene, not a causal assignment).
 - The domains' loci without heterogeneity include *IRS1*, *GRB14* and *CDKN1C* (Cardio-Renal-Metabolic), *CHRNA4* and *DBH* (Smoking-related), and *SCN5A*
