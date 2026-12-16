@@ -962,7 +962,7 @@ with each other, has no valid solution on our data. Decision 32 followed.
 *After the second run* (`scripts/explore_variations.R`, `checks/variations_odd_half.txt`; odd chromosomes only). The model just tested reaches 0.894 there. A
 loading cut-off of 0.25 gives 0.896, leaving out intestinal obstruction 0.896, and both together 0.893. Letting the domains correlate has no valid solution, or
 one with a loading above 1. So no variation I tried gives a valid model at 0.90, and the threshold is what is left to decide. **Open, decision 33.** My
-proposal, made at 15:35 before the second run: accept a model with CFI of at least 0.85 and SRMR of at most 0.08, and report that 0.90 was the limit set first and was missed.
+proposal, made before the second run: accept a model with CFI of at least 0.85 and SRMR of at most 0.08, and report that 0.90 was the limit set first and was missed.
 
 *What the Genomic SEM authors say about the limits.* CFI of 0.90 and SRMR of 0.10 are their "acceptable" level; they advise weighing the indices
 together, and warn that CFI can be low when many correlations are near zero (Grotzinger et al. 2019). In the same paper a model with CFI 0.848 and SRMR 0.212
