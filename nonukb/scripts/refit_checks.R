@@ -21,11 +21,11 @@ if (a[2] == "tables") {
   fwrite(rbindlist(lapply(res, `[[`, "fit"), idcol = "data", fill = TRUE), out("refits/refits.csv")); fwrite(rbindlist(lapply(res, `[[`, "loadings"), idcol = "data"), out("refits/loadings.csv"))
   print(fread(out("refits/refits.csv")))
 } else {
-  data <- a[2]; stopifnot(data %in% REFIT_DATA); dir <- out("refits", data); dir.create(dir, showWarnings = FALSE); old <- setwd(dir); meta <- list()
+  data <- a[2]; stopifnot(data %in% REFIT_DATA); dir <- out("refits", data); dir.create(dir, showWarnings = FALSE); blocks <- n_jackknife_blocks(ncol(readRDS(out("ldsc/ldsc_full.rds"))$S)); old <- setwd(dir); meta <- list()
   for (i in seq_len(nrow(co))) { r <- co[i]; ep <- r$finngen_endpoint
     g <- refit_gwas(readRDS(tab(ep)), r, data); if (is.null(g)) next
     fwrite(g$gwas, paste0(ep, ".tsv"), sep = "\t"); munge(paste0(ep, ".tsv"), hm3 = P$hm3_snplist, trait.names = ep, N = g$neff, maf.filter = 0.01, log.name = ep); file.remove(paste0(ep, ".tsv"))
     meta[[ep]] <- data.table(trait = ep, neff = g$neff, K = g$K) }
   meta <- rbindlist(meta); cat(data, nrow(meta), "diseases\n")
-  x <- ldsc(paste0(meta$trait, ".sumstats.gz"), rep(0.5, nrow(meta)), meta$K, P$ld_scores, P$ld_scores, meta$trait, stand = FALSE, ldsc.log = data); setwd(old); saveRDS(x, out("refits", paste0("ldsc_", data, ".rds")))
+  x <- ldsc_with_blocks(blocks)(paste0(meta$trait, ".sumstats.gz"), rep(0.5, nrow(meta)), meta$K, P$ld_scores, P$ld_scores, meta$trait, stand = FALSE, ldsc.log = data); setwd(old); saveRDS(x, out("refits", paste0("ldsc_", data, ".rds")))
 }

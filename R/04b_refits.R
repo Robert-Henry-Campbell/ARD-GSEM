@@ -41,6 +41,13 @@ refit_gwas <- function(x, r, data) {
        neff = sum(vapply(groups, function(n) compute_neff(n[1], n[2]), 0)), K = sum(vapply(groups, `[`, 0, 1)) / sum(unlist(groups)))
 }
 
+# GenomicSEM::ldsc with a set number of jackknife blocks. Above 18 traits it takes the number from theirs: 211 for 19 diseases against 991 in the
+# main regression, too few for the 190 entries, so that the CFI of a refit could not be compared with the main model's.
+ldsc_with_blocks <- function(n) {
+  f <- GenomicSEM::ldsc; i <- which(vapply(as.list(body(f)), function(x) is.call(x) && identical(x[[1]], as.name("if")) && identical(deparse(x[[2]]), "n.traits > 18"), NA))
+  stopifnot(length(i) == 1L); body(f)[[i]] <- bquote(n.blocks <- .(as.integer(n))); f
+}
+
 # Refit the frozen structure to another covariance matrix, with the indicators it has. One row: fit, and how the standardized loadings
 # compare with the frozen ones. A domain needs three of its diseases (two where domains correlate).
 refit_frozen <- function(ld, spec, frozen, estimation = "DWLS") {
@@ -48,7 +55,7 @@ refit_frozen <- function(ld, spec, frozen, estimation = "DWLS") {
   dom <- dom[lengths(dom) >= (if (spec$model_type == "bifactor") 3L else 2L)]; if (spec$model_type %in% c("correlated", "hierarchical")) ind <- intersect(ind, unlist(dom))
   fit <- fit_usermodel(subset_covstruc(ld, ind), build_candidate_model(spec$model_type, ind, dom, dom), estimation)
   std <- function(x) as.data.table(x$results)[op == "=~", .(factor = lhs, trait = rhs, loading = as.numeric(STD_All))]
-  row <- fit_row(fit, spec$model_type, ind)[, CFI_corrected := corrected_cfi(chisq, df, CFI, length(ind), n_jackknife_blocks(ncol(ld$S)))][, n_indicators := length(ind)]
+  row <- fit_row(fit, spec$model_type, ind)[, n_indicators := length(ind)]
   if (!row$converged) return(list(fit = row, loadings = NULL))
   l <- merge(std(frozen), std(fit), by = c("factor", "trait"), suffixes = c("", "_refit"))[, loading_refit := loading_refit * sign(sum(loading * loading_refit)), by = factor]
   g <- if (spec$general_name %in% l$factor) l[factor == spec$general_name] else l
