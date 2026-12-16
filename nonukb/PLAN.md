@@ -104,6 +104,7 @@ heart disease, 672,000 for type 2 diabetes and 449,000 for atrial fibrillation. 
 | 29 | UK Biobank replication | Decided (16 December): our own GWAS, after the freeze, on FinnGen's definitions (section 2.2) |
 | 30 | GBD release | Confirmed (16 December): GBD 2021 |
 | 25 | Mapping record | Decided (16 December): the maps used and every judgement about a bad match or an implausible code are documented in `mapping.md`, and kept so |
+| 31 | Still open: two sets of refits | Asked on 16 December, not answered. They need no factor GWAS and cannot change the model. (a) The frozen model in FinnGen alone and in MVP alone, under an hour each; All of Us alone to be dropped, since 13 of its 42 GWAS reach h² Z 4. (b) The model without five diseases a reviewer may not accept as chronic diseases of ageing: intestinal obstruction, pressure ulcer, psoriasis, kidney stones and thyroid cancer. The list is fixed here, before any model is seen |
 
 ## 1. What was weak in the UKB run, and what changes
 
