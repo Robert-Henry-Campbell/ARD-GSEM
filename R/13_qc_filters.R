@@ -45,7 +45,7 @@ read_factor_gwas <- function(config, sex, all_factors, keep_factors, workers = 8
     list(info = as.data.table(first[, c("SNP", "CHR", "BP", "MAF", "A1", "A2")]),
          warning = as.character(first$warning),
          error = as.character(first$error),
-         factors = lapply(x[idx], function(d) as.data.table(d[, cols])))
+         factors = lapply(x[idx], function(d) as.data.table(d[, c(cols, intersect("Q_SNP_joint_pval", names(d)))])))
   }
   chunk_files <- sort(list.files(file.path(gwas_dir, "chunks"),
                                  pattern = sprintf("^%s_chunk_[0-9]+\\.rds$", sex), full.names = TRUE))
@@ -110,10 +110,13 @@ choose_marker <- function(load_tab, fac, rule = "max_std") {
   else stop("marker_indicator must be 'max_std' or an indicator of ", fac)
 }
 
-# The heterogeneous SNPs that factor f is cleared of: its own, and for a domain of a bifactor model the general factor's too. A SNP that acts
-# on one disease moves the general factor and, to cancel that in the other diseases, the domains the opposite way; a domain's own Q_SNP covers
-# only its own diseases and does not see it (found 16 Dec 2026: SLC2A9, gout, as a Smoking-related locus).
+# The heterogeneous SNPs that factor f is cleared of: its own, and for a domain of a bifactor model those heterogeneous across all diseases
+# when every factor is estimated at once. A SNP that acts on one disease moves the general factor and, to cancel that in the other diseases,
+# the domains the opposite way; a domain's own Q_SNP covers only its own diseases and does not see it (found 16 Dec 2026: SLC2A9, gout, as a
+# Smoking-related locus). `general` comes from joint_hits().
 filter_hits <- function(own, f, spec, general) if (identical(spec$model_type, "bifactor") && f != spec$general_name) union(own, general) else own
+# Those SNPs, from the general factor's table g: its own Q_SNP when it was estimated with the domains (userGWAS), else Q_SNP_joint_pval.
+joint_hits <- function(g, keep, snp, own, p) if (is.null(g$Q_SNP_joint_pval) || all(is.na(g$Q_SNP_joint_pval))) own else snp[which(keep & g$Q_SNP_joint_pval < p)]
 
 # Flag Q_SNP LD partners (exact r2 in 1000G EUR) and window-flag hits that have no LD info.
 flag_qsnp_partners <- function(config, dt, hits, bfile, r2, kb, nold_kb, prefix) {
@@ -230,7 +233,7 @@ run_qc_filters <- function(config, sex) {
     log_info(stage, sprintf("N_hat_std = %.0f; marker %s (lambda %.4f, std %.3f) -> N_hat_marker = %.0f",
                             n_hat_std, mk$indicator, mk$lambda, mk$std, n_hat_marker))
 
-    own <- dt[full & !is.na(Q_SNP_pval) & Q_SNP_pval < qsnp_p, SNP]; if (identical(f, spec$general_name)) general <- own
+    own <- dt[full & !is.na(Q_SNP_pval) & Q_SNP_pval < qsnp_p, SNP]; if (identical(f, spec$general_name)) general <- joint_hits(g, full, dt$SNP, own, qsnp_p)
     hits <- filter_hits(own, f, spec, general); dt[, qsnp_hit := SNP %in% hits]
     partners <- function(h, tag) flag_qsnp_partners(config, dt, h, bfile, as.numeric(qc$qfilter_r2 %||% 0.1), as.integer(qc$qfilter_kb %||% 1000L),
                                                     as.integer(qc$nold_window_kb %||% 500L), file.path(work, paste0(f, tag)))

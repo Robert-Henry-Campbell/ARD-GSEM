@@ -58,11 +58,29 @@ test_that("the fast GWAS reproduces userGWAS when the model fits only approximat
   }
 })
 
+test_that("a bifactor model's general factor alone reproduces userGWAS with only the general factor regressed on the SNP", {
+  skip_if_not_installed("GenomicSEM"); quiet <- function(x) { capture.output(r <- suppressWarnings(x)); r }; spec <- spec_of("bifactor")
+  set.seed(8); e <- matrix(0, k, k); e[lower.tri(e)] <- rnorm(k * (k - 1) / 2, 0, .003); approx <- modifyList(covs, list(S = covs$S + e + t(e)))
+  small <- snps; small[paste0("beta.", nm)] <- small[paste0("beta.", nm)] / 3
+  for (cv in list(covs, approx)) {                                                                   # a model that fits exactly, and one that fits only approximately
+    fit <- quiet(GenomicSEM::usermodel(cv, "DWLS", build_candidate_model("bifactor", nm, dom), std.lv = TRUE)); L <- snp_loadings(fit, spec, nm); m <- smooth_snps(small[paste0("beta.", nm)], small[paste0("se.", nm)], maf, cv$S, I)
+    ref <- quiet(GenomicSEM::userGWAS(cv, small, "DWLS", paste(build_candidate_model("bifactor", nm, dom), "ARD ~ SNP", sep = "\n"), sub = "ARD ~ SNP", parallel = FALSE, smooth_check = TRUE, std.lv = TRUE, Q_SNP = TRUE, printwarn = TRUE)); if (is.data.frame(ref)) ref <- list(ref)
+    fast <- closed_form_gwas(m$B, m$SE, var_snp, L[, "ARD", drop = FALSE], cv, implied_cov(fit, nm)); joint <- closed_form_gwas(m$B, m$SE, var_snp, L, cv, implied_cov(fit, nm))
+    expect_equal(fast$est[, 1], ref[[1]]$est, tolerance = .02); expect_equal(fast$se[, 1], ref[[1]]$SE, tolerance = .02); expect_equal(fast$q[, 1], ref[[1]]$Q_SNP, tolerance = .02); expect_equal(unname(fast$df), ref[[1]]$Q_SNP_df[1])
+    expect_true(compare_gwas(fast, ref, "ARD")$pass); expect_gt(max(abs(fast$est[, 1] - joint$est[, "ARD"]) / fast$se[, 1]), .5)     # and it is not the joint estimate
+    expect_true(all(fast$se[, 1] < joint$se[, "ARD"]))                                                # alone, it borrows strength from every disease
+  }
+})
+
 test_that("a SNP that acts on one disease moves the other domains of a bifactor model, which only the general factor's Q_SNP shows", {
   source(file.path(project_root, "R/13_qc_filters.R")); spec <- spec_of("bifactor"); L <- cbind(ARD = g, sapply(dom, function(x) d * (nm %in% x))) * sqrt(.05); rownames(L) <- nm; s <- rep(.005, k)
   one <- closed_form_gwas(rbind(c(.1, rep(0, k - 1L))), rbind(s), .4, L, covs, tcrossprod(L) + diag(.05 - rowSums(L^2)))                          # acts on T1, of domain F1, at 20 standard errors
   z <- (one$est / one$se)[1, ]; p <- pchisq(one$q[1, ], one$df, lower.tail = FALSE); expect_gt(z[["ARD"]], 4); expect_true(all(z[c("F2", "F3")] < -4)); expect_true(all(p[c("F2", "F3")] > 5e-8)); expect_lt(p[["ARD"]], 5e-8)
+  alone <- closed_form_gwas(rbind(c(.1, rep(0, k - 1L))), rbind(s), .4, L[, "ARD", drop = FALSE], covs, tcrossprod(L) + diag(.05 - rowSums(L^2))); expect_lt(pchisq(alone$q[1, 1], alone$df, lower.tail = FALSE), 5e-8)
   expect_equal(filter_hits("a", "F2", spec, c("a", "b")), c("a", "b")); expect_equal(filter_hits("a", "ARD", spec, "a"), "a"); expect_equal(filter_hits("a", "F2", spec_of("correlated"), "b"), "a")
+  snp <- c("a", "b", "c", "d"); keep <- c(TRUE, TRUE, FALSE, TRUE)
+  expect_equal(joint_hits(data.table(Q_SNP_joint_pval = c(1e-9, .3, 1e-10, NA)), keep, snp, "own", 5e-8), "a")                   # the joint fit's heterogeneity, among the SNPs kept
+  expect_equal(joint_hits(data.table(Q_SNP = 1), keep, snp, "own", 5e-8), "own"); expect_equal(joint_hits(data.table(Q_SNP_joint_pval = NA_real_), keep, snp, "own", 5e-8), "own")
 })
 
 test_that("the comparison with userGWAS fails when it should", {
@@ -101,8 +119,14 @@ test_that("the GWAS stage validates and writes what the later stages read", {
   x <- opposite; x[-c(4, 9), paste0("beta.", nm)] <- x[-c(4, 9), paste0("beta.", nm)] / 3                                  # effects of a realistic size
   x[c(4, 9), paste0("beta.T", 1:2)] <- 1.5 * x[c(4, 9), paste0("beta.T", 1:2)]                                               # large and opposite for two alike diseases: these need smoothing
   saveRDS(cv, out("ldsc/ldsc_full.rds")); saveRDS(fit, out("cfa/model_locked_full.rds")); saveRDS(spec, out("cfa/model_spec.rds")); saveRDS(x, out("sumstats/bothsex_meta_snp_sumstats.rds"))
-  capture.output(v <- suppressWarnings(run_gwas(cfg, "bothsex_meta"))); expect_true(all(v$pass)); expect_equal(v$factor, spec$factors); expect_lt(max(v$z_smooth_largest_difference), .01)
+  spec$measurement_model <- build_candidate_model("bifactor", nm, dom); saveRDS(spec, out("cfa/model_spec.rds"))
+  capture.output(v <- suppressWarnings(run_gwas(cfg, "bothsex_meta"))); expect_true(all(v$pass)); expect_equal(v$factor, c(spec$factors, "ARD")); expect_lt(max(v$z_smooth_largest_difference), .01)
+  expect_equal(v$model, c(rep("all factors at once", 4), "ARD alone")); expect_true(dir.exists(out("gwas/validation_alone")))
   g <- read_factor_gwas(cfg, "bothsex_meta", spec$factors, c("ARD", "F2"), workers = 1L); expect_equal(g$info$SNP, snps$SNP); expect_equal(names(g$factors), c("ARD", "F2"))
+  m <- smooth_snps(x[paste0("beta.", nm)], x[paste0("se.", nm)], x$MAF, cv$S, I); L <- snp_loadings(fit, spec, nm); imp <- implied_cov(fit, nm)
+  a <- closed_form_gwas(m$B, m$SE, 2 * x$MAF * (1 - x$MAF), L[, "ARD", drop = FALSE], cv, imp); j <- closed_form_gwas(m$B, m$SE, 2 * x$MAF * (1 - x$MAF), L, cv, imp)
+  expect_equal(g$factors$ARD$est, unname(a$est[, 1])); expect_equal(g$factors$ARD$Q_SNP, unname(a$q[, 1])); expect_equal(g$factors$F2$est, unname(j$est[, "F2"]))      # the general factor alone, the domains jointly
+  expect_equal(g$factors$F2$Q_SNP_joint_pval, pchisq(unname(j$q[, "ARD"]), j$df[1], lower.tail = FALSE)); expect_equal(g$factors$ARD$Q_SNP_joint_pval, g$factors$F2$Q_SNP_joint_pval)
   expect_true(all(g$factors$ARD$Z_smooth[c(4, 9)] > 0)); expect_true(any(g$factors$ARD$Z_smooth == 0))
   unlink(cfg$paths$output_dir, recursive = TRUE)
 })

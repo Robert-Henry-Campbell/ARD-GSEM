@@ -25,10 +25,9 @@ diseases (its main level) and subtypes.
 | A FinnGen phenotype matches | 48 |
 | Effective sample size of at least 5,000 | 41 |
 
-A subtype stands for itself only where its disease is not on the list or is an "other" category. A disease needs its own entry:
-belonging to a catch-all category that passes is not enough. No disease was added or removed by hand.
+A subtype stands for itself only where its disease is not on the list or is an "other" category. No disease was added or removed by hand.
 
-**From a disease to one phenotype.** A GBD cause is a list of ICD-10 codes (median 9, at most 126). Each
+**From a disease to one phenotype.** A GBD cause is a list of ICD-10 codes. Each
 disease is one FinnGen phenotype, and a participant with any of its codes is a case. The phenotype chosen is
 the one whose codes overlap the cause's most (shared codes over all codes), weighted by how often each is
 recorded in UK Biobank hospital data. The overlap must reach 0.5, and at least 75% of the diagnoses a
@@ -51,15 +50,14 @@ controls. MVP and All of Us require two recorded codes for a case, and analyse a
 
 **The same disease in each cohort.** Phenotypes are matched through ICD codes. MVP and All
 of Us publish GWAS of ready-made diagnosis groups, phecodes (Phecode Map 1.2) and phecodeX (1.0), each
-with WHO and US code lists. Codes are compared at four characters; longer US sub-codes count
-towards their four-character code by the share of them in the group. Both lists are compared
+with WHO and US code lists. Codes are compared at four characters, longer US codes counting by their
+share of the group. Both lists are compared
 with the FinnGen phenotype's; the larger overlap counts, and the best group is taken if it
-reaches 0.5. FinnGen matched MVP on the same measure with a stricter bar (identical lists, or over 90% of
-participants shared); our rule agrees on 306 of its 327 scorable pairs (94%). Its pairs are used where they
+reaches 0.5. FinnGen's own MVP pairs, made by a stricter rule that agrees with ours on 94% of pairs, are used where they
 exist (25 of 37), except that a one-sex disease takes an analysis of that sex.
 
 Within a cohort no two diseases may share more than one code. All of Us is therefore left out of intestinal
-obstruction: its phenotype counts obstructed hernias. Upper digestive disease has no match. The author reviewed every
+obstruction: its phenotype counts obstructed hernias. The author reviewed every
 match before any correlation between diseases was seen and rejected one, MVP's pulmonary arterial hypertension, about 80 times as
 common as in registries. In UK Biobank the FinnGen
 phenotype's own ICD-10 list is applied to hospital records (and the cancer registry, for cancers); FinnGen's
@@ -83,7 +81,7 @@ ovarian cancer and genital prolapse in women.
 ## Design
 
 The factor model is discovered in FinnGen, MVP and All of Us: explored on the odd chromosomes, confirmed on the
-even, then frozen. Only then is UK Biobank used, to replicate the model and to evaluate polygenic scores. It is the only replication, and every frozen factor is reported whatever it shows. No UK Biobank genetic data or result informs an earlier choice. The unit
+even, then frozen. Only then is UK Biobank used, to replicate the model and to evaluate polygenic scores. It is the only replication, and every frozen factor is reported whatever it shows. The unit
 of analysis is the disease (structure), the variant (GWAS) or the participant (evaluation).
 
 The cohorts' shares differ between diseases: FinnGen supplies 16% to 100% of the effective sample, and its
@@ -124,9 +122,10 @@ imputation *r*² of at least 0.9; by maximum likelihood; without the six one-sex
 diseases of ageing (intestinal obstruction, psoriasis, kidney stones, thyroid cancer). None
 can change the model.
 
-**Factor GWAS.** Each variant's effects on the factors are estimated by weighted least squares with the
-model fixed, and heterogeneity is tested with *Q*SNP. The estimator must first agree with Genomic SEM's own
-on 22,000 variants. Genome-wide significance is *P* < 5 × 10⁻⁸; tests are two-sided.
+**Factor GWAS.** With the model fixed, weighted least squares estimates each variant's effect on the domains, with all five factors
+together, and on the general factor alone (Decisions). A factor loses variants its *Q*SNP finds heterogeneous, with their LD
+partners; a domain also loses those heterogeneous across all 19 diseases. Each estimator must first agree with Genomic SEM's own on 22,000
+variants. Genome-wide significance is *P* < 5 × 10⁻⁸; tests are two-sided.
 
 **Evaluation.** The primary score (LDpred2-auto) is tested against each participant's number of age-related GBD causes
 by negative binomial regression, adjusted for age, age squared, sex, genotyping array and 10
@@ -139,15 +138,16 @@ diagnoses and death (Cox regression). Injuries are a negative control.
   become one.
 - **Four exclusions, wherever GBD files them.** *No infectious disease:* bacterial
   and fungal skin disease and endocarditis leave too, though GBD files them by organ. *No symptom or sign, only
-  diseases:* pruritus, low back pain and neck pain. *No disease defined by an exposure:* the pneumoconioses, such as
-  silicosis and coal workers' lung, pressure ulcer, contact dermatitis and liver disease by cause. *No medical procedure or its after-effects,* such as past treatment or implants.
+  diseases:* pruritus, low back pain and neck pain. *No disease defined by an exposure:* the pneumoconioses, pressure ulcer, contact dermatitis and liver disease by cause. *No medical procedure or its after-effects,* such as past treatment or implants.
   Some ready-made US phenotypes count such codes within a disease (heart implants, dialysis).
-- **Its own entry, and one anchor.** Hypertension, heart failure, obesity and hypothyroidism have no entry in GBD. Six diseases that MVP could supply but
-  FinnGen cannot, such as leukaemia, are not added.
+- **Its own entry, and one anchor.** A disease needs its own passing GBD entry, which hypertension, heart failure, obesity and hypothyroidism lack;
+  six diseases that MVP could supply but FinnGen cannot, such as leukaemia, are not added.
 - **Exploratory development of the model.** A first set of candidates confined each disease to one domain (best: bifactor, 20 diseases, CFI
   0.849, SRMR 0.086 on the even chromosomes). Diseases were then allowed several domains, as in Foote et al., because
   omitting a real second loading can inflate the general factor; pressure ulcer and contact dermatitis were excluded as defined by an exposure. Because these changes followed
   a fit on the even chromosomes, fit there is not an independent test of the final model. UK Biobank is.
+- **The general factor alone,** decided after the first factor GWAS: estimated with the domains, more than half of its genetic signal
+  belonged to single diseases, as only two diseases lie outside every domain.
 - **The 75% rule.** Set after seeing the matches, before any genetic result, it removes tooth loss and liver
   cancer, whose nearest phenotypes are wider conditions.
 - **European groups only.** LD-score regression assumes one ancestry.

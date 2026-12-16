@@ -3,7 +3,9 @@
 # little to the covariances between the traits, which the model fits only approximately; a few Newton steps from the regression account for
 # that, as userGWAS does. The standard error is a sandwich from the LDSC intercept matrix, and Q_SNP the residuals of a factor's indicators
 # against their sampling covariance. userGWAS gives the same numbers at hundreds of times the cost; it is run on gwas$validation_snps to
-# show that.
+# show that. A bifactor model's general factor is estimated alone (decision 39): estimated beside the domains, it is told apart from them
+# mainly by the few diseases that belong to no domain. The domains keep the joint estimate, and the joint fit's heterogeneity across all
+# diseases (Q_SNP_joint_pval) clears them of SNPs that act on one disease (decision 34).
 
 # SNP effect on each trait per unit effect on each factor (trait x factor, unstandardized loadings of the locked model). In a
 # second-order model the effect runs through the domains.
@@ -71,37 +73,50 @@ run_gwas_closed_form <- function(config, sex, ldsc_output, snp_sumstats, spec) {
   out_dir <- file.path(config$paths$output_dir, sex, "gwas"); chunk_dir <- file.path(out_dir, "chunks"); dir.create(chunk_dir, recursive = TRUE, showWarnings = FALSE)
   cov <- subset_covstruc(ldsc_output, spec$general_traits); traits <- colnames(cov$S); I <- cov$I; dimnames(I) <- list(traits, traits); cores <- config$parallel$n_workers
   fit <- readRDS(file.path(config$paths$output_dir, sex, "cfa", "model_locked_full.rds")); L <- snp_loadings(fit, spec, traits); implied <- implied_cov(fit, traits)
+  alone <- if (identical(spec$model_type, "bifactor")) spec$general_name
   snps <- subset_snps(snp_sumstats, traits); rm(snp_sumstats); n <- nrow(snps); b <- paste0("beta.", traits); s <- paste0("se.", traits)
   size <- as.integer(config$gwas$chunk_size); starts <- seq(1L, n, by = size); rows_of <- function(a) a:min(a + size - 1L, n)
   log_info("gwas", sprintf("closed form: %s SNPs x %d factor(s) [%s] over %d indicators", format(n, big.mark = ","), ncol(L), paste(colnames(L), collapse = ", "), length(traits)))
   S <- cov$S; if (!check_psd(S - diag(1e-12, nrow(S)))) { S <- as.matrix(Matrix::nearPD(S, corr = FALSE)$mat); log_warn("gwas", "the genetic covariance matrix is not positive definite; smoothed as userGWAS does") }
   used <- list(S = S, V = cov$V, I = I)
   parts <- parallel::mclapply(starts, mc.cores = cores, FUN = function(a) {
-    r <- rows_of(a); x <- smooth_snps(snps[r, b], snps[r, s], snps$MAF[r], S, I); c(closed_form_gwas(x$B, x$SE, 2 * snps$MAF[r] * (1 - snps$MAF[r]), L, used, implied), list(z_smooth = x$z_smooth))
+    r <- rows_of(a); x <- smooth_snps(snps[r, b], snps[r, s], snps$MAF[r], S, I); v <- 2 * snps$MAF[r] * (1 - snps$MAF[r])
+    c(closed_form_gwas(x$B, x$SE, v, L, used, implied), list(z_smooth = x$z_smooth), if (length(alone)) list(alone = closed_form_gwas(x$B, x$SE, v, L[, alone, drop = FALSE], used, implied)))
   })
   if (any(bad <- !vapply(parts, is.list, NA))) log_fatal("gwas", paste("closed form failed:", parts[bad][[1]]))
   fast <- lapply(setNames(nm = c("est", "se", "q")), function(x) do.call(rbind, lapply(parts, `[[`, x))); fast$df <- parts[[1]]$df
-  z_smooth <- unlist(lapply(parts, `[[`, "z_smooth")); rm(parts); if (anyNA(fast$est)) log_warn("gwas", sprintf("no solution for %d SNPs", sum(is.na(fast$est[, 1]))))
+  gen <- if (length(alone)) c(lapply(setNames(nm = c("est", "se", "q")), function(x) do.call(rbind, lapply(parts, function(p) p$alone[[x]]))), list(df = parts[[1]]$alone$df))
+  z_smooth <- unlist(lapply(parts, `[[`, "z_smooth")); rm(parts); if (anyNA(fast$est) || anyNA(gen$est)) log_warn("gwas", sprintf("no solution for %d SNPs", sum(!complete.cases(cbind(fast$est, gen$est)))))
   log_info("gwas", sprintf("%d SNPs smoothed (%.2f%%), %d of them with a change in Z above 1.96", sum(z_smooth > 0), 100 * mean(z_smooth > 0), sum(z_smooth > 1.96)))
 
   set.seed(17122026); top <- config$gwas$validation_snps$strongest; strongest <- order(-do.call(pmax, as.data.frame(abs(fast$est / fast$se))))[seq_len(min(top, n))]
-  rows <- union(strongest, sample.int(n, min(config$gwas$validation_snps$random, n))); log_info("gwas", sprintf("validation: userGWAS on %d SNPs, %d of them smoothed", length(rows), sum(z_smooth[rows] > 0)))
+  random <- sample.int(n, min(config$gwas$validation_snps$random, n)); rows <- union(strongest, random); log_info("gwas", sprintf("validation: userGWAS on %d SNPs, %d of them smoothed", length(rows), sum(z_smooth[rows] > 0)))
   ref <- run_userGWAS_chunked(cov, snps[rows, ], spec$gwas_model, spec$sub, 5000L, file.path(out_dir, "validation"), "validation", cores, estimation = config$cfa$estimator,
                               std.lv = config$gwas$std_lv, GC = config$gwas$genomic_control)
   if (!identical(as.character(ref[[1]]$SNP), as.character(snps$SNP[rows]))) log_fatal("gwas", "gwas/validation holds another run's SNPs; delete it and rerun")
   v <- compare_gwas(list(est = fast$est[rows, , drop = FALSE], se = fast$se[rows, , drop = FALSE], q = fast$q[rows, , drop = FALSE], df = fast$df), ref, spec$factors)
-  v[, z_smooth_largest_difference := max(abs(ref[[1]]$Z_smooth - z_smooth[rows]), na.rm = TRUE)]
+  v[, `:=`(model = "all factors at once", z_smooth_largest_difference = max(abs(ref[[1]]$Z_smooth - z_smooth[rows]), na.rm = TRUE))]
+  if (length(alone)) {        # the same random SNPs, and the strongest for the general factor alone
+    ra <- union(order(-abs(gen$est[, 1] / gen$se[, 1]))[seq_len(min(top, n))], random); log_info("gwas", sprintf("validation of %s alone: userGWAS on %d SNPs", alone, length(ra)))
+    ref <- run_userGWAS_chunked(cov, snps[ra, ], paste(spec$measurement_model, paste(alone, "~ SNP"), sep = "\n"), paste(alone, "~ SNP"), 5000L, file.path(out_dir, "validation_alone"), "validation_alone", cores,
+                                estimation = config$cfa$estimator, std.lv = config$gwas$std_lv, GC = config$gwas$genomic_control)
+    if (!identical(as.character(ref[[1]]$SNP), as.character(snps$SNP[ra]))) log_fatal("gwas", "gwas/validation_alone holds another run's SNPs; delete it and rerun")
+    va <- compare_gwas(list(est = gen$est[ra, , drop = FALSE], se = gen$se[ra, , drop = FALSE], q = gen$q[ra, , drop = FALSE], df = gen$df), ref, alone)
+    v <- rbind(v, va[, `:=`(model = paste(alone, "alone"), z_smooth_largest_difference = max(abs(ref[[1]]$Z_smooth - z_smooth[ra]), na.rm = TRUE))])
+  }
   fwrite(v, file.path(out_dir, "closed_form_validation.csv"))
-  for (i in seq_len(nrow(v))) log_info("gwas", with(v[i], sprintf("  %s: slope %.4f, Z correlation %.6f, Q_SNP hits %d and %s, %d disagree: %s", factor, slope, r_z, q_hits_usergwas, q_hits_closed_form, q_hits_disagree, if (pass) "agrees" else "DOES NOT AGREE")))
+  for (i in seq_len(nrow(v))) log_info("gwas", with(v[i], sprintf("  %s (%s): slope %.4f, Z correlation %.6f, Q_SNP hits %d and %s, %d disagree: %s", factor, model, slope, r_z, q_hits_usergwas, q_hits_closed_form, q_hits_disagree, if (pass) "agrees" else "DOES NOT AGREE")))
   if (!all(v$pass)) log_fatal("gwas", "the closed form does not reproduce userGWAS on the locked model; see closed_form_validation.csv (plan 5.4: fall back to userGWAS)")
 
-  # the same tables userGWAS returns, for the stages that follow
+  # the same tables userGWAS returns, for the stages that follow; the general factor from its own fit
   info <- snps[, 1:6]; rm(snps)
+  if (length(alone)) { q_joint <- pchisq(fast$q[, alone], fast$df[[match(alone, spec$factors)]], lower.tail = FALSE); for (x in c("est", "se", "q")) fast[[x]][, alone] <- gen[[x]][, 1] }
   parallel::mclapply(seq_along(starts), function(ci) {
     r <- rows_of(starts[ci]); res <- lapply(spec$factors, function(f) {
       i <- match(f, spec$factors); z <- fast$est[r, f] / fast$se[r, f]
       data.frame(info[r, ], lhs = f, op = "~", rhs = "SNP", est = fast$est[r, f], SE = fast$se[r, f], Z_Estimate = z, Pval_Estimate = 2 * pnorm(-abs(z)), Q_SNP = fast$q[r, f],
-                      Q_SNP_df = fast$df[[i]], Q_SNP_pval = pchisq(fast$q[r, f], fast$df[[i]], lower.tail = FALSE), error = "0", warning = "0", Z_smooth = z_smooth[r])
+                      Q_SNP_df = fast$df[[i]], Q_SNP_pval = pchisq(fast$q[r, f], fast$df[[i]], lower.tail = FALSE), error = "0", warning = "0", Z_smooth = z_smooth[r],
+                      Q_SNP_joint_pval = if (length(alone)) q_joint[r] else NA_real_)
     })
     f <- file.path(chunk_dir, sprintf("%s_chunk_%05d.rds", sex, ci)); saveRDS(res, paste0(f, ".tmp")); file.rename(paste0(f, ".tmp"), f)
   }, mc.cores = cores)
