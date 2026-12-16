@@ -1,7 +1,7 @@
 # Fine-mapping stage: SuSiE-RSS (susieR) on every fine-mapping region, with UK Biobank
 # in-sample LD from the ld_panel stage (GWASTutorial "Fine-mapping by susieR").
 #  - SNPs: full-QC tier (no holes in LD blocks) present in the LD panel; SNPs whose panel A1
-#    frequency differs from Pan-UKB's by more than max_af_diff are dropped (allele mismatch)
+#    frequency differs from the discovery cohorts' by more than max_af_diff are dropped (allele mismatch)
 #  - susie_rss(z, R, n = N_hat_std, L, coverage 0.95, min_abs_corr 0.5, refine) plus an L = 1
 #    sensitivity fit; estimate_s_rss() and kriging_rss() diagnose LD mismatch, and SNPs flagged
 #    by kriging (logLR > 2 and |z| > 2) are removed and the region refitted (at most twice)

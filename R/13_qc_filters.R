@@ -11,11 +11,10 @@
 #                Q_SNP significant results"). Partners: r2 > qfilter_r2 within qfilter_kb in
 #                1000G EUR; hits without LD information (chrX, absent from the panel) lose a
 #                +-nold_window_kb window instead.
-# The excluded factor (Osteoarthritis, under-identified) is not processed; the registry
-# records why.
+# A factor named in postgwas$excluded_factors is not processed; the registry records why.
 
 # Per-SNP lavaan messages -> class. "fail" SNPs have no usable estimate; "gradient" (NLMINB
-# gradient not ~0, seen when I25's residual sits on its 0.001 bound) and "ok" are kept.
+# gradient not ~0, seen when a residual sits on its 0.001 bound) and "ok" are kept.
 classify_gsem_warnings <- function(warning, fail_regex, benign_regex) {
   w <- as.character(warning)
   cls <- rep("other", length(w))
@@ -70,49 +69,28 @@ read_factor_gwas <- function(config, sex, all_factors, keep_factors, workers = 8
   out
 }
 
-# Effect-allele (A1) orientation and frequency from the Pan-UKB variant manifest (GRCh37,
-# EUR allele frequencies of the GWAS sample itself). GenomicSEM's MAF column is the 1000G
-# minor-allele frequency, not A1's frequency.
-panukb_allele_annotation <- function(info, path) {
-  log_info("qc_filters", sprintf("Joining Pan-UKB variant manifest %s", basename(path)))
-  pan <- fread(cmd = paste("zcat", shQuote(path)),
-               select = c("chrom", "pos", "ref", "alt", "rsid", "nearest_genes", "info", "af_EUR"),
-               colClasses = list(character = c("chrom", "ref", "alt", "rsid", "nearest_genes")),
-               showProgress = FALSE)
-  pan[, CHR := suppressWarnings(as.integer(fifelse(chrom == "X", "23", chrom)))]
-  pan <- pan[!is.na(CHR)]
-  setnames(pan, c("pos", "info"), c("BP", "INFO"))
-  key <- info[, .(row = .I, CHR = as.integer(CHR), BP = as.integer(BP), A1, A2)]
-  m <- pan[key, on = .(CHR, BP), nomatch = NULL, allow.cartesian = TRUE]
-  m <- m[(A1 == ref & A2 == alt) | (A1 == alt & A2 == ref)]
-  m <- m[!duplicated(row)]
-  out <- data.table(a1_is_ref = rep(NA, nrow(info)), EAF_A1 = NA_real_, INFO = NA_real_,
-                    nearest_genes = NA_character_, panukb_rsid = NA_character_)
-  out[m$row, `:=`(a1_is_ref = m$A1 == m$ref,
-                  EAF_A1 = fifelse(m$A1 == m$alt, m$af_EUR, 1 - m$af_EUR),
-                  INFO = m$INFO, nearest_genes = m$nearest_genes, panukb_rsid = m$rsid)]
-  out
+# Frequency of A1 in the discovery cohorts (participant-weighted), and whether A1 is GRCh38's reference allele. A cohort's frequencies
+# are those of its whole sample, so the largest disease with all three cohorts serves for every factor. GenomicSEM's MAF column is the
+# 1000G minor-allele frequency, not A1's.
+discovery_allele_annotation <- function(info, config) {
+  env <- new.env(); load(file.path(config$paths$manifest_dir, "bothsex_meta_manifest.rda"), envir = env); man <- as.data.table(get(ls(env)[1L], envir = env))
+  d <- man[fg_n_cases > 0 & mvp_n_cases > 0 & aou_n_cases > 0][order(-neff)][1L]; af <- c("fg_af_alt", "mvp_af_alt", "aou_af_alt")
+  f <- file.path(config$paths$sumstats_dir, "bothsex_meta", paste0(d$phenotype, "_meta_out.tsv.gz")); log_info("qc_filters", sprintf("allele frequencies from the discovery cohorts (%s)", d$phenotype))
+  x <- fread(cmd = paste("zcat", shQuote(f)), select = c("rsid", "REF", "ALT", af), na.strings = c("NA", ""), showProgress = FALSE)
+  x[, p := nweighted_meta_af(as.matrix(x[, ..af]), c(d$fg_n_cases + d$fg_n_controls, d$mvp_n_cases + d$mvp_n_controls, d$aou_n_cases + d$aou_n_controls))]
+  m <- x[info[, .(row = .I, rsid = SNP, A1, A2)], on = "rsid", nomatch = NULL, allow.cartesian = TRUE][(A1 == REF & A2 == ALT) | (A1 == ALT & A2 == REF)][!duplicated(row)]
+  out <- data.table(a1_is_ref38 = rep(NA, nrow(info)), EAF_A1 = NA_real_); out[m$row, `:=`(a1_is_ref38 = m$A1 == m$REF, EAF_A1 = fifelse(m$A1 == m$ALT, m$p, 1 - m$p))][]
 }
 
-# REF base check against the hg19 FASTA for SNPs Pan-UKB did not resolve, plus a seeded
-# audit sample. Returns list(a1_is_ref, audit) where audit is the fraction with A1 == REF.
-fasta_ref_check <- function(info, a1_is_ref, fasta, n_audit = 20000L, seed = 20261108L) {
-  fa <- Rsamtools::FaFile(fasta)
-  autos <- which(as.integer(info$CHR) <= 22L)
-  todo <- intersect(which(is.na(a1_is_ref)), autos)
-  set.seed(seed)
-  audit <- sort(sample(intersect(which(!is.na(a1_is_ref)), autos), min(n_audit, length(autos))))
-  base_at <- function(rows) {
-    if (!length(rows)) return(character(0))
-    gr <- GenomicRanges::GRanges(paste0("chr", info$CHR[rows]),
-                                 IRanges::IRanges(as.integer(info$BP[rows]), width = 1L))
-    toupper(as.character(Rsamtools::getSeq(fa, gr)))
+# Is A1 the GRCh37 reference base? From the sequence, one chromosome at a time; NA where neither allele is.
+a1_is_hg19_ref <- function(info, fasta) {
+  fa <- Rsamtools::FaFile(fasta); len <- GenomeInfoDb::seqlengths(Rsamtools::seqinfo(fa)); out <- rep(NA, nrow(info))
+  for (ch in unique(info$CHR)) {
+    s <- paste0("chr", if (ch == 23L) "X" else ch); i <- which(info$CHR == ch); if (!s %in% names(len)) next
+    dna <- Rsamtools::getSeq(fa, GenomicRanges::GRanges(s, IRanges::IRanges(1L, len[[s]])))[[1]]; ok <- i[info$BP[i] <= len[[s]]]
+    b <- strsplit(toupper(as.character(dna[info$BP[ok]])), "", fixed = TRUE)[[1]]; out[ok] <- fifelse(b == info$A1[ok], TRUE, fifelse(b == info$A2[ok], FALSE, NA))
   }
-  b <- base_at(todo)
-  a1_is_ref[todo] <- fifelse(b == info$A1[todo], TRUE, fifelse(b == info$A2[todo], FALSE, NA))
-  ba <- base_at(audit)
-  list(a1_is_ref = a1_is_ref, n_fasta_resolved = sum(!is.na(a1_is_ref[todo])),
-       audit_frac_a1_ref = mean(ba == info$A1[audit]), audit_concordance = mean((ba == info$A1[audit]) == a1_is_ref[audit]))
+  out
 }
 
 # Loadings of the locked full-sample model (cfa/model_locked_full.rds) -> marker per factor.
@@ -200,19 +178,16 @@ run_qc_filters <- function(config, sex) {
   }
   err <- !(is.na(gw$error) | gw$error == "0")
 
-  alle <- panukb_allele_annotation(info, config$refs$panukb_variant_qc)
-  log_info(stage, sprintf("Pan-UKB allele match: %.2f%% of SNPs", 100 * mean(!is.na(alle$a1_is_ref))))
-  fr <- fasta_ref_check(info, alle$a1_is_ref, config$refs$hg19_fasta)
-  alle$a1_is_ref <- fr$a1_is_ref
-  log_info(stage, sprintf("hg19 audit: A1 is REF for %.2f%% of a 20k sample; Pan-UKB vs FASTA concordance %.4f; FASTA resolved %d unmatched SNPs",
-                          100 * fr$audit_frac_a1_ref, fr$audit_concordance, fr$n_fasta_resolved))
+  alle <- discovery_allele_annotation(info, config); alle[, a1_is_ref := a1_is_hg19_ref(info, config$refs$hg19_fasta)]
+  audit <- c(frequency_found = mean(!is.na(alle$EAF_A1)), reference_base_found = mean(!is.na(alle$a1_is_ref)), same_reference_in_both_builds = alle[, mean(a1_is_ref == a1_is_ref38, na.rm = TRUE)])
+  log_info(stage, sprintf("A1 frequency found for %.2f%% of SNPs; GRCh37 reference base for %.2f%%; GRCh38's reference is the same at %.3f%%", 100 * audit[[1]], 100 * audit[[2]], 100 * audit[[3]]))
 
   bim <- fread(paste0(bfile, ".bim"), header = FALSE, select = 2L, col.names = "SNP")
   in_1000g <- info$SNP %in% bim$SNP
   rm(bim); gc(verbose = FALSE)
   is_mhc <- in_mhc(info$CHR, info$BP, config)
 
-  annot <- cbind(info[, .(SNP, CHR, BP, A1, A2, MAF)], alle, in_1000g = in_1000g)
+  annot <- cbind(info[, .(SNP, CHR, BP, A1, A2, MAF)], alle[, .(a1_is_ref, EAF_A1)], in_1000g = in_1000g)
   saveRDS(annot, file.path(out_dir, "variant_annot.rds"), compress = FALSE)
 
   load_tab <- marker_loadings(config, sex)
@@ -222,7 +197,7 @@ run_qc_filters <- function(config, sex) {
     log_info(stage, sprintf("--- factor %s ---", f))
     g <- gw$factors[[f]]
     dt <- data.table(SNP = info$SNP, CHR = info$CHR, BP = info$BP, A1 = info$A1, A2 = info$A2,
-                     a1_is_ref = alle$a1_is_ref, MAF = info$MAF, EAF_A1 = alle$EAF_A1, INFO = alle$INFO,
+                     a1_is_ref = alle$a1_is_ref, MAF = info$MAF, EAF_A1 = alle$EAF_A1,
                      beta = g$est, SE = suppressWarnings(as.numeric(g$SE)), Z = g$Z_Estimate,
                      P = g$Pval_Estimate, Q_SNP = g$Q_SNP, Q_SNP_df = g$Q_SNP_df,
                      Q_SNP_pval_gsem = g$Q_SNP_pval, Z_smooth = g$Z_smooth, warn_class = cls,
@@ -261,7 +236,7 @@ run_qc_filters <- function(config, sex) {
                             format(sum(fl$qsnp_ld), big.mark = ","), fl$n_ld_hits, fl$n_window_hits,
                             format(sum(dt$pass_qfilter), big.mark = ","), format(sum(full), big.mark = ",")))
 
-    setcolorder(dt, c("CHR", "BP", "SNP", "A1", "A2", "a1_is_ref", "MAF", "EAF_A1", "INFO",
+    setcolorder(dt, c("CHR", "BP", "SNP", "A1", "A2", "a1_is_ref", "MAF", "EAF_A1",
                       "beta", "SE", "Z", "P", "LOG10P", "beta_marker", "SE_marker",
                       "Q_SNP", "Q_SNP_df", "Q_SNP_df_eff", "Q_SNP_pval_gsem", "Q_SNP_pval", "Q_LOG10P",
                       "Z_smooth", "warn_class", "fail_fit", "flag_error", "flag_smooth",
@@ -309,9 +284,7 @@ run_qc_filters <- function(config, sex) {
   fwrite(warn_tab, file.path(out_dir, "warning_classes.csv"))
   fwrite(rbindlist(calib_rows), file.path(out_dir, "qsnp_calibration.csv"))
   fwrite(rbindlist(sens_rows), file.path(out_dir, "nhat_marker_sensitivity.csv"))
-  jsonlite::write_json(list(audit_frac_a1_ref = fr$audit_frac_a1_ref, audit_concordance = fr$audit_concordance,
-                            panukb_match = mean(!is.na(alle$a1_is_ref))),
-                       file.path(out_dir, "allele_audit.json"), auto_unbox = TRUE, pretty = TRUE)
+  jsonlite::write_json(as.list(audit), file.path(out_dir, "allele_audit.json"), auto_unbox = TRUE, pretty = TRUE, digits = 6)
   jsonlite::write_json(registry, factor_registry_path(config, sex), auto_unbox = TRUE, pretty = TRUE, digits = NA)
   clear_postgwas_cache()
 

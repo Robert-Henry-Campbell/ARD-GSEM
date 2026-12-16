@@ -120,7 +120,7 @@ test_that("post-GWAS VCF orients REF/ALT to GRCh37 and flips ES/AF when A1 is RE
               qc_filters = list(), vcf = list(basename = "t"))
   qd <- file.path(tmp, "out", "bothsex", "qc_filters"); dir.create(qd, recursive = TRUE)
   dt <- data.table(CHR = c(1L, 2L), BP = c(100L, 200L), SNP = c("rs1", "rs2"), A1 = c("A", "C"), A2 = c("G", "T"),
-                   a1_is_ref = c(TRUE, FALSE), EAF_A1 = c(0.3, 0.2), INFO = c(0.99, 0.95),
+                   a1_is_ref = c(TRUE, FALSE), EAF_A1 = c(0.3, 0.2),
                    beta = c(0.1, 0.2), SE = c(0.01, 0.02), LOG10P = c(20, 5), Q_SNP = c(1, 2),
                    Q_SNP_pval = c(0.5, 0.4), pass_full = c(TRUE, TRUE), pass_qfilter = c(TRUE, FALSE))
   saveRDS(dt, file.path(qd, "F1.qc.rds"))
@@ -138,4 +138,20 @@ test_that("post-GWAS VCF orients REF/ALT to GRCh37 and flips ES/AF when A1 is RE
   expect_identical(strsplit(body[[2]][10], ":")[[1]][c(1, 4, 8)], c("0.2", "0.2", "1"))
   expect_true(file.exists(paste0(res$paths[1], ".tbi")))
   expect_length(res$paths, 2)
+})
+
+test_that("A1's frequency comes from the discovery cohorts and its reference status from the GRCh37 sequence", {
+  root <- tempfile("alle_"); dir.create(file.path(root, "bothsex_meta"), recursive = TRUE); cfg <- list(paths = list(manifest_dir = root, sumstats_dir = root, output_dir = root))
+  manifest <- data.frame(phenotype = c("BIG2", "ALL3"), neff = c(9e5, 1e5), fg_n_cases = 10, fg_n_controls = 90, mvp_n_cases = c(0, 50), mvp_n_controls = c(0, 150), aou_n_cases = c(10, 40), aou_n_controls = c(10, 60))
+  save(manifest, file = file.path(root, "bothsex_meta_manifest.rda"))
+  fwrite(data.table(rsid = c("rs1", "rs2", "rs3", "rs3"), REF = c("A", "C", "G", "G"), ALT = c("G", "T", "A", "T"), fg_af_alt = c(.1, .2, .9, .4), mvp_af_alt = c(.2, NA, .9, .4), aou_af_alt = c(.4, .5, .9, .4)),
+         file.path(root, "bothsex_meta/ALL3_meta_out.tsv.gz"), sep = "\t", na = "NA")
+  info <- data.table(SNP = c("rs2", "rs1", "rs3", "rs4"), CHR = c(1L, 1L, 23L, 1L), BP = c(4L, 2L, 3L, 1L), A1 = c("C", "G", "T", "A"), A2 = c("T", "A", "G", "C"))
+  a <- discovery_allele_annotation(info, cfg)                                         # the largest disease with all three cohorts, not the largest
+  expect_equal(a$EAF_A1, c(1 - (100 * .2 + 100 * .5) / 200, (100 * .1 + 200 * .2 + 100 * .4) / 400, .4, NA)); expect_equal(a$a1_is_ref38, c(TRUE, FALSE, FALSE, NA))
+  skip_if_not_installed("Rsamtools"); fa <- file.path(root, "g.fa"); writeLines(c(">chr1", "aACCGT", ">chrX", "GGGTT"), fa); Rsamtools::indexFa(fa)
+  info <- rbind(info, data.table(SNP = c("rs5", "rs6"), CHR = c(1L, 22L), BP = c(99L, 5L), A1 = "A", A2 = "C"))     # past the end; a chromosome the file lacks
+  expect_equal(a1_is_hg19_ref(info, fa), c(TRUE, FALSE, FALSE, TRUE, NA, NA))
+  expect_error(postgwas_factors(cfg)); dir.create(file.path(root, "bothsex_meta/cfa")); saveRDS(list(factors = c("ARD", "F1")), file.path(root, "bothsex_meta/cfa/model_spec.rds"))
+  expect_equal(postgwas_factors(cfg), c("ARD", "F1")); expect_equal(postgwas_factors(c(cfg, list(postgwas = list(factors = "F1")))), "F1")
 })

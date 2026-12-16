@@ -2,7 +2,6 @@
 # future credible-set member is covered) plus all locus leads.
 #  - GENCODE v19 protein-coding genes: nearest TSS, overlapping gene body, and every gene
 #    within candidate_window_kb of each lead (the locus candidate list)
-#  - Pan-UKB nearest_genes and the Neale VEP consequence (precomputed for UKB variants)
 #  - Ensembl VEP (GuideTutorial "Annotation by ANNOVAR & VEP"): offline GRCh37 cache in an
 #    apptainer image, when installed; ANNOVAR (refGene, ...) when its licensed tarball is
 #    present. Both are skipped with a log line otherwise.
@@ -94,16 +93,6 @@ run_annotate <- function(config, sex) {
   ng <- nearest_genes_gencode(v, genes)
   v <- cbind(v, ng[, !"row"])
 
-  # Neale UKB VEP consequence (precomputed), matched on chr/pos/ref/alt
-  nl <- fread(cmd = paste("zcat", shQuote(config$refs$neale_variants)),
-              select = c("chr", "pos", "ref", "alt", "consequence", "consequence_category"),
-              colClasses = list(character = "chr"), showProgress = FALSE)
-  nl[, CHR := suppressWarnings(as.integer(fifelse(chr == "X", "23", chr)))]
-  v <- merge(v, nl[, .(CHR, BP = pos, REF = ref, ALT = alt, neale_consequence = consequence,
-                      neale_consequence_category = consequence_category)],
-             by = c("CHR", "BP", "REF", "ALT"), all.x = TRUE, sort = FALSE)
-  rm(nl); gc(verbose = FALSE)
-
   vep <- run_vep(config, v, work, stage)
   if (!is.null(vep)) {
     keep <- intersect(c("Uploaded_variation", "Consequence", "IMPACT", "SYMBOL", "Gene", "BIOTYPE",
@@ -122,8 +111,7 @@ run_annotate <- function(config, sex) {
 
   # per-locus leads: nearest genes and every protein-coding gene within the window
   leads <- regions[, .(region_id, factor, CHR = chr, BP = lead_bp, SNP = lead_snp, heterogeneous, mhc)]
-  lead_ann <- merge(leads, v[, .(SNP, nearest_tss_gene, nearest_tss_dist, overlapping_genes, nearest_genes,
-                                 neale_consequence)], by = "SNP", all.x = TRUE)
+  lead_ann <- merge(leads, v[, intersect(c("SNP", "nearest_tss_gene", "nearest_tss_dist", "overlapping_genes", "vep_Consequence"), names(v)), with = FALSE], by = "SNP", all.x = TRUE)
   fwrite(lead_ann[order(factor, CHR, BP)], file.path(out_dir, "lead_nearest_genes.tsv"), sep = "\t")
   cand <- genes[leads[, .(region_id, factor, lead_snp = SNP, CHR, lo = BP - win, hi = BP + win, BP)],
                 on = .(CHR, TSS >= lo, TSS <= hi), nomatch = NULL,

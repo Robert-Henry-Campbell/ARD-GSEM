@@ -86,7 +86,7 @@ run_mr_export <- function(config, sex) {
                                 ambiguous_palindromes = "dropped (EAF 0.42-0.58)",
                                 clump = sprintf("plink r2 < %s within %s kb, 1000G EUR",
                                                 cfg$clump_r2 %||% 0.001, cfg$clump_kb %||% 10000)),
-                 eaf_source = "Pan-UKB EUR allele frequency of A1 (the effect allele)")
+                 eaf_source = "allele frequency of A1 (the effect allele) in the discovery cohorts, participant-weighted")
     jsonlite::write_json(meta, sub("\\.tsv$", ".meta.json", path), auto_unbox = TRUE, pretty = TRUE, digits = NA)
     files <- c(files, path)
     summ[[f]] <- data.table(factor = f, n_gws_qfilter = n0, n_candidates = nrow(cand),

@@ -221,7 +221,7 @@ test_that("gene priority scores and labels each line of evidence", {
   fwrite(data.table(SNP = c("rs1", "rs2"), pip = c(0.9, 0.08), cs = 1L),
          file.path(tmp, "bothsex", "finemap", "F1", "chr1_1000_5000", "pip.tsv.gz"), sep = "\t")
   fwrite(data.table(SNP = c("rs1", "rs2"), CHR = 1L, BP = c(2000L, 3000L),
-                    neale_consequence = c("missense_variant", "intron_variant"), nearest_tss_gene = c("GENEC", "GENEB")),
+                    vep_Consequence = c("missense_variant", "intron_variant"), vep_SYMBOL = c("GENEC", "GENEB")),
          file.path(sd("annotate"), "variants_annotated.tsv.gz"), sep = "\t")
   fwrite(data.table(SYMBOL = c("GENEA", "GENEB"), P = c(1e-8, 0.5), sig_bonf = c(TRUE, FALSE)),
          file.path(sd("magma"), "F1_genes.tsv"), sep = "\t")

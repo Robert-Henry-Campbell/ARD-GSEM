@@ -272,12 +272,11 @@ postgwas_vcf_header <- function(config, sex, factors, reg, fai, sample_desc) {
                           r$N_hat_marker, paste(r$qsnp_df_gsem, collapse = "/"), r$qsnp_df_eff, r$lambda_gc_full))
   }
   c(hdr,
-    "##INFO=<ID=AF,Number=A,Type=Float,Description=\"ALT allele frequency, Pan-UKB EUR\">",
-    "##INFO=<ID=SI,Number=1,Type=Float,Description=\"Imputation INFO, Pan-UKB\">",
+    "##INFO=<ID=AF,Number=A,Type=Float,Description=\"ALT allele frequency in the discovery cohorts\">",
     "##FORMAT=<ID=ES,Number=A,Type=Float,Description=\"Effect of the ALT allele per SD of the latent factor\">",
     "##FORMAT=<ID=SE,Number=A,Type=Float,Description=\"Standard error of ES\">",
     "##FORMAT=<ID=LP,Number=A,Type=Float,Description=\"-log10 p-value of ES\">",
-    "##FORMAT=<ID=AF,Number=A,Type=Float,Description=\"ALT allele frequency, Pan-UKB EUR\">",
+    "##FORMAT=<ID=AF,Number=A,Type=Float,Description=\"ALT allele frequency in the discovery cohorts\">",
     "##FORMAT=<ID=SS,Number=A,Type=Float,Description=\"Effective sample size N_hat (GenomicSEM wiki formula, std.lv scale)\">",
     "##FORMAT=<ID=HET,Number=A,Type=Float,Description=\"Q_SNP heterogeneity chi-square\">",
     "##FORMAT=<ID=HP,Number=A,Type=Float,Description=\"Q_SNP p-value at the df used (see gsem_factor qsnp_df_used)\">",
@@ -291,14 +290,14 @@ write_postgwas_vcf <- function(config, sex, out_dir) {
   reg <- read_factor_registry(config, sex)
   factors <- postgwas_factors(config)
   first <- load_postgwas(config, sex, factors[1], "all",
-                         cols = c("CHR", "BP", "SNP", "A1", "A2", "a1_is_ref", "EAF_A1", "INFO"))
+                         cols = c("CHR", "BP", "SNP", "A1", "A2", "a1_is_ref", "EAF_A1"))
   keep <- !is.na(first$a1_is_ref)
   base <- first[keep]
   base[, `:=`(CHROM = fifelse(CHR == 23L, "X", as.character(CHR)),
               REF = fifelse(a1_is_ref, A1, A2), ALT = fifelse(a1_is_ref, A2, A1),
               AF = fifelse(a1_is_ref, 1 - EAF_A1, EAF_A1))]
   sgn <- fifelse(base$a1_is_ref, -1, 1)
-  info_col <- paste0("AF=", .vcf_num(base$AF), ";SI=", .vcf_num(base$INFO, 4))
+  info_col <- paste0("AF=", .vcf_num(base$AF))
   sample_cols <- list()
   for (f in factors) {
     d <- load_postgwas(config, sex, f, "all",
@@ -311,7 +310,7 @@ write_postgwas_vcf <- function(config, sex, out_dir) {
   }
   fixed <- data.table(base$CHROM, base$BP, base$SNP, base$REF, base$ALT, ".", "PASS", info_col,
                       "ES:SE:LP:AF:SS:HET:HP:QF:SF")
-  desc <- setNames(sprintf("GenomicSEM bifactor factor %s (%s)", factors,
+  desc <- setNames(sprintf("GenomicSEM factor %s (%s)", factors,
                            vapply(factors, function(f) reg[[f]]$role, character(1))), factors)
   fai <- paste0(config$refs$hg19_fasta, ".fai")
   write_one <- function(path, fs) {
@@ -326,7 +325,7 @@ write_postgwas_vcf <- function(config, sex, out_dir) {
     Rsamtools::indexTabix(path, format = "vcf")
     path
   }
-  basename_vcf <- config$vcf$basename %||% paste0(sex, "_bifactor_gsem")
+  basename_vcf <- config$vcf$basename %||% paste0(sex, "_gsem")
   paths <- write_one(file.path(out_dir, paste0(basename_vcf, ".vcf.gz")), factors)
   for (f in factors) paths <- c(paths, write_one(file.path(out_dir, sprintf("%s_%s.vcf.gz", basename_vcf, f)), f))
   list(paths = paths, n_variants = nrow(base), n_dropped_unoriented = sum(!keep))

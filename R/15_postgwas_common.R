@@ -6,10 +6,10 @@ stage_dir <- function(config, sex, stage) {
   file.path(config$paths$output_dir, sex, stage)
 }
 
-# Factors analysed after the GWAS: config$postgwas$factors minus the excluded ones, in
-# the order given in config.
-postgwas_factors <- function(config) {
+# Factors analysed after the GWAS: every factor of the locked model, unless config$postgwas$factors names them.
+postgwas_factors <- function(config, sex = "bothsex_meta") {
   f <- unlist(config$postgwas$factors %||% character(0))
+  if (!length(f)) f <- readRDS(file.path(stage_dir(config, sex, "cfa"), "model_spec.rds"))$factors
   setdiff(f, names(config$postgwas$excluded_factors %||% list()))
 }
 

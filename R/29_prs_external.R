@@ -17,7 +17,7 @@ read_external_manifest <- function(config) {
   m[]
 }
 
-# The pipeline's variant universe with Pan-UKB EUR frequencies of A1 (rsID assignment for
+# The pipeline's variant universe with the discovery cohorts' frequencies of A1 (rsID assignment for
 # chr:pos identifiers and frequencies for sources without an EAF column).
 external_reference <- function(config, sex) {
   f <- postgwas_factors(config)[1]
@@ -70,7 +70,7 @@ read_external_sumstats <- function(spec, ref) {
     same <- out$A1 == f$A1 & out$A2 == f$A2
     swap <- out$A1 == f$A2 & out$A2 == f$A1
     out[, EAF_A1 := fifelse(same, f$EAF_A1, fifelse(swap, 1 - f$EAF_A1, NA_real_))]
-    eaf_source <- "panukb_eur"
+    eaf_source <- "discovery cohorts"
   }
   out <- out[!is.na(EAF_A1)]
   n_rule <- spec$n %||% "nhat"

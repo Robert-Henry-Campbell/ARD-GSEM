@@ -75,7 +75,7 @@ meta_manifest_row <- function(trait, disease, counts, age_trend_tau = NA_real_) 
 # that is, if the upper 95% limit is. The limit is Fieller's: is covariance - 0.8 sqrt(h2 x h2) below zero, given the jackknifed errors
 # of all three? (The usual limit, rg + 1.96 se, errs more often when a heritability is weak: 3 to 8% at the boundary, against 2 to 4%.)
 # A correlation that cannot be estimated gives no such confidence: that cohort stays, with the small weight its size gives it.
-rg_table <- function(ld, min_rg = 0.8) {
+genetic_correlations <- function(ld, min_rg = 0.8) {
   k <- nrow(ld$S); nm <- colnames(ld$S); ij <- which(lower.tri(ld$S, diag = TRUE), arr.ind = TRUE); at <- function(a, b) which(ij[, 1] == max(a, b) & ij[, 2] == min(a, b))
   rbindlist(apply(utils::combn(k, 2L), 2L, function(p) {
     v <- c(at(p[1], p[2]), at(p[1], p[1]), at(p[2], p[2])); V <- ld$V[v, v]; h <- diag(ld$S)[p]; s <- sqrt(prod(pmax(h, 0))); x <- ld$S[p[1], p[2]]
@@ -111,7 +111,7 @@ check_cohorts <- function(fg, others, counts, hm3, ld_scores, dir) {
   h2 <- data.table(cohort = names(d), neff = round(neff), snps = lengths(z), mean_chi2 = vapply(z, function(v) mean(v^2), 0), h2 = diag(ld$S),
                    h2_se = sqrt(diag(ld$V)[vech_diag_index(length(d))]), intercept = diag(ld$I))
   leads <- rbindlist(lapply(others, lead_agreement, fg = fg), idcol = "b")
-  list(h2 = h2, rg = if (length(d) > 1L) merge(rg_table(ld), leads[, a := "fg"], by = c("a", "b"), all.x = TRUE, sort = FALSE))
+  list(h2 = h2, rg = if (length(d) > 1L) merge(genetic_correlations(ld), leads[, a := "fg"], by = c("a", "b"), all.x = TRUE, sort = FALSE))
 }
 
 # --- Files ---------------------------------------------------------------------------------------

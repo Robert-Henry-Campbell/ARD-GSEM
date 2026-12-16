@@ -32,21 +32,16 @@ run_gene_priority <- function(config, sex) {
   } else log_warn(stage, "annotate outputs missing: no overlap/coding evidence")
   cand[is.na(cs_overlap), cs_overlap := FALSE]
 
-  # coding / splice members (PIP >= 0.1): VEP gene when available, else Neale consequence + nearest gene
+  # coding / splice members (PIP >= 0.1), by VEP
   pipf <- rbindlist(lapply(seq_len(nrow(cs)), function(i) {
     p <- file.path(stage_dir(config, sex, "finemap"), cs$factor[i], sub(paste0("^", cs$factor[i], "_"), "", cs$fm_id[i]), "pip.tsv.gz")
     k <- cs$cs[i]; id <- cs$cs_id[i]   # pip.tsv.gz has its own `cs` column
     if (file.exists(p)) fread(p)[cs == k, .(cs_id = id, SNP, pip)] else NULL
   }))
   cod <- data.table()
-  if (!is.null(ann) && nrow(pipf)) {
-    x <- merge(pipf[pip >= 0.1], ann, by = "SNP")
+  if ("vep_Consequence" %in% names(ann) && nrow(pipf)) {
     coding_rx <- "missense|stop_gained|stop_lost|start_lost|frameshift|splice_acceptor|splice_donor|inframe"
-    if ("vep_Consequence" %in% names(x)) {
-      cod <- x[grepl(coding_rx, vep_Consequence), .(coding_pip = max(pip)), by = .(cs_id, symbol = vep_SYMBOL)]
-    } else {
-      cod <- x[grepl(coding_rx, neale_consequence), .(coding_pip = max(pip)), by = .(cs_id, symbol = nearest_tss_gene)]
-    }
+    cod <- merge(pipf[pip >= 0.1], ann, by = "SNP")[grepl(coding_rx, vep_Consequence), .(coding_pip = max(pip)), by = .(cs_id, symbol = vep_SYMBOL)]
   }
   if (nrow(cod)) cand <- merge(cand, cod, by = c("cs_id", "symbol"), all.x = TRUE) else cand[, coding_pip := NA_real_]
 

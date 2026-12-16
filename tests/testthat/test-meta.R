@@ -110,17 +110,17 @@ test_that("the tracked cohort table has every column the meta-analysis reads, an
 
 test_that("a genetic correlation and its standard error follow from the LD-score regression", {
   S <- matrix(c(.04, .01, .01, .09), 2, dimnames = list(NULL, c("fg", "mvp"))); V <- matrix(c(4, 1, .5, 1, 9, 2, .5, 2, 16), 3) * 1e-6   # order: h2 of fg, covariance, h2 of mvp
-  t <- rg_table(list(S = S, V = V, I = diag(2) * .9 + .1)); expect_equal(t$rg, .01 / .06); expect_equal(t$intercept, .1)
+  t <- genetic_correlations(list(S = S, V = V, I = diag(2) * .9 + .1)); expect_equal(t$rg, .01 / .06); expect_equal(t$intercept, .1)
   set.seed(2); x <- MASS::mvrnorm(4e5, c(.04, .01, .09), V); expect_equal(t$se, sd(x[, 2] / sqrt(x[, 1] * x[, 3])), tolerance = .01)
   expect_equal(t$z_below, (.01 - .8 * .06) / sd(x[, 2] - .8 * sqrt(x[, 1] * x[, 3])), tolerance = .01)
-  S[1, 1] <- -.01; t <- rg_table(list(S = S, V = V, I = diag(2))); expect_true(all(is.na(t[, .(rg, se, z_below)]))); expect_false(disagrees(t$z_below))
+  S[1, 1] <- -.01; t <- genetic_correlations(list(S = S, V = V, I = diag(2))); expect_true(all(is.na(t[, .(rg, se, z_below)]))); expect_false(disagrees(t$z_below))
 })
 
 test_that("a cohort is left out only when its correlation with FinnGen is confidently below 0.8", {
   expect_equal(disagrees(c(-3, -1.97, -1.95, 2, NA)), c(TRUE, TRUE, FALSE, FALSE, FALSE))
   # the limit keeps its level at the boundary even when one cohort is weak (h2 Z of 5 and 2; true correlation 0.8): about 2.5% left out
   set.seed(3); k <- 1 / 5000; t1 <- 10; t2 <- 25; V <- k * matrix(c(2 * t1^2, 2 * t1 * .8, 1.28, 2 * t1 * .8, t1 * t2 + .64, 2 * t2 * .8, 1.28, 2 * t2 * .8, 2 * t2^2), 3)
-  e <- MASS::mvrnorm(4000, c(1, .8, 1), V); out <- apply(e, 1, function(v) disagrees(rg_table(list(S = matrix(v[c(1, 2, 2, 3)], 2, dimnames = list(NULL, 1:2)), V = V, I = diag(2)))$z_below))
+  e <- MASS::mvrnorm(4000, c(1, .8, 1), V); out <- apply(e, 1, function(v) disagrees(genetic_correlations(list(S = matrix(v[c(1, 2, 2, 3)], 2, dimnames = list(NULL, 1:2)), V = V, I = diag(2)))$z_below))
   expect_lt(mean(out), .035); expect_gt(mean(out), .015)
 })
 

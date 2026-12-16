@@ -1,7 +1,7 @@
 # Conditional analysis stage (GWASTutorial "Conditional analysis"): GCTA-COJO stepwise selection
 # of independent signals in each fine-mapping region, with a 20,000-sample UK Biobank hard-call
 # panel as the LD reference (the guide asks for > 4,000 samples), as a cross-check on the number
-# of SuSiE credible sets. .ma: SNP A1 A2 freq b se p N with freq = A1 frequency (Pan-UKB EUR),
+# of SuSiE credible sets. .ma: SNP A1 A2 freq b se p N with freq = A1 frequency (discovery cohorts),
 # b/se on the std.lv scale and N = N_hat_std (mutually consistent, so Vp ~ 1).
 
 run_cojo <- function(config, sex) {
