@@ -45,6 +45,7 @@ confidently below 0.8), and a refit that keeps only close matches, overlap of at
 | ICD-9, which covers US records before October 2015 | The same diseases, with the additions listed in section 4 |
 | PhecodeX 1.0 against 1.1, which corrects mapping errors | 47 of the 62 All of Us codes considered are unchanged. The rest gain codes introduced since 2023, or gain or lose one or two minor codes |
 | Direction of effect at FinnGen's lead variants | 89% the same over the 90 files checked (MVP 92%, All of Us 87%), dropped matches included |
+| Genetic correlation with FinnGen's GWAS of the same disease (16 December; `checks/cohort_agreement.tsv`) | 81 comparisons, median 0.83 (MVP 0.81, All of Us 0.85); five could not be estimated. Three are confidently below 0.8 and are left out (section 4). MVP and All of Us agree with each other more closely than either does with FinnGen, whose controls exclude related diagnoses |
 
 Tables: `checks/mapping_finngen_pairs.tsv`, `checks/mapping_codes.tsv` (every code category added or left out, for every
 disease and cohort), `checks/mapping_shared_codes.tsv`, `checks/aligned_files.tsv`. All but the last come from
@@ -53,7 +54,7 @@ disease and cohort), `checks/mapping_shared_codes.tsv`, `checks/aligned_files.ts
 ## 4. Judgements
 
 **Status:** *decided* by Robert; *proposed* by Claude and waiting for Robert; *accepted*: a known imperfection, kept and
-disclosed.
+disclosed; *follows from the rule*: what a rule fixed beforehand gives.
 
 ### Codes
 
@@ -83,6 +84,10 @@ disclosed.
 | 16 Dec | Valve disease, All of Us | Adds rheumatic and congenital valve disease. US coding rules file disease of two valves under the rheumatic codes, whatever its cause | Accepted |
 | 16 Dec | Benign bowel tumours, both US cohorts | Add colon polyps (K63.5), which FinnGen codes separately | Accepted |
 | 16 Dec | Dementia, uterine and ovarian cancer | MVP withheld or did not release them | Accepted |
+| 16 Dec | Hernia, All of Us | Left out by the agreement rule: genetic correlation with FinnGen 0.60 (SE 0.05). It was 11% of the sample. MVP's (0.74, SE 0.05) stays: its upper limit is above 0.8 | Follows from the rule |
+| 16 Dec | Pruritus, All of Us | Left out by the agreement rule: 0.12 (SE 0.20). It was 23% of the sample | Follows from the rule |
+| 16 Dec | Stomach cancer, All of Us | Left out by the agreement rule, on the line: -0.40 (SE 0.52). It was 7% of a sample too small for the model in any case (heritability Z of 1.6 in FinnGen) | Follows from the rule |
+| 16 Dec | Contact dermatitis, All of Us | Looked at first, as noted above: 0.65 (SE 0.24). Not confidently below 0.8, so it stays | Follows from the rule |
 
 Every other match was read and raised no concern; the one-line notes are in `map_draft/review_suggestions.tsv`.
 
