@@ -1388,3 +1388,16 @@ from it at 22:37, and v2 follows its check. v1 is kept in `release/withdrawn/`, 
 **v2 handed over at 22:55** (`ARD_general_factor_GWAS_v2.tsv.gz`, sha256 `78984be1…b45ed`). Exactly the 1,534 variants changed (effect sign and
 frequency); everything else equals v1. Against 1000 Genomes, 1,293 of them now agree and 9 still disagree; those 9 lie in duplicated stretches near
 centromeres and are named in `strand_resigned_variants_v2.tsv` as unresolved. The MR session was told to proceed.
+
+**Scope of the strand bug (checked 16 December, 23:00, when you asked whether to rerun everything).**
+- The model is untouched: none of the 1,534 re-signed variants is a HapMap3 variant, the set the LD-score regression uses, and none is in its files.
+  The bug did drop 811 HapMap3 variants on reversed stretches (0.07% of 1,183,744) from that regression, by the letter match.
+- The factor GWAS: every disease carries the same mislabel at those variants, so their effects on each factor are exactly re-signed by the fix, and
+  *P* values and heterogeneity tests do not change. A rebuild from the source files would add the variants the letter match dropped: 20,665 FinnGen
+  variants on reversed stretches are not A/T or C/G, and 59 of them are in the factor GWAS. That is about 0.2% of the GWAS, near centromeres and in
+  duplicated sequence, and it would reopen the locked model (811 more variants in its fit).
+- Everything after the fix is recomputed from the corrected tables (restart at 22:37).
+- Signs still in doubt: the 9 named variants, and at most a few of the 229 too close to 0.5 to test. Separately, A/T and C/G variants elsewhere look
+  inverted against 1000 Genomes at 0.012% (110 of 931,222), against 0.003% (26 of 860,226) for variants this bug cannot touch: about 80 strand errors in
+  the cohorts' own data. All 302 A/T and C/G variants that disagree with 1000 Genomes are listed in `release/palindromes_disagreeing_with_1000G_v2.tsv`;
+  none is genome-wide significant. LDpred2-auto, the primary score, leaves out every A/T and C/G variant.
