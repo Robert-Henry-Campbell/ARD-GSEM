@@ -837,7 +837,7 @@ Working space for GenomicSEM inputs, SNP tables, GWAS output and scores: about 1
 ### 5.2 Phases, checks and time
 
 The times were estimated for 10 CPUs; you allowed 30 on 16 December. Long jobs are started detached, with BLAS threads set to 1.
-Phases 3 to 6 run as one chain, `scripts/run_discovery.sh`, from a committed version that is written to the log.
+Phases 3 to 8 run as one chain, `scripts/run_discovery.sh`, from a committed version that is written to the log.
 
 | Phase | Work | Check before moving on | Wall-clock |
 |---|---|---|---|
@@ -1000,7 +1000,9 @@ So the factor GWAS no longer sets the schedule. For the new model:
 
 1. Run `userGWAS` on 20,000 random SNPs and the 2,000 strongest (about 3.5 hours on 10 cores).
 2. Use the closed form for all SNPs if, for every factor, estimates agree with slope 1.00 ± 0.02, Z
-   statistics correlate above 0.999 and Q<sub>SNP</sub> p-values agree on which SNPs pass 5 × 10<sup>−8</sup>.
+   statistics correlate above 0.999 and Q<sub>SNP</sub> p-values agree on which SNPs pass 5 × 10<sup>−8</sup> (a SNP whose two
+   p-values are within 10% of each other may fall on either side). Coded in `R/08a_fast_gwas.R` on 16 December; in tests it
+   matches `userGWAS` for all four model types.
 3. Otherwise fall back to `userGWAS` on HM3 SNPs first (enough for LDSC and scores), then the rest.
 
 What the closed form does not give is the per-SNP smoothing check, which only matters when the SNP-augmented

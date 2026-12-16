@@ -127,6 +127,7 @@ comparison:
   mode: wald_test
 
 gwas:
+  method: closed_form       # validated against userGWAS on the locked model first (plan 5.4); "userGWAS" runs that on every SNP
   smooth_check: true
   output_format: gwas_vcf
   genome_build: GRCh37

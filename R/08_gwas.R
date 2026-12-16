@@ -42,6 +42,7 @@ run_gwas <- function(config, sex) {
   # fall through to the legacy ICD-chapter a-priori factor GWAS.
   spec_path <- file.path(config$paths$output_dir, sex, "cfa", "model_spec.rds")
   if (file.exists(spec_path)) {
+    if (identical(config$gwas$method, "closed_form")) return(run_gwas_closed_form(config, sex, ldsc_output, snp_sumstats, readRDS(spec_path)))
     return(run_gwas_locked_model(config, sex, ldsc_output, snp_sumstats, spec_path))
   }
 

@@ -1,0 +1,87 @@
+# Closed-form factor GWAS (plan section 5.4). With the measurement model fixed, a SNP's effects on the factors are the only free
+# parameters that its trait effects inform, so the DWLS estimate is a weighted regression of the SNP's effects on the traits on
+# the loadings, the standard error a sandwich from the LDSC intercept matrix, and Q_SNP the residuals of a factor's indicators
+# against their sampling covariance. userGWAS gives the same numbers at thousands of times the cost; it is run on 22,000 SNPs to
+# show that, and on the SNPs whose covariance matrix it would have to smooth.
+
+# SNP effect on each trait per unit effect on each factor (trait x factor, unstandardized loadings of the locked model). In a
+# second-order model the effect runs through the domains.
+snp_loadings <- function(fit, spec, traits) {
+  r <- as.data.table(fit$results)[op == "=~"][, est := as.numeric(Unstand_Est)]; d <- r[rhs %in% traits]
+  L <- matrix(0, length(traits), uniqueN(d$lhs), dimnames = list(traits, unique(d$lhs))); L[as.matrix(d[, .(rhs, lhs)])] <- d$est
+  if (spec$model_type == "hierarchical") { h <- r[lhs == spec$general_name & rhs %in% colnames(L)]; L <- L[, h$rhs, drop = FALSE] %*% matrix(h$est, dimnames = list(NULL, spec$general_name)) }
+  L[, spec$factors, drop = FALSE]
+}
+
+# B, SE: SNPs x traits (GenomicSEM::sumstats scale); L: snp_loadings(); I: LDSC intercepts. Returns est, se, q (SNPs x factors) and df.
+closed_form_gwas <- function(B, SE, L, I) {
+  B <- as.matrix(B); SE <- as.matrix(SE); ii <- pmax(diag(I), 1); R <- I * sqrt(outer(ii, ii)); diag(R) <- ii     # GC = "standard"; intercepts below 1 count as 1
+  n <- nrow(B); m <- ncol(L); est <- se <- q <- matrix(NA_real_, n, m, dimnames = list(NULL, colnames(L)))
+  for (j in seq_len(n)) {
+    s <- SE[j, ]; LW <- L / (s^2 * ii); A <- solve(crossprod(L, LW)); est[j, ] <- A %*% crossprod(LW, B[j, ])
+    M <- LW * s; se[j, ] <- sqrt(diag(A %*% crossprod(M, R %*% M) %*% A))
+  }
+  U <- (B - est %*% t(L)) / SE; ind <- lapply(colnames(L), function(f) which(L[, f] != 0))
+  for (f in seq_len(m)) q[, f] <- rowSums((U[, ind[[f]], drop = FALSE] %*% solve(R[ind[[f]], ind[[f]]])) * U[, ind[[f]], drop = FALSE])
+  list(est = est, se = se, q = q, df = lengths(ind) - 1L)
+}
+
+# SNPs for which userGWAS would have to smooth: the covariance matrix of the SNP and the traits is not positive definite.
+needs_smoothing <- function(B, maf, S) {
+  if (!check_psd(S - diag(1e-12, nrow(S)))) return(rep(TRUE, nrow(B)))
+  B <- as.matrix(B); 2 * maf * (1 - maf) * rowSums((B %*% solve(S)) * B) >= 1
+}
+
+# Closed form against userGWAS on the same SNPs, one row per factor, with the plan's criteria: slope 1 +- 0.02, Z correlated above
+# 0.999, and the same SNPs past 5e-8 for Q_SNP, apart from any whose two P values are within 10% of each other.
+compare_gwas <- function(fast, ref, factors) rbindlist(lapply(factors, function(f) {
+  i <- match(f, factors); x <- ref[[i]]; ok <- which(is.finite(x$est) & is.finite(x$SE)); z <- x$est / x$SE; zf <- fast$est[, f] / fast$se[, f]
+  pq <- pchisq(x$Q_SNP, x$Q_SNP_df, lower.tail = FALSE); pf <- pchisq(fast$q[, f], fast$df[[i]], lower.tail = FALSE)
+  t <- data.table(factor = f, snps = length(ok), not_fitted = nrow(x) - length(ok), slope = unname(coef(lm(fast$est[ok, f] ~ x$est[ok]))[2]), r_z = cor(z[ok], zf[ok]),
+                  median_se_ratio = median(fast$se[ok, f] / x$SE[ok]), largest_z_difference = max(abs(z - zf)[ok]), q_snp_r = if (any(is.finite(pq))) cor(x$Q_SNP[ok], fast$q[ok, f], use = "complete") else NA_real_,
+                  q_hits_usergwas = sum(pq[ok] < 5e-8, na.rm = TRUE), q_hits_closed_form = if (any(is.finite(pq))) sum(pf[ok] < 5e-8) else NA_integer_,
+                  q_hits_disagree = sum((pq < 5e-8) != (pf < 5e-8) & abs(pq / pf - 1) > 0.1, na.rm = TRUE))
+  t[, pass := abs(slope - 1) <= 0.02 & r_z > 0.999 & q_hits_disagree == 0L][]
+}))
+
+run_gwas_closed_form <- function(config, sex, ldsc_output, snp_sumstats, spec) {
+  out_dir <- file.path(config$paths$output_dir, sex, "gwas"); chunk_dir <- file.path(out_dir, "chunks"); dir.create(chunk_dir, recursive = TRUE, showWarnings = FALSE)
+  cov <- subset_covstruc(ldsc_output, spec$general_traits); traits <- colnames(cov$S); I <- cov$I; dimnames(I) <- list(traits, traits); cores <- config$parallel$n_workers
+  L <- snp_loadings(readRDS(file.path(config$paths$output_dir, sex, "cfa", "model_locked_full.rds")), spec, traits)
+  snps <- subset_snps(snp_sumstats, traits); rm(snp_sumstats); n <- nrow(snps); b <- paste0("beta.", traits); s <- paste0("se.", traits)
+  size <- as.integer(config$gwas$chunk_size); starts <- seq(1L, n, by = size); rows_of <- function(a) a:min(a + size - 1L, n)
+  log_info("gwas", sprintf("closed form: %s SNPs x %d factor(s) [%s] over %d indicators", format(n, big.mark = ","), ncol(L), paste(colnames(L), collapse = ", "), length(traits)))
+  parts <- parallel::mclapply(starts, function(a) { r <- rows_of(a); c(closed_form_gwas(snps[r, b], snps[r, s], L, I), list(smooth = needs_smoothing(snps[r, b], snps$MAF[r], cov$S))) }, mc.cores = cores)
+  if (any(bad <- !vapply(parts, is.list, NA))) log_fatal("gwas", paste("closed form failed:", parts[bad][[1]]))
+  fast <- lapply(setNames(nm = c("est", "se", "q")), function(x) do.call(rbind, lapply(parts, `[[`, x))); fast$df <- parts[[1]]$df
+  smooth <- which(unlist(lapply(parts, `[[`, "smooth"))); rm(parts)
+  user <- function(rows, prefix) run_userGWAS_chunked(cov, snps[rows, ], spec$gwas_model, spec$sub, 1000L, file.path(out_dir, prefix), prefix, cores, estimation = config$cfa$estimator,
+                                                      std.lv = config$gwas$std_lv, GC = config$gwas$genomic_control)
+
+  set.seed(16122026); strongest <- order(-do.call(pmax, as.data.frame(abs(fast$est / fast$se))))[seq_len(min(2000L, n))]
+  rows <- setdiff(union(strongest, sample.int(n, min(20000L, n))), smooth); log_info("gwas", sprintf("validation: userGWAS on %d SNPs; %d SNPs need smoothing", length(rows), length(smooth)))
+  v <- compare_gwas(list(est = fast$est[rows, , drop = FALSE], se = fast$se[rows, , drop = FALSE], q = fast$q[rows, , drop = FALSE], df = fast$df), user(rows, "validation"), spec$factors)
+  fwrite(v, file.path(out_dir, "closed_form_validation.csv"))
+  for (i in seq_len(nrow(v))) log_info("gwas", with(v[i], sprintf("  %s: slope %.4f, Z correlation %.6f, Q_SNP hits %d and %s, %d disagree: %s", factor, slope, r_z, q_hits_usergwas, q_hits_closed_form, q_hits_disagree, if (pass) "agrees" else "DOES NOT AGREE")))
+  if (!all(v$pass)) log_fatal("gwas", "the closed form does not reproduce userGWAS on the locked model; see closed_form_validation.csv (plan 5.4: fall back to userGWAS)")
+  if (length(smooth) > 50000L) log_fatal("gwas", sprintf("%d SNPs need smoothing, too many for userGWAS", length(smooth)))
+  sm <- if (length(smooth)) user(smooth, "smoothed")
+
+  # the same tables userGWAS returns, for the stages that follow
+  info <- snps[, 1:6]; rm(snps)
+  parallel::mclapply(seq_along(starts), function(ci) {
+    r <- rows_of(starts[ci]); res <- lapply(spec$factors, function(f) {
+      i <- match(f, spec$factors); z <- fast$est[r, f] / fast$se[r, f]
+      d <- data.frame(info[r, ], lhs = f, op = "~", rhs = "SNP", est = fast$est[r, f], SE = fast$se[r, f], Z_Estimate = z, Pval_Estimate = 2 * pnorm(-abs(z)), Q_SNP = fast$q[r, f],
+                      Q_SNP_df = fast$df[[i]], Q_SNP_pval = pchisq(fast$q[r, f], fast$df[[i]], lower.tail = FALSE), error = "0", warning = "0", Z_smooth = 0)
+      k <- match(d$SNP, sm[[i]]$SNP); w <- which(!is.na(k)); if (length(w)) for (nm in setdiff(intersect(names(d), names(sm[[i]])), c("lhs", "op", "rhs"))) d[[nm]][w] <- sm[[i]][[nm]][k[w]]
+      d
+    })
+    f <- file.path(chunk_dir, sprintf("%s_chunk_%05d.rds", sex, ci)); saveRDS(res, paste0(f, ".tmp")); file.rename(paste0(f, ".tmp"), f)
+  }, mc.cores = cores)
+  if (length(list.files(chunk_dir, "\\.rds$")) != length(starts)) log_fatal("gwas", "not every chunk was written")
+  saveRDS(spec, file.path(out_dir, paste0(sex, "_model_spec.rds")))
+  write_stage_manifest("gwas", sex, config, list.files(out_dir, full.names = TRUE))
+  log_info("gwas", sprintf("factor GWAS complete: %s SNPs; %d estimated by userGWAS because of smoothing", format(n, big.mark = ","), length(smooth)))
+  invisible(v)
+}

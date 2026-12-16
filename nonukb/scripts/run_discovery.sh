@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# The discovery analysis, plan phases 3 to 6, as resumable steps:
+# The discovery analysis, plan phases 3 to 8, as resumable steps:
 #   agreement   does each cohort measure the same disease as FinnGen?   -> data/agreement/
 #   meta        combine the cohorts                                     -> data/meta/
 #   model       munge, LD-score regression, EFA, CFA, locked model      -> output/bothsex_meta/
+#   gwas        SNP table and factor GWAS of the locked model           -> output/bothsex_meta/
 # It copies the committed code aside and runs that copy, so later edits cannot touch a running job. Start it detached:
 #   setsid nohup bash <code>/nonukb/scripts/run_discovery.sh agreement meta model > /dev/null 2>&1 < /dev/null &
 set -uo pipefail
@@ -33,6 +34,8 @@ for step in "$@"; do
       nice -n 10 Rscript --vanilla nonukb/scripts/run_meta.R "$ROOT" "$ROOT/data/agreement/left_out.tsv" 22 || fail "$step" ;;
     model)
       nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage munge,ldsc,efa,cfa --threads "$CORES" || fail "$step" ;;
+    gwas)
+      nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage sumstats,gwas --threads "$CORES" || fail "$step" ;;
     *) fail "unknown step $step" ;;
   esac
 done
