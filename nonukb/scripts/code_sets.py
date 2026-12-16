@@ -168,8 +168,26 @@ def load_finngen(refs, leaves, also_r13=()):
     return eps, bad
 
 
+def us_groups(pairs, leaves):
+    """(ICD-10-CM code, group) pairs -> {group: {4-character code: share}}. US codes run to 7 characters; each
+    4-character code counts by the share of its most detailed sub-codes that belong to the group, so one
+    sub-code (history of pancreatic cancer, Z85.07) does not bring in its whole parent (history of any digestive
+    cancer, Z85.0). Nothing is dropped but the chapter ranges ("G20-G26") some maps list beside the codes."""
+    norm = [(c.replace(".", "").strip().upper(), g) for c, g in pairs if "-" not in c]
+    codes = {c for c, _ in norm}
+    parents = {c[:n] for c in codes for n in range(3, len(c))}
+    leaf = lambda c: c[:4] if c[:4] in leaves else c[:3] if c[:3] in leaves else None
+    total = collections.Counter(leaf(c) for c in codes - parents)
+    inside = collections.defaultdict(lambda: collections.defaultdict(set))
+    for c, g in norm:
+        if c not in parents and leaf(c):
+            inside[g][leaf(c)].add(c)
+    return {g: {k: len(v) / total[k] for k, v in d.items()} for g, d in inside.items()}
+
+
 # ---------------------------------------------------------------------------------------------
-# Phecodes (Phecode Map 1.2, WHO ICD-10 version) with roll-up, and MVP European counts
+# Phecodes (Phecode Map 1.2) with roll-up, and MVP European counts. Two code lists per phecode: "codes" from the
+# WHO ICD-10 map, "codes_us" from the ICD-10-CM map (what US hospitals record).
 # ---------------------------------------------------------------------------------------------
 def load_phecodes(refs, leaves):
     roll = collections.defaultdict(set)
@@ -189,6 +207,8 @@ def load_phecodes(refs, leaves):
             lv = {x for x in lv if x == c or x not in explicit}
         for p in roll.get(r["phecode"], {r["phecode"]}):
             sets[p] |= lv
+    us = us_groups([(r["code"], p) for r in read_tsv(os.path.join(refs, "phewas_pkg__phecode_map_us.tsv")) if r["vocabulary_id"] == "ICD10CM"
+                      for p in roll.get(r["phecode"], {r["phecode"]})], leaves)
     info = {r["phecode"]: r["description"] for r in read_tsv(os.path.join(refs, "phewas_pkg__pheinfo.tsv"))}
     mvp = {}
     for r in read_tsv(os.path.join(refs, "mvp_gwphewas_GIA_counts_20240719.tsv")):
@@ -200,18 +220,19 @@ def load_phecodes(refs, leaves):
         if ca is None or r["dbgap_cat.EUR"] != "NOT_SENSITIVE" or r["dbgap_cat.pheno"] != "NOT_SENSITIVE":
             continue
         mvp[pc] = {"trait": r["Trait"], "name": r["Description"], "cases": ca, "controls": co,
-                   "neff": neff(ca, co), "codes": sets.get(pc, set())}
+                   "neff": neff(ca, co), "codes": sets.get(pc, set()), "codes_us": us.get(pc, {})}
     return mvp, info
 
 
 def overlap(a, b, w):
+    """Weighted intersection over union (jw), share of a inside b (recall) and of b inside a (precision).
+    a, b: sets of codes, or {code: share of the code that belongs}."""
     if not a or not b:
         return None
-    inter, union = a & b, a | b
-    wi, wu = sum(w.get(c, 0.0) for c in inter), sum(w.get(c, 0.0) for c in union)
-    wa, wb = sum(w.get(c, 0.0) for c in a), sum(w.get(c, 0.0) for c in b)
-    return {"j": len(inter) / len(union), "jw": wi / wu if wu else 0.0,
-            "recall": wi / wa if wa else 0.0, "precision": wi / wb if wb else 0.0}
+    a, b = (x if isinstance(x, dict) else dict.fromkeys(x, 1.0) for x in (a, b))
+    tot = lambda f: sum(w.get(c, 0.0) * f(a.get(c, 0.0), b.get(c, 0.0)) for c in a.keys() | b.keys())
+    both, either, wa, wb = tot(min), tot(max), tot(lambda x, _: x), tot(lambda _, y: y)
+    return {"jw": both / either if either else 0.0, "recall": both / wa if wa else 0.0, "precision": both / wb if wb else 0.0}
 
 
 def best(target, cands, w, min_neff, key_neff, prefer=()):

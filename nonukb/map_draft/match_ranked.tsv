@@ -1,0 +1,317 @@
+indicator	finngen_endpoint	cohort	rank	code	name	overlap_who	overlap_us	picked
+Osteoarthritis	M13_ARTHROSIS	MVP	1	740	Osteoarthrosis	0.23	1.00	yes
+Osteoarthritis	M13_ARTHROSIS	MVP	2	740.1	Osteoarthritis, localized	0.26	0.82	
+Osteoarthritis	M13_ARTHROSIS	MVP	3	716.9	Arthropathy NOS	0.50	0.00	
+Osteoarthritis	M13_ARTHROSIS	MVP	4	716	Other arthropathies	0.50	0.00	
+Osteoarthritis	M13_ARTHROSIS	All of Us	1	MS_708	Osteoarthritis	1.00	1.00	yes
+Osteoarthritis	M13_ARTHROSIS	All of Us	2	MS_708.1	Osteoarthritis of more than one site	0.09	0.09	
+Osteoarthritis	M13_ARTHROSIS	All of Us	3	MS_708.11	Generalized osteoarthritis	0.01	0.01	
+Ischemic heart disease	I9_IHD	MVP	1	411	Ischemic Heart Disease	0.87	0.83	yes
+Ischemic heart disease	I9_IHD	MVP	2	411.3	Angina pectoris	0.20	0.34	
+Ischemic heart disease	I9_IHD	MVP	3	411.2	Myocardial infarction	0.25	0.21	
+Ischemic heart disease	I9_IHD	MVP	4	411.8	Other chronic ischemic heart disease, unspecified	0.24	0.20	
+Ischemic heart disease	I9_IHD	All of Us	1	CV_404	Ischemic heart disease	0.65	0.65	yes
+Ischemic heart disease	I9_IHD	All of Us	2	CV_403	Angina pectoris	0.25	0.44	
+Ischemic heart disease	I9_IHD	All of Us	3	CV_436	Atherosclerosis [ASCVD]	0.22	0.25	
+Ischemic heart disease	I9_IHD	All of Us	4	CV_404.1	Myocardial infarction [Heart attack]	0.25	0.25	
+Diabetes mellitus	T2D	MVP	1	250.2	Type 2 diabetes	0.85	0.98	yes
+Diabetes mellitus	T2D	MVP	2	250	Diabetes mellitus	0.71	0.85	
+Diabetes mellitus	T2D	MVP	3	250.23	Type 2 diabetes with ophthalmic manifestations	0.09	0.09	
+Diabetes mellitus	T2D	MVP	4	250.7	Diabetic retinopathy	0.00	0.07	
+Diabetes mellitus	T2D	All of Us	1	EM_202.2	Type 2 diabetes	1.00	1.00	yes
+Diabetes mellitus	T2D	All of Us	2	EM_202	Diabetes mellitus	0.70	0.85	
+Diabetes mellitus	T2D	All of Us	3	SO_374.42	Diabetic retinopathy	0.00	0.07	
+Diabetes mellitus	T2D	All of Us	4	SO_374.4	Retinopathy	0.00	0.07	
+Upper digestive system diseases	K11_OESSTODUO	MVP	1	530	Diseases of esophagus	0.42	0.46	
+Upper digestive system diseases	K11_OESSTODUO	MVP	2	530.1	Esophagitis, GERD and related diseases	0.38	0.41	
+Upper digestive system diseases	K11_OESSTODUO	MVP	3	535	Gastritis and duodenitis	0.30	0.29	
+Upper digestive system diseases	K11_OESSTODUO	MVP	4	530.11	GERD	0.19	0.19	
+Upper digestive system diseases	K11_OESSTODUO	All of Us	1	GI_511	Gastro-esophageal reflux disease [GERD]	0.27	0.27	
+Upper digestive system diseases	K11_OESSTODUO	All of Us	2	GI_522	Gastrointestinal inflammation	0.26	0.26	
+Upper digestive system diseases	K11_OESSTODUO	All of Us	3	GI_522.9	Gastritis	0.24	0.23	
+Upper digestive system diseases	K11_OESSTODUO	All of Us	4	GI_510	Diseases of esophagus	0.22	0.22	
+Inguinal, femoral, and abdominal hernia	K11_HERNIA	MVP	1	550	Abdominal hernia	1.00	1.00	yes
+Inguinal, femoral, and abdominal hernia	K11_HERNIA	MVP	2	550.2	Diaphragmatic hernia	0.55	0.55	
+Inguinal, femoral, and abdominal hernia	K11_HERNIA	MVP	3	550.1	Inguinal hernia	0.27	0.27	
+Inguinal, femoral, and abdominal hernia	K11_HERNIA	MVP	4	550.5	Ventral hernia	0.08	0.05	
+Inguinal, femoral, and abdominal hernia	K11_HERNIA	All of Us	1	GI_520	Hernia	1.00	1.00	yes
+Inguinal, femoral, and abdominal hernia	K11_HERNIA	All of Us	2	GI_520.2	Diaphragmatic hernia	0.55	0.55	
+Inguinal, femoral, and abdominal hernia	K11_HERNIA	All of Us	3	GI_520.1	Hernia of the abdominal wall	0.43	0.43	
+Inguinal, femoral, and abdominal hernia	K11_HERNIA	All of Us	4	GI_520.11	Inguinal hernia	0.27	0.27	
+Atrial fibrillation and flutter	I9_AF	MVP	1	427.2	Atrial fibrillation and flutter	1.00	1.00	yes
+Atrial fibrillation and flutter	I9_AF	MVP	2	427.21	Atrial fibrillation	0.00	0.59	
+Atrial fibrillation and flutter	I9_AF	MVP	3	427	Cardiac dysrhythmias	0.47	0.44	
+Atrial fibrillation and flutter	I9_AF	MVP	4	427.22	Atrial flutter	0.00	0.41	
+Atrial fibrillation and flutter	I9_AF	All of Us	1	CV_416.2	Atrial fibrillation and flutter	1.00	1.00	yes
+Atrial fibrillation and flutter	I9_AF	All of Us	2	CV_416.21	Atrial fibrillation	0.27	0.63	
+Atrial fibrillation and flutter	I9_AF	All of Us	3	CV_416	Cardiac arrhythmia and conduction disorders	0.48	0.48	
+Atrial fibrillation and flutter	I9_AF	All of Us	4	CV_416.22	Atrial flutter	0.01	0.37	
+Stroke	C_STROKE	MVP	1	433.2	Occlusion of cerebral arteries	0.54	0.45	yes
+Stroke	C_STROKE	MVP	2	433.21	Cerebral artery occlusion, with cerebral infarction	0.27	0.45	
+Stroke	C_STROKE	MVP	3	433	Cerebrovascular disease	0.39	0.33	
+Stroke	C_STROKE	MVP	4	430	Intracranial hemorrhage	0.23	0.23	
+Stroke	C_STROKE	All of Us	1	CV_431	Stroke and transient cerebral ischemic attacks	0.78	0.59	yes
+Stroke	C_STROKE	All of Us	2	CV_431.1	Stroke	0.62	0.61	
+Stroke	C_STROKE	All of Us	3	CV_431.11	Cerebral infarction [Ischemic stroke]	0.45	0.45	
+Stroke	C_STROKE	All of Us	4	CV_430	Nontraumatic Intracranial hemorrhage	0.23	0.23	
+Gallbladder and biliary diseases	K11_CHOLELITH	MVP	1	574.1	Cholelithiasis	0.87	0.82	yes
+Gallbladder and biliary diseases	K11_CHOLELITH	MVP	2	574	Cholelithiasis and cholecystitis	0.86	0.87	
+Gallbladder and biliary diseases	K11_CHOLELITH	MVP	3	574.12	Cholelithiasis with other cholecystitis	0.29	0.27	
+Gallbladder and biliary diseases	K11_CHOLELITH	MVP	4	574.11	Cholelithiasis with acute cholecystitis	0.10	0.19	
+Gallbladder and biliary diseases	K11_CHOLELITH	All of Us	1	GI_550.1	Gallstones [Cholelithiasis]	1.00	1.00	yes
+Gallbladder and biliary diseases	K11_CHOLELITH	All of Us	2	GI_550	Disorders of the gallbladder	0.78	0.79	
+Gallbladder and biliary diseases	K11_CHOLELITH	All of Us	3	GI_552.1	Cholangitis	0.02	0.02	
+Gallbladder and biliary diseases	K11_CHOLELITH	All of Us	4	GI_552	Other diseases of biliary tract	0.02	0.02	
+Benign prostatic hyperplasia	N14_PROSTHYPERPLA	MVP	1	600	Hyperplasia of prostate	1.00	0.99	yes
+Benign prostatic hyperplasia	N14_PROSTHYPERPLA	All of Us	1	GU_602.1	Benign prostatic hyperplasia	1.00	1.00	yes
+Benign prostatic hyperplasia	N14_PROSTHYPERPLA	All of Us	2	GU_602	Disorders of prostate	0.82	0.82	
+Bacterial skin diseases	L12_INFECT_SKIN	MVP	1	681	Superficial cellulitis and abscess	0.64	0.70	yes
+Bacterial skin diseases	L12_INFECT_SKIN	MVP	2	681.3	Cellulitis and abscess of arm/hand	0.48	0.29	
+Bacterial skin diseases	L12_INFECT_SKIN	MVP	3	681.5	Cellulitis and abscess of leg, except foot	0.48	0.22	
+Bacterial skin diseases	L12_INFECT_SKIN	MVP	4	681.6	Cellulitis and abscess of foot, toe	0.48	0.00	
+Bacterial skin diseases	L12_INFECT_SKIN	All of Us	1	DE_660	Infection of the skin	0.91	0.90	yes
+Bacterial skin diseases	L12_INFECT_SKIN	All of Us	2	DE_660.6	Cellulitis and abscess	0.82	0.70	
+Bacterial skin diseases	L12_INFECT_SKIN	All of Us	3	DE_660.4	Carbuncle and furuncle	0.00	0.12	
+Bacterial skin diseases	L12_INFECT_SKIN	All of Us	4	DE_682.2	Pilonidal cyst	0.03	0.03	
+Benign and in situ intestinal neoplasms	CD2_BENIGN_COLORECANI	MVP	1	208	Benign neoplasm of colon	0.63	0.58	yes
+Benign and in situ intestinal neoplasms	CD2_BENIGN_COLORECANI	All of Us	1	CA_136.4	Benign neoplasm of colon, rectum, anus and anal canal	0.52	0.52	yes
+Benign and in situ intestinal neoplasms	CD2_BENIGN_COLORECANI	All of Us	2	CA_136.41	Benign neoplasm of the colon	0.52	0.52	
+Benign and in situ intestinal neoplasms	CD2_BENIGN_COLORECANI	All of Us	3	CA_136	Benign neoplasm of the digestive organs	0.45	0.45	
+Benign and in situ intestinal neoplasms	CD2_BENIGN_COLORECANI	All of Us	4	CA_136.42	Benign neoplasm of rectum and anus	0.13	0.13	
+Non-rheumatic valvular heart disease	I9_VHD	MVP	1	395	Heart valve disorders	0.34	0.77	yes
+Non-rheumatic valvular heart disease	I9_VHD	MVP	2	395.2	Nonrheumatic aortic valve disorders	0.02	0.50	
+Non-rheumatic valvular heart disease	I9_VHD	MVP	3	395.1	Nonrheumatic mitral valve disorders	0.35	0.42	
+Non-rheumatic valvular heart disease	I9_VHD	MVP	4	394	Rheumatic disease of the heart valves	0.38	0.00	
+Non-rheumatic valvular heart disease	I9_VHD	All of Us	1	CV_413	Heart valve disorders	0.52	0.52	yes
+Non-rheumatic valvular heart disease	I9_VHD	All of Us	2	CV_413.2	Aortic valve disorders	0.38	0.38	
+Non-rheumatic valvular heart disease	I9_VHD	All of Us	3	CV_413.21	Aortic stenosis	0.34	0.34	
+Non-rheumatic valvular heart disease	I9_VHD	All of Us	4	CV_413.11	Mitral valve insufficiency	0.34	0.34	
+Alzheimer's disease and other dementias	F5_DEMENTIA	MVP	1	333	Extrapyramidal disease and abnormal movement disorders	0.00	0.00	
+Alzheimer's disease and other dementias	F5_DEMENTIA	MVP	2	324	Other CNS infection and poliomyelitis	0.00	0.00	
+Alzheimer's disease and other dementias	F5_DEMENTIA	All of Us	1	NS_328.1	Dementias	0.64	0.30	yes
+Alzheimer's disease and other dementias	F5_DEMENTIA	All of Us	2	NS_328	Dementias and cerebral degeneration	0.54	0.26	
+Alzheimer's disease and other dementias	F5_DEMENTIA	All of Us	3	NS_328.11	Alzheimer's disease	0.23	0.00	
+Alzheimer's disease and other dementias	F5_DEMENTIA	All of Us	4	NS_328.12	Vascular dementia	0.18	0.00	
+Chronic obstructive pulmonary disease	J10_COPD	MVP	1	496	Chronic airway obstruction	0.84	0.81	yes
+Chronic obstructive pulmonary disease	J10_COPD	MVP	2	496.21	Obstructive chronic bronchitis	0.27	0.27	
+Chronic obstructive pulmonary disease	J10_COPD	MVP	3	496.2	Chronic bronchitis	0.27	0.27	
+Chronic obstructive pulmonary disease	J10_COPD	MVP	4	496.1	Emphysema	0.15	0.15	
+Chronic obstructive pulmonary disease	J10_COPD	All of Us	1	RE_474	Chronic obstructive pulmonary disease [COPD]	0.98	0.94	yes
+Chronic obstructive pulmonary disease	J10_COPD	All of Us	2	RE_474.1	Emphysema	0.15	0.15	
+Chronic obstructive pulmonary disease	J10_COPD	All of Us	3	RE_460.2	Acute lower respiratory infection	0.14	0.13	
+Chronic obstructive pulmonary disease	J10_COPD	All of Us	4	RE_460	Respiratory infection	0.12	0.12	
+Breast cancer	C3_BREAST_EXALLC	MVP	1	174.11	Malignant neoplasm of female breast	0.60	0.30	yes
+Breast cancer	C3_BREAST_EXALLC	MVP	2	174.1	Breast cancer [female]	0.55	0.27	
+Breast cancer	C3_BREAST_EXALLC	MVP	3	174	Breast cancer	0.55	0.54	
+Breast cancer	C3_BREAST_EXALLC	All of Us	1	CA_105.1	Malignant neoplasm of the breast, female	0.05	0.50	yes
+Lower extremity peripheral arterial disease	I9_PAD	MVP	1	443.9	Peripheral vascular disease, unspecified	0.65	0.65	yes
+Lower extremity peripheral arterial disease	I9_PAD	MVP	2	443	Peripheral vascular disease	0.57	0.54	
+Lower extremity peripheral arterial disease	I9_PAD	MVP	3	440.2	Atherosclerosis of the extremities	0.23	0.22	
+Lower extremity peripheral arterial disease	I9_PAD	MVP	4	440	Atherosclerosis	0.18	0.18	
+Lower extremity peripheral arterial disease	I9_PAD	All of Us	1	CV_448.9	Peripheral vascular disease NOS [includes PAD]	0.65	0.65	yes
+Lower extremity peripheral arterial disease	I9_PAD	All of Us	2	CV_448	Peripheral vascular disease	0.48	0.49	
+Lower extremity peripheral arterial disease	I9_PAD	All of Us	3	CV_436.2	Atherosclerosis of the extremities	0.23	0.22	
+Lower extremity peripheral arterial disease	I9_PAD	All of Us	4	ID_091	Gangrene	0.00	0.05	
+Genital prolapse	N14_FEMGENPROL	MVP	1	618	Genital prolapse	0.97	0.97	yes
+Genital prolapse	N14_FEMGENPROL	MVP	2	618.1	Prolapse of vaginal walls	0.59	0.60	
+Genital prolapse	N14_FEMGENPROL	MVP	3	597	Other disorders of urethra and urinary tract	0.00	0.00	
+Genital prolapse	N14_FEMGENPROL	All of Us	1	GU_623	Pelvic organ prolapse and fistulas	0.96	0.96	yes
+Genital prolapse	N14_FEMGENPROL	All of Us	2	GU_623.1	Uterine/Uterovaginal prolapse	0.91	0.91	
+Genital prolapse	N14_FEMGENPROL	All of Us	3	GU_623.5	Pelvic muscle wasting	0.00	0.00	
+Prostate cancer	C3_PROSTATE_EXALLC	MVP	1	185	Cancer of prostate	0.96	0.89	yes
+Prostate cancer	C3_PROSTATE_EXALLC	All of Us	1	CA_107.2	Malignant neoplasm of the prostate	0.95	0.89	yes
+Prostate cancer	C3_PROSTATE_EXALLC	All of Us	2	CA_107	Malignant neoplasm of male genitalia	0.91	0.67	
+Urolithiasis	N14_CALCUKIDUR	MVP	1	594	Urinary calculus	0.72	0.62	yes
+Urolithiasis	N14_CALCUKIDUR	MVP	2	594.1	Calculus of kidney	0.56	0.63	
+Urolithiasis	N14_CALCUKIDUR	MVP	3	594.3	Calculus of ureter	0.36	0.36	
+Urolithiasis	N14_CALCUKIDUR	All of Us	1	GU_585	Kidney stone disease	0.72	0.60	yes
+Chronic kidney disease	N14_CHRONKIDNEYDIS	MVP	1	585.3	Chronic renal failure [CKD]	0.98	0.84	yes
+Chronic kidney disease	N14_CHRONKIDNEYDIS	MVP	2	585	Renal failure	0.54	0.51	
+Chronic kidney disease	N14_CHRONKIDNEYDIS	MVP	3	585.33	Chronic Kidney Disease, Stage III	0.00	0.43	
+Chronic kidney disease	N14_CHRONKIDNEYDIS	MVP	4	585.4	Chronic kidney disease, Stage I or II	0.00	0.06	
+Chronic kidney disease	N14_CHRONKIDNEYDIS	All of Us	1	GU_582.2	Chronic kidney disease	0.89	0.87	yes
+Chronic kidney disease	N14_CHRONKIDNEYDIS	All of Us	2	GU_582	Renal failure	0.51	0.50	
+Chronic kidney disease	N14_CHRONKIDNEYDIS	All of Us	3	GU_582.21	End stage renal disease [CDK, stage 5]	0.04	0.04	
+Chronic kidney disease	N14_CHRONKIDNEYDIS	All of Us	4	GU_582.3	Renal dialysis	0.03	0.03	
+Psoriasis	L12_PSORIASIS	MVP	1	696.4	Psoriasis	0.76	0.99	yes
+Psoriasis	L12_PSORIASIS	MVP	2	696	Psoriasis and related disorder	0.75	0.97	
+Psoriasis	L12_PSORIASIS	MVP	3	696.41	Psoriasis vulgaris	0.77	0.76	
+Psoriasis	L12_PSORIASIS	MVP	4	696.42	Psoriatic arthropathy	0.18	0.23	
+Psoriasis	L12_PSORIASIS	All of Us	1	DE_664.4	Psoriasis	0.76	1.00	yes
+Psoriasis	L12_PSORIASIS	All of Us	2	DE_664	Papulosquamous disorders	0.65	0.82	
+Psoriasis	L12_PSORIASIS	All of Us	3	DE_664.42	Psoriatic arthropathy	0.18	0.23	
+Psoriasis	L12_PSORIASIS	All of Us	4	BI_181	Autoimmune disease	0.11	0.12	
+Gout	M13_GOUT	MVP	1	274.1	Gout	1.00	1.00	yes
+Gout	M13_GOUT	MVP	2	274	Gout and other crystal arthrop	0.90	0.92	
+Gout	M13_GOUT	MVP	3	274.11	Gouty arthropathy	0.03	0.03	
+Gout	M13_GOUT	MVP	4	588	Disorders resulting from impaired renal function	0.00	0.00	
+Gout	M13_GOUT	All of Us	1	MS_703.1	Gout	1.00	1.00	yes
+Gout	M13_GOUT	All of Us	2	MS_703	Chrystal arthropathies	0.92	0.92	
+Gout	M13_GOUT	All of Us	3	GU_588.1	Disorders resulting from impaired renal function	0.00	0.00	
+Gout	M13_GOUT	All of Us	4	GU_588	Disorders and findings from impaired renal function	0.00	0.00	
+Colon and rectum cancer	C3_COLORECTAL_EXALLC	MVP	1	153	Colorectal cancer	0.93	0.83	yes
+Colon and rectum cancer	C3_COLORECTAL_EXALLC	MVP	2	153.2	Colon cancer	0.64	0.60	
+Colon and rectum cancer	C3_COLORECTAL_EXALLC	MVP	3	153.3	Malignant neoplasm of rectum, rectosigmoid junction, and anus	0.33	0.31	
+Colon and rectum cancer	C3_COLORECTAL_EXALLC	All of Us	1	CA_101.41	Colorectal cancer	0.90	0.85	yes
+Colon and rectum cancer	C3_COLORECTAL_EXALLC	All of Us	2	CA_101.4	Malignant neoplasm of the lower GI tract	0.87	0.78	
+Colon and rectum cancer	C3_COLORECTAL_EXALLC	All of Us	3	CA_101.411	Malignant neoplasm of colon	0.61	0.57	
+Colon and rectum cancer	C3_COLORECTAL_EXALLC	All of Us	4	CA_101	Malignant neoplasm of the digestive organs	0.35	0.38	
+Paralytic ileus and intestinal obstruction	K11_ILEUS	MVP	1	560	Intestinal obstruction without mention of hernia	1.00	0.62	yes
+Paralytic ileus and intestinal obstruction	K11_ILEUS	MVP	2	560.4	Other intestinal obstruction	0.76	0.50	
+Paralytic ileus and intestinal obstruction	K11_ILEUS	MVP	3	560.3	Peritoneal or intestinal adhesions	0.19	0.19	
+Paralytic ileus and intestinal obstruction	K11_ILEUS	MVP	4	560.1	Paralytic ileus	0.16	0.16	
+Paralytic ileus and intestinal obstruction	K11_ILEUS	All of Us	1	GI_514.2	Intestinal obstruction	0.53	0.43	yes
+Paralytic ileus and intestinal obstruction	K11_ILEUS	All of Us	2	GI_514	Gastrointestinal obstruction	0.51	0.43	
+Paralytic ileus and intestinal obstruction	K11_ILEUS	All of Us	3	GI_514.3	Ileus	0.16	0.16	
+Paralytic ileus and intestinal obstruction	K11_ILEUS	All of Us	4	GI_535	Intestinal or peritoneal adhesions	0.11	0.11	
+Tracheal, bronchus, and lung cancer	C3_BRONCHUS_LUNG_EXALLC	MVP	1	165.1	Cancer of bronchus; lung	0.80	0.92	yes
+Tracheal, bronchus, and lung cancer	C3_BRONCHUS_LUNG_EXALLC	MVP	2	165	Cancer within the respiratory system	0.72	0.79	
+Tracheal, bronchus, and lung cancer	C3_BRONCHUS_LUNG_EXALLC	All of Us	1	CA_102.1	Malignant neoplasm of the of bronchus and lung	1.00	0.92	yes
+Tracheal, bronchus, and lung cancer	C3_BRONCHUS_LUNG_EXALLC	All of Us	2	CA_102	Malignant neoplasm of the thoracic and respiratory organs	0.72	0.79	
+Tracheal, bronchus, and lung cancer	C3_BRONCHUS_LUNG_EXALLC	All of Us	3	CA_130	Cancer (solid tumor, excluding BCC)	0.05	0.05	
+Cardiomyopathy and myocarditis	I9_CARDMYO	MVP	1	425	Cardiomyopathy	1.00	0.53	yes
+Cardiomyopathy and myocarditis	I9_CARDMYO	MVP	2	425.1	Primary/intrinsic cardiomyopathies	0.93	0.93	
+Cardiomyopathy and myocarditis	I9_CARDMYO	MVP	3	425.12	Other hypertrophic cardiomyopathy	0.12	0.12	
+Cardiomyopathy and myocarditis	I9_CARDMYO	MVP	4	425.11	Hypertrophic obstructive cardiomyopathy	0.08	0.08	
+Cardiomyopathy and myocarditis	I9_CARDMYO	All of Us	1	CV_414	Cardiomyopathy	0.84	0.48	yes
+Cardiomyopathy and myocarditis	I9_CARDMYO	All of Us	2	CV_414.2	Dilated cardiomyopathy*	0.33	0.33	
+Cardiomyopathy and myocarditis	I9_CARDMYO	All of Us	3	CV_414.1	Hypertrophic cardiomyopathy	0.19	0.19	
+Cardiomyopathy and myocarditis	I9_CARDMYO	All of Us	4	CV_414.11	Hypertrophic obstructive cardiomyopathy	0.08	0.08	
+Parkinson's disease	G6_PARKINSON	MVP	1	332	Parkinson's disease	1.00	0.97	yes
+Parkinson's disease	G6_PARKINSON	All of Us	1	NS_324.11	Parkinson's disease (Primary)	0.89	1.00	yes
+Parkinson's disease	G6_PARKINSON	All of Us	2	NS_324.1	Parkinsonism	0.83	0.93	
+Parkinson's disease	G6_PARKINSON	All of Us	3	NS_324	Extrapyramidal and movement disorders	0.37	0.36	
+Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	MVP	1	172.1	Melanomas of skin, dx or hx	0.73	0.61	yes
+Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	MVP	2	172.11	Melanomas of skin	0.73	0.73	
+Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	MVP	3	172	Skin cancer	0.12	0.11	
+Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	All of Us	1	CA_103.1	Melanomas of skin	0.73	0.49	yes
+Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	All of Us	2	CA_103	Malignant neoplasm of the skin	0.12	0.11	
+Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	All of Us	3	CA_130	Cancer (solid tumor, excluding BCC)	0.03	0.03	
+Non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	MVP	1	202.2	Non-Hodgkins lymphoma	1.00	0.91	yes
+Non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	MVP	2	202	Cancer of other lymphoid, histiocytic tissue	0.69	0.71	
+Non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	All of Us	1	CA_122.2	Non-Hodgkin lymphoma	1.00	0.82	yes
+Non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	All of Us	2	CA_122	Lymphoma	0.87	0.65	
+Non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	All of Us	3	CA_120.21	Mature B-cell	0.53	0.50	
+Non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	All of Us	4	CA_120.2	Lymphoid	0.52	0.44	
+Fungal skin diseases	AB1_DERMATOPHYTOSIS	MVP	1	110.1	Dermatophytosis	0.82	1.00	yes
+Fungal skin diseases	AB1_DERMATOPHYTOSIS	MVP	2	110	Dermatophytosis / Dermatomycosis	0.80	0.80	
+Fungal skin diseases	AB1_DERMATOPHYTOSIS	MVP	3	110.12	Athlete's foot	0.42	0.42	
+Fungal skin diseases	AB1_DERMATOPHYTOSIS	MVP	4	110.11	Dermatophytosis of nail	0.33	0.33	
+Fungal skin diseases	AB1_DERMATOPHYTOSIS	All of Us	1	DE_660.12	Dermatophytosis	1.00	1.00	yes
+Fungal skin diseases	AB1_DERMATOPHYTOSIS	All of Us	2	DE_660.1	Fungal infection of the skin	0.68	0.68	
+Fungal skin diseases	AB1_DERMATOPHYTOSIS	All of Us	3	DE_660.123	Dermatophytosis of foot [Athlete's foot]	0.42	0.42	
+Fungal skin diseases	AB1_DERMATOPHYTOSIS	All of Us	4	DE_660.122	Dermatophytosis of nail	0.33	0.33	
+Bladder cancer	C3_BLADDER_EXALLC	MVP	1	189.21	Malignant neoplasm of bladder	1.00	0.88	yes
+Bladder cancer	C3_BLADDER_EXALLC	MVP	2	189.2	Cancer of bladder	0.79	0.71	
+Bladder cancer	C3_BLADDER_EXALLC	MVP	3	189	Cancer of urinary organs (incl. kidney and bladder)	0.37	0.39	
+Bladder cancer	C3_BLADDER_EXALLC	All of Us	1	CA_108.5	Malignant neoplasm of the bladder	0.79	0.71	yes
+Bladder cancer	C3_BLADDER_EXALLC	All of Us	2	CA_108	Malignant neoplasm of the urinary tract	0.36	0.38	
+Bladder cancer	C3_BLADDER_EXALLC	All of Us	3	CA_130	Cancer (solid tumor, excluding BCC)	0.03	0.03	
+Pruritus	L12_PRURITUS	MVP	1	698	Pruritus and related conditions	1.00	1.00	yes
+Pruritus	L12_PRURITUS	All of Us	1	DE_679.4	Pruritus	1.00	1.00	yes
+Pruritus	L12_PRURITUS	All of Us	2	DE_679	Skin symptoms	0.21	0.21	
+Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	MVP	1	189.11	Malignant neoplasm of kidney, except pelvis	1.00	1.00	yes
+Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	MVP	2	189.1	Cancer of kidney and renal pelvis	0.93	0.55	
+Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	MVP	3	189	Cancer of urinary organs (incl. kidney and bladder)	0.14	0.14	
+Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	All of Us	1	CA_108.41	Malignant neoplasm of kidney, except pelvis	1.00	1.00	yes
+Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	All of Us	2	CA_108.4	Malignant neoplasm of the kidney	0.82	0.51	
+Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	All of Us	3	CA_108	Malignant neoplasm of the urinary tract	0.13	0.14	
+Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	All of Us	4	CA_130	Cancer (solid tumor, excluding BCC)	0.01	0.01	
+Uterine cancer	C3_CORPUS_UTERI_EXALLC	All of Us	1	CA_106.21	Malignant neoplasm of endometrium	1.00	1.00	yes
+Uterine cancer	C3_CORPUS_UTERI_EXALLC	All of Us	2	CA_106.2	Malignant neoplasm of the uterus	0.89	0.63	
+Uterine cancer	C3_CORPUS_UTERI_EXALLC	All of Us	3	CA_106	Gynecological malignant neoplasms	0.36	0.18	
+Contact dermatitis	L12_OTHERCONTACT	MVP	1	939	Atopic/contact dermatitis due to other or unspecified	0.14	0.14	
+Contact dermatitis	L12_OTHERCONTACT	MVP	2	931	Contact dermatitis and other eczema due to plants [except food]	0.00	0.00	
+Contact dermatitis	L12_OTHERCONTACT	All of Us	1	DE_668.3	Contact dermatitis	0.81	0.81	yes
+Contact dermatitis	L12_OTHERCONTACT	All of Us	2	DE_668	Dermatitis [eczema]	0.13	0.13	
+Pancreatic cancer	C3_PANCREAS_EXALLC	MVP	1	157	Pancreatic cancer	1.00	1.00	yes
+Pancreatic cancer	C3_PANCREAS_EXALLC	All of Us	1	CA_101.8	Malignant neoplasm of the pancreas	1.00	0.76	yes
+Pancreatic cancer	C3_PANCREAS_EXALLC	All of Us	2	CA_101	Malignant neoplasm of the digestive organs	0.07	0.08	
+Pancreatic cancer	C3_PANCREAS_EXALLC	All of Us	3	CA_130	Cancer (solid tumor, excluding BCC)	0.01	0.02	
+Pancreatic cancer	C3_PANCREAS_EXALLC	All of Us	4	CA_114.1	Malignant neuroendocrine tumors	0.01	0.00	
+Thyroid cancer	C3_THYROID_GLAND_EXALLC	MVP	1	193	Thyroid cancer	1.00	0.37	yes
+Thyroid cancer	C3_THYROID_GLAND_EXALLC	All of Us	1	CA_110.1	Malignant neoplasm of the thyroid	0.94	0.36	yes
+Thyroid cancer	C3_THYROID_GLAND_EXALLC	All of Us	2	CA_110	Malignant neoplasm of the endocrine glands	0.66	0.20	
+Thyroid cancer	C3_THYROID_GLAND_EXALLC	All of Us	3	CA_130	Cancer (solid tumor, excluding BCC)	0.00	0.00	
+Interstitial lung disease and pulmonary sarcoidosis	IPF	MVP	1	502	Postinflammatory pulmonary fibrosis	0.96	0.22	yes
+Interstitial lung disease and pulmonary sarcoidosis	IPF	MVP	2	504.1	Idiopathic fibrosing alveolitis	0.00	0.78	
+Interstitial lung disease and pulmonary sarcoidosis	IPF	MVP	3	504	Other alveolar and parietoalveolar pneumonopathy	0.00	0.55	
+Interstitial lung disease and pulmonary sarcoidosis	IPF	All of Us	1	RE_481.4	Pulmonary fibrosis	0.00	0.80	yes
+Interstitial lung disease and pulmonary sarcoidosis	IPF	All of Us	2	RE_481	Interstitial pulmonary diseases	0.67	0.68	
+Interstitial lung disease and pulmonary sarcoidosis	IPF	All of Us	3	RE_481.42	Idiopathic pulmonary fibrosis	0.00	0.10	
+Vascular intestinal disorders	K11_VASCINT	MVP	1	441	Vascular insufficiency of intestine	0.56	0.56	yes
+Vascular intestinal disorders	K11_VASCINT	MVP	2	556.11	Angiodysplasia of intestine (without mention of hemorrhage)	0.00	0.44	
+Vascular intestinal disorders	K11_VASCINT	MVP	3	556.1	Ulceration of intestine	0.00	0.22	
+Vascular intestinal disorders	K11_VASCINT	MVP	4	556	Ulceration of the lower GI tract	0.00	0.19	
+Vascular intestinal disorders	K11_VASCINT	All of Us	1	GI_517	Vascular disorders of intestine	1.00	0.54	yes
+Vascular intestinal disorders	K11_VASCINT	All of Us	2	GI_517.1	Acute vascular insufficiency of intestine	0.23	0.23	
+Vascular intestinal disorders	K11_VASCINT	All of Us	3	GI_557	Gastrointestinal hemorrhage	0.00	0.02	
+Ovarian cancer	C3_OVARY_EXALLC	All of Us	1	CA_106.3	Malignant neoplasm of the ovary	0.88	0.57	yes
+Ovarian cancer	C3_OVARY_EXALLC	All of Us	2	CA_106	Gynecological malignant neoplasms	0.26	0.13	
+Stomach cancer	C3_STOMACH_EXALLC	MVP	1	151	Cancer of stomach	1.00	0.68	yes
+Stomach cancer	C3_STOMACH_EXALLC	All of Us	1	CA_101.2	Malignant neoplasm of stomach	0.87	0.62	yes
+Stomach cancer	C3_STOMACH_EXALLC	All of Us	2	CA_101	Malignant neoplasm of the digestive organs	0.05	0.05	
+Stomach cancer	C3_STOMACH_EXALLC	All of Us	3	CA_130	Cancer (solid tumor, excluding BCC)	0.01	0.01	
+Decubitus ulcer	L12_DECUBITANSULCERANDPRESSURE	MVP	1	707.1	Decubitus ulcer	1.00	1.00	yes
+Decubitus ulcer	L12_DECUBITANSULCERANDPRESSURE	MVP	2	707	Chronic ulcer of skin	0.60	0.56	
+Decubitus ulcer	L12_DECUBITANSULCERANDPRESSURE	All of Us	1	DE_686.1	Pressure ulcer	1.00	1.00	yes
+Decubitus ulcer	L12_DECUBITANSULCERANDPRESSURE	All of Us	2	DE_686	Chronic ulcer of skin	0.60	0.60	
+Brain and central nervous system cancer	C3_BRAIN_EXALLC	MVP	1	191.11	Cancer of brain	1.00	0.58	yes
+Brain and central nervous system cancer	C3_BRAIN_EXALLC	MVP	2	191.1	Cancer of brain and nervous system	0.94	0.39	
+Brain and central nervous system cancer	C3_BRAIN_EXALLC	MVP	3	191	Manlignant and unknown neoplasms of brain and nervous system	0.73	0.35	
+Brain and central nervous system cancer	C3_BRAIN_EXALLC	All of Us	1	CA_109.3	Malignant neoplasm of brain	0.80	0.50	yes
+Brain and central nervous system cancer	C3_BRAIN_EXALLC	All of Us	2	CA_109	Malignant neoplasm of the eye, brain and other parts of central nervous system	0.63	0.26	
+Brain and central nervous system cancer	C3_BRAIN_EXALLC	All of Us	3	CA_130	Cancer (solid tumor, excluding BCC)	0.01	0.01	
+Lip and oral cavity cancer	C3_ORALCAVITY_EXALLC	MVP	1	145	Cancer of mouth	0.73	0.42	yes
+Lip and oral cavity cancer	C3_ORALCAVITY_EXALLC	MVP	2	145.2	Cancer of tongue	0.62	0.31	
+Lip and oral cavity cancer	C3_ORALCAVITY_EXALLC	MVP	3	149	Cancer of larynx, pharynx, nasal cavities	0.00	0.00	
+Lip and oral cavity cancer	C3_ORALCAVITY_EXALLC	MVP	4	195.1	Malignant neoplasm, other	0.00	0.00	
+Lip and oral cavity cancer	C3_ORALCAVITY_EXALLC	All of Us	1	CA_100.1	Malignant neoplasm of the oral cavity	1.00	0.48	yes
+Lip and oral cavity cancer	C3_ORALCAVITY_EXALLC	All of Us	2	CA_100.12	Malignant neoplasm of the tongue	0.62	0.30	
+Lip and oral cavity cancer	C3_ORALCAVITY_EXALLC	All of Us	3	CA_100	Malignant neoplasm of the head and neck	0.34	0.16	
+Lip and oral cavity cancer	C3_ORALCAVITY_EXALLC	All of Us	4	CA_130	Cancer (solid tumor, excluding BCC)	0.01	0.01	
+Multiple myeloma	C3_MULT_MYELOMA_EXALLC	MVP	1	204.4	Multiple myeloma	0.85	0.97	yes
+Multiple myeloma	C3_MULT_MYELOMA_EXALLC	MVP	2	204	Leukemia	0.28	0.31	
+Multiple myeloma	C3_MULT_MYELOMA_EXALLC	All of Us	1	CA_123	Multiple myeloma and malignant plasma cell neoplasms	1.00	1.00	yes
+Multiple myeloma	C3_MULT_MYELOMA_EXALLC	All of Us	2	CA_123.1	Multiple myeloma	0.87	0.87	
+Multiple myeloma	C3_MULT_MYELOMA_EXALLC	All of Us	3	CA_120.1	Myeloid	0.29	0.30	
+Multiple myeloma	C3_MULT_MYELOMA_EXALLC	All of Us	4	CA_120	Hemo onc - by cell of origin	0.09	0.09	
+Esophageal cancer	C3_OESOPHAGUS_EXALLC	MVP	1	150	Cancer of esophagus	0.99	0.74	yes
+Esophageal cancer	C3_OESOPHAGUS_EXALLC	All of Us	1	CA_101.1	Malignant neoplasm of the esophagus	0.99	0.74	yes
+Esophageal cancer	C3_OESOPHAGUS_EXALLC	All of Us	2	CA_101	Malignant neoplasm of the digestive organs	0.08	0.08	
+Esophageal cancer	C3_OESOPHAGUS_EXALLC	All of Us	3	CA_130	Cancer (solid tumor, excluding BCC)	0.02	0.02	
+Endocarditis	I9_ENDOCARD	MVP	1	420.3	Endocarditis	0.71	0.98	yes
+Endocarditis	I9_ENDOCARD	MVP	2	420	Carditis	0.23	0.26	
+Endocarditis	I9_ENDOCARD	MVP	3	395	Heart valve disorders	0.00	0.00	
+Endocarditis	I9_ENDOCARD	All of Us	1	CV_410.2	Endocarditis	0.99	0.97	yes
+Endocarditis	I9_ENDOCARD	All of Us	2	CV_410	Inflammation of the heart [Carditis]	0.63	0.61	
+Endocarditis	I9_ENDOCARD	All of Us	3	CV_413.4	Pulmonary valve disorders	0.00	0.00	
+Endocarditis	I9_ENDOCARD	All of Us	4	CV_413	Heart valve disorders	0.00	0.00	
+Cervical cancer	C3_CERVIX_UTERI_EXALLC	MVP	1	180	Cervical cancer and dysplasia	0.14	0.10	
+Cervical cancer	C3_CERVIX_UTERI_EXALLC	All of Us	1	CA_106.13	Malignant neoplasm of the cervix	0.38	0.13	
+Cervical cancer	C3_CERVIX_UTERI_EXALLC	All of Us	2	CA_106.1	Malignant neoplasm of external female genital organs and cervix	0.26	0.12	
+Cervical cancer	C3_CERVIX_UTERI_EXALLC	All of Us	3	CA_106	Gynecological malignant neoplasms	0.06	0.03	
+Motor neuron disease	G6_ALS	MVP	1	334	Degenerative disease of the spinal cord	0.13	0.12	
+Motor neuron disease	G6_ALS	All of Us	1	NS_323	Systemic atrophies primarily affecting the central nervous system	0.61	0.60	yes
+Motor neuron disease	G6_ALS	All of Us	2	GE_972	Genetic neuromuscular disease	0.00	0.11	
+Malignant neoplasm of bone and articular cartilage	C3_BONE_CARTILAGE_EXALLC	MVP	1	170	Cancer of bone and connective tissue	0.28	0.13	
+Malignant neoplasm of bone and articular cartilage	C3_BONE_CARTILAGE_EXALLC	All of Us	1	CA_104.1	Malignant neoplam of the bone and/or cartilage	0.59	0.17	yes
+Malignant neoplasm of bone and articular cartilage	C3_BONE_CARTILAGE_EXALLC	All of Us	2	CA_104	Malignant sarcoma-related cancers	0.13	0.06	
+Malignant neoplasm of bone and articular cartilage	C3_BONE_CARTILAGE_EXALLC	All of Us	3	CA_130	Cancer (solid tumor, excluding BCC)	0.00	0.00	
+Eye cancer	C3_EYE_ADNEXA_EXALLC	All of Us	1	CA_109	Malignant neoplasm of the eye, brain and other parts of central nervous system	0.13	0.05	
+Eye cancer	C3_EYE_ADNEXA_EXALLC	All of Us	2	CA_130	Cancer (solid tumor, excluding BCC)	0.00	0.00	
+Mesothelioma	C3_MESOTHELIOMA_EXALLC	MVP	1	165	Cancer within the respiratory system	0.04	0.04	
+Mesothelioma	C3_MESOTHELIOMA_EXALLC	MVP	2	195.1	Malignant neoplasm, other	0.01	0.03	
+Mesothelioma	C3_MESOTHELIOMA_EXALLC	MVP	3	195	Cancer, suspected or other	0.01	0.03	
+Mesothelioma	C3_MESOTHELIOMA_EXALLC	MVP	4	159	Malignant neoplasm of other and ill-defined sites within the digestive organs and peritoneum	0.00	0.00	
+Mesothelioma	C3_MESOTHELIOMA_EXALLC	All of Us	1	CA_112	Malignant neoplasm of other and ill-defined sites	0.02	0.10	
+Mesothelioma	C3_MESOTHELIOMA_EXALLC	All of Us	2	CA_130	Cancer (solid tumor, excluding BCC)	0.00	0.00	
+Pulmonary Arterial Hypertension	I9_HYPTENSPUL	MVP	1	415.21	Primary pulmonary hypertension	1.00	1.00	yes
+Pulmonary Arterial Hypertension	I9_HYPTENSPUL	MVP	2	415.2	Chronic pulmonary heart disease	0.58	0.22	
+Pulmonary Arterial Hypertension	I9_HYPTENSPUL	MVP	3	415	Pulmonary heart disease	0.07	0.04	
+Pulmonary Arterial Hypertension	I9_HYPTENSPUL	All of Us	1	CV_406.11	Primary pulmonary hypertension	1.00	1.00	yes
+Pulmonary Arterial Hypertension	I9_HYPTENSPUL	All of Us	2	CV_406.1	Pulmonary hypertension	0.26	0.26	
+Pulmonary Arterial Hypertension	I9_HYPTENSPUL	All of Us	3	CV_406	Pulmonary heart disease	0.20	0.14	
+Nasopharynx cancer	C3_NASOPHARYNX_EXALLC	MVP	1	149	Cancer of larynx, pharynx, nasal cavities	0.05	0.02	
+Nasopharynx cancer	C3_NASOPHARYNX_EXALLC	All of Us	1	CA_100	Malignant neoplasm of the head and neck	0.02	0.01	
+Nasopharynx cancer	C3_NASOPHARYNX_EXALLC	All of Us	2	CA_130	Cancer (solid tumor, excluding BCC)	0.00	0.00	

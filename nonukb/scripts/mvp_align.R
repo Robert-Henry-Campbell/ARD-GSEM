@@ -20,6 +20,8 @@
 suppressPackageStartupMessages(library(data.table))
 setDTthreads(as.integer(Sys.getenv("MVP_ALIGN_THREADS", "8")))
 
+if (grepl("^/(var/)?tmp(/|$)", tempdir())) stop("set TMPDIR to the analysis folder's data/tmp: never the system disk")
+
 args <- commandArgs(trailingOnly = TRUE)
 opt <- function(name, default = NULL) {
   i <- match(paste0("--", name), args)

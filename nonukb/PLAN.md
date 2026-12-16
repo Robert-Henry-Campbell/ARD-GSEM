@@ -1,6 +1,6 @@
 # Rerunning the age-related-disease Genomic SEM outside UK Biobank, with UK Biobank held out
 
-Plan, 8 December 2026, last revised 16 December after your replies (decisions 9, 22 and 23). The methods as they now stand are in
+Plan, 8 December 2026, last revised 16 December after your replies (decisions 9 and 22 to 24). The methods as they now stand are in
 `methods.md` and the results in `results.md`; this plan keeps the reasoning, the options considered and the
 open decisions. Status: on hold at your word (9 December). The 47 All of Us files arrived and were checked
 on 15 December; no analysis starts until you say to begin (decision 6). Nothing has
@@ -83,7 +83,7 @@ heart disease, 672,000 for type 2 diabetes and 449,000 for atrial fibrillation. 
 | 5 | All of Us | Decided: a third cohort. 47 files delivered on 15 December pass every check; 37 are in use. Ten more codes to request for option B (`aou/allofus_request.md`; section 3.2) |
 | 6 | What happens if All of Us is late | Decided (9 December): we wait for it, with no cut-off date, and nothing starts until you say so (section 3.2) |
 | 7 | MVP for the diseases FinnGen did not pair | Decided: added. Twelve of the 18 can be paired by the rule used for All of Us, worth 1.29 million N<sub>eff</sub>; six have no MVP phenotype (section 3.6). Files downloaded and aligned |
-| 8 | Which MVP analysis | Decided: the published, genetic-ancestry analysis for all 43 MVP phenotypes, through our own script. FinnGen's MVP columns are not used in the main analysis (section 3.1). My proposal within it: for breast cancer the female-only phecode 174.1 replaces FinnGen's both-sex pair |
+| 8 | Which MVP analysis | Decided: the published, genetic-ancestry analysis for all 43 MVP phenotypes, through our own script. FinnGen's MVP columns are not used in the main analysis (section 3.1). My proposal within it: a one-sex disease takes our match, an analysis of that sex, which changes breast cancer only (174.11 in place of FinnGen's both-sex pair) |
 | 9 | Which diseases enter | Decided (16 December): option B. GBD's main disease level, non-communicable causes, one rule and no hand-picking: 54 candidates, 48 above the sample-size floor (sections 2.3 and 2.4). It replaces the named-cause list of 9 December |
 | 10 | Diseases inside the map's remainders (hypertension, heart failure and others) | Closed by the rule of row 9: none enter and there is no extended model. The rule is yours; applying it to the seven extended-model diseases is my reading of it (section 2.4) |
 | 11 | Code | Done: branch `fin-first`, worktree in `code/`, sharing the existing R library. Baseline test run there: 613 expectations pass, 3 fail in two tests, one of them a known failure |
@@ -98,7 +98,8 @@ heart disease, 672,000 for type 2 diabetes and 449,000 for atrial fibrillation. 
 | 20 | Sample size | Decided (15 December): one N<sub>eff</sub> per disease, the sum over its cohorts; not per variant |
 | 21 | Cohort mix | Decided (15 December): that cohorts' shares differ between diseases is a limitation, stated in the methods |
 | 23 | Peripheral arterial disease | Decided (16 December): FinnGen release 13 `I9_PAD` with MVP 443.9, in place of general atherosclerosis (section 2.3) |
-| 22 | Open | Choose models on CFI and SRMR only, with χ² reported; entry by h² Z ≥ 4 plus a positive-definite check in place of the ladder; MVP standard errors from the 95% interval. I recommended yes to all three; not answered yet. Also to confirm: the 0.5 and 75% thresholds of section 2.3 |
+| 24 | Manual review of the matches | With you (16 December). My pass is done: keep 44, change one, three for you to decide. Your answers go on the [review page](https://claude.ai/artifact/VgUVJRnMQRoyExvtaCBQWP); nothing changes until then (section 2.2) |
+| 22 | Open | Choose models on CFI and SRMR only, with χ² reported; entry by h² Z ≥ 4 plus a positive-definite check in place of the ladder; MVP standard errors from the 95% interval. I recommended yes to all three; not answered yet. Also to confirm: the 0.5 and 75% thresholds of section 2.3, and whether the UK Biobank replication uses our own GWAS or published ones (section 2.2) |
 
 ## 1. What was weak in the UKB run, and what changes
 
@@ -155,13 +156,53 @@ I built a draft of the whole chain with the same overlap rule (`scripts/build_dr
 `map_draft/`). Codes are weighted by how many UKB participants carry them, so "overlap" below is the
 weighted intersection over union.
 
-### 2.2 UK Biobank phenotypes, for the replication only
+### 2.2 From FinnGen phenotypes to the other cohorts
 
-UK Biobank is looked at only after the model is frozen (your rule of 15 December). Each indicator is then
-replicated with the UK Biobank phenotype FinnGen paired with its endpoint where FinnGen published one
-(column `ukb_phenotype_in_finngen_table` of the review table), and otherwise with the Pan-UKB GWAS of its
-main ICD-10 code (`icd10_main`). The earlier draft's table of ICD-10 codes, which carried Pan-UKB and
-2026-model columns, was removed on 15 December, with the ICD-10 route it served (decision 1).
+**One language: ICD.** Every phenotype here is a list of ICD codes. FinnGen and UK Biobank record the WHO's ICD-10. MVP
+and All of Us record the US versions (ICD-9-CM, then ICD-10-CM) and publish GWAS of ready-made groups of those codes,
+phecodes and phecodeX. So the task is to pick, for each FinnGen phenotype, the group whose codes overlap it most, from
+0.5 (`scripts/match_cohorts.py`). OMOP is not the bridge. All of Us stores its records in OMOP, but phecodeX is defined
+by ICD codes, and going through OMOP's SNOMED concepts would add a second translation. PheTK, a published tool for
+phecodes on All of Us, works from the ICD codes too (Tran et al. 2024, doi:10.1093/bioinformatics/btae719). That the All
+by All tables did the same is not confirmed at source (section 3.2).
+
+**Two code lists per group.** Each group is published with a WHO ICD-10 list and an ICD-10-CM list. Both are compared
+with the FinnGen phenotype's list at four characters, and the larger overlap counts. Neither is enough alone. The WHO
+list misfiles some codes: unspecified knee osteoarthritis sits under "arthropathy NOS", so MVP's osteoarthritis scores
+0.23 there and 1.00 on the US list. The US list adds "history of" codes to most cancers.
+
+**Sub-codes are folded in, not dropped.** A three-character code stands for all its sub-codes. US codes run to seven
+characters. They are brought to four, and a four-character code then counts by the share of its most detailed sub-codes
+that belong to the group: history of pancreatic cancer (Z85.07) brings in its share of Z85.0, not all of it. No FinnGen
+definition among the 54 goes deeper than four characters. The weak point is that the share counts sub-codes equally,
+not by how often each is used.
+
+**One-sex diseases** are matched to an analysis of that sex. This changes breast cancer only: women-only in both US
+cohorts (MVP 174.11, All of Us `CA_105.1`). Its 0.50 in All of Us is low because half of the US breast cancer
+codes are for men.
+
+**Manual review (your request, 16 December).** Every match is checked by hand before use: what the group counts beyond
+the FinnGen phenotype, what it misses, and its cases and prevalence in each cohort. My suggestions are in
+`map_draft/review_suggestions.tsv` and on the [review page](https://claude.ai/artifact/VgUVJRnMQRoyExvtaCBQWP), where
+you answer. I would keep 44. The other four:
+
+| Disease | What stands out | I suggest |
+|---|---|---|
+| Melanoma | MVP 172.1 also counts "history of" codes: 10.4% of MVP against 1.1% in FinnGen and 2.0% in All of Us. 172.1 and 172.11 tie on the WHO list; the US list favours 172.11 (0.73 against 0.61), which gives 2.3% | 172.11, by a rule that the second list settles a tie. No other match changes |
+| Pulmonary arterial hypertension | MVP has it in 3,900 per million; national registries in about 50 (Leber et al. 2021, doi:10.1177/2045894020977300). In VA hospitals, pulmonary hypertension codes alone identified the true disease 16% of the time (Gillmeyer et al. 2021, doi:10.1016/j.chest.2020.12.010) | Reject MVP's match. The disease then falls below the sample-size floor |
+| Fungal skin disease | Same codes, but 23.7% of MVP against 1.0% of FinnGen: clinic cases against mostly hospital cases. MVP would supply 94% of the sample in hand | Keep, pooled like the rest |
+| Upper digestive disease | No MVP or All of Us phenotype covers half of it; MVP's "Diseases of esophagus" comes closest (0.46) | Keep, on FinnGen alone |
+
+**UK Biobank, after the freeze only** (your rule of 15 December). There we hold each participant's diagnoses, so nothing
+has to be matched: the FinnGen phenotype's own ICD-10 list is applied, and anyone with any of its codes is a case.
+However many small codes the list has (median 9, at most 73), they give one disease. UK Biobank and Finland both
+record WHO ICD-10. What cannot be reproduced is FinnGen's use of drug records (eight of the 48 diseases).
+
+**For the replication GWAS, a choice is open.** Pan-UKB's published GWAS are of single 3-character codes or phecodes, and
+17 of the 48 phenotypes span several 3-character codes. FinnGen published a UK Biobank counterpart for 42: its own
+definition rebuilt for 18, a phecode for 19 and a single code for five. My recommendation is to run our own GWAS in
+UK Biobank on the definitions above, so that one definition serves the replication and the score evaluation. It
+needs about 48 REGENIE runs, after the freeze. The alternative is FinnGen's 42 counterparts as published.
 
 ### 2.3 The rule (decided 16 December: option B, GBD's main disease level)
 
@@ -206,7 +247,8 @@ changes with it, from atherosclerosis (440) to peripheral vascular disease (443.
 
 ### 2.4 The diseases
 
-**Analysed (48).** 43 have a phenotype in all three cohorts, four in two, and upper digestive disease in FinnGen only.
+**Analysed (48).** 43 have a phenotype in all three cohorts, four in two, and upper digestive disease in FinnGen only. The
+matches are the automatic ones, before your review (section 2.2).
 
 | Disease (GBD name) | FinnGen phenotype | Cases | Cause captured / within | MVP phecode | All of Us code | N<sub>eff</sub>, files in hand |
 |---|---|---|---|---|---|---|
@@ -232,7 +274,7 @@ changes with it, from atherosclerosis (440) to peripheral vascular disease (443.
 | Malignant skin melanoma | `C3_MELANOMA_SKIN_EXALLC` | 5,753 | 1.00 / 1.00 | 172.1 (ours) | `CA_103.1` | 198,357 |
 | Cardiomyopathy and myocarditis | `I9_CARDMYO` | 7,649 | 0.85 / 1.00 | 425 | `CV_414` | 130,728 |
 | Psoriasis | `L12_PSORIASIS` | 12,760 | 0.99 / 1.00 | 696.4 | `DE_664.4` | 130,284 |
-| Breast cancer | `C3_BREAST_EXALLC` | 24,270 | 1.00 / 1.00 | 174.1 (ours) | `CA_105.1` | 118,716 |
+| Breast cancer | `C3_BREAST_EXALLC` | 24,270 | 1.00 / 1.00 | 174.11 (ours) | `CA_105.1` | 118,245 |
 | Genital prolapse | `N14_FEMGENPROL` | 23,074 | 1.00 / 1.00 | 618 (ours) | `GU_623` | 101,549 |
 | Alzheimer's disease and other dementias | `F5_DEMENTIA` | 24,864 | 0.58 / 0.95 | none | `NS_328.1` | 100,242 |
 | Paralytic ileus and intestinal obstruction | `K11_ILEUS` | 11,750 | 1.00 / 1.00 | 560 | `GI_514.2` | 97,205 |
@@ -300,8 +342,9 @@ nor the same sex. The model is refitted without them as a sensitivity analysis.
 
 ### 2.5 From draft to frozen map
 
-1. You confirm the two thresholds of section 2.3.
-2. The list is frozen with its sha256 before any genetic correlation is computed.
+1. You answer the review of the matches (section 2.2) and confirm the two thresholds of section 2.3.
+2. The answers go into the scripts with their reasons, and the tables are regenerated.
+3. The list is frozen with its sha256 before any genetic correlation is computed.
 
 No phenotype is checked in UK Biobank records before the freeze (your rule of 15 December).
 
@@ -350,9 +393,9 @@ that FinnGen's columns lose to p-value underflow. FinnGen's own MVP columns are 
 FinnGen's ready-made column, in the sensitivity analysis.
 
 One pairing changes with the decision. For breast cancer FinnGen's pair, phecode 174, is a both-sex analysis,
-because the earlier run had no sex-specific phecodes. The published run has the female-only form of the
-same phecode (174.1: 2,053 cases, 30,661 controls), which matches FinnGen's female-only endpoint, so I have
-switched to it. Say if you would rather keep FinnGen's pair.
+because the earlier run had no sex-specific phecodes. The published run has women-only phecodes, which match
+FinnGen's women-only endpoint, so our own match is used there (174.11: 1,919 cases, 30,790 controls). Say if
+you would rather keep FinnGen's pair.
 
 **Columns.** `ukbb_*` and everything computed with it (`all_inv_var_meta_*`, `leave_fg_*`, `leave_MVP_*`)
 contain UKB and never enter discovery. `leave_ukbb_*` is FinnGen's own inverse-variance meta-analysis of
@@ -399,7 +442,7 @@ listed at the end of this section.
   participant-level data are included), and an unannounced large download suspends the account automatically.
 
 **The request.** The first one (47 codes, 9 December) was delivered on 15 December; 37 of its files are in use. Option B
-needs ten more codes: `aou/allofus_request.md` is the letter and `aou/allofus_request_codes.txt` the codes alone. It
+needs ten more codes, or nine if pulmonary arterial hypertension goes, so please send it after the review of section 2.2: `aou/allofus_request.md` is the letter and `aou/allofus_request_codes.txt` the codes alone. It
 asks for the same things as the first: the European group only, variants with minor-allele frequency of at least
 0.5%, allele frequency in the whole sample and never by case status, and case and control totals. Until they
 arrive, those ten diseases rest on FinnGen and MVP (contact dermatitis on FinnGen alone).
@@ -413,11 +456,8 @@ summary, not read at source), so its meta-analysis would break the single-ancest
 FinnGen's ready-made column, at 11%, would have. Taking the European group also keeps each cohort's result
 separate, which the cross-cohort checks need.
 
-**Phenotype matching** (`scripts/match_cohorts.py`). The rule is the one used everywhere: the phecodeX code whose ICD-10
-codes overlap the FinnGen phenotype's most, from 0.5. phecodeX has a WHO ICD-10 map and an ICD-10-CM map. The WHO
-map ranks the codes, because FinnGen's definitions are WHO ICD-10; the other decides where the WHO map cannot carry
-the concept (female breast cancer, pulmonary fibrosis). Of the 48 diseases, 37 match closely (overlap ≥ 0.8), ten
-partly and upper digestive disease not at all. The runners-up are in `aou/phecodeX_match_ranked.tsv`.
+**Phenotype matching.** By the rule of section 2.2. Of the 48 diseases, 36 match closely (overlap ≥ 0.8), 11 partly and
+upper digestive disease not at all. The runners-up are in `map_draft/match_ranked.tsv`.
 
 **When the data arrive.**
 
@@ -442,6 +482,10 @@ error on every row, and one case and one control count throughout. Positions are
 allele is the alternate allele: the known risk alleles have the known direction at TCF7L2 (type 2
 diabetes), ABCG2 (gout) and APOE (dementia). Sex-specific phenotypes were run in the affected sex (66,000 to
 70,000 men, 104,000 to 106,000 women, against a median of 174,000 for the others).
+
+A search summary says All of Us withdrew some phecode results of the previous release (7), because cases had been
+counted as controls in personal- and family-history phenotypes. Our files are all release 8, and none is a history
+phenotype.
 
 **Still to confirm with All of Us.**
 
@@ -530,9 +574,8 @@ cohort keeps that cohort's estimate. Each variant carries the summed N<sub>eff</
   file. The European-only version has already run for the four pilot diseases. This check was run
   interactively and its script and output were not saved; it is repeated with committed code and a saved
   log when the meta-analysis stage is written.
-- **Phenotype pairs.** FinnGen's published pairs for 31 MVP phenotypes (breast cancer in its female-only
-  form, section 3.1); by the same overlap rule, our own pairs for 12 more MVP phenotypes (section 3.6) and
-  for All of Us (section 3.2).
+- **Phenotype pairs.** FinnGen's published pairs for 29 MVP phenotypes; by the overlap rule, our own pairs for 14 more
+  (section 3.6) and for All of Us (section 3.2).
 
 **Scale.** FinnGen and MVP report log odds ratios from logistic mixed models (REGENIE; SAIGE), which is what
 makes the inverse-variance combination valid; All of Us is reported to use SAIGE as well, to be confirmed.
@@ -708,10 +751,8 @@ The meta-analysis of section 3.3 over the cohorts with a matched phenotype (tabl
 `map_draft/candidate_cohorts.tsv`).
 
 **MVP (43 of 48).** FinnGen's published pair is used for 29. For the other 14 we take the phecode with the largest
-ICD-10 overlap, from 0.5. Two are set by hand: breast cancer takes the female-only phecode 174.1, because FinnGen's
-phenotype is female-only; osteoarthritis takes 740, MVP's osteoarthritis, which the overlap misjudges because the
-WHO map of phecodes files unspecified knee osteoarthritis under "arthropathy NOS". Stroke's partner (433.2) is
-ischaemic stroke only, an overlap of 0.54. The agreement rule of section 3.3 tests every pair on the data.
+ICD-10 overlap, from 0.5 (section 2.2). None is set by hand. Stroke's partner (433.2) is ischaemic stroke only, an
+overlap of 0.54. The agreement rule of section 3.3 tests every pair on the data.
 
 **No MVP (5).** Upper digestive disease and contact dermatitis (no phecode overlaps by half), dementia (MVP withheld
 its mental-disorder phecodes), uterine and ovarian cancer (not released).
@@ -912,7 +953,7 @@ unrelated set, split once into 20% for any tuning and 80% for testing. The South
 
 | Outcome | Model | Purpose |
 |---|---|---|
-| Each indicator disease, defined by FinnGen's published UKB rules | Logistic and Cox | Does a factor score predict its own diseases, and how does it compare with the single-disease score built from the same discovery data? |
+| Each indicator disease, defined by the FinnGen phenotype's ICD-10 list (section 2.2) | Logistic and Cox | Does a factor score predict its own diseases, and how does it compare with the single-disease score built from the same discovery data? |
 | ARD diseases that were not indicators | Logistic | Does the general factor predict age-related disease it was never fitted to? This is the strongest test of a general liability |
 | Number of GBD ARD causes (the phenotype built for the GWAS project) | Negative binomial | Primary outcome, as before |
 | New causes after the baseline visit | Negative binomial, Cox | Prediction, not description |
@@ -938,7 +979,7 @@ Sensitivity analyses keep the adjustment for hospital contact introduced in Nove
   other indicators are estimated across sexes, and neither sex has enough of them for a factor of its own.
 - **All of Us.** The files are complete and correctly oriented (section 3.2), but I could not read its
   documentation at source, so its GWAS model and covariates are not confirmed. Its phenotypes come from the
-  health records of a volunteer cohort, and ten of the 47 matches are partial.
+  health records of a volunteer cohort, and 11 of the 47 matches are partial.
 - **Structure that follows the data source.** The cohorts differ in how a case and a control are defined,
   in sex mix (MVP is about 90% men) and in LD (Finnish against United States European), and each disease
   draws on them in different proportions. Diseases that lean on the same cohort share its peculiarities,
@@ -985,6 +1026,7 @@ Sensitivity analyses keep the adjustment for hospital contact introduced in Nove
 | Our meta-analysis code reproduces FinnGen's published meta-analysis from its inputs (type 2 diabetes, 11,031,264 variants; effect r 0.9999987, median ratio of standard errors 1.00000) | `scripts/check_meta_known_answer.R`; `checks/meta_reproduces_finngen_T2D.log`, 16 Dec |
 | Our MVP processing reproduces FinnGen's MVP columns (gout, 8,514,512 variants; effect r 0.999999, slope 1.00000) | `scripts/mvp_align.R --validate`; `checks/mvp_align_reproduces_finngen_gout.log`, 16 Dec |
 | A pair we made points the same way in both cohorts (BPH, COPD: same sign at 98.3% and 93.5% of FinnGen-significant variants) | Run interactively on 9 Dec; script not saved |
+| All 80 aligned MVP and All of Us files sit on FinnGen's variants. At FinnGen's 3,230 lead regions 89.5% of effects point the same way (MVP 91.8%, All of Us 87.1%), and 14 point the other way with *P* < 0.05 | `checks/aligned_files.tsv` (16 Dec) |
 | MVP's published standard errors | None published: the dbGaP files hold odds ratio, 95% CI and P value to four significant digits (header of `Phe_053.EUR.GIA`; README) |
 | Model discovery and choice code, UK Biobank guard (15 Dec) | `tests/testthat/test-model-choice.R` and `test-no-ukb-discovery.R`, 81 checks pass; full suite 210 tests, 696 checks, 3 failures in two tests, the same as before the change |
 | χ² inflation from an estimated sampling covariance | GenomicSEM 0.0.5 source (`usermodel` χ² = residuals × V⁻¹ × residuals; `ldsc` blocks = (k+1)(k+2)/2+1 above 18 traits); simulation 15 Dec: 3.0-fold (LDSC on 49, model on 43), 1.8-fold (model on 35), 6- to 8-fold (LDSC on the model's traits only) |
@@ -1022,7 +1064,9 @@ phecodeX phenotypes were built from the same map files as the public repository.
 | `scripts/fetch_mvp.py`, `data/mvp/` | Fetches single MVP files out of dbGaP's archives; the files |
 | `scripts/mvp_align.R`, `data/mvp_aligned/` | Puts an MVP file on FinnGen's variants as FinnGen did; validation mode; the aligned files |
 | `aou/allofus_request.md`, `aou/allofus_request_codes.txt` | The ten further All of Us codes: as a letter, and alone |
-| `aou/phecodeX_match_ranked.tsv` | The three best-ranked All of Us codes for each disease |
+| `map_draft/match_ranked.tsv` | The four best-ranked MVP and All of Us codes for each disease, scored on both code lists |
+| `map_draft/review_suggestions.tsv` | My suggestion for each match, with the reason |
+| `checks/aligned_files.tsv` | Checks of every aligned MVP and All of Us file |
 | `scripts/pilot_published_meta.R` | The comparison of section 3.3 |
 | `scripts/pilot_cross_cohort_rg.R` | The pilot of section 3.4 |
 | `scripts/sim_control_exclusion.R`, `scripts/pilot_control_correction.R`, `scripts/pilot_pooling.R` | Simulation and real-data pilots of section 3.5 |

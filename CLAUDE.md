@@ -60,6 +60,11 @@ closed chat.
 - **CPU:** this analysis may use up to 10 cores (Robert, 8 Dec 2026). Set the thread counts of every
   job (`OMP_NUM_THREADS`, BLAS, data.table) and run it under `nice`. Other sessions and other users run
   jobs here; never stop one that is not this analysis's.
+- **Never use the system's temporary disk (`/tmp`) for data (Robert, 16 Dec 2026).** It is the server's system
+  disk; filling it breaks the machine for everyone. On 16 Dec sixteen parallel R jobs did, because R unpacks
+  every `.gz` it reads through a pipe into its temporary folder. Start every job with
+  `TMPDIR=<analysis folder>/data/tmp`, keep scratch files there too, and empty it afterwards. `assert_tempdir()`
+  refuses to run otherwise. Before running jobs in parallel, work out what each one writes, and where.
 - **Disks:** only `/mnt/sdg` is writable. Its free space swings by hundreds of GB, so stream downloads,
   keep only the columns and variants in use, and refuse to start a large write when little space is
   left. `/mnt/sdh` holds the lab's genotypes and is slow while other jobs read it.

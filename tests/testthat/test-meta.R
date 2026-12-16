@@ -71,6 +71,11 @@ test_that("the combined file and manifest are what the munge stage reads", {
   expect_equal(unique(per_snp_neff(out[, `:=`(aou_beta = 0.1)], cfg$af_cohorts, as.list(row))), 4 * 100 * 900 / 1000 + 4 * 50 * 950 / 1000)
 })
 
+test_that("large reads refuse the server's system disk", {
+  expect_error(assert_tempdir("/tmp/RtmpX"), "system disk"); expect_error(assert_tempdir("/var/tmp"), "system disk")
+  expect_silent(assert_tempdir("/mnt/sdg/robert/ardmr/GSEM-fin-first-then-ukb/data/tmp/RtmpX"))
+})
+
 test_that("run_meta goes from cohort files to the munge stage's files, ignoring UK Biobank columns", {
   root <- tempfile("meta_"); for (d in c("data/slim", "data/mvp_aligned", "data/aou_aligned")) dir.create(file.path(root, d), recursive = TRUE)
   w <- function(d, f) fwrite(d, file.path(root, f), sep = "\t", na = "NA", compress = "gzip")

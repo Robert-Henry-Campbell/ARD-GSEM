@@ -142,6 +142,7 @@ sexes <- parse_sexes(opts$sex)
 both_strat <- all(c("male", "female") %in% sexes)
 
 config <- read_config(opts$config, root = project_root)
+assert_tempdir()
 assert_no_ukb_discovery(config, sexes)   # UK Biobank only evaluates the frozen model (Robert, 15 Dec 2026)
 config <- setup_pipeline(config, sex = sexes, threads = opts$threads)
 

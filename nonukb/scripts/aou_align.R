@@ -3,7 +3,7 @@
 #   Rscript nonukb/scripts/aou_align.R <data/slim/EP.all.tsv.gz> <data/allofus/AoU_v8_EUR_CODE.tsv.bgz> <out.tsv.gz>
 suppressPackageStartupMessages(library(data.table))
 setDTthreads(as.integer(Sys.getenv("OMP_NUM_THREADS", "4")))
-source("R/utils.R"); source("R/01a_meta.R")
+source("R/utils.R"); source("R/01a_meta.R"); assert_tempdir()
 a <- commandArgs(TRUE); stopifnot(length(a) == 3L)
 fg <- read_fg(a[1]); x <- read_aou_raw(a[2])
 m <- align_to_fg(fg, x); n <- attr(m, "counts")

@@ -48,10 +48,21 @@ was left out of GBD's chronic kidney disease. Peripheral arterial disease uses F
 | UK Biobank (held out) | White British, about 333,000; South Asian, 8,764; Black, 7,033 | | after the model is frozen |
 
 FinnGen takes diagnoses from national registers and excludes people with related diagnoses from its
-controls. MVP requires two recorded codes for a case and none for a control. MVP and All of Us
-phenotypes were matched to FinnGen's by the same overlap rule; FinnGen's own published MVP match was
-used where one exists (29 of 43). Two matches were set by hand: MVP's osteoarthritis, which the code map
-misplaces, and its female-only breast cancer. Upper digestive disease has no match in either cohort.
+controls. MVP requires two recorded codes for a case and none for a control.
+
+**The same disease in each cohort.** Phenotypes are matched through ICD codes, which every cohort records, and not
+through OMOP concepts. FinnGen and UK Biobank use the WHO's ICD-10. MVP and All of Us publish GWAS of ready-made
+diagnosis groups (phecodes and phecodeX), each defined by a published WHO and a published US list of codes. Codes are
+compared at four characters. A three-character code stands for all its sub-codes, and the longer US sub-codes count
+towards their four-character code by the share of them that belongs to the group, so none is dropped. Both lists of
+each group are compared with the FinnGen phenotype's, the larger overlap counts, and the group with the largest
+is taken if it reaches 0.5. FinnGen's own published MVP match is used where one exists (29 of 43), except that a
+one-sex disease is matched to an analysis of that sex. Upper digestive disease has no match in either cohort. Every
+match is then reviewed by hand, with its codes, case count and prevalence in each cohort, before any genetic result is
+seen; this review is under way. In UK Biobank, which holds each participant's diagnoses, no ready-made group is needed:
+the FinnGen phenotype's own ICD-10 list is applied, and a participant with any of its codes or their sub-codes in
+hospital records (or the cancer registry, for cancers) is a case. FinnGen also uses drug records for eight diseases;
+these are not reproduced.
 
 **Variants.** FinnGen's variants with minor-allele frequency of at least 0.5% (about 11.0 million) define
 the set. Other cohorts are matched by position and alleles, and effects are log odds ratios for
@@ -61,7 +72,7 @@ standard errors, which are recomputed from the two as FinnGen did, or from the c
 *P* was reported as zero.
 
 **Sample sizes.** Effective sample size is 4 / (1/cases + 1/controls), summed over cohorts. With the data
-in hand its median is 100,895 (interquartile range 27,096 to 273,842; range 8,155 to 756,552). All
+in hand its median is 100,896 (interquartile range 27,097 to 273,842; range 8,155 to 756,552). All
 matched data are used; no power calculation set the size.
 
 **Ethics and population groups.** Discovery uses summary statistics from cohorts that each obtained
@@ -158,4 +169,4 @@ this text. Checks run: the meta-analysis code reproduces FinnGen's published met
 variants; 0.999999); known risk alleles point the expected way in All of Us; and the model-selection code
 gives the expected answer on simulated matrices. The author chose the cohorts, the disease rule, the
 hold-out and the evaluation. Set by Claude and not yet confirmed by the author: the 0.5 overlap and 75%
-thresholds, the agreement rule between cohorts, the placing of diseases without a domain, and the χ² level.
+thresholds, the use of both code lists, the agreement rule between cohorts, the placing of diseases without a domain, and the χ² level.

@@ -3,7 +3,7 @@
 # FinnGen-MVP file, it must reproduce FinnGen's own published meta-analysis of the same four (leave_ukbb_*, the
 # one without UK Biobank). This tests the code; it is not this analysis's meta-analysis.
 #   Rscript nonukb/scripts/check_meta_known_answer.R <data/slim/EP.all.tsv.gz> > nonukb/checks/<name>.log
-suppressPackageStartupMessages(library(data.table)); source("R/utils.R"); source("R/01a_meta.R")
+suppressPackageStartupMessages(library(data.table)); source("R/utils.R"); source("R/01a_meta.R"); assert_tempdir()
 f <- commandArgs(TRUE)[1]; g <- c("fg", "MVP_EUR", "MVP_AFR", "MVP_HIS")
 d <- read_gz(f, c(paste0(g, "_beta"), paste0(g, "_sebeta"), paste0("leave_ukbb_inv_var_meta_", c("beta", "sebeta", "p", "het_p"))))
 setnames(d, sub("leave_ukbb_inv_var_meta_", "pub_", names(d)))

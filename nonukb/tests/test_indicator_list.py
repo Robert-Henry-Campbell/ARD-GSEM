@@ -4,7 +4,7 @@ import csv, os, sys, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
 sys.dont_write_bytecode = True
-import build_indicator_list as B, code_sets as X  # noqa: E402
+import build_indicator_list as B, code_sets as X, match_cohorts as M  # noqa: E402
 
 
 def cause(name, level, parent3="", selected=True, group="Non-communicable diseases"):
@@ -44,6 +44,28 @@ class Rule(unittest.TestCase):
         self.assertAlmostEqual(o["recall"], 90 / 99)
         self.assertAlmostEqual(o["precision"], 90 / 91)
 
+    def test_overlap_takes_shares_of_a_code(self):
+        o = X.overlap({"C50", "Z85"}, {"C50": 0.5, "D05": 1.0}, {"C50": 80.0, "Z85": 10.0, "D05": 10.0})
+        self.assertAlmostEqual(o["jw"], 40 / 100)
+        self.assertAlmostEqual(o["recall"], 40 / 90)
+        self.assertAlmostEqual(o["precision"], 40 / 50)
+        self.assertIsNone(X.overlap({"C50"}, {}, {}))
+
+    def test_us_codes_fold_by_share_of_their_most_detailed_codes(self):
+        pairs = [("Z85.0", "any gut"), ("Z85.00", "any gut"), ("Z85.07", "any gut"), ("Z85.07", "pancreas"), ("C50.011", "female"),
+                 ("C50.021", "male"), ("E11.3211", "T2D"), ("E11.3212", "T2D"), ("N40", "prostate"), ("Q99.9", "not in the universe")]
+        g = X.us_groups(pairs, {"Z850", "C500", "E113", "N40"})
+        self.assertEqual(g, {"any gut": {"Z850": 1.0}, "pancreas": {"Z850": 0.5}, "female": {"C500": 0.5}, "male": {"C500": 0.5},
+                             "T2D": {"E113": 1.0}, "prostate": {"N40": 1.0}})
+
+    def test_a_chapter_range_does_not_hide_its_first_code(self):
+        self.assertEqual(X.us_groups([("G20", "Parkinson's"), ("G20-G26", "movement")], {"G20"}), {"Parkinson's": {"G20": 1.0}})
+
+    def test_a_match_is_scored_on_both_code_lists_and_the_larger_counts(self):
+        w = {"M17": 6.0, "M19": 4.0}
+        r = M.rank({"M17", "M19"}, {"hip": {"M19"}, "all": {"M17"}}, {"all": {"M17": 1.0, "M19": 1.0}, "none": {"X99": 1.0}}, w)
+        self.assertEqual([(x[1], round(x[0], 3), round(x[2], 3), round(x[3], 3)) for x in r], [("all", 1.0, 0.6, 1.0), ("hip", 0.4, 0.4, 0.0)])
+
     def test_code_list_parser(self):
         leaves = {"I350", "I351", "I270", "G12"}
         self.assertEqual(B.icd_leaves("I35-I35.9, I27.0", leaves), {"I350", "I351", "I270"})
@@ -64,6 +86,12 @@ class CommittedList(unittest.TestCase):
             self.assertGreaterEqual(float(r["overlap"]), 0.5, r["indicator"])
             self.assertGreaterEqual(float(r["endpoint_within_cause"]), 0.75, r["indicator"])
         self.assertEqual(len({r["finngen_endpoint"] for r in self.yes}), len(self.yes))
+
+    def test_one_sex_diseases_take_one_sex_analyses(self):
+        with open(os.path.join(HERE, "..", "map_draft", "candidate_cohorts.tsv"), newline="") as f:
+            got = {r["indicator"]: (r["mvp_phecode"], r["allofus_phecodeX"]) for r in csv.DictReader(f, delimiter="\t") if r["sex"] != "both" and r["meets_floor"] == "yes"}
+        self.assertEqual(got, {"Benign prostatic hyperplasia": ("600", "GU_602.1"), "Prostate cancer": ("185", "CA_107.2"), "Genital prolapse": ("618", "GU_623"),
+                               "Breast cancer": ("174.11", "CA_105.1"), "Uterine cancer": ("", "CA_106.21"), "Ovarian cancer": ("", "CA_106.3")})
 
 
 if __name__ == "__main__":

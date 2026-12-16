@@ -1270,6 +1270,16 @@ select_model <- function(fits, cfi_min = 0.90, srmr_max = 0.10, dcfi_min = 0.01,
   best$model
 }
 
+# --- Never the system's temporary disk (Robert, 16 Dec 2026) ----------------------------------
+# fread(cmd = "zcat ...") unpacks the whole file into R's temporary folder, about 1 GB a GWAS. /tmp is on the
+# server's system disk; filling it breaks the machine for everyone. R fixes the folder when it starts, so it
+# has to be set outside: TMPDIR=<analysis folder>/data/tmp.
+assert_tempdir <- function(td = tempdir()) {
+  if (grepl("^(/tmp|/var/tmp)(/|$)", normalizePath(td, mustWork = FALSE)))
+    stop("R's temporary folder is on the server's system disk (", td, "). Start R with TMPDIR set to the analysis folder's data/tmp.", call. = FALSE)
+  invisible(TRUE)
+}
+
 # --- UK Biobank stays out of discovery (Robert, 15 Dec 2026) ---------------------------------
 # It is used only to replicate and evaluate the frozen model. FinnGen's files carry UK Biobank in
 # these columns; Neale and Pan-UKB GWAS are the --sex sets male, female and bothsex.

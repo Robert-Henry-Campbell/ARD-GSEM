@@ -5,12 +5,14 @@ Reads map_draft/indicator_list.tsv (build_indicator_list.py). A partner is the p
 overlap the FinnGen phenotype's most, if the overlap is >= 0.5: the rule FinnGen used to pair its endpoints
 with MVP phecodes (code_sets.py). FinnGen's own published MVP pair is used where there is one.
   MVP        phecodes (Phecode Map 1.2) with a European GWAS in MVP's published analysis
-  All of Us  phecodeX codes analysed in All by All (refs/allofus/meta_phenos.txt). phecodeX has two ICD-10 maps:
-             the WHO map ranks the codes (FinnGen's code system); ICD-10-CM, which All of Us records, is used
-             where the WHO map cannot carry the concept. The reported overlap is the larger of the two.
-MVP_PICK and AOU_PICK are the exceptions, each with its reason. No UK Biobank genotype, GWAS or model is read.
+  All of Us  phecodeX codes analysed in All by All (refs/allofus/meta_phenos.txt)
+Each group has two published code lists, WHO ICD-10 (FinnGen's and UK Biobank's version) and ICD-10-CM (what US
+hospitals record, 5 to 7 characters, brought to 4 by code_sets.us_groups). Both are scored and the larger
+overlap counts: the WHO list misfiles some codes (unspecified knee osteoarthritis under arthropathy NOS), the
+US list adds "history of" and "uncertain behaviour" codes. A one-sex disease is matched to an analysis of that
+sex. Robert reviews every match by hand before use. No UK Biobank genotype, GWAS or model is read.
 
-Writes map_draft/candidate_cohorts.tsv, aou/phecodeX_match_ranked.tsv (the runners-up) and
+Writes map_draft/candidate_cohorts.tsv, map_draft/match_ranked.tsv (the runners-up) and
 aou/allofus_request_codes.txt (codes not yet delivered, for diseases that reach the sample-size floor).
 
   python3 -I scripts/match_cohorts.py --refs refs --gwas /mnt/sdg/robert/ardmr/GWAS --map map_draft --out aou \\
@@ -22,33 +24,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import code_sets as X  # noqa: E402
 
 MIN_OVERLAP, FLOOR = 0.5, 5000     # FLOOR: LDSC authors' rule of thumb, on the Neff summed over cohorts
-AOU_PICK = {
-    "Breast cancer": ("CA_105.1", "female breast cancer is its own code only in the ICD-10-CM map; FinnGen's phenotype is female-only"),
-    "Interstitial lung disease and pulmonary sarcoidosis": ("RE_481.4", "pulmonary fibrosis (J84.1) is its own code only in the ICD-10-CM map"),
-}
-MVP_PICK = {
-    "Osteoarthritis": ("740", "740 is MVP's osteoarthritis; the overlap misjudges it because the WHO map of phecodes files unspecified knee "
-                       "osteoarthritis (M17.9) under arthropathy NOS, while MVP's cases come from ICD-9-CM and ICD-10-CM codes"),
-    "Breast cancer": ("174.1", "FinnGen's phenotype is female-only; 174.1 is the female-only form of FinnGen's pair, 174"),
-}
-
 
 def read_csv(path):
     with open(path, encoding="utf-8", errors="replace", newline="") as f:
         return list(csv.DictReader(f))
-
-
-def icd_to_leaves(code, leaves):
-    """ICD-10 or ICD-10-CM code -> universe leaves. Codes longer than 4 characters are truncated; a code
-    whose 4-character form does not exist falls back to its 3-character category if that is itself a leaf."""
-    c = code.replace(".", "").strip().upper()
-    if len(c) >= 4:
-        if c[:4] in leaves:
-            return {c[:4]}
-        return {c[:3]} if c[:3] in leaves else set()
-    if c in leaves:
-        return {c}
-    return {x for x in leaves if x.startswith(c)}
 
 
 GROUP_NAME = {"Muscloskeletal": "Musculoskeletal", "Endocrine/Metab": "Endocrine/Metabolic"}  # spelled out
@@ -59,42 +38,29 @@ def load_phecodex(refs, leaves):
     label = {r["phenotype"]: r for r in read_csv(os.path.join(d, "phecodeX_R_labels.csv"))}
     for r in label.values():
         r["group"] = GROUP_NAME.get(r["group"], r["group"])
-    sex = {}
-    for r in read_csv(os.path.join(d, "phecodeX_R_sex.csv")):
-        sex[r["phecode"]] = ("male" if r["male_only"].upper() == "TRUE" else
-                             "female" if r["female_only"].upper() == "TRUE" else "both")
     roll = collections.defaultdict(set)
     for r in read_csv(os.path.join(d, "phecodeX_R_rollup_map.csv")):
         roll[r["code"]].add(r["phecode_unrolled"])
 
-    def build(pairs, rolled):
-        explicit = set()
-        for code, _ in pairs:
-            if len(code.replace(".", "")) >= 4:
-                explicit |= icd_to_leaves(code, leaves)
-        sets = collections.defaultdict(set)
-        for code, phe in pairs:
-            lv = icd_to_leaves(code, leaves)
-            if len(code.replace(".", "")) == 3:  # a bare category covers only children not mapped by name
-                lv = {x for x in lv if x == code or x not in explicit}
-            for p in ({phe} if rolled else roll.get(phe, {phe})):
-                sets[p] |= lv
-        return sets
-
-    cm = [(r["code"], r["phecode"]) for r in read_csv(os.path.join(d, "phecodeX_R_map.csv"))
-          if r["vocabulary_id"] == "ICD10CM"]          # flat map: rolled up here
-    who = [(r["code"], r["phecode"]) for r in read_csv(os.path.join(d, "phecodeX_R_map_ICD_10_WHO.csv"))]  # already rolled up
-    return label, sex, build(cm, rolled=False), build(who, rolled=True)
+    cm = [(r["code"], p) for r in read_csv(os.path.join(d, "phecodeX_R_map.csv")) if r["vocabulary_id"] == "ICD10CM"
+          for p in roll.get(r["phecode"], {r["phecode"]})]
+    who = collections.defaultdict(set)                       # this map is already rolled up
+    pairs = [(r["code"].replace(".", ""), r["phecode"]) for r in read_csv(os.path.join(d, "phecodeX_R_map_ICD_10_WHO.csv"))]
+    explicit = set().union(*[X.to_leaves(q, leaves) for q, _ in pairs if len(q) >= 4])
+    for q, p in pairs:
+        lv = X.to_leaves(q, leaves)
+        who[p] |= {x for x in lv if x == q or x not in explicit} if len(q) == 3 else lv
+    return label, who, X.us_groups(cm, leaves)
 
 
-def rank(target, sets, w):
+def rank(target, who, us, w):
+    """Groups by overlap with the target, scored on the WHO and the US code list; the larger score counts."""
     out = []
-    for p, s in sets.items():
-        o = X.overlap(target, s, w)
-        if o and o["jw"] > 0:
-            out.append((o["jw"], p, o))
-    out.sort(key=lambda t: (-t[0], t[1]))
-    return out
+    for g in who.keys() | us.keys():
+        jw, ju = ((X.overlap(target, m.get(g), w) or {"jw": 0.0})["jw"] for m in (who, us))
+        if max(jw, ju) > 0:
+            out.append((max(jw, ju), g, jw, ju))
+    return sorted(out, key=lambda x: (-x[0], x[1]))
 
 
 def grade(j):
@@ -111,42 +77,36 @@ def main():
     items = [r for r in X.read_tsv(os.path.join(a.map, "indicator_list.tsv")) if r["candidate"] == "yes"]
     fg, _ = X.load_finngen(a.refs, leaves, also_r13=[r["finngen_endpoint"] for r in items if r["finngen_release"] == "13"])
     mvp, _ = X.load_phecodes(a.refs, leaves)
-    label, _, cm, who = load_phecodex(a.refs, leaves)
+    label, who, us = load_phecodex(a.refs, leaves)
+    sex = {r["phecode"]: "male" if r["male_only"] == "TRUE" else "female" if r["female_only"] == "TRUE" else "both"
+           for r in read_csv(os.path.join(a.refs, "phecodeX", "phecodeX_R_sex.csv"))}
     with open(os.path.join(a.refs, "allofus", "meta_phenos.txt"), encoding="utf-8") as f:
         analysed = {x.strip() for x in f if x.strip()}
-    cm, who = ({p: s for p, s in m.items() if p in analysed} for m in (cm, who))
-    mvp_codes = {p: m["codes"] for p, m in mvp.items()}
+    who, us = ({p: s for p, s in m.items() if p in analysed} for m in (who, us))
+    mvp_who, mvp_us = ({p: m[c] for p, m in mvp.items()} for c in ("codes", "codes_us"))
     got = {r["code"]: r for r in X.read_tsv(a.aou_counts)} if a.aou_counts else {}
 
     cols = ["indicator", "sex", "age_trend_tau", "finngen_endpoint", "finngen_release", "fg_cases", "fg_neff", "mvp_phecode", "mvp_name",
             "mvp_pairing", "mvp_overlap", "mvp_cases_EUR", "mvp_controls_EUR", "mvp_neff_EUR", "allofus_phecodeX", "allofus_name",
             "allofus_overlap", "allofus_match", "allofus_delivered", "allofus_cases_EUR", "allofus_controls_EUR", "allofus_neff_EUR",
-            "n_cohorts", "neff_all_cohorts", "meets_floor", "why"]
+            "n_cohorts", "neff_all_cohorts", "meets_floor"]
     rows, ranked = [], []
     for r in items:
-        k, tgt, why = r["indicator"], fg[r["finngen_endpoint"]]["codes"], []
-        # MVP: FinnGen's pair, else our best match
-        rm = rank(tgt, mvp_codes, w)
-        jm = {p: j for j, p, _ in rm}
-        if k in MVP_PICK:
-            m, reason = MVP_PICK[k]; pairing = "ours"; why.append("MVP: " + reason)
-        elif r["mvp_phecode_published"] in mvp:
+        k, tgt = r["indicator"], fg[r["finngen_endpoint"]]["codes"]
+        # MVP: FinnGen's published pair, else our best match (FinnGen paired its female-only breast cancer with
+        # MVP's both-sex analysis; a one-sex phenotype takes our match, which MVP ran in the affected sex)
+        rm = rank(tgt, mvp_who, mvp_us, w)
+        jm = {x[1]: x[0] for x in rm}
+        if r["mvp_phecode_published"] in mvp and r["sex"] == "both":
             m, pairing = r["mvp_phecode_published"], "FinnGen's"
         else:
             m, pairing = (rm[0][1], "ours") if rm and rm[0][0] >= MIN_OVERLAP else ("", "none")
-        # All of Us
-        jw, jc = ({p: j for j, p, _ in rank(tgt, s, w)} for s in (who, cm))
-        best_who = max(jw, key=lambda p: (jw[p], p)) if jw else ""
-        if k in AOU_PICK:
-            p, reason = AOU_PICK[k]; why.append("All of Us: " + reason)
-        else:
-            p = best_who
-        ja = max(jw.get(p, 0.0), jc.get(p, 0.0))
-        if ja < MIN_OVERLAP:
-            p = ""
-        for src, s in (("WHO ICD-10", who), ("ICD-10-CM", cm)):
-            for i, (j, q, o) in enumerate(rank(tgt, s, w)[:3]):
-                ranked.append([k, r["finngen_endpoint"], src, i + 1, q, label.get(q, {}).get("description", ""), "%.2f" % j, "yes" if q == p else ""])
+        ra = [x for x in rank(tgt, who, us, w) if r["sex"] in ("both", sex.get(x[1]))]
+        ja = ra[0][0] if ra else 0.0
+        p = ra[0][1] if ja >= MIN_OVERLAP else ""
+        for coh, rk, nm, pick in (("MVP", rm, lambda g: mvp[g]["name"], m), ("All of Us", ra, lambda g: label.get(g, {}).get("description", ""), p)):
+            ranked.extend([k, r["finngen_endpoint"], coh, i + 1, g, nm(g), "%.2f" % jw, "%.2f" % ju, "yes" if g == pick else ""]
+                          for i, (_, g, jw, ju) in enumerate(rk[:4]))
         d = got.get(p)
         nf, nm = float(r["fg_neff"]), mvp[m]["neff"] if m else 0
         na = X.neff(float(d["n_cases"]), float(d["n_controls"])) if d else 0
@@ -159,16 +119,15 @@ def main():
                          allofus_overlap="%.2f" % ja if p else "", allofus_match=grade(ja) if p else "none",
                          allofus_delivered="yes" if d else "no" if p else "", allofus_cases_EUR=d["n_cases"] if d else "",
                          allofus_controls_EUR=d["n_controls"] if d else "", allofus_neff_EUR=X.fmt_int(na) if d else "",
-                         n_cohorts=1 + bool(m) + bool(p), neff_all_cohorts=X.fmt_int(tot), meets_floor="yes" if tot >= FLOOR else "no",
-                         why="; ".join(why)))
+                         n_cohorts=1 + bool(m) + bool(p), neff_all_cohorts=X.fmt_int(tot), meets_floor="yes" if tot >= FLOOR else "no"))
     rows.sort(key=lambda r: -int(r["neff_all_cohorts"]))
     with open(os.path.join(a.map, "candidate_cohorts.tsv"), "w", newline="") as f:
         wr = csv.DictWriter(f, cols, delimiter="\t")
         wr.writeheader()
         wr.writerows(rows)
-    with open(os.path.join(a.out, "phecodeX_match_ranked.tsv"), "w", newline="") as f:
+    with open(os.path.join(a.map, "match_ranked.tsv"), "w", newline="") as f:
         wr = csv.writer(f, delimiter="\t")
-        wr.writerow(["indicator", "finngen_endpoint", "ranked_by", "rank", "phecodeX", "phecodeX_name", "overlap", "picked"])
+        wr.writerow(["indicator", "finngen_endpoint", "cohort", "rank", "code", "name", "overlap_who", "overlap_us", "picked"])
         wr.writerows(ranked)
     need = [r for r in rows if r["allofus_delivered"] == "no" and r["meets_floor"] == "yes"]
     with open(os.path.join(a.out, "allofus_request_codes.txt"), "w") as f:

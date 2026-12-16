@@ -2,7 +2,9 @@
 # Align every delivered All of Us file in use (map_draft/candidate_cohorts.tsv). Finished files are skipped.
 #   aou_align_all.sh [parallel jobs, default 3; each uses 3 threads]
 set -euo pipefail
-export ROOT="$(cd "$(dirname "$0")/.." && pwd)"; JOBS="${1:-3}"
+export ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export TMPDIR="$ROOT/data/tmp"; mkdir -p "$TMPDIR"      # never the system disk: R unpacks each GWAS there
+JOBS="${1:-3}"
 mkdir -p "$ROOT/data/aou_aligned" "$ROOT/data/logs"
 python3 -I -c '
 import csv, sys

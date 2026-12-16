@@ -1,0 +1,49 @@
+indicator	finngen_endpoint	verdict	suggestion	why
+Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	change	MVP: use 172.11 Melanomas of skin (10,468 cases, 2.3%)	"The automatic match, 172.1, also counts ""history of"" codes and gives 10.4%, nine times FinnGen's rate. The two codes tie on the international code list, and the US list favours 172.11. The rule would be to let the second list settle a tie. It changes no other disease."
+Fungal skin diseases	AB1_DERMATOPHYTOSIS	discuss	I would keep it, pooled like the rest	MVP's rate is 23 times FinnGen's, but the diagnosis codes are identical: MVP also sees athlete's foot and nail fungus in clinics, while FinnGen has mostly hospital cases. The cost is that MVP supplies 94% of the sample so far, so the result would mostly describe MVP.
+Upper digestive system diseases	K11_OESSTODUO	discuss	I would keep it, on FinnGen alone	"It is reflux, gastritis, ulcers and indigestion as one phenotype, and nothing in MVP or All of Us covers half of it. The closest is MVP's ""Diseases of esophagus"" (0.46), which is mostly reflux."
+Pulmonary Arterial Hypertension	I9_HYPTENSPUL	discuss	I would reject MVP's match. The disease then falls below the sample-size floor and drops out	About 50 adults per million have it, and MVP's rate is 3,900 per million. In VA hospitals, pulmonary hypertension codes on their own picked out the true disease 16% of the time.
+Diabetes mellitus	T2D	keep		
+Ischemic heart disease	I9_IHD	keep		All of Us codes angina separately, so its version leaves angina out.
+Osteoarthritis	M13_ARTHROSIS	keep		
+Inguinal, femoral, and abdominal hernia	K11_HERNIA	keep		Groin, navel and hiatus hernia together, in all three biobanks.
+Benign and in situ intestinal neoplasms	CD2_BENIGN_COLORECANI	keep		Found by colonoscopy, so the rate follows screening. Both US versions also count colon polyps that FinnGen codes separately.
+Benign prostatic hyperplasia	N14_PROSTHYPERPLA	keep		
+Atrial fibrillation and flutter	I9_AF	keep		
+Chronic obstructive pulmonary disease	J10_COPD	keep		MVP's version also counts bronchiectasis. Its rate is five times FinnGen's.
+Bacterial skin diseases	L12_INFECT_SKIN	keep		MVP's version leaves out unspecified skin infections and some abscesses.
+Chronic kidney disease	N14_CHRONKIDNEYDIS	keep		FinnGen has mostly hospital cases. The US biobanks also see clinic cases, so their rates are three to six times higher.
+Non-rheumatic valvular heart disease	I9_VHD	keep		Both US versions also count artificial valves, and All of Us adds rheumatic valve disease.
+Gallbladder and biliary diseases	K11_CHOLELITH	keep		MVP's version leaves out bile-duct stones.
+Stroke	C_STROKE	keep		FinnGen and All of Us count mini-strokes; MVP's version is ischaemic stroke only. A narrower All of Us file, CV_431.1 Stroke (5,124 cases, 2.9%), is already here as a stand-in.
+Prostate cancer	C3_PROSTATE_EXALLC	keep		
+Urolithiasis	N14_CALCUKIDUR	keep		Both US versions also count renal colic and bladder stones.
+Lower extremity peripheral arterial disease	I9_PAD	keep		FinnGen release 13. Both US versions leave out limb atherosclerosis and diabetic artery disease.
+Gout	M13_GOUT	keep		
+Cardiomyopathy and myocarditis	I9_CARDMYO	keep		All of Us also counts ischaemic cardiomyopathy.
+Psoriasis	L12_PSORIASIS	keep		
+Breast cancer	C3_BREAST_EXALLC	keep		Women-only analyses in both US biobanks, as in FinnGen. All of Us scores only 0.50 because half of the US breast cancer codes are for men.
+Genital prolapse	N14_FEMGENPROL	keep		MVP has few women, so few cases.
+Alzheimer's disease and other dementias	F5_DEMENTIA	keep		MVP withheld its mental-disorder results, dementia included.
+Paralytic ileus and intestinal obstruction	K11_ILEUS	keep		All of Us leaves out twisted bowel and unspecified ileus.
+Tracheal, bronchus, and lung cancer	C3_BRONCHUS_LUNG_EXALLC	keep		
+Colon and rectum cancer	C3_COLORECTAL_EXALLC	keep		
+Bladder cancer	C3_BLADDER_EXALLC	keep		
+Parkinson's disease	G6_PARKINSON	keep		
+Pruritus	L12_PRURITUS	keep		A symptom, but on GBD's list as a disease.
+Non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	keep		
+Decubitus ulcer	L12_DECUBITANSULCERANDPRESSURE	keep		MVP's rate is nearly five times FinnGen's, probably because of spinal injury and long-term care.
+Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	keep		
+Interstitial lung disease and pulmonary sarcoidosis	IPF	keep		MVP's match is FinnGen's own pairing. On the US code list 504.1 Idiopathic fibrosing alveolitis is closer (0.78 against 0.22), but it has 2,448 cases against 5,815.
+Thyroid cancer	C3_THYROID_GLAND_EXALLC	keep		
+Lip and oral cavity cancer	C3_ORALCAVITY_EXALLC	keep		MVP's version also counts lip and salivary gland cancer, as GBD's does.
+Pancreatic cancer	C3_PANCREAS_EXALLC	keep		
+Vascular intestinal disorders	K11_VASCINT	keep		MVP's version leaves out abnormal bowel blood vessels.
+Endocarditis	I9_ENDOCARD	keep		
+Uterine cancer	C3_CORPUS_UTERI_EXALLC	keep		MVP did not release it.
+Brain and central nervous system cancer	C3_BRAIN_EXALLC	keep		
+Multiple myeloma	C3_MULT_MYELOMA_EXALLC	keep		
+Stomach cancer	C3_STOMACH_EXALLC	keep		
+Esophageal cancer	C3_OESOPHAGUS_EXALLC	keep		
+Contact dermatitis	L12_OTHERCONTACT	keep		No MVP phenotype covers half of it.
+Ovarian cancer	C3_OVARY_EXALLC	keep		MVP did not release it.

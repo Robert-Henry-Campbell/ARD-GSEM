@@ -5,6 +5,7 @@
 #   mvp_align_all.sh [parallel jobs, default 2; each uses 4 threads]
 set -euo pipefail
 export ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export TMPDIR="$ROOT/data/tmp"; mkdir -p "$TMPDIR"      # never the system disk: R unpacks each GWAS there
 export GSEM="${GSEM:-/mnt/sdg/robert/ardmr/GSEM}"      # R library (renv) lives there
 export REL="${REL:-GIA}"
 JOBS="${1:-2}"
