@@ -63,7 +63,7 @@ run_sumstats <- function(config, sex) {
     ols      <- rep(FALSE, length(retained))
     linprob  <- rep(FALSE, length(retained))
     source_label <- if (identical(sex, "bothsex_meta")) {
-      "FinnGen + UKBB EUR-only inverse-variance meta-analysis (where available) + FinnGen-only single-cohort GWAS (otherwise); betas already log(OR)"
+      "our inverse-variance meta-analysis of FinnGen, MVP and All of Us (no UK Biobank); betas already log(OR)"
     } else {
       "Pan-UKB SAIGE on EUR; betas already log(OR)"
     }
