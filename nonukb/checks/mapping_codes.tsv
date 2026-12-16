@@ -1,0 +1,139 @@
+indicator	step	code	name	overlap	icd10_added	icd10_left_out	icd9_added	icd9_left_out	overlap_us_frequency	best_at_us_frequency	best_name
+Osteoarthritis	GBD to FinnGen	M13_ARTHROSIS	Arthrosis	0.91	M15						
+Osteoarthritis	MVP	740	Osteoarthrosis	1.00		M19	715 V13		1.00	740	Osteoarthrosis
+Osteoarthritis	All of Us	MS_708	Osteoarthritis	1.00			715		1.00	MS_708	Osteoarthritis
+Diabetes mellitus	GBD to FinnGen	T2D	Type 2 diabetes, definitions combined	0.73	E11	E10 E14 R73 E13 E12					
+Diabetes mellitus	MVP	250.2	Type 2 diabetes	0.98	E13	E11	250	250	0.49	250.2	Type 2 diabetes
+Diabetes mellitus	All of Us	EM_202.2	Type 2 diabetes	1.00	O24		250	250	1.00	EM_202.2	Type 2 diabetes
+Ischemic heart disease	GBD to FinnGen	I9_IHD	Ischaemic heart disease, wide definition	1.00							
+Ischemic heart disease	MVP	411	Ischemic Heart Disease	0.87	T82 I51 Z95 Z98	I25 I21 I23 I20	429 V45 996	414	0.90	411	Ischemic Heart Disease
+Ischemic heart disease	All of Us	CV_404	Ischemic heart disease	0.65	Z95 I5A Z98	I20 I25 I24	V45 429	414 413 411	0.95	CV_404	Ischemic heart disease
+Inguinal, femoral, and abdominal hernia	GBD to FinnGen	K11_HERNIA	Hernia	0.93	K43						
+Inguinal, femoral, and abdominal hernia	MVP	550	Abdominal hernia	1.00					1.00	550	Abdominal hernia
+Inguinal, femoral, and abdominal hernia	All of Us	GI_520	Hernia	1.00	Q79 Q40	K43	750		0.94	GI_520	Hernia
+Benign and in situ intestinal neoplasms	GBD to FinnGen	CD2_BENIGN_COLORECANI	Benign neoplasm of colon, rectum, anus and anal canal	0.50		K63 K62 D37 D01 D13 E34 C75					
+Benign and in situ intestinal neoplasms	MVP	208	Benign neoplasm of colon	0.63	D3A K63 Z86		209 V12		0.50	208	Benign neoplasm of colon
+Benign and in situ intestinal neoplasms	All of Us	CA_136.4	Benign neoplasm of colon, rectum, anus and anal canal	0.52	K62 K63 Z86		569 V12		0.80	CA_136.41	Benign neoplasm of the colon
+Benign prostatic hyperplasia	GBD to FinnGen	N14_PROSTHYPERPLA	Hyperplasia of prostate	1.00							
+Benign prostatic hyperplasia	MVP	600	Hyperplasia of prostate	1.00	N42				0.80	600	Hyperplasia of prostate
+Benign prostatic hyperplasia	All of Us	GU_602.1	Benign prostatic hyperplasia	1.00				600	1.00	GU_602.1	Benign prostatic hyperplasia
+Atrial fibrillation and flutter	GBD to FinnGen	I9_AF	Atrial fibrillation and flutter	1.00							
+Atrial fibrillation and flutter	MVP	427.2	Atrial fibrillation and flutter	1.00		I48			1.00	427.2	Atrial fibrillation and flutter
+Atrial fibrillation and flutter	All of Us	CV_416.2	Atrial fibrillation and flutter	1.00					1.00	CV_416.2	Atrial fibrillation and flutter
+Bacterial skin diseases	GBD to FinnGen	L12_INFECT_SKIN	Infections of the skin and subcutaneous tissue	0.81		L97 L98 I89 N49 A46 M72 L30 L88 +2					
+Bacterial skin diseases	MVP	681	Superficial cellulitis and abscess	0.70	K12 L98	L02 L01 L04 L08 L05 L00 L03		680 686 685 390 683 684	0.85	681	Superficial cellulitis and abscess
+Bacterial skin diseases	All of Us	DE_660	Infection of the skin	0.91	B35 B36 B02 A06 A18 A20 A22 A26 +14	L04 L05 L08	110 017 111 020 022 031 032 035 +4	686 681 685 390 683 684	0.38	DE_660.6	Cellulitis and abscess
+Chronic obstructive pulmonary disease	GBD to FinnGen	J10_COPD	COPD	0.98		J42 J41					
+Chronic obstructive pulmonary disease	MVP	496	Chronic airway obstruction	0.84	J41 J47 J42		491 494 496		0.82	496	Chronic airway obstruction
+Chronic obstructive pulmonary disease	All of Us	RE_474	Chronic obstructive pulmonary disease [COPD]	0.98	J41 J42		491 493 496		0.83	RE_474	Chronic obstructive pulmonary disease [COPD]
+Fungal skin diseases	GBD to FinnGen	AB1_DERMATOPHYTOSIS	Dermatophytosis	0.80		B36					
+Fungal skin diseases	MVP	110.1	Dermatophytosis	1.00					1.00	110.1	Dermatophytosis
+Fungal skin diseases	All of Us	DE_660.12	Dermatophytosis	1.00					1.00	DE_660.12	Dermatophytosis
+Chronic kidney disease	GBD to FinnGen	N14_CHRONKIDNEYDIS	Chronic kidney disease	0.69	Z99 Y84	N17 N19 I12 N02 N03 N08 Q61 E11 +15					
+Chronic kidney disease	MVP	585.3	Chronic renal failure [CKD]	0.98	T82 Z49 Y62 R88 Z91	N18	V56 E87 V45 792 996	585	0.86	585.3	Chronic renal failure [CKD]
+Chronic kidney disease	All of Us	GU_582.2	Chronic kidney disease	0.89	O10 I13 I12 D63 E08 E09 E10 E11 +1	Y84 Z99	404 403 285	585	0.44	GU_582.2	Chronic kidney disease
+Stroke	GBD to FinnGen	C_STROKE	STROKE	0.52		I67 I69 I65 G45 G46 I66 I68 I63					
+Stroke	MVP	433.2	Occlusion of cerebral arteries	0.54	I66 I67	I63 I60 I61 G45 I62	437	433 435 430 431 436	0.29	433.21	Cerebral artery occlusion, with cerebral infarction
+Stroke	All of Us	CV_431	Stroke and transient cerebral ischemic attacks	0.78	I69 R29 G46 G43 P91 Z86	I62 G45	438 346 433 V12	435 433 434 430 431 436	0.40	CV_431	Stroke and transient cerebral ischemic attacks
+Non-rheumatic valvular heart disease	GBD to FinnGen	I9_VHD	Valvular heart disease excluding rheumatic fever	1.00							
+Non-rheumatic valvular heart disease	MVP	395	Heart valve disorders	0.77	Z95 I39 M32	I34	V42 V43	424	0.45	395.2	Nonrheumatic aortic valve disorders
+Non-rheumatic valvular heart disease	All of Us	CV_413	Heart valve disorders	0.52	Q22 Q23 I05 I06 I07 I08 Z95 Q25		746 396 093 394 395 397 V42 V43	424	0.68	CV_413	Heart valve disorders
+Gallbladder and biliary diseases	GBD to FinnGen	K11_CHOLELITH	Cholelithiasis	0.68		K83 K81 K82 K87					
+Gallbladder and biliary diseases	MVP	574.1	Cholelithiasis	0.87		K80		574	0.86	574.1	Cholelithiasis
+Gallbladder and biliary diseases	All of Us	GI_550.1	Gallstones [Cholelithiasis]	1.00					1.00	GI_550.1	Gallstones [Cholelithiasis]
+Upper digestive system diseases	GBD to FinnGen	K11_OESSTODUO	Diseases of oesophagus, stomach and duodenum	0.74	K31 K22 K20 K23	R12					
+Lower extremity peripheral arterial disease	GBD to FinnGen	I9_PAD	Peripheral artery disease	0.62	E11 E10 E14 E12 E13	I73 I70					
+Lower extremity peripheral arterial disease	MVP	443.9	Peripheral vascular disease, unspecified	0.65		I70 E10 E11 E13		440	0.60	443	Peripheral vascular disease
+Lower extremity peripheral arterial disease	All of Us	CV_448.9	Peripheral vascular disease NOS [includes PAD]	0.65		I70 E10 E11 E13		440	0.60	CV_448.9	Peripheral vascular disease NOS [includes PAD]
+Prostate cancer	GBD to FinnGen	C3_PROSTATE_EXALLC	Malignant neoplasm of prostate, excluding all cancers (controls excluding all cancers)	1.00							
+Prostate cancer	MVP	185	Cancer of prostate	0.96	D07 Z85		233 V10		0.33	185	Cancer of prostate
+Prostate cancer	All of Us	CA_107.2	Malignant neoplasm of the prostate	0.95	D07 D40 R97 Z85		233 236 V10		0.33	CA_107.2	Malignant neoplasm of the prostate
+Urolithiasis	GBD to FinnGen	N14_CALCUKIDUR	Calculus of kidney and ureter	0.72		N23 N21 N22					
+Urolithiasis	MVP	594	Urinary calculus	0.72	N21 N22 N23 Z87		594 788 V13		0.65	594	Urinary calculus
+Urolithiasis	All of Us	GU_585	Kidney stone disease	0.72	N21 N22 N23 Z87		594 274 788 V13		0.65	GU_585	Kidney stone disease
+Gout	GBD to FinnGen	M13_GOUT	Gout	1.00	M10						
+Gout	MVP	274.1	Gout	1.00	M1A		274		0.90	274.1	Gout
+Gout	All of Us	MS_703.1	Gout	1.00	M1A		274		0.90	MS_703.1	Gout
+Malignant skin melanoma	GBD to FinnGen	C3_MELANOMA_SKIN_EXALLC	Malignant melanoma of skin, excluding all cancers (controls excluding all cancers)	1.00							
+Malignant skin melanoma	MVP	172.1	Melanomas of skin, dx or hx	0.73	D03 Z85	C43	V10		0.10	172.11	Melanomas of skin
+Malignant skin melanoma	All of Us	CA_103.1	Melanomas of skin	0.73	D03 Z86 Z85		V10		0.10	CA_103.1	Melanomas of skin
+Cardiomyopathy and myocarditis	GBD to FinnGen	I9_CARDMYO	Cardiomyopathy	0.85		I51 D86 I40 B33 I41					
+Cardiomyopathy and myocarditis	MVP	425	Cardiomyopathy	1.00	I51		425 429		0.99	425	Cardiomyopathy
+Cardiomyopathy and myocarditis	All of Us	CV_414	Cardiomyopathy	0.84	B33 I25 I51 O90		674 425 429		0.56	CV_414	Cardiomyopathy
+Psoriasis	GBD to FinnGen	L12_PSORIASIS	Psoriasis	0.99		L41					
+Psoriasis	MVP	696.4	Psoriasis	0.99		L40			1.00	696.4	Psoriasis
+Psoriasis	All of Us	DE_664.4	Psoriasis	1.00				696	1.00	DE_664.4	Psoriasis
+Breast cancer	GBD to FinnGen	C3_BREAST_EXALLC	Malignant neoplasm of breast, excluding all cancers (controls excluding all cancers)	1.00							
+Breast cancer	MVP	174.11	Malignant neoplasm of female breast	0.60	Z85	C50	V10		0.85	174.11	Malignant neoplasm of female breast
+Breast cancer	All of Us	CA_105.1	Malignant neoplasm of the breast, female	0.50		C50	V10		0.88	CA_105.1	Malignant neoplasm of the breast, female
+Genital prolapse	GBD to FinnGen	N14_FEMGENPROL	Female genital prolapse	1.00							
+Genital prolapse	MVP	618	Genital prolapse	0.97	N99				0.93	618	Genital prolapse
+Genital prolapse	All of Us	GU_623	Pelvic organ prolapse and fistulas	0.96	N82 N83 N99		619 620 624	618	0.89	GU_623	Pelvic organ prolapse and fistulas
+Alzheimer's disease and other dementias	GBD to FinnGen	F5_DEMENTIA	Dementia	0.56	F02	G30 G31 G32 F06					
+Alzheimer's disease and other dementias	All of Us	NS_328.1	Dementias	0.64	G30 F19 G31 F10 F13		331 294 291 292	290 331 437	0.73	NS_328.1	Dementias
+Paralytic ileus and intestinal obstruction	GBD to FinnGen	K11_ILEUS	Paralytic ileus and intestinal obstruction	1.00							
+Paralytic ileus and intestinal obstruction	MVP	560	Intestinal obstruction without mention of hernia	1.00	K51 K50 K59	K56			0.40	560.1	Paralytic ileus
+Paralytic ileus and intestinal obstruction	All of Us	GI_514.2	Intestinal obstruction	0.53	K51 K40 K41 K50 P76 K43 K31 K42 +3	K56	552 532 533 534 550 777 531 537	560	0.04	GI_514.3	Ileus
+Tracheal, bronchus, and lung cancer	GBD to FinnGen	C3_BRONCHUS_LUNG_EXALLC	Malignant neoplasm of bronchus and lung, excluding all cancers (controls excluding all cancers)	1.00		C33					
+Tracheal, bronchus, and lung cancer	MVP	165.1	Cancer of bronchus; lung	0.92	D02 C33 C7A Z85		209 231 V10		0.73	165.1	Cancer of bronchus; lung
+Tracheal, bronchus, and lung cancer	All of Us	CA_102.1	Malignant neoplasm of the of bronchus and lung	1.00	D02 Z85		231 V10	162	0.80	CA_102.1	Malignant neoplasm of the of bronchus and lung
+Colon and rectum cancer	GBD to FinnGen	C3_COLORECTAL_EXALLC	Colorectal cancer, excluding all cancers (controls excluding all cancers)	0.96		C21					
+Colon and rectum cancer	MVP	153	Colorectal cancer	0.93	C7A R85 C21 D01 Z85 C26		209 796 230 V10 159		0.22	153.2	Colon cancer
+Colon and rectum cancer	All of Us	CA_101.41	Colorectal cancer	0.90	D01 D37 Z85		230 V10	154	0.70	CA_101.411	Malignant neoplasm of colon
+Pruritus	GBD to FinnGen	L12_PRURITUS	Pruritus	1.00							
+Pruritus	MVP	698	Pruritus and related conditions	1.00					1.00	698	Pruritus and related conditions
+Pruritus	All of Us	DE_679.4	Pruritus	1.00					1.00	DE_679.4	Pruritus
+Bladder cancer	GBD to FinnGen	C3_BLADDER_EXALLC	Malignant neoplasm of bladder, excluding all cancers (controls excluding all cancers)	1.00							
+Bladder cancer	MVP	189.21	Malignant neoplasm of bladder	1.00	Z85		V10		0.91	189.21	Malignant neoplasm of bladder
+Bladder cancer	All of Us	CA_108.5	Malignant neoplasm of the bladder	0.79	D09 D41 D49 Z85		233 236 239 V10		0.43	CA_108.5	Malignant neoplasm of the bladder
+Parkinson's disease	GBD to FinnGen	G6_PARKINSON	Parkinson's disease	0.89		F02					
+Parkinson's disease	MVP	332	Parkinson's disease	1.00	G21				0.50	332	Parkinson's disease
+Parkinson's disease	All of Us	NS_324.11	Parkinson's disease (Primary)	1.00				332	1.00	NS_324.11	Parkinson's disease (Primary)
+Contact dermatitis	GBD to FinnGen	L12_OTHERCONTACT	Other contact dermatitis	0.82		L23 L22					
+Contact dermatitis	All of Us	DE_668.3	Contact dermatitis	0.81	L23 L30		373	692	0.58	DE_668.3	Contact dermatitis
+Non-Hodgkin lymphoma	GBD to FinnGen	C3_NONHODGKIN_EXALLC	Non-Hodgkin lymphoma, all, excluding all cancers (controls excluding all cancers)	0.98		C86 C96					
+Non-Hodgkin lymphoma	MVP	202.2	Non-Hodgkins lymphoma	1.00	C86 C96 C88	C84	202 V10		0.91	202.2	Non-Hodgkins lymphoma
+Non-Hodgkin lymphoma	All of Us	CA_122.2	Non-Hodgkin lymphoma	1.00	C86 Z85		202		0.84	CA_122.2	Non-Hodgkin lymphoma
+Decubitus ulcer	GBD to FinnGen	L12_DECUBITANSULCERANDPRESSURE	Decubitus ulcer and pressure area	1.00							
+Decubitus ulcer	MVP	707.1	Decubitus ulcer	1.00			707		1.00	707.1	Decubitus ulcer
+Decubitus ulcer	All of Us	DE_686.1	Pressure ulcer	1.00			707		1.00	DE_686.1	Pressure ulcer
+Kidney cancer	GBD to FinnGen	C3_KIDNEY_NOTRENALPELVIS_EXALLC	Malignant neoplasm of kidney, except renal pelvis, excluding all cancers (controls excluding all cancers)	0.93		C65					
+Kidney cancer	MVP	189.11	Malignant neoplasm of kidney, except pelvis	1.00					1.00	189.11	Malignant neoplasm of kidney, except pelvis
+Kidney cancer	All of Us	CA_108.41	Malignant neoplasm of kidney, except pelvis	1.00					1.00	CA_108.41	Malignant neoplasm of kidney, except pelvis
+Interstitial lung disease and pulmonary sarcoidosis	GBD to FinnGen	IPF	Idiopathic pulmonary fibrosis	0.54		D86 J84					
+Interstitial lung disease and pulmonary sarcoidosis	MVP	502	Postinflammatory pulmonary fibrosis	0.96	J84	J84	515		0.35	504.1	Idiopathic fibrosing alveolitis
+Interstitial lung disease and pulmonary sarcoidosis	All of Us	RE_481.4	Pulmonary fibrosis	0.80		J84	516		0.95	RE_481.4	Pulmonary fibrosis
+Thyroid cancer	GBD to FinnGen	C3_THYROID_GLAND_EXALLC	Malignant neoplasm of thyroid gland, excluding all cancers (controls excluding all cancers)	1.00							
+Thyroid cancer	MVP	193	Thyroid cancer	1.00	Z85		V10		0.50	193	Thyroid cancer
+Thyroid cancer	All of Us	CA_110.1	Malignant neoplasm of the thyroid	0.94	D44 Z85		V10		0.44	CA_110.1	Malignant neoplasm of the thyroid
+Lip and oral cavity cancer	GBD to FinnGen	C3_ORALCAVITY_EXALLC	Malignant neoplasm of oral cavity, excluding all cancers (controls excluding all cancers)	0.77		C07 C00 C08					
+Lip and oral cavity cancer	MVP	145	Cancer of mouth	0.73	C00 D00 C08 C07 Z85		140 142 230 V10		0.58	145	Cancer of mouth
+Lip and oral cavity cancer	All of Us	CA_100.1	Malignant neoplasm of the oral cavity	1.00	D00 D37 D40 Z85		V10		0.63	CA_100.1	Malignant neoplasm of the oral cavity
+Endocarditis	GBD to FinnGen	I9_ENDOCARD	Endocarditis	0.99		B33					
+Endocarditis	MVP	420.3	Endocarditis	0.98	A39 B33 B37 I01	I39	036 074 112 391	093 424	0.07	395	Heart valve disorders
+Endocarditis	All of Us	CV_410.2	Endocarditis	0.99	A32 A39 A52 B33 B37 I01 M32	I39	115 036 074 098 112 391		0.89	CV_410.2	Endocarditis
+Pancreatic cancer	GBD to FinnGen	C3_PANCREAS_EXALLC	Malignant neoplasm of pancreas, excluding all cancers (controls excluding all cancers)	1.00							
+Pancreatic cancer	MVP	157	Pancreatic cancer	1.00					1.00	157	Pancreatic cancer
+Pancreatic cancer	All of Us	CA_101.8	Malignant neoplasm of the pancreas	1.00	Z85				0.92	CA_101.8	Malignant neoplasm of the pancreas
+Vascular intestinal disorders	GBD to FinnGen	K11_VASCINT	Vascular disorders of the intestines	1.00							
+Vascular intestinal disorders	MVP	441	Vascular insufficiency of intestine	0.56		K55			0.66	441	Vascular insufficiency of intestine
+Vascular intestinal disorders	All of Us	GI_517	Vascular disorders of intestine	1.00	P77 K31		777 537 569		0.76	GI_517	Vascular disorders of intestine
+Uterine cancer	GBD to FinnGen	C3_CORPUS_UTERI_EXALLC	Malignant neoplasm of corpus uteri, excluding all cancers (controls excluding all cancers)	1.00							
+Uterine cancer	All of Us	CA_106.21	Malignant neoplasm of endometrium	1.00	D07			182	0.86	CA_106.21	Malignant neoplasm of endometrium
+Brain and central nervous system cancer	GBD to FinnGen	C3_BRAIN_EXALLC	Malignant neoplasm of brain, excluding all cancers (controls excluding all cancers)	0.94		C72 C70					
+Brain and central nervous system cancer	MVP	191.11	Cancer of brain	1.00	Z85		V10		0.91	191.11	Cancer of brain
+Brain and central nervous system cancer	All of Us	CA_109.3	Malignant neoplasm of brain	0.80	D43 D49 Z85		239 V10		0.48	CA_109.3	Malignant neoplasm of brain
+Multiple myeloma	GBD to FinnGen	C3_MULT_MYELOMA_EXALLC	Multiple myeloma, excluding all cancers (controls excluding all cancers)	0.84		C88					
+Multiple myeloma	MVP	204.4	Multiple myeloma	0.97	C88	C90	203		0.53	204.4	Multiple myeloma
+Multiple myeloma	All of Us	CA_123	Multiple myeloma and malignant plasma cell neoplasms	1.00			203		1.00	CA_123	Multiple myeloma and malignant plasma cell neoplasms
+Stomach cancer	GBD to FinnGen	C3_STOMACH_EXALLC	Malignant neoplasm of stomach, excluding all cancers (controls excluding all cancers)	1.00							
+Stomach cancer	MVP	151	Cancer of stomach	1.00	C7A D00 Z85		209 230 V10		0.75	151	Cancer of stomach
+Stomach cancer	All of Us	CA_101.2	Malignant neoplasm of stomach	0.87	D00 D37 Z85		230 V10		0.65	CA_101.2	Malignant neoplasm of stomach
+Esophageal cancer	GBD to FinnGen	C3_OESOPHAGUS_EXALLC	Malignant neoplasm of oesophagus, excluding all cancers (controls excluding all cancers)	1.00							
+Esophageal cancer	MVP	150	Cancer of esophagus	0.99	D00 Z85		230 V10		0.71	150	Cancer of esophagus
+Esophageal cancer	All of Us	CA_101.1	Malignant neoplasm of the esophagus	0.99	D00 Z85		230 V10		0.71	CA_101.1	Malignant neoplasm of the esophagus
+Ovarian cancer	GBD to FinnGen	C3_OVARY_EXALLC	Malignant neoplasm of ovary, excluding all cancers (controls excluding all cancers)	1.00							
+Ovarian cancer	All of Us	CA_106.3	Malignant neoplasm of the ovary	0.88	D39 Z85		236 V10	183	0.58	CA_106.3	Malignant neoplasm of the ovary
+Pulmonary Arterial Hypertension	GBD to FinnGen	I9_HYPTENSPUL	Hypertension, Pulmonary Arterial	1.00							
+Pulmonary Arterial Hypertension	MVP	415.21	Primary pulmonary hypertension	1.00					1.00	415.21	Primary pulmonary hypertension
+Pulmonary Arterial Hypertension	All of Us	CV_406.11	Primary pulmonary hypertension	1.00					1.00	CV_406.11	Primary pulmonary hypertension

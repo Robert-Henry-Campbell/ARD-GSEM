@@ -2,8 +2,9 @@
 """MVP and All of Us partners of each candidate disease, and each disease's total sample size.
 
 Reads map_draft/indicator_list.tsv (build_indicator_list.py). A partner is the phenotype whose ICD-10 codes
-overlap the FinnGen phenotype's most, if the overlap is >= 0.5: the rule FinnGen used to pair its endpoints
-with MVP phecodes (code_sets.py). FinnGen's own published MVP pair is used where there is one.
+overlap the FinnGen phenotype's most, if the overlap is >= 0.5. FinnGen paired its endpoints with MVP phecodes on
+the same measure with a stricter bar (1.0, or > 90% of participants shared), which needs participant data
+(mapping.md). FinnGen's own published MVP pair is used where there is one.
   MVP        phecodes (Phecode Map 1.2) with a European GWAS in MVP's published analysis
   All of Us  phecodeX codes analysed in All by All (refs/allofus/meta_phenos.txt)
 Each group has two published code lists, WHO ICD-10 (FinnGen's and UK Biobank's version) and ICD-10-CM (what US
@@ -12,11 +13,9 @@ overlap counts: the WHO list misfiles some codes (unspecified knee osteoarthriti
 US list adds "history of" and "uncertain behaviour" codes. A one-sex disease is matched to an analysis of that
 sex. Robert reviews every match by hand before use. No UK Biobank genotype, GWAS or model is read.
 
-Writes map_draft/candidate_cohorts.tsv, map_draft/match_ranked.tsv (the runners-up) and
-aou/allofus_request_codes.txt (matched codes not yet delivered, diseases below the sample-size floor included:
-their All of Us cases may lift them over it).
+Writes map_draft/candidate_cohorts.tsv and map_draft/match_ranked.tsv (the runners-up).
 
-  python3 -I scripts/match_cohorts.py --refs refs --gwas /mnt/sdg/robert/ardmr/GWAS --map map_draft --out aou \\
+  python3 -I scripts/match_cohorts.py --refs refs --gwas /mnt/sdg/robert/ardmr/GWAS --map map_draft \\
       --aou-counts data/logs/aou_verify.tsv
 """
 import argparse, collections, csv, os, sys
@@ -70,7 +69,7 @@ def grade(j):
 
 def main():
     ap = argparse.ArgumentParser()
-    for x in ("--refs", "--gwas", "--map", "--out"):
+    for x in ("--refs", "--gwas", "--map"):
         ap.add_argument(x, required=True)
     ap.add_argument("--aou-counts", help="case and control counts of the delivered All of Us files")
     a = ap.parse_args()
@@ -130,12 +129,9 @@ def main():
         wr = csv.writer(f, delimiter="\t")
         wr.writerow(["indicator", "finngen_endpoint", "cohort", "rank", "code", "name", "overlap_who", "overlap_us", "picked"])
         wr.writerows(ranked)
-    need = [r for r in rows if r["allofus_delivered"] == "no"]
-    with open(os.path.join(a.out, "allofus_request_codes.txt"), "w") as f:
-        f.write("".join(r["allofus_phecodeX"] + "\n" for r in need))
-    print("candidates %d | MVP %d (%d FinnGen's pairs) | All of Us %d, of which %d delivered and %d to request | below the floor %d" %
+    print("candidates %d | MVP %d (%d FinnGen's pairs) | All of Us %d, of which %d delivered and %d not | below the floor %d" %
           (len(rows), sum(bool(r["mvp_phecode"]) for r in rows), sum(r["mvp_pairing"] == "FinnGen's" for r in rows),
-           sum(bool(r["allofus_phecodeX"]) for r in rows), sum(r["allofus_delivered"] == "yes" for r in rows), len(need),
+           sum(bool(r["allofus_phecodeX"]) for r in rows), sum(r["allofus_delivered"] == "yes" for r in rows), sum(r["allofus_delivered"] == "no" for r in rows),
            sum(r["meets_floor"] == "no" for r in rows)))
 
 

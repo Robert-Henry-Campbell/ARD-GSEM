@@ -5,10 +5,9 @@ This file applies to every session on this analysis: the folder
 `fin-first`). The principles are those of Robert's PRS-benchmark project (its CLAUDE.md of 2 Dec 2026),
 kept where they carry over. Rules about that project's models, GPUs, seeds and checkpoints were left out.
 
-**Hold (Robert, 9 Dec 2026): do not start the analysis until Robert says so.** He sent the All of Us
-large-download request on 9 Dec 2026; the 47 files arrived on 15 Dec 2026, are in `data/allofus/` as
-delivered (never in `aou/`, which links into this repository) and pass the file checks. That does not lift
-the hold.
+**Hold (Robert, 9 Dec 2026): do not start the analysis until Robert says so.** The All of Us files arrived on
+15 and 16 Dec 2026, are in `data/allofus/` as delivered (never in `aou/`, which links into this repository)
+and pass the file checks. That does not lift the hold.
 Until Robert gives the word, run no step that produces results: no LD-score regression, meta-analysis,
 covariance matrix, model or factor GWAS (phases 3 to 12 of `nonukb/PLAN.md`). Robert ordered a set of code
 fixes on 15 Dec 2026 (done), and on 16 Dec 2026 the code that aligns All of Us and combines the cohorts,
@@ -125,6 +124,10 @@ closed chat.
 - **Robert decides; Claude proposes.** Record each decision with who made it and when. Mark anything
   Claude chose as a proposal until Robert confirms it, and never write that he checked something unless
   he did.
+- **Document every mapping judgement (Robert, 16 Dec 2026).** `nonukb/mapping.md` records the maps in use, with
+  versions, and every judgement about a bad match or an implausible code: what, why, its effect, who decided and
+  when. Enter a new one the day it is made, and in the script that applies it. After any change to a match, rerun
+  `nonukb/scripts/check_mapping.py` and read what it flags.
 - **Say how each fact is known.** Tell apart what was verified here, what a source states and what came
   second-hand, and name what was not checked.
 - **Answer in plain English, and briefly.** Everyday words first; explain or avoid terms of art; name a
@@ -148,6 +151,7 @@ closed chat.
 - **Memory:** `~/.claude/projects/-mnt-sdg-robert-ardmr/memory/MEMORY.md` holds decisions, data
   locations and traps.
 - **Plan, methods and results:** `nonukb/PLAN.md`, `nonukb/methods.md` and `nonukb/results.md`.
+- **Phenotype maps and judgements:** `nonukb/mapping.md`.
 - **Scripts and tables:** `nonukb/scripts/`, `nonukb/map_draft/` and `nonukb/aou/`.
 - **Data:** `data/`, `refs/` and `pilot/` in the analysis folder, untracked.
 - **Pipeline code:** `R/`, `config/` and `tests/` in this repository, inherited from the UK Biobank

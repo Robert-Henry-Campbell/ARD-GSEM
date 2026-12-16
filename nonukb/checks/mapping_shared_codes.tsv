@@ -1,0 +1,6 @@
+cohort	disease_a	disease_b	n_four_character_codes	codes
+FinnGen	Diabetes mellitus	Lower extremity peripheral arterial disease	1	E115
+All of Us	Diabetes mellitus	Chronic kidney disease	1	E112
+All of Us	Ischemic heart disease	Cardiomyopathy and myocarditis	1	I255
+All of Us	Inguinal, femoral, and abdominal hernia	Paralytic ileus and intestinal obstruction	10	K400 K403 K410 K413 K420 K433 K436 K440 K450 K460
+All of Us	Bacterial skin diseases	Fungal skin diseases	9	B350 B351 B352 B353 B354 B355 B356 B358 B359

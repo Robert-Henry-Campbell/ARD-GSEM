@@ -8,7 +8,7 @@ preceded them.
 
 ## Data
 
-**Diseases.** The Global Burden of Disease (GBD) study arranges causes of ill health as broad groups,
+**Diseases.** The Global Burden of Disease study (GBD 2021) arranges causes of ill health as broad groups,
 diseases (its main level) and subtypes. One rule takes GBD's causes to the diseases analysed.
 
 | Step | Left |
@@ -28,12 +28,11 @@ A subtype stands for itself only where its disease is not on the list or is an "
 disease was added or removed by hand.
 
 **From a disease to one phenotype.** A GBD cause is a list of ICD-10 codes (median 10, at most 126).
-Codes are not analysed singly: each disease is one FinnGen phenotype, and a participant with any of its
-codes is a case. The phenotype chosen is the one whose codes overlap the cause's most (intersection
-over union, the criterion FinnGen used to match its phenotypes to other cohorts), each code weighted by
-how often it is recorded in UK Biobank hospital data so that rare codes do not dominate. The overlap
-must reach 0.5, and at least 75% of the diagnoses a phenotype counts must belong to the cause, so that
-a wider condition cannot stand in for it. The chosen phenotypes capture at least 80% of the cause's
+Each disease is one FinnGen phenotype, and a participant with any of its codes is a case. The phenotype chosen is the one whose codes overlap the cause's most (shared codes over
+all codes), each code weighted by how often it is recorded in UK Biobank hospital data so that rare codes
+do not dominate. The overlap must reach 0.5, and at least 75% of the diagnoses a phenotype counts must
+belong to the cause, so that a wider condition cannot stand in for it. GBD's list only picks the
+phenotype; its own codes are not analysed. The chosen phenotypes capture at least 80% of the cause's
 diagnoses for 44 of the 54 and 50 to 80% for ten. The rule was departed from twice. Acute kidney injury
 was left out of GBD's chronic kidney disease. Peripheral arterial disease uses FinnGen release 13
 (22,244 cases): release 12 has no such phenotype, and its best match by code holds 3,153 cases.
@@ -44,22 +43,23 @@ was left out of GBD's chronic kidney disease. Peripheral arterial disease uses F
 |---|---|---|---|
 | FinnGen, release 12 | Finnish | 500,348 | 48 |
 | Million Veteran Program (MVP; Verma et al. 2024) | European, by genetic ancestry | up to 451,195 | 43 |
-| All of Us, release 8 | European, by genetic ancestry | up to 176,523 | 47 (37 in hand) |
+| All of Us, release 8 (Lu et al. 2026) | European, by genetic similarity | up to 176,523 | 47 |
 | UK Biobank (held out) | White British, about 333,000; South Asian, 8,764; Black, 7,033 | | after the model is frozen |
 
 FinnGen takes diagnoses from national registers and excludes people with related diagnoses from its
-controls. MVP requires two recorded codes for a case and none for a control.
+controls. MVP and All of Us require two recorded codes for a case, and analyse a one-sex disease in that sex.
 
 **The same disease in each cohort.** Phenotypes are matched through ICD codes, which every cohort records, and not
 through OMOP concepts. FinnGen and UK Biobank use the WHO's ICD-10. MVP and All of Us publish GWAS of ready-made
-diagnosis groups (phecodes and phecodeX), each defined by a published WHO and a published US list of codes. Codes are
-compared at four characters. A three-character code stands for all its sub-codes, and the longer US sub-codes count
-towards their four-character code by the share of them that belongs to the group, so none is dropped. Both lists of
-each group are compared with the FinnGen phenotype's, the larger overlap counts, and the group with the largest
-is taken if it reaches 0.5. FinnGen's own published MVP match is used where one exists (29 of 43), except that a
-one-sex disease is matched to an analysis of that sex. Upper digestive disease has no match in either cohort. Every
-match is then reviewed by hand, with its codes, case count and prevalence in each cohort, before any genetic result is
-seen; this review is under way. In UK Biobank, which holds each participant's diagnoses, no ready-made group is needed:
+diagnosis groups, phecodes (Phecode Map 1.2) and phecodeX (version 1.0), each with a published WHO and a published US
+list of codes. Codes are compared at four characters; longer US sub-codes count towards their four-character code by
+the share of them in the group, so none is dropped. Both lists of each group are compared with the FinnGen
+phenotype's, the larger overlap counts, and the group with the largest is taken if it reaches 0.5. FinnGen paired its
+phenotypes with MVP's on the same measure but a stricter bar, identical lists or over 90% of participants shared, which
+needs individual data. Of the 327 of its pairs that can be scored, our rule picks the same one for 305 (93%). FinnGen's
+pair is used where one exists (29 of 43), except that a one-sex disease is matched to an analysis of that sex.
+Upper digestive disease has no match in either cohort. Every match is reviewed by hand before any genetic
+result is seen; this review is under way. In UK Biobank, which holds each participant's diagnoses, no ready-made group is needed:
 the FinnGen phenotype's own ICD-10 list is applied, and a participant with any of its codes or their sub-codes in
 hospital records (or the cancer registry, for cancers) is a case. FinnGen also uses drug records for eight diseases;
 these are not reproduced.
@@ -71,9 +71,9 @@ differs from FinnGen's by more than 0.2 are removed. MVP publishes odds ratios a
 standard errors, which are recomputed from the two as FinnGen did, or from the confidence interval where
 *P* was reported as zero.
 
-**Sample sizes.** Effective sample size is 4 / (1/cases + 1/controls), summed over cohorts. With the data
-in hand its median is 100,896 (interquartile range 27,097 to 273,842; range 8,155 to 756,552). All
-matched data are used; no power calculation set the size.
+**Sample sizes.** Effective sample size is 4 / (1/cases + 1/controls), summed over cohorts. Its median is
+100,896 (interquartile range 36,678 to 280,782; range 9,425 to 830,546). All matched data are used; no
+power calculation set the size.
 
 **Ethics and population groups.** Discovery uses summary statistics from cohorts that each obtained
 ethical approval and consent. UK Biobank has approval from the North West Multi-centre Research Ethics

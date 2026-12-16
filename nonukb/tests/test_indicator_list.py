@@ -4,7 +4,7 @@ import csv, os, sys, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
 sys.dont_write_bytecode = True
-import build_indicator_list as B, code_sets as X, match_cohorts as M  # noqa: E402
+import build_indicator_list as B, check_mapping as K, code_sets as X, match_cohorts as M  # noqa: E402
 
 
 def cause(name, level, parent3="", selected=True, group="Non-communicable diseases"):
@@ -71,6 +71,37 @@ class Rule(unittest.TestCase):
         self.assertEqual(B.icd_leaves("I35-I35.9, I27.0", leaves), {"I350", "I351", "I270"})
 
 
+class MappingChecks(unittest.TestCase):
+    """scripts/check_mapping.py"""
+    def test_finngen_pattern_follows_included_endpoints_and_survives_a_loop(self):
+        d = {"PARENT": dict(HD_ICD_9="", INCLUDE="CHILD|PARENT"), "CHILD": dict(HD_ICD_9="3320A", INCLUDE="$!$"), "UNUSED": dict(HD_ICD_9="$!$", INCLUDE="")}
+        self.assertEqual(set(K.pattern("PARENT_EXALLC", d, "HD_ICD_9")), {"3320A"})
+        self.assertEqual(K.pattern("UNUSED", d, "HD_ICD_9"), [])
+
+    def test_finnish_letter_suffixes_are_dropped_but_icd10_letters_kept(self):
+        self.assertEqual(K.matching({"3320", "3321"}, ["3320A"]), {"3320"})
+        self.assertEqual(K.matching({"I200", "J200"}, ["I2[0-5]"]), {"I200"})
+        self.assertEqual(K.matching({"I200"}, []), set())
+
+    def test_only_the_most_detailed_codes_are_compared(self):
+        self.assertEqual(K.detailed({"E11", "E112", "E1122", "N40"}), {"E1122", "N40"})
+
+    def test_groups_roll_up_and_ranges_are_left_out(self):
+        rows = [dict(vocabulary_id="ICD10CM", code="B35.1", phecode="nail"), dict(vocabulary_id="ICD10CM", code="B35-B49", phecode="nail"), dict(vocabulary_id="ICD9CM", code="110.1", phecode="nail")]
+        g = K.us_groups(rows, {"nail": {"nail", "skin"}})
+        self.assertEqual((g["ICD10CM"]["skin"], g["ICD9CM"]["nail"]), ({"B351"}, {"1101"}))
+
+    def test_a_code_common_in_clinics_lowers_the_us_overlap(self):
+        leaf, size = {"L03": {"cellulitis"}, "B35": {"fungal"}}, {"cellulitis": 1, "fungal": 1}
+        a, b = K.profile({"L03"}, leaf, size), K.profile({"L03", "B35"}, leaf, size)
+        self.assertAlmostEqual(K.us_overlap(a, b, {"cellulitis": 100.0, "fungal": 300.0}), 0.25)
+        self.assertAlmostEqual(K.us_overlap(a, a, {}), 1.0)
+
+    def test_shared_codes_count_once_per_four_characters(self):
+        g = {"hernia": {"K4000", "K4001", "K429"}, "obstruction": {"K4000", "K4001", "K560"}, "gout": {"M109"}}
+        self.assertEqual(K.shared(g), [("hernia", "obstruction", ["K400"])])
+
+
 class CommittedList(unittest.TestCase):
     """The tracked tables obey the rule."""
     def setUp(self):
@@ -92,6 +123,12 @@ class CommittedList(unittest.TestCase):
             got = {r["indicator"]: (r["mvp_phecode"], r["allofus_phecodeX"]) for r in csv.DictReader(f, delimiter="\t") if r["sex"] != "both" and r["meets_floor"] == "yes"}
         self.assertEqual(got, {"Benign prostatic hyperplasia": ("600", "GU_602.1"), "Prostate cancer": ("185", "CA_107.2"), "Genital prolapse": ("618", "GU_623"),
                                "Breast cancer": ("174.11", "CA_105.1"), "Uterine cancer": ("", "CA_106.21"), "Ovarian cancer": ("", "CA_106.3")})
+
+
+    def test_the_rule_still_picks_finngens_own_pairs(self):
+        with open(os.path.join(HERE, "..", "checks", "mapping_finngen_pairs.tsv"), newline="") as f:
+            r = list(csv.DictReader(f, delimiter="\t"))
+        self.assertEqual((len(r), sum(x["finngen_phecode"] == x["our_pick"] for x in r)), (327, 305))
 
 
 if __name__ == "__main__":

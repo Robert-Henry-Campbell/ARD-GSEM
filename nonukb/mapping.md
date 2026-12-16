@@ -1,0 +1,95 @@
+# Mapping record
+
+How each disease got its phenotype in each biobank: the published maps used, whether that fits each biobank's own
+guidance, the checks, and every judgement about a bad match or an implausible code.
+
+**Kept current.** Any new judgement is entered in section 4 the day it is made, with its reason and who made it. The
+scripts apply the same judgements; if this file and a script disagree, one of them is wrong.
+
+## 1. The maps
+
+Everything is matched through ICD diagnosis codes. No OMOP or SNOMED map is used.
+
+| Link | Published map | Version used | What the biobank itself used |
+|---|---|---|---|
+| Age-related disease to ICD-10 | Global Burden of Disease (GBD) table of causes and their ICD-10 codes | GBD 2021 (inferred: our table does not name its release, but it lists COVID-19 and is dated August 2025, before GBD 2023 came out) | |
+| FinnGen phenotype to ICD-10 | FinnGen's endpoint definitions | Release 12 (May 2023); release 13 (August 2025) for peripheral arterial disease only | The same files |
+| MVP phenotype to ICD | Phecode Map 1.2: WHO ICD-10 and US ICD-10-CM lists (Wu et al. 2019, doi:10.2196/14325) | PheWAS R package copy | Phecodes from US ICD-9 and ICD-10 codes; FinnGen also used Map 1.2 for them |
+| All of Us phenotype to ICD | PhecodeX: WHO and US lists (Shuey et al. 2023, doi:10.1093/bioinformatics/btad655) | 1.0 | PhecodeX. Their methods do not give the version; their code list has a code that exists only in 1.0 and none that exists only in 1.1 |
+| FinnGen phenotype to MVP phenotype | FinnGen's published pairs | Release 12 | Used for 29 of the 43 MVP matches |
+| How common each code is (weights) | Counts of hospital diagnoses in UK Biobank, aggregate | | No genotype, GWAS or model of UK Biobank is read |
+
+GBD's list only picks the phenotype. What is analysed is the phenotype's own definition in each biobank.
+
+## 2. Each biobank's guidance, and ours
+
+| Source | What it says | What we do |
+|---|---|---|
+| FinnGen, release 12 notes | Pairs a FinnGen and an MVP phenotype if their ICD-10 lists are identical, or if more than 90% of FinnGen participants are shared. Warns that weak agreement of effects, or many heterogeneous hits, can mean mismatched phenotypes | Same measure (shared codes over all codes), lower bar: 0.5. Their second test needs participant data. Their own pairs are used as published. Their two warning signs are to be reported for every match |
+| MVP (dbGaP notes; Verma et al. 2024, doi:10.1126/science.adj1182) | Case: two or more codes. Control: none. (Stated for its earlier run, and not among the changes listed for the published one.) Diseases of one sex analysed in that sex. The genetic-ancestry run is the published one. Phecodes are efficient but "could be more precise for most phenotypes" | Used as published |
+| All of Us (Lu et al. 2026, doi:10.64898/2026.05.08.26350964, supplement) | Case: two or more codes. At least 200 cases. A disease with over 90% of cases in one sex is analysed in that sex. Their own matching to UK Biobank needs r² of at least 0.8 between two phenotypes in the same people. Two phecodeX phenotypes failed their quality control | Used as released. Neither failed phenotype is ours. The r² test needs participant data |
+| The authors of the phecode maps | The ICD-10 lists are "beta", made largely by automatic translation. The same name in 1.2 and X can hold different codes. Excluding related diagnoses from controls brings no general benefit | Both lists of each group are scored, groups are compared code by code and never by name, and every match is reviewed by hand |
+| UK Biobank | Held out | After the freeze, the FinnGen phenotype's ICD-10 list is applied to each participant's diagnoses |
+
+**Where a reviewer could press.** Our bar for a match is lower than the one FinnGen or All of Us set for themselves. The
+answers are section 3, the genetic correlation between cohorts for every match (a cohort is left out if it is
+confidently below 0.8), and a refit that keeps only close matches (proposed).
+
+## 3. Checks
+
+| Check | Result |
+|---|---|
+| Known answer: FinnGen's 330 published pairs, 327 of which can be scored | Our rule picks the same MVP phenotype for 305 (93%); theirs is in our top three for 325; 304 (93%) score at least 0.5 |
+| Code frequencies from US clinics (MVP case counts) in place of UK hospital counts | The same match is best for 35 of 43 (MVP) and 43 of 47 (All of Us). The differences were read one by one: melanoma, bacterial skin disease and intestinal obstruction are real (section 4); the rest are near-ties, narrower groups (colon without rectum) or rare codes given too much weight |
+| Codes shared between two diseases in one cohort | More than one shared code in two pairs, both All of Us: bacterial with fungal skin disease, hernia with intestinal obstruction (section 4). Three pairs share one code that names both diseases (such as diabetic kidney disease), which is correct |
+| ICD-9, which covers US records before October 2015 | The same diseases, with the additions listed in section 4 |
+| PhecodeX 1.0 against 1.1, which corrects mapping errors | 47 of the 62 All of Us codes considered are unchanged. The rest gain codes introduced since 2023, or gain or lose one or two minor codes |
+| Direction of effect at FinnGen's lead variants | 89% the same over all 90 files (MVP 92%, All of Us 87%) |
+
+Tables: `checks/mapping_finngen_pairs.tsv`, `checks/mapping_codes.tsv` (every code category added or left out, for every
+disease and cohort), `checks/mapping_shared_codes.tsv`, `checks/aligned_files.tsv`. All but the last come from
+`scripts/check_mapping.py`.
+
+## 4. Judgements
+
+**Status:** *decided* by Robert; *proposed* by Claude and waiting for Robert; *accepted*: a known imperfection, kept and
+disclosed.
+
+### Codes
+
+| Date | Code or list | Judgement | Status |
+|---|---|---|---|
+| 10 Nov 2026 | GBD's code table has malformed entries | Corrected or dropped one by one, for example `I98.4-ID5.9` dropped and `C8` read as C80. Logged with the age-related disease code map of the UK Biobank GWAS project | Decided |
+| 16 Dec | N17, acute kidney injury, in GBD's chronic kidney disease | Left out: it is not chronic. With it, the rule would pick FinnGen's renal failure, acute cases included (overlap 0.84), over chronic kidney disease (0.69) | Proposed |
+| 16 Dec | Other implausible codes in GBD's lists: type 1 diabetes and raised glucose under diabetes; congenital and inflammatory kidney disease under chronic kidney disease; nappy rash under contact dermatitis; carcinoid syndrome and anal disease under benign bowel tumours; sarcoidosis under lung fibrosis | Not counted. The FinnGen phenotype chosen for each disease does not include them. Full list in `checks/mapping_codes.tsv` | Follows from the rule |
+| 16 Dec | WHO list of Phecode Map 1.2 | Misfiles unspecified knee osteoarthritis under "arthropathy NOS", so both code lists are scored | Proposed |
+| 16 Dec | US lists: "history of" codes (Z85, Z86) in most cancers, stroke and bowel polyps | Kept: a person with a history of a disease has had it. They matter only for melanoma in MVP (below) | Accepted |
+| 16 Dec | FinnGen's lung cancer lists ICD-8 152 (small intestine) where 162 is the lung code | FinnGen's definition, which we cannot change. It can only add a few people with small-bowel cancer recorded in the ICD-8 years. Lung cancers of those years still enter through the cancer registry | Accepted |
+
+### Matches
+
+| Date | Disease | Judgement | Status |
+|---|---|---|---|
+| 16 Dec | Peripheral arterial disease | FinnGen release 13 phenotype. Release 12 has none: its best match holds 3,153 cases, because Finnish hospitals use another code | Decided |
+| 16 Dec | Breast cancer | Women-only analyses in both US cohorts, in place of FinnGen's published pair, which is a both-sex MVP analysis | Proposed |
+| 16 Dec | Bacterial skin disease, All of Us | `DE_660` "Infection of the skin" also holds ringworm and nail fungus, a separate disease on our list, and fungal cases could be up to a third of it. Hospital code counts hid this. Use `DE_660.6`, cellulitis and abscess | Proposed |
+| 16 Dec | Intestinal obstruction, All of Us | `GI_514.2` counts obstructed hernias, which are in our hernia phenotype, and ulcers with obstruction, and leaves out ileus. Leave All of Us out (12% of the sample) | Proposed |
+| 16 Dec | Melanoma, MVP | 172.1 includes "history of" codes: 10.4% of MVP against 1.1% of FinnGen. It ties with 172.11 on the WHO list; the US list favours 172.11 (2.3%) | Proposed |
+| 16 Dec | Pulmonary arterial hypertension, MVP | 3,900 per million, against about 50 per million adults in registries (Leber et al. 2021, doi:10.1177/2045894020977300). Codes alone found the true disease 16% of the time in VA hospitals (Gillmeyer et al. 2021, doi:10.1016/j.chest.2020.12.010). Reject it. FinnGen and All of Us together reach 2,472, below the floor of 5,000, so the disease drops out | Proposed |
+| 16 Dec | Fungal skin disease | Same codes in every cohort, but 23.7% of MVP, 6.4% of All of Us and 1.0% of FinnGen: clinic against hospital cases. MVP supplies 83% of the sample. Keep | Proposed |
+| 16 Dec | Upper digestive disease | No MVP or All of Us phenotype covers half of it. Keep, on FinnGen alone | Proposed |
+| 16 Dec | Contact dermatitis, All of Us | The US ICD-9 code for it (692.9) also covers unspecified eczema, and All of Us supplies 77% of the sample. Keep, and look first at its genetic correlation with FinnGen | Accepted |
+| 16 Dec | Stroke | MVP's phenotype is ischaemic stroke only | Accepted |
+| 16 Dec | Ischaemic heart disease, All of Us | Leaves out angina, which All of Us codes separately | Accepted |
+| 16 Dec | Valve disease, All of Us | Adds rheumatic and congenital valve disease. US coding rules file disease of two valves under the rheumatic codes, whatever its cause | Accepted |
+| 16 Dec | Benign bowel tumours, both US cohorts | Add colon polyps (K63.5), which FinnGen codes separately | Accepted |
+| 16 Dec | Dementia, uterine and ovarian cancer | MVP withheld or did not release them | Accepted |
+
+Every other match was read and raised no concern; the one-line notes are in `map_draft/review_suggestions.tsv`.
+
+### Diseases
+
+- **Not on the list by rule:** 16 causes without a usable FinnGen phenotype or without ICD-10 codes, each with its reason
+  in `PLAN.md` section 2.4. Leukaemia is the closest miss: overlap 0.496 against a bar of 0.5.
+- **Below the sample-size floor of 5,000, All of Us included:** cervical cancer (3,498), bone cancer (3,952), motor
+  neuron disease (3,889), eye cancer (2,212), mesothelioma (1,765), nasopharyngeal cancer (607).

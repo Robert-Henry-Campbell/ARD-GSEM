@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """ICD-10 code sets and the overlap rule that matches phenotypes across GBD, FinnGen, MVP and All of Us.
 
-overlap(): intersection over union of two code sets, the rule FinnGen used to pair its endpoints with MVP
-phecodes (refs/README_mvp_ukbb.txt), each code weighted by how often it is recorded: aggregate counts of UK
+overlap(): intersection over union of two code sets, the measure FinnGen used to pair its endpoints with MVP
+phecodes (refs/README_mvp_ukbb.txt; its bar was higher, see mapping.md), each code weighted by how often it is recorded: aggregate counts of UK
 Biobank hospital diagnoses from the GWAS project. Without the weights, rare sub-codes count as much as common
 ones and the picks go wrong (stroke -> intracerebral haemorrhage). No UK Biobank genotype, GWAS or model
 result is read. Standard library only; imported by build_indicator_list.py and match_cohorts.py.
