@@ -41,6 +41,27 @@ extract_fit <- function(model_result) {
   )
 }
 
+# Genomic SEM's fit. It returns nothing if its refit on the standardized scale misses lavaan's gradient tolerance, which is absolute, so
+# that precise data can miss it at the solution; then refit_scaled() gives the same solution.
+fit_usermodel <- function(covstruc, model, estimation = "DWLS") {
+  fit <- tryCatch(suppressWarnings(GenomicSEM::usermodel(covstruc, estimation, model, std.lv = TRUE)), error = function(e) { log_warn("cfa", conditionMessage(e)); NULL })
+  if (is.null(fit$modelfit) && estimation == "DWLS") fit <- tryCatch(refit_scaled(covstruc, model), error = function(e) NULL)
+  fit
+}
+
+# The sampling covariance times `by` gives the same DWLS estimates with smaller gradients. Standard errors are scaled back, and chi-square
+# and CFI computed from the implied matrix with the true sampling covariance, as usermodel does.
+refit_scaled <- function(covstruc, model, by = 100) {
+  x <- covstruc; x$V <- x$V * by; fit <- suppressWarnings(GenomicSEM::usermodel(x, "DWLS", model, std.lv = TRUE, imp_cov = TRUE)); if (is.null(fit$modelfit)) return(fit)
+  pd <- function(m) if (min(eigen(m, symmetric = TRUE, only.values = TRUE)$values) <= 0) as.matrix(Matrix::nearPD(m, corr = FALSE)$mat) else m
+  S <- pd(covstruc$S); Vi <- solve(pd(covstruc$V)); low <- lower.tri(S, diag = TRUE); q <- function(m) drop(m[low] %*% Vi %*% m[low]); k <- ncol(S); mf <- fit$modelfit
+  chisq <- q(S - as.matrix(fit$resid_cov[[1]])[colnames(S), colnames(S)]); null <- q(S * !diag(k)) - k * (k - 1) / 2
+  mf$AIC <- mf$AIC - mf$chisq + chisq; mf$chisq <- chisq; mf$CFI <- min(1, 1 - (chisq - mf$df) / null); mf$p_chisq <- pchisq(chisq, mf$df, lower.tail = FALSE); fit$modelfit <- mf
+  for (s in c("Unstand_SE", "STD_Genotype_SE")) fit$results[[s]] <- suppressWarnings(as.numeric(fit$results[[s]])) / sqrt(by)
+  fit$results$p_value <- 2 * pnorm(-abs(as.numeric(fit$results$Unstand_Est) / fit$results$Unstand_SE)); fit$resid_cov <- NULL
+  fit
+}
+
 # Indicators whose residual variance sits on its 0.001 bound.
 bound_traits <- function(fit, indicators) {
   if (is.null(fit$results)) return(character(0))
@@ -89,10 +110,7 @@ compare_models <- function(config, sex) {
   log_info("cfa", sprintf("even half: %d indicators, %d domain(s) %s; candidate models: %s", length(ind), length(dom),
                           paste(sprintf("%s(%d)", names(dom), lengths(dom)), collapse = ","), paste(types, collapse = ", ")))
 
-  fit_on <- function(covstruc, type, domains = dom) tryCatch(
-    suppressWarnings(GenomicSEM::usermodel(covstruc = covstruc, model = build_candidate_model(type, ind, domains, full),
-                                           estimation = config$cfa$estimator, std.lv = TRUE)),
-    error = function(e) { log_warn("cfa", sprintf("%s failed: %s", type, conditionMessage(e))); NULL })
+  fit_on <- function(covstruc, type, domains = dom) fit_usermodel(covstruc, build_candidate_model(type, ind, domains, full), config$cfa$estimator)
   bif <- if ("bifactor" %in% types) refit_bifactor(function(d) fit_on(even, "bifactor", d), ind, dom, min_traits)
   fits <- rbindlist(lapply(types, function(t) fit_row(if (t == "bifactor") bif$fit else fit_on(even, t), t, ind)))
   fits[, CFI_corrected := corrected_cfi(chisq, df, CFI, length(ind), n_jackknife_blocks(ncol(even$S)))]

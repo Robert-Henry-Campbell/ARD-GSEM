@@ -173,6 +173,24 @@ test_that("the EFA and CFA stages recover a known structure, lock it, and stop w
   expect_error(run_efa(cfg, "bothsex_meta"), "6 needed")
 })
 
+test_that("a fit that Genomic SEM gives up on for numerical reasons is recovered, with its own statistics", {
+  skip_if_not_installed("GenomicSEM"); quiet <- function(x) { capture.output(r <- suppressWarnings(x)); r }; nm <- paste0("T", 1:10); dom <- list(F1 = nm[1:3], F2 = nm[4:6], F3 = nm[7:10])
+  S <- truth[1:10, 1:10] * .05; num <- function(f, v) as.numeric(f$results[[v]]); model <- function(type) build_candidate_model(type, nm, dom)
+  # where Genomic SEM converges, the scaled refit gives the same estimates, standard errors and fit
+  set.seed(6); noisy <- cov_struc(S, se = 2e-3); e <- matrix(0, 10, 10); e[lower.tri(e, TRUE)] <- rnorm(55, 0, 2e-3); noisy$S <- S + e + t(e) - diag(diag(e))
+  for (type in c("common", "correlated", "bifactor")) {
+    a <- quiet(GenomicSEM::usermodel(noisy, "DWLS", model(type), std.lv = TRUE)); b <- quiet(refit_scaled(noisy, model(type)))
+    for (v in c("chisq", "df", "AIC", "CFI", "SRMR", "p_chisq")) expect_equal(b$modelfit[[v]], a$modelfit[[v]], tolerance = .005, info = paste(type, v))
+    i <- which(a$results$op == "=~"); sgn <- sign(num(a, "Unstand_Est")[i] * num(b, "Unstand_Est")[i]); expect_equal(sgn * num(b, "STD_All")[i], num(a, "STD_All")[i], tolerance = .01, info = type)
+    expect_equal(num(b, "Unstand_SE")[i], num(a, "Unstand_SE")[i], tolerance = .01, info = type)
+  }
+  # very precise data: Genomic SEM returns nothing for the second-order model, which with three domains is the correlated model
+  sharp <- cov_struc(S, se = 3e-4); expect_null(quiet(GenomicSEM::usermodel(sharp, "DWLS", model("hierarchical"), std.lv = TRUE))$modelfit)
+  h <- quiet(fit_usermodel(sharp, model("hierarchical"))); co <- quiet(fit_usermodel(sharp, model("correlated")))
+  for (v in c("chisq", "df", "CFI", "SRMR")) expect_equal(h$modelfit[[v]], co$modelfit[[v]], tolerance = .01, info = v)
+  expect_true(fit_row(h, "hierarchical", nm)$admissible)
+})
+
 test_that("when nothing fits, entry is tightened once; then there is no model", {
   skip_if_not_installed("GenomicSEM"); x <- stage_fixture(); cfg <- x$cfg; out <- x$out
   # two weak diseases (Z = 5) whose correlations in the even half contradict the odd half

@@ -3,7 +3,9 @@
 #   agreement   does each cohort measure the same disease as FinnGen?   -> data/agreement/
 #   meta        combine the cohorts                                     -> data/meta/
 #   model       munge, LD-score regression, EFA, CFA, locked model      -> output/bothsex_meta/
+#   structure   EFA, CFA and locked model again, from the saved regressions
 #   gwas        SNP table and factor GWAS of the locked model           -> output/bothsex_meta/
+#   refits      the locked model in each cohort alone, and the sensitivity analyses -> output/bothsex_meta/refits/
 # It copies the committed code aside and runs that copy, so later edits cannot touch a running job. Start it detached:
 #   setsid nohup bash <code>/nonukb/scripts/run_discovery.sh agreement meta model > /dev/null 2>&1 < /dev/null &
 set -uo pipefail
@@ -34,6 +36,14 @@ for step in "$@"; do
       nice -n 10 Rscript --vanilla nonukb/scripts/run_meta.R "$ROOT" "$ROOT/data/agreement/left_out.tsv" 22 || fail "$step" ;;
     model)
       nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage munge,ldsc,efa,cfa --threads "$CORES" || fail "$step" ;;
+    structure)
+      nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage efa,cfa --threads "$CORES" || fail "$step" ;;
+    refits)
+      nice -n 10 Rscript --vanilla nonukb/scripts/refit_checks.R "$ROOT" tables 22 || fail "$step: tables"
+      mkdir -p "$ROOT/output/bothsex_meta/refits"
+      for d in fg mvp aou close ready_made mvp_r2; do [[ -s "$ROOT/output/bothsex_meta/refits/ldsc_$d.rds" ]] || echo "$d"; done |
+        xargs -r -P 6 -I{} sh -c 'nice -n 10 Rscript --vanilla nonukb/scripts/refit_checks.R "$ROOT" {} > "$ROOT/output/bothsex_meta/refits/{}.log" 2>&1 || echo "  failed: {}"'
+      nice -n 10 Rscript --vanilla nonukb/scripts/refit_checks.R "$ROOT" summary || fail "$step" ;;
     gwas)
       nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage sumstats,gwas --threads "$CORES" || fail "$step" ;;
     *) fail "unknown step $step" ;;

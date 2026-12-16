@@ -210,7 +210,9 @@ tryCatch({
 
   if (should_run("efa")) {
     for (sex in sexes) {
-      if (!should_skip("efa", sex)) run_efa(config, sex)      # a failure stops the run: the CFA is built on this structure
+      if (!should_skip("efa", sex)) {      # from the saved regressions, always at the first entry cut; a failure stops the run
+        run_entry(config, sex, config$ldsc$h2_z_threshold); run_efa(config, sex)
+      }
     }
   }
 
