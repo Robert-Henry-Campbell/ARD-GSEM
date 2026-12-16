@@ -104,7 +104,7 @@ run_sumstats <- function(config, sex) {
       maf.filter = config$munge$maf_threshold,
       keep.indel = FALSE,
       parallel = TRUE,
-      cores = config$parallel$n_workers
+      cores = min(config$parallel$n_workers, 22L)     # about 10 GB of memory each
     )
   }, finally = setwd(saved_wd))
 

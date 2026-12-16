@@ -55,7 +55,7 @@ run_gwas_closed_form <- function(config, sex, ldsc_output, snp_sumstats, spec) {
   if (any(bad <- !vapply(parts, is.list, NA))) log_fatal("gwas", paste("closed form failed:", parts[bad][[1]]))
   fast <- lapply(setNames(nm = c("est", "se", "q")), function(x) do.call(rbind, lapply(parts, `[[`, x))); fast$df <- parts[[1]]$df
   smooth <- which(unlist(lapply(parts, `[[`, "smooth"))); rm(parts)
-  user <- function(rows, prefix) run_userGWAS_chunked(cov, snps[rows, ], spec$gwas_model, spec$sub, 1000L, file.path(out_dir, prefix), prefix, cores, estimation = config$cfa$estimator,
+  user <- function(rows, prefix) run_userGWAS_chunked(cov, snps[rows, ], spec$gwas_model, spec$sub, 5000L, file.path(out_dir, prefix), prefix, cores, estimation = config$cfa$estimator,
                                                       std.lv = config$gwas$std_lv, GC = config$gwas$genomic_control)
 
   set.seed(16122026); strongest <- order(-do.call(pmax, as.data.frame(abs(fast$est / fast$se))))[seq_len(min(2000L, n))]
