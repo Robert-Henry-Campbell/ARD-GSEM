@@ -5,14 +5,10 @@ This file applies to every session on this analysis: the folder
 `fin-first`). The principles are those of Robert's PRS-benchmark project (its CLAUDE.md of 2 Dec 2026),
 kept where they carry over. Rules about that project's models, GPUs, seeds and checkpoints were left out.
 
-**Hold (Robert, 9 Dec 2026): do not start the analysis until Robert says so.** The All of Us files arrived on
-15 and 16 Dec 2026, are in `data/allofus/` as delivered (never in `aou/`, which links into this repository)
-and pass the file checks. That does not lift the hold.
-Until Robert gives the word, run no step that produces results: no LD-score regression, meta-analysis,
-covariance matrix, model or factor GWAS (phases 3 to 12 of `nonukb/PLAN.md`). Robert ordered a set of code
-fixes on 15 Dec 2026 (done), and on 16 Dec 2026 the code that aligns All of Us and combines the cohorts,
-written and tested but not run (`nonukb/scripts/run_meta.R`). For other pipeline code during the hold, ask.
-Remove this block only when Robert says to start.
+**Started (Robert, 16 Dec 2026: "yes, go with all four, then launch on 30 cores").** The hold of 9 Dec is over. Every rule was
+fixed and coded first (`nonukb/PLAN.md` section 5.3) and the disease list frozen (`nonukb/checks/frozen_map.sha256`). Do not change
+a rule, a threshold or a match after seeing a result; if one has to change, raise it with Robert and report it as a departure. The
+All of Us files are in `data/allofus/` as delivered (never in `aou/`, which links into this repository).
 
 **A new model, and no UK Biobank until the evaluation (Robert, 15 Dec 2026).** Discovery is FinnGen, MVP and
 All of Us only. The factors are chosen by EFA and CFA on those data and frozen; UK Biobank then replicates
@@ -57,7 +53,7 @@ closed chat.
 
 ## 2. A shared machine (doraemon6)
 
-- **CPU:** this analysis may use up to 10 cores (Robert, 8 Dec 2026). Set the thread counts of every
+- **CPU:** this analysis may use up to 30 cores (Robert, 16 Dec 2026; 10 before). Set the thread counts of every
   job (`OMP_NUM_THREADS`, BLAS, data.table) and run it under `nice`. Other sessions and other users run
   jobs here; never stop one that is not this analysis's.
 - **Never use the system's temporary disk (`/tmp`) for data (Robert, 16 Dec 2026).** It is the server's system

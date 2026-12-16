@@ -32,28 +32,6 @@ test_that("build_apriori_model with NULL ordering_table falls back to alphabetic
   expect_match(loading_line, "Endocrine =~ E10 \\+ E11 \\+ E14$")
 })
 
-test_that("check_chapter_survival reports counts and surviving chapters", {
-  retained <- c("D50", "D64", "E10", "E11", "E14", "G35")
-  categories <- data.table(
-    code = c("D50", "D64", "E10", "E11", "E14", "G35"),
-    chapter = c("Blood", "Blood", "Endocrine", "Endocrine", "Endocrine", "Nervous")
-  )
-  res <- check_chapter_survival(retained, categories,
-                                 min_indicators = 3L,
-                                 min_factors_required = 1L)
-  expect_setequal(res$surviving_chapters, "Endocrine")
-  expect_setequal(res$dropped_chapters, c("Blood", "Nervous"))
-})
-
-test_that("check_chapter_survival halts when too few factors survive", {
-  retained <- c("D50", "D64")
-  categories <- data.table(code = c("D50", "D64"), chapter = c("Blood", "Blood"))
-  expect_error(check_chapter_survival(retained, categories,
-                                       min_indicators = 3L,
-                                       min_factors_required = 1L),
-               "check_chapter_survival")
-})
-
 test_that("verify_genome_build passes when SNPs match expected coordinates", {
   dt <- data.table(
     SNP = c("rs1421085", "rs429358", "rs7903146"),

@@ -61,17 +61,37 @@ test_that("a disease whose residual hits its bound leaves its domain and the mod
   expect_equal(bound_traits(NULL, ind), character(0))
 })
 
-test_that("select_model keeps the simplest acceptable model unless a more complex one is clearly better", {
+test_that("select_model keeps the simplest acceptable model unless a more complex one gains 0.01 in CFI", {
   fits <- data.table(model = c("common", "correlated", "bifactor"), admissible = TRUE,
-                     CFI = c(0.92, 0.935, 0.95), SRMR = c(0.08, 0.07, 0.06),
-                     chisq = c(5000, 4000, 3000), df = c(90L, 87L, 80L))
-  expect_equal(select_model(fits), "bifactor")
-  expect_equal(select_model(copy(fits)[, CFI := c(0.92, 0.925, 0.928)]), "common")        # CFI gains < 0.01
-  expect_equal(select_model(copy(fits)[model == "bifactor", admissible := FALSE]), "correlated")
-  expect_equal(select_model(copy(fits)[, chisq := c(5000, 4999, 4998)]), "common")         # no significant gain
-  expect_equal(select_model(copy(fits)[model == "common", SRMR := 0.12]), "bifactor")      # start from correlated, then bifactor
-  expect_true(is.na(select_model(copy(fits)[, CFI := 0.85])))                              # nothing acceptable
-  expect_true(is.na(select_model(data.table(model = "common", converged = FALSE, admissible = FALSE))))
+                     CFI = c(0.92, 0.935, 0.95), SRMR = c(0.08, 0.07, 0.06), df = c(90L, 87L, 80L))
+  pick <- function(d) select_model(d)$model
+  expect_equal(select_model(fits), list(model = "bifactor", index = "CFI"))
+  expect_equal(pick(copy(fits)[, CFI := c(0.92, 0.925, 0.928)]), "common")                 # CFI gains < 0.01
+  expect_equal(pick(copy(fits)[, CFI := c(0.92, 0.925, 0.931)]), "bifactor")               # the gain is over the model held, not the one before
+  expect_equal(pick(copy(fits)[model == "bifactor", admissible := FALSE]), "correlated")
+  expect_equal(pick(copy(fits)[, chisq := c(5000, 4999, 4998)]), "bifactor")               # chi-square decides nothing
+  expect_equal(pick(copy(fits)[model == "common", SRMR := 0.12]), "bifactor")              # start from correlated, then bifactor
+  expect_equal(pick(copy(fits)[, `:=`(CFI = c(0.85, 0.92, 0.94), df = c(90L, 87L, 87L))]), "correlated")   # equal df: not more complex
+  expect_equal(select_model(copy(fits)[, CFI := 0.85]), list(model = NA_character_, index = NA_character_))
+  expect_true(is.na(pick(data.table(model = "common", converged = FALSE, admissible = FALSE, CFI = NA_real_, SRMR = NA_real_, df = NA_integer_))))
+})
+
+test_that("the corrected CFI is used only when no model meets the published limits, and never excuses SRMR", {
+  fits <- data.table(model = c("common", "bifactor"), admissible = TRUE, CFI = c(0.80, 0.88), CFI_corrected = c(0.84, 0.93), SRMR = c(0.09, 0.07), df = c(90L, 80L))
+  expect_equal(select_model(fits), list(model = "bifactor", index = "CFI_corrected"))
+  expect_equal(select_model(copy(fits)[, `:=`(CFI = c(0.80, 0.91), CFI_corrected = c(0.95, 0.96))]), list(model = "bifactor", index = "CFI"))
+  expect_true(is.na(select_model(copy(fits)[, SRMR := 0.11])$model))
+  expect_true(is.na(select_model(copy(fits)[, admissible := FALSE])$model))
+})
+
+test_that("the CFI correction divides both chi-squares by their expected inflation", {
+  # 4 traits: 10 entries, null df 6; 113 blocks: inflation 112 / 101. Model chi-square 50 on 2 df, null 1,000.
+  expect_equal(corrected_cfi(50, 2, 1 - 48 / 994, 4, 113), 1 - (50 * 101 / 112 - 2) / (1000 * 101 / 112 - 6))
+  expect_equal(corrected_cfi(50, 2, 1 - 48 / 994, 4, 1e9), 1 - 48 / 994, tolerance = 1e-6)        # many blocks: nothing to correct
+  expect_equal(corrected_cfi(c(2.1, 1, NA), 2, c(0.9999, 1, NA), 4, 113), c(1, 1, NA))            # within its noise; perfect; not fitted
+  # it undoes the noise: an inverse estimated from B draws inflates a quadratic form by (B - 1) / (B - p - 2)
+  set.seed(1); p <- 55; B <- 200; x <- rnorm(p)
+  q <- mean(replicate(300, sum(x * solve(cov(matrix(rnorm(B * p), B)), x)))); expect_equal(q * (B - p - 2) / (B - 1), sum(x^2), tolerance = 0.03)
 })
 
 test_that("candidate models share one indicator set and put the SNP paths on the right factors", {
@@ -104,27 +124,69 @@ test_that("candidate models share one indicator set and put the SNP paths on the
   expect_error(build_candidate_model("exotic", ind, dom, full), "unknown model type")
 })
 
-test_that("the EFA and CFA stages recover a known structure, lock it, and stop when too few diseases are related", {
-  skip_if_not_installed("GenomicSEM"); source(file.path(project_root, "R/03_efa.R"), local = TRUE)
-  cfg <- read_config(file.path(project_root, "config/pipeline.yaml")); cfg$paths$output_dir <- tempfile("stages_"); on.exit(unlink(cfg$paths$output_dir, recursive = TRUE))
-  out <- function(...) file.path(cfg$paths$output_dir, "bothsex_meta", ...); dir.create(out("ldsc"), recursive = TRUE)
-  put <- function(rg) {
-    for (h in c("odd", "even", "full")) saveRDS(cov_struc(rg * .05, se = 5e-4), out("ldsc", sprintf("ldsc_%s.rds", h)))
-    fwrite(data.table(trait = colnames(rg), pass = TRUE), out("ldsc", "h2_qc.csv"))
+# An output folder holding what the LDSC stage leaves: three regressions with genetic covariance rg x 0.05 and h2 standard errors se.
+stage_fixture <- function(envir = parent.frame()) {
+  for (f in c("R/02_ldsc.R", "R/03_efa.R")) source(file.path(project_root, f))
+  cfg <- read_config(file.path(project_root, "config/pipeline.yaml")); root <- tempfile("stages_"); withr::defer(unlink(root, recursive = TRUE), envir = envir)
+  cfg$paths$output_dir <- file.path(root, "out"); cfg$paths$manifest_dir <- file.path(root, "meta")
+  out <- function(...) file.path(cfg$paths$output_dir, "bothsex_meta", ...); dir.create(out("ldsc"), recursive = TRUE); dir.create(cfg$paths$manifest_dir)
+  put <- function(rg, se = 5e-4, even = rg, neff = 1e5) {
+    for (h in c("odd", "even", "full")) {
+      x <- cov_struc((if (h == "even") even else rg) * .05, se = 5e-4); diag(x$V)[vech_diag_index(nrow(rg))] <- se^2
+      saveRDS(x, out("ldsc", sprintf("ldsc_%s.rds", h)))
+    }
+    manifest <- data.frame(phenotype = colnames(rg), n_cases = 1, n_controls = 1, age_trend_tau = 1, neff = neff)
+    save(manifest, file = file.path(cfg$paths$manifest_dir, "bothsex_meta_manifest.rda"))
+    run_entry(cfg, "bothsex_meta", cfg$ldsc$h2_z_threshold)
   }
-  # truth: a general factor, three domains of three, T10 on the general factor only, T11 unrelated to everything
-  g <- c(rep(c(.7, .5, .35), 3), .6, 0); d <- c(rep(c(.3, .5, .7), 3), 0, 0); f <- c(rep(1:3, each = 3), 4, 5)
-  rg <- tcrossprod(g) + tcrossprod(d) * outer(f, f, "=="); diag(rg) <- 1; colnames(rg) <- paste0("T", 1:11)
-  put(rg); e <- run_efa(cfg, "bothsex_meta")
+  list(cfg = cfg, out = out, put = put)
+}
+# Truth: a general factor, three domains of three, T10 on the general factor only, T11 unrelated to everything
+loads <- list(g = c(rep(c(.7, .5, .35), 3), .6, 0), d = c(rep(c(.3, .5, .7), 3), 0, 0), f = c(rep(1:3, each = 3), 4, 5))
+truth <- with(loads, tcrossprod(g) + tcrossprod(d) * outer(f, f, "==")); diag(truth) <- 1; colnames(truth) <- paste0("T", 1:11)
+
+test_that("the entry table says who enters and why the others do not", {
+  x <- stage_fixture(); rg <- truth; rg[1, 2] <- rg[2, 1] <- .95; even <- rg; even[4, 4] <- -.1
+  expect_equal(x$put(rg, se = .05 / c(50, 40, 3.9, 30, rep(20, 7)), even = even, neff = c(1e5, 2e5, rep(1e5, 9))), paste0("T", c(2, 5:11)))
+  h <- fread(x$out("ldsc", "h2_qc.csv")); expect_equal(h$z, c(50, 40, 3.9, 30, rep(20, 7))); expect_equal(h[pass == TRUE]$trait, paste0("T", c(2, 5:11)))
+  expect_equal(h$outcome[c(1:5)], c("out: near-duplicate of another", "enters", "out: Z below the cut", "out: not positive in both halves", "enters"))
+  expect_equal(unique(h$h2_z_cut), 4)
+})
+
+test_that("the EFA and CFA stages recover a known structure, lock it, and stop when too few diseases are related", {
+  skip_if_not_installed("GenomicSEM"); x <- stage_fixture(); cfg <- x$cfg; out <- x$out; g <- loads$g
+  x$put(truth); e <- run_efa(cfg, "bothsex_meta")
   expect_equal(e$broad, paste0("T", 1:10))
   expect_equal(unname(lapply(e$domains, setdiff, "T10"))[order(vapply(e$domains, `[`, "", 1L))], list(c("T1", "T2", "T3"), c("T4", "T5", "T6"), c("T7", "T8", "T9")))
   expect_equal(nrow(fread(out("efa", "eigenvalues.csv"))), 10L)
   m <- run_cfa(cfg, "bothsex_meta")
   expect_equal(m$spec$model_type, "bifactor"); expect_equal(m$spec$general_traits, paste0("T", 1:10))
-  expect_equal(m$fit_comparison$model, c("common", "correlated", "hierarchical", "bifactor")); expect_true(all(file.exists(out("cfa", c("model_spec.rds", "model_locked_full.rds")))))
+  expect_equal(m$fit_comparison$model, c("common", "correlated", "hierarchical", "bifactor")); expect_equal(unique(m$fit_comparison$h2_z_cut), 4)
+  fit <- m$fit_comparison[match(c("correlated", "hierarchical"), model)]                    # with three domains these are the same model
+  expect_equal(fit$CFI[1], fit$CFI[2], tolerance = 1e-4); expect_equal(fit$admissible, c(TRUE, TRUE))
+  expect_equal(m$fit_comparison[chosen == TRUE]$chosen_on, "CFI"); expect_true(all(file.exists(out("cfa", c("model_spec.rds", "model_locked_full.rds")))))
+  expect_false(file.exists(out("cfa", "first_attempt_h2_qc.csv")))                          # it fits at once: no retry
   l <- as.data.table(readRDS(out("cfa", "model_locked_full.rds"))$results); l <- l[op == "=~" & lhs == "ARD"]
   expect_equal(abs(as.numeric(l$STD_All[match(paste0("T", 1:10), l$rhs)])), g[1:10], tolerance = .05)
 
-  rg[6:11, ] <- 0; rg[, 6:11] <- 0; diag(rg) <- 1; put(rg)                                    # only five diseases are related
+  rg <- truth; rg[6:11, ] <- 0; rg[, 6:11] <- 0; diag(rg) <- 1; x$put(rg)                   # only five diseases are related
   expect_error(run_efa(cfg, "bothsex_meta"), "6 needed")
+})
+
+test_that("when nothing fits, entry is tightened once; then there is no model", {
+  skip_if_not_installed("GenomicSEM"); x <- stage_fixture(); cfg <- x$cfg; out <- x$out
+  # two weak diseases (Z = 5) whose correlations in the even half contradict the odd half
+  rg <- rbind(cbind(truth[1:10, 1:10], .3, .3), .3, .3); diag(rg) <- 1; colnames(rg) <- paste0("T", 1:12); even <- rg
+  even[11, 1:10] <- even[1:10, 11] <- rep(c(.6, -.4), 5); even[12, 1:10] <- even[1:10, 12] <- rep(c(-.4, .6), 5)
+  even <- as.matrix(Matrix::nearPD(even, corr = TRUE)$mat); colnames(even) <- colnames(rg); se <- .05 / c(rep(50, 10), 5, 5)
+  cfg$ldsc$max_smoothing_se <- Inf
+  expect_length(x$put(rg, se = se, even = even), 12L); run_efa(cfg, "bothsex_meta")
+  m <- run_cfa(cfg, "bothsex_meta"); fits <- fread(out("cfa", "fit_comparison.csv"))
+  expect_equal(fits[, .(n = unique(n_indicators), chosen = sum(chosen)), by = h2_z_cut], data.table(h2_z_cut = c(4L, 6L), n = c(12L, 10L), chosen = c(0L, 1L)))
+  expect_equal(m$spec$general_traits, paste0("T", 1:10)); expect_equal(fread(out("ldsc", "h2_qc.csv"))[pass == TRUE]$trait, paste0("T", 1:10))
+  expect_equal(sum(fread(out("cfa", "first_attempt_h2_qc.csv"))$pass), 12L); expect_length(readRDS(out("cfa", "first_attempt_structures.rds"))$broad, 12L)
+
+  unlink(out("cfa"), recursive = TRUE); x$put(rg, se = .05 / 50, even = even); run_efa(cfg, "bothsex_meta")     # now both are strong: a stricter cut changes nothing
+  expect_error(run_cfa(cfg, "bothsex_meta"), "no model fits")
+  expect_equal(sort(unique(fread(out("cfa", "fit_comparison.csv"))$h2_z_cut)), c(4, 6)); expect_false(file.exists(out("cfa", "model_spec.rds")))
 })

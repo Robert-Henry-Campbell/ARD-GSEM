@@ -1,10 +1,9 @@
 # Rerunning the age-related-disease Genomic SEM outside UK Biobank, with UK Biobank held out
 
-Plan, 8 December 2026, last revised 16 December after your replies (decisions 8, 9 and 22 to 30). The methods as they now stand are in
+Plan, 8 December 2026, last revised 16 December after your last answers, when you said to start (decisions 8, 9 and 22 to 30). The methods as they now stand are in
 `methods.md` and the results in `results.md`; this plan keeps the reasoning, the options considered and the
-open decisions. Status: on hold at your word (9 December). All the files the plan uses are
-in hand, All of Us included (16 December); no analysis starts until you say to begin (decision 6). Nothing has
-been run except the look-ups in section 8, the draft code map and review in `map_draft/`, the All of Us
+decisions. Status: started on 16 December at your word, on 30 cores, with every rule below fixed and coded first. Before
+that nothing had been run except the look-ups in section 8, the draft code map and review in `map_draft/`, the All of Us
 phenotype list in `aou/`, pilots on four diseases (sections 3.3, 3.4, 3.5 and 5.4) and the downloads of
 section 4.
 
@@ -80,7 +79,7 @@ heart disease, 672,000 for type 2 diabetes and 449,000 for atrial fibrillation. 
 | 3 | FinnGen release | Decided: 12, the release of FinnGen's harmonised FinnGen–MVP files (section 3.1) |
 | 4 | Meta-analysis | Decided: our own, inverse-variance weighted, European-ancestry cohorts only. FinnGen's ready-made column is the sensitivity analysis (section 3.3) |
 | 5 | All of Us | Decided: a third cohort, for 42 diseases. All files are in hand, aligned and checked (16 December); none is still to download (section 3.2) |
-| 6 | What happens if All of Us is late | Decided (9 December): we wait for it, with no cut-off date, and nothing starts until you say so (section 3.2) |
+| 6 | What happens if All of Us is late | Closed: we waited for it (9 December), it arrived (15 and 16 December), and you said to start on 16 December |
 | 7 | MVP for the diseases FinnGen did not pair | Decided: added. Twelve of the 18 can be paired by the rule used for All of Us, worth 1.29 million N<sub>eff</sub>; six have no MVP phenotype (section 3.6). Files downloaded and aligned |
 | 8 | Which MVP analysis | Decided: the published, genetic-ancestry analysis for all 39 MVP phenotypes, through our own script. FinnGen's MVP columns are not used in the main analysis (section 3.1). Breast cancer takes MVP's women-only analysis in place of FinnGen's both-sex pair: you asked for both sexes unless there was good reason, and there is (`mapping.md` section 4) |
 | 9 | Which diseases enter | Decided (16 December): option B, GBD's main disease level, non-communicable causes, and no infections wherever GBD files them. One rule and no hand-picking: 51 candidates, 44 above the sample-size floor (sections 2.3 and 2.4) |
@@ -97,8 +96,8 @@ heart disease, 672,000 for type 2 diabetes and 449,000 for atrial fibrillation. 
 | 20 | Sample size | Decided (15 December): one N<sub>eff</sub> per disease, the sum over its cohorts; not per variant |
 | 21 | Cohort mix | Decided (15 December): that cohorts' shares differ between diseases is a limitation, stated in the methods |
 | 23 | Peripheral arterial disease | Decided (16 December): FinnGen release 13 `I9_PAD` with MVP 443.9, in place of general atherosclerosis (section 2.3) |
-| 24 | The matches | Decided (16 December): MVP's pulmonary arterial hypertension rejected, so the disease falls below the floor; All of Us left out of intestinal obstruction; the rest stand. Two to confirm: melanoma on MVP 172.11, and upper digestive disease on FinnGen alone, which you asked me to explain (section 2.2) |
-| 22 | Still open | (a) The two matches of row 24. (b) The steps if fit falls short, and the noise correction within them (section 5.3). (c) Removing diseases that share too little with the rest by the frailty paper's rule, and no model if fewer than six are left: you asked why weak ones cannot go, and they can, at a cost given in section 5.3. (d) When to start |
+| 24 | The matches | Decided (16 December): MVP's pulmonary arterial hypertension rejected, so the disease falls below the floor; All of Us left out of intestinal obstruction; melanoma on MVP 172.11; upper digestive disease on FinnGen alone; the rest stand (section 2.2) |
+| 22 | The last four, and the start | Decided (16 December): the two matches of row 24; the four steps if fit falls short, with the noise correction as the second (section 5.3); diseases that share too little with the rest leave by the frailty paper's rule, and there is no model if fewer than six are left; start, on 30 cores |
 | 26 | Mapping rules | Decided (16 December): a match needs 0.5 overlap, and 75% of the FinnGen phenotype must lie inside the GBD cause; both published code lists of a group are scored; within a cohort no two diseases share more than one diagnosis code; a refit with close matches only (0.8 or more) is a sensitivity analysis (sections 2.2 and 2.3) |
 | 27 | Model rules | Decided (16 December): entry at h² Z ≥ 4 with a check that the matrix is valid; as many factors as eigenvalues above 1, each disease in the domain it loads on most at 0.30 or more, and out of it if its residual hits zero (section 5.3) |
 | 28 | MVP standard errors | Decided (16 December): FinnGen's method, from the effect and its P value (section 3.3) |
@@ -191,13 +190,13 @@ codes are for men.
 **How our bar compares.** FinnGen accepted a pair only if the two code lists were identical or more than 90% of its
 participants were shared. All of Us, matching its phenotypes to UK Biobank's, asked for r² of at least 0.8 between them in
 the same people. Both tests need participant data. Our 0.5 on the code lists is a lower bar. What supports it: our rule
-picks FinnGen's own phecode for 305 of the 327 published pairs that can be scored (`checks/mapping_finngen_pairs.tsv`),
+picks FinnGen's own phecode for 306 of the 327 published pairs that can be scored (`checks/mapping_finngen_pairs.tsv`),
 and every match still has to pass the genetic correlation between cohorts (section 3.3). As a sensitivity analysis the
 model is refitted with close matches only (30 of MVP's 39 and 32 of All of Us's 42 reach 0.8).
 
 **The weights hid one bad match.** Codes are weighted by hospital counts, and fungal skin infection is rare in hospital and
 common in US clinics. So All of Us's "Infection of the skin" scored 0.91 for bacterial skin disease although it holds
-ringworm and nail fungus. Re-scoring every match at US code frequencies keeps 32 of 39 (MVP) and 40 of 42 (All of Us);
+ringworm and nail fungus. Re-scoring every match at US code frequencies keeps 33 of 39 (MVP) and 40 of 42 (All of Us);
 I read the differences one by one (`mapping.md` section 3). So that it cannot recur, no two diseases may share more than
 one diagnosis code within a cohort (decided 16 December). A single shared code is allowed because it can name both
 diseases, as the code for diabetic kidney disease does.
@@ -210,8 +209,8 @@ what it misses, and its cases and prevalence in each cohort. The full record is 
 | Intestinal obstruction | All of Us left out (decided). Its "Intestinal obstruction" shares ten codes with our hernia phenotype, because it counts hernias with obstruction. It also counts ulcers with obstruction, and leaves out ileus. Keeping it would count the same people as cases of two diseases and raise the correlation between them artificially. It was 12% of the sample; FinnGen and MVP give N<sub>eff</sub> 85,258 |
 | Pulmonary arterial hypertension | Out (decided, on your condition that it stays only if well powered without MVP). MVP has it in 3,900 per million, national registries in about 50 (Leber et al. 2021, doi:10.1177/2045894020977300), and in VA hospitals these codes alone identified the true disease 16% of the time (Gillmeyer et al. 2021, doi:10.1016/j.chest.2020.12.010). FinnGen and All of Us together give 2,472, below the floor |
 | Breast cancer | Women only, in all three cohorts. FinnGen's GWAS is in women, and All of Us analyses a disease in one sex when over 90% of its cases are of that sex. Men could come only from MVP, at most about 570 of 33,000 cases. MVP's both-sex analysis sets mostly female cases against controls who are 93% men, which overstates its sample |
-| Melanoma | Proposed, not answered: MVP 172.11 in place of 172.1, which also counts "history of" codes and gives 10.4% of MVP against 1.1% of FinnGen. The two tie on the WHO list; the US list favours 172.11 |
-| Upper digestive disease | Proposed, explained at your request: FinnGen alone. It is the only cohort with one phenotype for the whole disease (gastritis 30%, reflux 27%, other oesophageal disease 19%, dyspepsia 8%, ulcers 7%). The others have pieces: MVP oesophageal disease (covers 46%), gastritis (30%) and ulcers (7%); All of Us reflux (27%), gastritis (24%) and ulcers (10%). Adding MVP's oesophageal disease (189,441 cases) would turn it into mostly reflux. FinnGen alone gives N<sub>eff</sub> 259,389 |
+| Melanoma | MVP 172.11 (decided). The broader 172.1 also counts "history of" codes and gives 10.4% of MVP against 1.1% of FinnGen. The two tie on the WHO list, and the rule now settles a tie by the other list, which favours 172.11. It changes no other disease's match |
+| Upper digestive disease | FinnGen alone (decided). It is the only cohort with one phenotype for the whole disease (gastritis 30%, reflux 27%, other oesophageal disease 19%, dyspepsia 8%, ulcers 7%). The others have pieces: MVP oesophageal disease (covers 46%), gastritis (30%) and ulcers (7%); All of Us reflux (27%), gastritis (24%) and ulcers (10%). Adding MVP's oesophageal disease (189,441 cases) would turn it into mostly reflux. FinnGen alone gives N<sub>eff</sub> 259,389 |
 
 **UK Biobank, after the freeze only** (your rule of 15 December). There we hold each participant's diagnoses, so nothing
 has to be matched: the FinnGen phenotype's own ICD-10 list is applied, and anyone with any of its codes is a case.
@@ -292,7 +291,6 @@ changes with it, from atherosclerosis (440) to peripheral vascular disease (443.
 | Urolithiasis | `N14_CALCUKIDUR` | 12,999 | 0.72 / 1.00 | 594 | `GU_585` | 234,631 |
 | Lower extremity peripheral arterial disease | `I9_PAD` (release 13) | 22,244 | 0.68 / 0.88 | 443.9 (ours) | `CV_448.9` | 246,707 |
 | Gout | `M13_GOUT` | 12,342 | 1.00 / 1.00 | 274.1 | `MS_703.1` | 219,114 |
-| Malignant skin melanoma | `C3_MELANOMA_SKIN_EXALLC` | 5,753 | 1.00 / 1.00 | 172.1 (ours) | `CA_103.1` | 198,357 |
 | Cardiomyopathy and myocarditis | `I9_CARDMYO` | 7,649 | 0.85 / 1.00 | 425 | `CV_414` | 130,728 |
 | Psoriasis | `L12_PSORIASIS` | 12,760 | 0.99 / 1.00 | 696.4 | `DE_664.4` | 130,284 |
 | Breast cancer | `C3_BREAST_EXALLC` | 24,270 | 1.00 / 1.00 | 174.11 (ours) | `CA_105.1` | 118,245 |
@@ -304,6 +302,7 @@ changes with it, from atherosclerosis (440) to peripheral vascular disease (443.
 | Bladder cancer | `C3_BLADDER_EXALLC` | 4,852 | 1.00 / 1.00 | 189.21 | `CA_108.5` | 66,136 |
 | Parkinson's disease | `G6_PARKINSON` | 5,861 | 0.89 / 1.00 | 332 | `NS_324.11` | 62,468 |
 | Pruritus | `L12_PRURITUS` | 4,387 | 1.00 / 1.00 | 698 | `DE_679.4` | 80,984 |
+| Malignant skin melanoma | `C3_MELANOMA_SKIN_EXALLC` | 5,753 | 1.00 / 1.00 | 172.11 (ours) | `CA_103.1` | 77,006 |
 | Non-Hodgkin lymphoma | `C3_NONHODGKIN_EXALLC` | 5,225 | 0.98 / 1.00 | 202.2 | `CA_122.2` | 50,874 |
 | Decubitus ulcer | `L12_DECUBITANSULCERANDPRESSURE` | 2,121 | 1.00 / 1.00 | 707.1 | `DE_686.1` | 47,759 |
 | Kidney cancer | `C3_KIDNEY_NOTRENALPELVIS_EXALLC` | 3,926 | 0.93 / 1.00 | 189.11 | `CA_108.41` | 42,748 |
@@ -361,9 +360,9 @@ nor the same sex. The model is refitted without them as a sensitivity analysis.
 
 ### 2.5 From draft to frozen map
 
-1. You confirm the two open matches (section 2.2).
-2. Your other answers are in the scripts with their reasons, and the tables are regenerated (done 16 December).
-3. The list is frozen with its sha256 before any genetic correlation is computed.
+1. Your answers are in the scripts with their reasons, and the tables are regenerated (done 16 December).
+2. The list was frozen on 16 December, before any genetic correlation was computed: sha256 of `map_draft/candidate_cohorts.tsv` and
+   `indicator_list.tsv` in `checks/frozen_map.sha256`. Every run checks it.
 
 No phenotype is checked in UK Biobank records before the freeze (your rule of 15 December).
 
@@ -490,9 +489,8 @@ upper digestive disease and intestinal obstruction not at all. The runners-up ar
 3. Meta-analyse (section 3.3).
 
 **Timing (decided 9 December; decision 6 in section 0).** We wait for All of Us, with no cut-off date, so
-the covariance matrices, EFA and CFA are run once, on the complete discovery data. Nothing starts until you
-say so. I read that as every phase from 3 on (section 5.2), although phases 3 and 4 do not themselves need
-All of Us. The fallback I had proposed (build the model on FinnGen and MVP after a set date and keep All of Us
+the covariance matrices, EFA and CFA are run once, on the complete discovery data. You said to start on 16 December, with
+everything in hand. The fallback I had proposed (build the model on FinnGen and MVP after a set date and keep All of Us
 for replication) is not adopted.
 
 **Checked on 15 and 16 December** (`data/logs/verify_aou.sh`, `data/logs/aou_verify.tsv`). The 59 files are exactly
@@ -601,7 +599,8 @@ bivariate LDSC. A cohort's GWAS is left out of that disease's meta-analysis if t
 confidently below 0.8: its upper 95% confidence limit is below 0.8. FinnGen is the reference because its
 endpoint defines every indicator. One rule for MVP and All of Us replaces the earlier 0.7 and 0.80 figures.
 A cut on the estimate alone would drop small cohorts by chance (standard errors of 0.1 to 0.3 for small
-diseases), and a small cohort carries little weight in the meta-analysis anyway. 0.8 rather than 0.7
+diseases), and a small cohort carries little weight in the meta-analysis anyway. For the same reason a cohort too small for its
+correlation to be estimated at all stays in. The standard error allows for the error of both heritabilities. 0.8 rather than 0.7
 because well-matched pairs in the pilot sat at 0.79 to 0.91 and pass this rule. Also reported for every
 disease: the heterogeneity p-values, the slope of each cohort's effects on FinnGen's at FinnGen's lead variants
 (FinnGen's own check for mismatched phenotypes), and h² and intercept in each cohort.
@@ -822,20 +821,21 @@ Working space for GenomicSEM inputs, SNP tables, GWAS output and scores: about 1
 |---|---|---|
 | Map | `GWAS/R/codemap_lib.R`'s approved code map | `scripts/code_sets.py`, `build_indicator_list.py`, `match_cohorts.py` |
 | Fetch | `scripts/fetch_slim.sh`, `scripts/fetch_all.sh` with `data/manifest.tsv`; `scripts/fetch_mvp.py` (all run on 8 December) | `scripts/mvp_align.R` aligns MVP files to FinnGen's variants; the same step for the All of Us export |
-| Meta-analysis | | `R/01a_meta.R` (alignment, inverse-variance combination, Cochran's Q, the manifest), `scripts/aou_align.R`, `scripts/run_meta.R`. Written and tested on 16 December; not run |
+| Meta-analysis | | `R/01a_meta.R` (alignment, agreement between cohorts, inverse-variance combination, Cochran's Q, the manifest), `scripts/aou_align.R`, `scripts/check_cohorts.R`, `scripts/run_meta.R` |
 | Munge | `R/01_munge.R`: liftover to GRCh37, per-SNP N<sub>eff</sub>, build and polarity checks, N<sub>eff</sub> floor | Reads the meta-analysed GWAS, never a column that contains UKB |
 | LDSC | `R/02_ldsc.R`: full, odd and even matrices; h² table | Pre-smoothing and the adaptive threshold removed (16 December); the entry rules of section 5.3; prevalence from the manifest |
 | EFA | `R/03_efa.R` | The factor rules of section 5.3 |
-| CFA | `R/04_cfa.R`, model builders in `R/utils.R` | All candidate models on the same indicators; the refit rule; the check that a model is admissible. Not yet coded: the steps if fit falls short (section 5.3, awaiting your word) and ML as a sensitivity analysis |
+| CFA | `R/04_cfa.R`, model builders in `R/utils.R` | All candidate models on the same indicators; the refit rule; the check that a model is admissible; the steps if fit falls short (section 5.3). Not yet coded: ML as a sensitivity analysis |
 | Replication | `subset_covstruc()`, `usermodel` | New small stage; `localSRMD` for invariance |
 | SNP table | `R/07_sumstats.R` | None |
 | Factor GWAS | `R/07b_gwas_smoke.R`, `run_userGWAS_chunked()` | Fast estimator with validation (section 5.4) |
 | Post-GWAS | `R/12`–`R/30` | Allele and frequency annotation from the discovery data; fine-mapping reference (section 5.5) |
 | Scores and evaluation | `R/29_prs.R`, `R/31_prs_eval*.R`, `R/32_figures*.R` | New target sample and outcomes (section 6) |
 
-### 5.2 Phases, checks and time on 10 CPUs
+### 5.2 Phases, checks and time
 
-Long jobs are started detached and pinned to 10 cores with BLAS threads set to 1, as before.
+The times were estimated for 10 CPUs; you allowed 30 on 16 December. Long jobs are started detached, with BLAS threads set to 1.
+Phases 3 to 6 run as one chain, `scripts/run_discovery.sh`, from a committed version that is written to the log.
 
 | Phase | Work | Check before moving on | Wall-clock |
 |---|---|---|---|
@@ -853,16 +853,15 @@ Long jobs are started detached and pinned to 10 cores with BLAS threads set to 1
 | 11 | Evaluation in UKB (section 6) | — | 2 days |
 | 12 | Figures, methods, results | — | 1–2 days |
 
-**Hold (your word, 9 December).** Phases 3 to 12 wait until you say to begin. The All of Us files arriving
-(15 December) does not lift the hold.
+**Started** on 16 December at your word. The hold of 9 December is over.
 
 About three weeks elapsed, most of it review, post-GWAS and evaluation, not counting any wait for All of Us. More CPUs shorten phases 3, 9 and
 10, which scale with cores.
 
 ### 5.3 Structure: rules fixed in advance
 
-Coded in `R/02_ldsc.R`, `R/03_efa.R`, `R/04_cfa.R` and `R/utils.R` on 16 December, tested and not run (tests in
-`tests/testthat/test-model-choice.R`). Until that day three cut-offs, 0.30, 0.40 and 1.3, were those of the inherited
+Coded in `R/02_ldsc.R`, `R/03_efa.R`, `R/04_cfa.R` and `R/utils.R` and tested on 16 December, before the
+analysis began (tests in `tests/testthat/test-model-choice.R`). Until that day three cut-offs, 0.30, 0.40 and 1.3, were those of the inherited
 code, so of the 2026 model too. They are gone, and nothing of that model is left. The guide is now the closest published
 analysis, a nested Genomic SEM of 30 frailty traits by a group that includes the method's developer (Foote et al. 2025,
 doi:10.1038/s41588-025-02269-0; its supplement read in full on 16 December).
@@ -875,8 +874,7 @@ doi:10.1038/s41588-025-02269-0; its supplement read in full on 16 December).
    lowest Z leaves, one at a time. In simulation at our sample sizes it never had to.
 2. **Near-duplicates** (decided 15 December). Of two diseases with rg above 0.9, the one with the stronger age trend stays
    (larger Mann–Kendall τ), or the larger N<sub>eff</sub> if the trends are equal; the most correlated pair first.
-3. **Diseases that share too little with the rest** (you asked why they cannot be removed; they can, and the rule is
-   proposed). A disease whose mean genetic correlation with the others, on the odd chromosomes, is 0.10 or less leaves
+3. **Diseases that share too little with the rest** (decided 16 December). A disease whose mean genetic correlation with the others, on the odd chromosomes, is 0.10 or less leaves
    before factors are sought. This is the frailty paper's rule. The diseases removed are listed as a finding, and the
    factor is described as one of the diseases that remain. If fewer than six remain there is no model: six is two domains
    of three, and three diseases fit one factor perfectly whatever the data.
@@ -898,10 +896,7 @@ doi:10.1038/s41588-025-02269-0; its supplement read in full on 16 December).
    general factor, and the model is refitted.
 7. **Admissible** (decided): the model converges, no residual is at zero and no standardized loading exceeds 1.
 
-**Fit** (proposed; you asked where the limits come from and what happens if they are missed)
-
-*Not yet coded.* Today the code stops after step 1 and also asks a more complex model for a significant χ² difference. It
-changes once you agree the steps.
+**Fit** (decided and coded 16 December)
 
 The limits are those of the Genomic SEM paper (Grotzinger et al. 2019, doi:10.1038/s41562-019-0566-x): CFI of 0.90 and
 above is acceptable and 0.95 good; SRMR below 0.10 is acceptable and below 0.05 good. It warns that CFI can be low when
@@ -942,10 +937,10 @@ only separate groups. A run passes if an admissible nested model meets the limit
 
 | Truth | Diseases that share little | Enter / in the model | CFI, usual / corrected | SRMR | Pass at step 1 | By step 2 | By step 3 | Passes and looks general |
 |---|---|---|---|---|---|---|---|---|
-| A general factor | Remove those with mean rg ≤ 0.10 (proposed) | 32 / 24 | 0.88 / 0.93 | 0.07 | 33% | 75% | 92% | 92% |
+| A general factor | Remove those with mean rg ≤ 0.10 (our rule) | 32 / 24 | 0.88 / 0.93 | 0.07 | 33% | 75% | 92% | 92% |
 | A general factor | Remove those loading below 0.30 on one factor | 32 / 22 | 0.89 / 0.93 | 0.07 | 42% | 79% | 92% | 92% |
 | A general factor | Keep all | 32 / 32 | 0.75 / 0.88 | 0.07 | 0% | 38% | 58% | 12% |
-| No general factor | Remove those with mean rg ≤ 0.10 (proposed) | 32 / 3 | 0.97 / 0.98 | 0.05 | 4% | 4% | 8% | 8% |
+| No general factor | Remove those with mean rg ≤ 0.10 (our rule) | 32 / 3 | 0.97 / 0.98 | 0.05 | 4% | 4% | 8% | 8% |
 | No general factor | Remove those loading below 0.30 on one factor | 32 / 7 | 1.00 / 1.00 | 0.06 | 79% | 79% | 83% | 75% |
 | No general factor | Keep all | 32 / 32 | 0.78 / 0.87 | 0.08 | 4% | 33% | 42% | 0% |
 

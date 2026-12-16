@@ -194,14 +194,6 @@ n_jackknife_blocks <- function(k) {
   as.integer(ifelse(k > 18L, ((k + 1) * (k + 2)) / 2 + 1, 200L))
 }
 
-# Largest trait count k whose jackknife block count stays <= max_blocks.
-max_traits_for_blocks <- function(max_blocks) {
-  if (max_blocks < 200L) stop("max_traits_for_blocks: max_blocks must be >= 200")
-  k <- 18L
-  while (n_jackknife_blocks(k + 1L) <= max_blocks) k <- k + 1L
-  k
-}
-
 # --- Published h2-Z (per-source) ---
 
 # Returns data.table(trait, pub_h2_z, pub_h2_confidence) using the heritability
@@ -870,41 +862,6 @@ build_apriori_model <- function(traits, categories, min_indicators = 2,
   paste(parts, collapse = "\n")
 }
 
-# --- Chapter-survival pre-check ---
-
-check_chapter_survival <- function(retained, categories,
-                                   min_indicators = 3L,
-                                   min_factors_required = 3L) {
-  cats <- as.data.table(categories)
-  mapping <- cats[code %in% retained, .(code, chapter)]
-  by_chapter <- split(mapping$code, mapping$chapter)
-  counts <- vapply(by_chapter, length, integer(1))
-  surviving <- names(counts)[counts >= min_indicators]
-  dropped <- names(counts)[counts < min_indicators]
-
-  log_info("ldsc", sprintf(
-    "check_chapter_survival: %d/%d chapters have >=%d retained indicators",
-    length(surviving), length(counts), min_indicators))
-
-  for (ch in dropped) {
-    log_warn("ldsc", sprintf(
-      "  chapter dropped: '%s' (only %d retained: %s)",
-      ch, counts[[ch]], paste(by_chapter[[ch]], collapse = ", ")))
-  }
-
-  if (length(surviving) < min_factors_required) {
-    log_fatal("ldsc", sprintf(
-      "check_chapter_survival: only %d chapters survive at min_indicators=%d (need >=%d). Lower the h2_z_threshold or reduce min_indicators_per_factor.",
-      length(surviving), min_indicators, min_factors_required))
-  }
-
-  list(n_surviving = length(surviving),
-       n_dropped = length(dropped),
-       surviving_chapters = surviving,
-       dropped_chapters = dropped,
-       counts = counts)
-}
-
 # --- Genome-build coordinate sanity check ---
 
 verify_genome_build <- function(dt, expected, build_label = "GRCh37") {
@@ -1234,7 +1191,7 @@ complete_domains <- function(domains, L, indicators) {
 # positive definite moves a genetic covariance by more than max_shift standard errors (Genomic SEM's own measure of
 # smoothing), the disease with the lowest Z leaves. z: named h2 Z; halves: the odd and even covstrucs.
 entry_set <- function(z, halves, z_min = 4, max_shift = 1) {
-  keep <- names(z)[z >= z_min & Reduce(`&`, lapply(halves, function(x) diag(x$S)[match(names(z), colnames(x$S))] > 0))]
+  keep <- names(z)[which(z >= z_min & Reduce(`&`, lapply(halves, function(x) diag(x$S)[match(names(z), colnames(x$S))] > 0)))]
   shift <- function(x) {
     x <- subset_covstruc(x, keep); d <- abs(as.matrix(Matrix::nearPD(x$S, corr = FALSE)$mat) - x$S)
     max(d[lower.tri(d, diag = TRUE)] / sqrt(diag(x$V)))
@@ -1269,21 +1226,27 @@ assign_domains <- function(L, smin = 0.30, min_traits = 3L) {
   d[lengths(d) >= min_traits]
 }
 
-# Model choice on the held-out half (plan section 5.3): among admissible models whose fit is
-# acceptable, start from the simplest (most df) and move to a more complex one only for a significant
-# chi-square difference and a CFI gain of at least dcfi_min. Returns the chosen model, or NA.
-select_model <- function(fits, cfi_min = 0.90, srmr_max = 0.10, dcfi_min = 0.01, p_max = 0.05) {
-  if (!all(c("CFI", "SRMR", "chisq", "df") %in% names(fits))) return(NA_character_)   # nothing converged
-  ok <- fits[admissible %in% TRUE & CFI >= cfi_min & SRMR <= srmr_max][order(-df)]
-  if (!nrow(ok)) return(NA_character_)
-  best <- ok[1]
-  for (i in seq_len(nrow(ok))[-1]) {
-    ddf <- best$df - ok$df[i]
-    if (ddf <= 0) next
-    p <- pchisq(best$chisq - ok$chisq[i], ddf, lower.tail = FALSE)
-    if (p < p_max && ok$CFI[i] - best$CFI >= dcfi_min) best <- ok[i]
+# CFI with both chi-squares divided by their expected inflation, (blocks - 1) / (blocks - entries - 2): the sampling covariance
+# of a k x k matrix's k(k+1)/2 entries is itself estimated from the jackknife blocks (Hartlap et al. 2007,
+# doi:10.1051/0004-6361:20066170). The null model's chi-square is recovered from Genomic SEM's CFI.
+corrected_cfi <- function(chisq, df, cfi, k, n_blocks) {
+  infl <- (n_blocks - 1) / (n_blocks - k * (k + 1) / 2 - 2); null_df <- k * (k - 1) / 2
+  misfit <- pmax(chisq / infl - df, 0); null <- ((chisq - df) / (1 - cfi) + null_df) / infl - null_df
+  ifelse(cfi >= 1, 1, 1 - misfit / pmax(null, misfit, 1e-9))
+}
+
+# Model choice on the held-out half (plan section 5.3): the simplest admissible model (most df) that meets the published limits,
+# or a more complex one that gains at least dcfi_min in CFI. Only if none meets them is CFI_corrected used in place of CFI.
+# Returns the model and the index it was chosen on, both NA if there is none.
+select_model <- function(fits, cfi_min = 0.90, srmr_max = 0.10, dcfi_min = 0.01) {
+  for (index in intersect(c("CFI", "CFI_corrected"), names(fits))) {
+    ok <- fits[admissible %in% TRUE & get(index) >= cfi_min & SRMR <= srmr_max][order(-df)]
+    if (!nrow(ok)) next
+    best <- ok[1]
+    for (i in seq_len(nrow(ok))[-1]) if (ok$df[i] < best$df && ok[[index]][i] - best[[index]] >= dcfi_min) best <- ok[i]
+    return(list(model = best$model, index = index))
   }
-  best$model
+  list(model = NA_character_, index = NA_character_)
 }
 
 # --- Never the system's temporary disk (Robert, 16 Dec 2026) ----------------------------------

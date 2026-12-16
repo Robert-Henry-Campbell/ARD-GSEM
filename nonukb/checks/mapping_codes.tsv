@@ -48,9 +48,6 @@ Urolithiasis	All of Us	GU_585	Kidney stone disease	0.72	N21 N22 N23 Z87		594 274
 Gout	GBD to FinnGen	M13_GOUT	Gout	1.00	M10						
 Gout	MVP	274.1	Gout	1.00	M1A		274		0.90	274.1	Gout
 Gout	All of Us	MS_703.1	Gout	1.00	M1A		274		0.90	MS_703.1	Gout
-Malignant skin melanoma	GBD to FinnGen	C3_MELANOMA_SKIN_EXALLC	Malignant melanoma of skin, excluding all cancers (controls excluding all cancers)	1.00							
-Malignant skin melanoma	MVP	172.1	Melanomas of skin, dx or hx	0.73	D03 Z85	C43	V10		0.10	172.11	Melanomas of skin
-Malignant skin melanoma	All of Us	CA_103.1	Melanomas of skin	0.73	D03 Z86 Z85		V10		0.10	CA_103.1	Melanomas of skin
 Cardiomyopathy and myocarditis	GBD to FinnGen	I9_CARDMYO	Cardiomyopathy	0.85		I51 D86 I40 B33 I41					
 Cardiomyopathy and myocarditis	MVP	425	Cardiomyopathy	1.00	I51		425 429		0.99	425	Cardiomyopathy
 Cardiomyopathy and myocarditis	All of Us	CV_414	Cardiomyopathy	0.84	B33 I25 I51 O90		674 425 429		0.56	CV_414	Cardiomyopathy
@@ -76,6 +73,9 @@ Paralytic ileus and intestinal obstruction	MVP	560	Intestinal obstruction withou
 Pruritus	GBD to FinnGen	L12_PRURITUS	Pruritus	1.00							
 Pruritus	MVP	698	Pruritus and related conditions	1.00					1.00	698	Pruritus and related conditions
 Pruritus	All of Us	DE_679.4	Pruritus	1.00					1.00	DE_679.4	Pruritus
+Malignant skin melanoma	GBD to FinnGen	C3_MELANOMA_SKIN_EXALLC	Malignant melanoma of skin, excluding all cancers (controls excluding all cancers)	1.00							
+Malignant skin melanoma	MVP	172.11	Melanomas of skin	0.73	D03	C43			0.50	172.11	Melanomas of skin
+Malignant skin melanoma	All of Us	CA_103.1	Melanomas of skin	0.73	D03 Z86 Z85		V10		0.10	CA_103.1	Melanomas of skin
 Bladder cancer	GBD to FinnGen	C3_BLADDER_EXALLC	Malignant neoplasm of bladder, excluding all cancers (controls excluding all cancers)	1.00							
 Bladder cancer	MVP	189.21	Malignant neoplasm of bladder	1.00	Z85		V10		0.91	189.21	Malignant neoplasm of bladder
 Bladder cancer	All of Us	CA_108.5	Malignant neoplasm of the bladder	0.79	D09 D41 D49 Z85		233 236 239 V10		0.43	CA_108.5	Malignant neoplasm of the bladder

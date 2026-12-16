@@ -1,6 +1,6 @@
 indicator	finngen_endpoint	verdict	suggestion	why
-Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	change	MVP: use 172.11 Melanomas of skin (10,468 cases, 2.3%)	"The automatic match, 172.1, also counts ""history of"" codes and gives 10.4%, nine times FinnGen's rate. The two codes tie on the international code list, and the US list favours 172.11."
-Upper digestive system diseases	K11_OESSTODUO	discuss	I would keep it, on FinnGen alone	"FinnGen is the only one with a single phenotype for the whole disease: gastritis, reflux, other gullet disease, indigestion and ulcers. MVP and All of Us have pieces, the largest being MVP's ""Diseases of esophagus"" (46% of it). Adding that would turn the disease into mostly reflux."
+Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	keep	Decided 16 December: MVP 172.11 Melanomas of skin (10,468 cases, 2.3%)	"The broader 172.1 also counts ""history of"" codes and gives 10.4%, nine times FinnGen's rate. The two codes tie on the international code list, and the US list favours 172.11."
+Upper digestive system diseases	K11_OESSTODUO	keep	Decided 16 December: kept, on FinnGen alone	"FinnGen is the only one with a single phenotype for the whole disease: gastritis, reflux, other gullet disease, indigestion and ulcers. MVP and All of Us have pieces, the largest being MVP's ""Diseases of esophagus"" (46% of it). Adding that would turn the disease into mostly reflux."
 Osteoarthritis	M13_ARTHROSIS	keep		
 Diabetes mellitus	T2D	keep		
 Ischemic heart disease	I9_IHD	keep		All of Us codes angina separately, so its version leaves angina out.

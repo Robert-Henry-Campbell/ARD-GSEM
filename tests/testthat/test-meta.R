@@ -98,3 +98,30 @@ test_that("run_meta goes from cohort files to the munge stage's files, ignoring 
   w(cbind(key[1][, POS := 11L], MVP_EUR_beta = 0.3, MVP_EUR_sebeta = 0.1, MVP_EUR_af_alt = 0.3), "data/mvp_aligned/EP1.Phe_250_2.GIA.tsv.gz")
   expect_error(run_meta(co, root), "not in the FinnGen file")
 })
+
+test_that("the tracked cohort table has every column the meta-analysis reads, and a missing count stops it", {
+  co <- read_cohorts(file.path(project_root, "nonukb/map_draft/candidate_cohorts.tsv")); r <- co[meets_floor == "yes"]
+  used <- c("indicator", "age_trend_tau", "finngen_endpoint", "fg_cases", "fg_controls", "mvp_phecode", "mvp_cases_EUR", "mvp_controls_EUR",
+            "allofus_phecodeX", "allofus_delivered", "allofus_cases_EUR", "allofus_controls_EUR")
+  expect_true(all(used %in% names(co))); expect_equal(nrow(r), 44L); expect_true(all(r$fg_controls > 0))
+  expect_error(meta_manifest_row("X", "x", list(fg = c(100, NULL))), "missing"); expect_error(meta_manifest_row("X", "x", list(fg = c(100, NA))), "missing")
+  expect_error(meta_manifest_row("X", "x", list(fg = c(100, 900), mvp = c(0, 10))), "missing")
+})
+
+test_that("a genetic correlation and its standard error follow from the LD-score regression", {
+  S <- matrix(c(.04, .01, .01, .09), 2, dimnames = list(NULL, c("fg", "mvp"))); V <- matrix(c(4, 1, .5, 1, 9, 2, .5, 2, 16), 3) * 1e-6   # order: h2 of fg, covariance, h2 of mvp
+  t <- rg_table(list(S = S, V = V, I = diag(2) * .9 + .1)); expect_equal(t$rg, .01 / .06); expect_equal(t$intercept, .1)
+  set.seed(2); x <- MASS::mvrnorm(4e5, c(.04, .01, .09), V); expect_equal(t$se, sd(x[, 2] / sqrt(x[, 1] * x[, 3])), tolerance = .01)
+  S[1, 1] <- -.01; expect_true(all(is.na(rg_table(list(S = S, V = V, I = diag(2)))[, .(rg, se)])))
+})
+
+test_that("a cohort is left out only when its correlation with FinnGen is confidently below 0.8", {
+  expect_equal(disagrees(c(.70, .70, .79, .85, NA, .5), c(.05, .06, .001, .01, NA, .2)), c(TRUE, FALSE, TRUE, FALSE, FALSE, FALSE))
+})
+
+test_that("agreement at lead variants counts each region once and weights the slope", {
+  fg2 <- data.table(CHR = "1", POS = c(1e5, 2e5, 3e6, 5e6, 7e6), beta = c(.5, .6, .4, .3, .01), se = .05)
+  x <- data.table(row = 1:5, beta = c(9, .3, .2, -.15, 9), se = c(.1, .1, .1, .2, .1))
+  l <- lead_agreement(fg2, x); expect_equal(c(l$n_lead, l$same_sign), c(3, 2))                      # the weaker of two neighbours and the null variant are out
+  w <- 1 / c(.1, .1, .2)^2; b <- c(.6, .4, .3); expect_equal(l$slope, sum(w * b * c(.3, .2, -.15)) / sum(w * b^2))
+})

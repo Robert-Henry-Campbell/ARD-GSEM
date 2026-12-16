@@ -141,7 +141,7 @@ source("R/32_figures_panels_prs.R")
 sexes <- parse_sexes(opts$sex)
 both_strat <- all(c("male", "female") %in% sexes)
 
-config <- read_config(opts$config, root = project_root)
+config <- read_config(opts$config)          # paths hang off project.root, the analysis folder, not off this code
 assert_tempdir()
 assert_no_ukb_discovery(config, sexes)   # UK Biobank only evaluates the frozen model (Robert, 15 Dec 2026)
 config <- setup_pipeline(config, sex = sexes, threads = opts$threads)
@@ -209,19 +209,7 @@ tryCatch({
 
   if (should_run("efa")) {
     for (sex in sexes) {
-      if (!should_skip("efa", sex)) {
-        h2 <- fread(file.path(config$paths$output_dir, sex, "ldsc", "h2_qc.csv"))
-        n_valid <- sum(h2$pass)
-        if (n_valid >= 3) {
-          tryCatch(run_efa(config, sex),
-                   error = function(e) {
-                     log_error("efa", sprintf("EFA failed for %s: %s (continuing; apriori CFA does not depend on EFA)",
-                                              sex, conditionMessage(e)))
-                   })
-        } else {
-          log_warn("efa", sprintf("Skipping EFA for %s: only %d valid traits (need >=3)", sex, n_valid))
-        }
-      }
+      if (!should_skip("efa", sex)) run_efa(config, sex)      # a failure stops the run: the CFA is built on this structure
     }
   }
 

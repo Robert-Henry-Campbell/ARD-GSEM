@@ -52,9 +52,9 @@ controls. MVP and All of Us require two recorded codes for a case, and analyse a
 of Us publish GWAS of ready-made diagnosis groups, phecodes (Phecode Map 1.2) and phecodeX (1.0), each
 with a published WHO and US list of codes. Codes are compared at four characters; longer US sub-codes count
 towards their four-character code by the share of them in the group. Both lists of each group are compared
-with the FinnGen phenotype's, the larger overlap counts, and the group with the largest is taken if it reaches
-0.5. FinnGen's own matching to MVP used the same measure with a stricter bar (identical lists, or over 90% of
-participants shared); our rule agrees with 305 of its 327 scorable pairs (93%). Its pairs are used where they
+with the FinnGen phenotype's, the larger overlap counts (the smaller settles a tie), and the group with the largest is
+taken if it reaches 0.5. FinnGen's own matching to MVP used the same measure with a stricter bar (identical lists, or over 90% of
+participants shared); our rule agrees with 306 of its 327 scorable pairs (94%). Its pairs are used where they
 exist (27 of 39), except that a one-sex disease takes an analysis of that sex. As a sensitivity analysis the
 model is refitted with overlaps of at least 0.8.
 
@@ -74,7 +74,7 @@ standard errors, which are recomputed from the two as FinnGen did, or from the c
 *P* was reported as zero.
 
 **Sample sizes.** Effective sample size is 4 / (1/cases + 1/controls), summed over cohorts. Its median is
-100,896 (interquartile range 42,004 to 273,842; range 12,418 to 830,546). There was no power calculation.
+97,691 (interquartile range 42,004 to 273,842; range 12,418 to 830,546). There was no power calculation.
 
 **Ethics and population groups.** Discovery uses summary statistics from cohorts that each obtained
 ethical approval and consent. UK Biobank has approval from the North West Multi-centre Research Ethics
@@ -91,7 +91,7 @@ whatever it shows. No UK Biobank genetic data or result informs a choice made be
 analysis is the disease for the structure, the variant for the factor GWAS and the participant for the
 evaluation.
 
-The cohorts' shares differ between diseases: FinnGen supplies 11% to 100% of the effective sample, and 17
+The cohorts' shares differ between diseases: FinnGen supplies 16% to 100% of the effective sample, and 17
 diseases are cancers whose FinnGen controls exclude all cancers. A limitation: differences in case definition,
 controls and linkage disequilibrium could appear as shared structure.
 
@@ -168,6 +168,5 @@ phenotype matches and drafted this text. Checks run: the meta-analysis code repr
 meta-analysis from its inputs (11.0 million variants; effects correlate 0.999999); the MVP processing
 reproduces FinnGen's (8.5 million variants; 0.999999); known risk alleles point the expected way in All of Us;
 and the factor code recovers a simulated structure. The author chose the cohorts, the disease rule, the
-hold-out and the evaluation. Claude set the agreement rule between cohorts at the author's request. Not yet
-confirmed by the author: the steps when fit falls short, the removal of diseases by mean genetic correlation,
-the MVP phenotype for melanoma, and upper digestive disease in FinnGen alone.
+hold-out and the evaluation, and approved the model rules, which Claude proposed, before the analysis
+began. Claude set the agreement rule between cohorts at the author's request.

@@ -10,8 +10,7 @@ run_efa <- function(config, sex, ldsc_results = NULL) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   odd_path <- file.path(ldsc_dir, "ldsc_odd.rds")
-  if (!isTRUE(config$ldsc$chr_split) || !file.exists(odd_path))
-    log_fatal("efa", "needs the odd-chromosome LDSC (ldsc: chr_split: true); structure is never found on the full sample")
+  if (!file.exists(odd_path)) log_fatal("efa", "needs the odd-chromosome LDSC; structure is never found on the full sample")
   ldsc_output <- readRDS(odd_path)
 
   h2 <- fread(file.path(ldsc_dir, "h2_qc.csv"))

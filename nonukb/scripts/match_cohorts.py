@@ -10,8 +10,8 @@ the same measure with a stricter bar (1.0, or > 90% of participants shared), whi
 Each group has two published code lists, WHO ICD-10 (FinnGen's and UK Biobank's version) and ICD-10-CM (what US
 hospitals record, 5 to 7 characters, brought to 4 by code_sets.us_groups). Both are scored and the larger
 overlap counts: the WHO list misfiles some codes (unspecified knee osteoarthritis under arthropathy NOS), the
-US list adds "history of" and "uncertain behaviour" codes. A one-sex disease is matched to an analysis of that
-sex. Robert reviewed the matches by hand (16 Dec 2026); REJECT holds the one he turned down. Within a cohort no two
+US list adds "history of" and "uncertain behaviour" codes. The smaller overlap settles a tie. A one-sex disease is matched
+to an analysis of that sex. Robert reviewed the matches by hand (16 Dec 2026); REJECT holds the one he turned down. Within a cohort no two
 diseases share more than one four-character code: the match with the smaller overlap gives way to its next best, or
 to none. No UK Biobank genotype, GWAS or model is read.
 
@@ -58,13 +58,13 @@ def load_phecodex(refs, leaves):
 
 
 def rank(target, who, us, w):
-    """Groups by overlap with the target, scored on the WHO and the US code list; the larger score counts."""
+    """Groups by overlap with the target, scored on the WHO and the US code list; the larger score counts, then the other."""
     out = []
     for g in who.keys() | us.keys():
         jw, ju = ((X.overlap(target, m.get(g), w) or {"jw": 0.0})["jw"] for m in (who, us))
         if max(jw, ju) > 0:
             out.append((max(jw, ju), g, jw, ju))
-    return sorted(out, key=lambda x: (-x[0], x[1]))
+    return sorted(out, key=lambda x: (-round(x[0], 6), -round(min(x[2:]), 6), x[1]))
 
 
 def drop_shared(ranked, codes, limit=MAX_SHARED):
@@ -101,7 +101,7 @@ def main():
     mvp_who, mvp_us = ({p: m[c] for p, m in mvp.items()} for c in ("codes", "codes_us"))
     got = {r["code"]: r for r in X.read_tsv(a.aou_counts)} if a.aou_counts else {}
 
-    cols = ["indicator", "sex", "age_trend_tau", "finngen_endpoint", "finngen_release", "fg_cases", "fg_neff", "mvp_phecode", "mvp_name",
+    cols = ["indicator", "sex", "age_trend_tau", "finngen_endpoint", "finngen_release", "fg_cases", "fg_controls", "fg_neff", "mvp_phecode", "mvp_name",
             "mvp_pairing", "mvp_overlap", "mvp_cases_EUR", "mvp_controls_EUR", "mvp_neff_EUR", "allofus_phecodeX", "allofus_name",
             "allofus_overlap", "allofus_match", "allofus_delivered", "allofus_cases_EUR", "allofus_controls_EUR", "allofus_neff_EUR",
             "n_cohorts", "neff_all_cohorts", "meets_floor"]
@@ -128,7 +128,7 @@ def main():
         na = X.neff(float(d["n_cases"]), float(d["n_controls"])) if d else 0
         tot = nf + nm + na
         rows.append(dict(indicator=k, sex=r["sex"], age_trend_tau=r["age_trend_tau"], finngen_endpoint=r["finngen_endpoint"],
-                         finngen_release=r["finngen_release"], fg_cases=r["fg_cases"], fg_neff=r["fg_neff"], mvp_phecode=m,
+                         finngen_release=r["finngen_release"], fg_cases=r["fg_cases"], fg_controls=r["fg_controls"], fg_neff=r["fg_neff"], mvp_phecode=m,
                          mvp_name=mvp[m]["name"] if m else "", mvp_pairing=pairing, mvp_overlap="%.2f" % jm.get(m, 0) if m else "",
                          mvp_cases_EUR=X.fmt_int(mvp[m]["cases"]) if m else "", mvp_controls_EUR=X.fmt_int(mvp[m]["controls"]) if m else "",
                          mvp_neff_EUR=X.fmt_int(nm) if m else "", allofus_phecodeX=p, allofus_name=label.get(p, {}).get("description", "") if p else "",

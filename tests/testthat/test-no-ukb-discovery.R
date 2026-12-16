@@ -8,7 +8,7 @@ test_that("the pipeline config keeps UK Biobank and the earlier model out of dis
   expect_equal(raw$project$root, "/mnt/sdg/robert/ardmr/GSEM-fin-first-then-ukb")
   expect_equal(cfg$ldsc$h2_z_source, "computed")
   expect_null(cfg$ldsc$published_h2_z_min)
-  expect_equal(cfg$ldsc$pop_prev_source, "cohort_case_fraction")
+  expect_false(any(grepl("ukb|published", readLines(file.path(project_root, "R/02_ldsc.R")), ignore.case = TRUE)))   # prevalences come from the cohorts
   expect_null(cfg$paths$neale_h2_topline)
   expect_null(cfg$bothsex_meta$het_p_min)
   expect_null(cfg$cfa$domains)

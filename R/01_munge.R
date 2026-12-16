@@ -402,13 +402,14 @@ run_munge_bothsex_meta <- function(config) {
   warnings_list <- character(0)
   n_excluded <- 0L   # traits intentionally dropped by the Neff floor (not failures)
 
-  for (i in seq_len(nrow(traits_dt))) {
+  # Each GWAS needs about 10 GB of memory and two cores (unpacking and reading).
+  results <- parallel::mclapply(seq_len(nrow(traits_dt)), mc.cores = max(1L, config$parallel$n_workers %/% 2L), mc.preschedule = FALSE, FUN = function(i) {
     trait <- traits_dt$trait[i]
     file_type <- traits_dt$file_type[i]
     file_path <- traits_dt$file_path[i]
     log_info("munge", sprintf("Processing %s bothsex_meta [%s]...", trait, file_type))
 
-    result <- tryCatch({
+    tryCatch({
       cc <- get_case_control(config, sex, trait)
       if (identical(file_type, "meta")) {
         .munge_one_meta_trait(trait, file_path, config, meta_cfg, cc, chain_path = chain_path)
@@ -425,7 +426,10 @@ run_munge_bothsex_meta <- function(config) {
                                   trait, file_type, e$message))
       list(success = FALSE, warning = sprintf("%s: %s", trait, e$message))
     })
+  })
 
+  for (result in results) {
+    if (!is.list(result)) { warnings_list <- c(warnings_list, paste(result, collapse = " ")); next }     # the child process died
     if (isTRUE(result$success)) {
       munged_files <- c(munged_files, result$munged_path)
     }
@@ -501,8 +505,10 @@ run_munge_bothsex_meta <- function(config) {
                       effect = beta, SE = se, P = pval, N = neff_scalar)]
   data.table::fwrite(munge_dt, munge_input, sep = "\t")
 
+  # GenomicSEM::munge keeps only HapMap3 variants but reads its input with read.table: give it those rows alone
   hm3_abs <- normalizePath(config$paths$hm3_snplist, mustWork = TRUE)
-  munge_input_abs <- normalizePath(munge_input, mustWork = TRUE)
+  munge_input_abs <- tempfile(paste0(trait, "_hm3_"), fileext = ".tsv"); on.exit(unlink(munge_input_abs), add = TRUE)
+  data.table::fwrite(munge_dt[SNP %in% data.table::fread(hm3_abs, select = "SNP")$SNP], munge_input_abs, sep = "\t")
   munge_trait <- paste0(prefix, trait)
   stale <- file.path(out_dir, paste0(munge_trait, ".sumstats.gz"))
   if (file.exists(stale)) file.remove(stale)

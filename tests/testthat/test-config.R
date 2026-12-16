@@ -10,7 +10,7 @@ test_that("config resolves relative paths under the supplied project root", {
 test_that("config has expected default values", {
   cfg <- read_config(file.path(project_root, "config/pipeline.yaml"),
                      root = project_root)
-  expect_equal(cfg$parallel$n_workers, 10)
+  expect_equal(cfg$parallel$n_workers, 30)
   expect_equal(cfg$ldsc$h2_z_threshold, 4.0)
   expect_equal(cfg$munge$maf_threshold, 0.01)
   expect_equal(cfg$efa$rotation, "promax")

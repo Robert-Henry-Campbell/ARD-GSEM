@@ -102,21 +102,13 @@ discover:
 
 ldsc:
   # h2 Z is measured on our own LDSC of the discovery GWAS; no published (UK Biobank) h2 is used.
-  # GenomicSEM raises n.blocks to (k+1)(k+2)/2+1 once n.traits > 18.
   h2_z_source: computed
-  max_jackknife_blocks: 1000    # GenomicSEM guardrail; caps k (1000 -> <=43 traits)
   # Entry (plan 5.3): h2 Z >= h2_z_threshold; then the disease with the lowest Z leaves while making a half-genome
   # matrix positive definite moves a genetic covariance by more than max_smoothing_se standard errors.
   h2_z_threshold: 4.0
+  h2_z_retry: 6.0          # the one retry if no model fits
   max_smoothing_se: 1.0
   max_rg: 0.9              # of two diseases above this, the one with the weaker age trend leaves, then the smaller sample
-  liability_scale: true
-  pop_prev_source: cohort_case_fraction   # case fraction of the cohorts behind each GWAS
-  min_factors_required: 2
-  # Split-sample structure validation: also run odd- and even-chromosome LDSC
-  # (GenomicSEM select="ODD"/"EVEN") -> ldsc_odd.rds / ldsc_even.rds. 03_efa discovers
-  # structure on odd; 04_cfa confirms it on the held-out even half. Adds ~2 LDSC runs.
-  chr_split: true
 
 # The rules of the published frailty model (Foote et al. 2025, doi:10.1038/s41588-025-02269-0); plan 5.3.
 efa:
@@ -127,9 +119,9 @@ efa:
 cfa:
   estimator: DWLS
   min_indicators_per_factor: 3
-  # Model choice on the even half (plan 5.3): the simplest admissible model with acceptable fit;
-  # a more complex one only for a significant chi-square difference and a CFI gain >= delta_cfi_min.
-  selection: {cfi_min: 0.90, srmr_max: 0.10, delta_cfi_min: 0.01, chisq_p: 0.05}
+  # Model choice on the even half (plan 5.3): the simplest admissible model within the limits of the Genomic SEM paper; a more
+  # complex one only for a CFI gain >= delta_cfi_min. If only CFI misses, CFI corrected for noise is used; then one retry.
+  selection: {cfi_min: 0.90, srmr_max: 0.10, delta_cfi_min: 0.01}
 
 comparison:
   mode: wald_test
@@ -213,7 +205,7 @@ plots:
   manhattan_compress_above: 30
 
 parallel:
-  n_workers: 10                      # this analysis may use up to 10 cores (Robert, 8 Dec 2026)
+  n_workers: 30                      # this analysis may use up to 30 cores (Robert, 16 Dec 2026)
   plan: multisession
 
 logging:
@@ -233,7 +225,7 @@ postgwas:
   qsnp_p: 5.0e-8
   nhat_maf_threshold: 0.10
   mhc: {chr: 6, start: 25000000, end: 35000000}
-  workers: 10
+  workers: 30
 
 # Reference files for post-GWAS stages (relative paths are under project root).
 refs:
@@ -379,7 +371,7 @@ prs:
   external_methods: [ct]   # full list: [ct, prscs, ldpred2_auto, sbayesrc]
 
 twas:
-  workers: 48
+  workers: 30
 
 scdrs:
   max_per_type: 1000   # Tabula Sapiens cells per cell_ontology_class (seeded subsample)

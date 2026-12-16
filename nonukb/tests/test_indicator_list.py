@@ -71,6 +71,12 @@ class Rule(unittest.TestCase):
         r = M.rank({"M17", "M19"}, {"hip": {"M19"}, "all": {"M17"}}, {"all": {"M17": 1.0, "M19": 1.0}, "none": {"X99": 1.0}}, w)
         self.assertEqual([(x[1], round(x[0], 3), round(x[2], 3), round(x[3], 3)) for x in r], [("all", 1.0, 0.6, 1.0), ("hip", 0.4, 0.4, 0.0)])
 
+    def test_the_other_code_list_settles_a_tie(self):
+        w = {"C43": 9.0, "Z85": 1.0}
+        r = M.rank({"C43"}, {"a, dx or hx": {"C43"}, "b, dx": {"C43"}}, {"a, dx or hx": {"C43": 1.0, "Z85": 1.0}, "b, dx": {"C43": 1.0}}, w)
+        self.assertEqual([x[1] for x in r], ["b, dx", "a, dx or hx"])
+        self.assertEqual([x[1] for x in M.rank({"C43"}, {"b": {"C43"}, "a": {"C43"}}, {}, w)], ["a", "b"])      # still tied: by code
+
     def test_no_two_diseases_share_more_than_one_code(self):
         codes = {"hernia": {"K400", "K409", "K429"}, "obstruction": {"K400", "K429", "K566"}, "ileus": {"K567"}, "t2d": {"E112", "E119"}, "ckd": {"E112", "N189"}}
         r = {"Hernia": [(1.0, "hernia")], "Obstruction": [(0.6, "obstruction"), (0.5, "ileus")], "Diabetes": [(1.0, "t2d")], "Kidney": [(0.9, "ckd")], "Empty": []}
@@ -136,11 +142,23 @@ class CommittedList(unittest.TestCase):
         with open(os.path.join(HERE, "..", "map_draft", "candidate_cohorts.tsv"), newline="") as f:
             return {r["indicator"]: r for r in csv.DictReader(f, delimiter="\t")}
 
+    def test_every_cohort_in_use_has_its_cases_and_controls(self):
+        for k, r in self.cohorts().items():
+            tot = 0
+            for used, ca, co, neff in ((True, "fg_cases", "fg_controls", "fg_neff"), (r["mvp_phecode"], "mvp_cases_EUR", "mvp_controls_EUR", "mvp_neff_EUR"),
+                                       (r["allofus_phecodeX"], "allofus_cases_EUR", "allofus_controls_EUR", "allofus_neff_EUR")):
+                if used:
+                    a, b, n = int(r[ca]), int(r[co]), int(r[neff]); tot += n
+                    self.assertLess(abs(4 * a * b / (a + b) - n), 2, (k, ca))
+            self.assertLess(abs(tot - int(r["neff_all_cohorts"])), 4, k)
+
     def test_decisions_of_16_december(self):
         c = self.cohorts(); pah, ileus = c["Pulmonary Arterial Hypertension"], c["Paralytic ileus and intestinal obstruction"]
         self.assertEqual(sum(r["meets_floor"] == "yes" for r in c.values()), 44)
         self.assertEqual((pah["mvp_phecode"], pah["meets_floor"]), ("", "no"))
         self.assertEqual((ileus["mvp_phecode"], ileus["allofus_phecodeX"], ileus["meets_floor"]), ("560", "", "yes"))
+        self.assertEqual(c["Malignant skin melanoma"]["mvp_phecode"], "172.11")
+        self.assertEqual((c["Upper digestive system diseases"]["mvp_phecode"], c["Upper digestive system diseases"]["allofus_phecodeX"]), ("", ""))
 
     def test_no_shared_codes_in_the_tracked_check(self):
         with open(os.path.join(HERE, "..", "checks", "mapping_shared_codes.tsv"), newline="") as f:
@@ -155,7 +173,7 @@ class CommittedList(unittest.TestCase):
     def test_the_rule_still_picks_finngens_own_pairs(self):
         with open(os.path.join(HERE, "..", "checks", "mapping_finngen_pairs.tsv"), newline="") as f:
             r = list(csv.DictReader(f, delimiter="\t"))
-        self.assertEqual((len(r), sum(x["finngen_phecode"] == x["our_pick"] for x in r)), (327, 305))
+        self.assertEqual((len(r), sum(x["finngen_phecode"] == x["our_pick"] for x in r)), (327, 306))
 
 
 if __name__ == "__main__":

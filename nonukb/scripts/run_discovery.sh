@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# The discovery analysis, plan phases 3 to 6, as resumable steps:
+#   agreement   does each cohort measure the same disease as FinnGen?   -> data/agreement/
+#   meta        combine the cohorts                                     -> data/meta/
+#   model       munge, LD-score regression, EFA, CFA, locked model      -> output/bothsex_meta/
+# It copies the committed code aside and runs that copy, so later edits cannot touch a running job. Start it detached:
+#   setsid nohup bash <code>/nonukb/scripts/run_discovery.sh agreement meta model > /dev/null 2>&1 < /dev/null &
+set -uo pipefail
+ROOT=/mnt/sdg/robert/ardmr/GSEM-fin-first-then-ukb; CORES=30
+if [[ "$PWD" != "$ROOT"/data/run/* ]]; then
+  SNAP="$ROOT/data/run/$(git -C "$ROOT/code" rev-parse --short HEAD)"; mkdir -p "$SNAP"
+  git -C "$ROOT/code" archive HEAD | tar -x -C "$SNAP" && cd "$SNAP" && exec bash nonukb/scripts/run_discovery.sh "$@"
+fi
+LOG="$ROOT/data/logs/run_discovery.log"; exec >> "$LOG" 2>&1
+export TMPDIR="$ROOT/data/tmp" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 ROOT
+export R_LIBS="$(ls -d "$ROOT"/code/renv/library/*/*/* | head -1)"
+say() { echo "$(date -u +%FT%TZ) $*"; }
+fail() { say "FAILED: $*"; say "exit 1"; exit 1; }
+exec 9> "$ROOT/data/logs/run_discovery.lock"; flock -n 9 || { say "another run_discovery.sh is still running; nothing started"; exit 1; }
+say "start: $* | commit $(basename "$PWD") | $CORES cores"
+(cd "$ROOT" && sha256sum --quiet -c "$ROOT/code/nonukb/checks/frozen_map.sha256") || fail "the disease list is not the frozen one"
+
+for step in "$@"; do
+  say "step $step"
+  case "$step" in
+    agreement)
+      mkdir -p "$ROOT/data/agreement"
+      awk -F'\t' 'NR==1 {for (i=1; i<=NF; i++) c[$i]=i; next} $c["meets_floor"]=="yes" {print $c["finngen_endpoint"]}' "$ROOT/map_draft/candidate_cohorts.tsv" |
+        while read -r ep; do [[ -s "$ROOT/data/agreement/$ep.rds" ]] || echo "$ep"; done |
+        xargs -r -P "$CORES" -I{} sh -c 'nice -n 10 Rscript --vanilla nonukb/scripts/check_cohorts.R "$ROOT" {} > "$ROOT/data/agreement/{}.log" 2>&1 || echo "  failed: {}"'
+      Rscript --vanilla nonukb/scripts/check_cohorts.R "$ROOT" summary || fail "$step" ;;
+    meta)
+      nice -n 10 Rscript --vanilla nonukb/scripts/run_meta.R "$ROOT" "$ROOT/data/agreement/left_out.tsv" 22 || fail "$step" ;;
+    model)
+      nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage munge,ldsc,efa,cfa --threads "$CORES" || fail "$step" ;;
+    *) fail "unknown step $step" ;;
+  esac
+done
+say "exit 0"
