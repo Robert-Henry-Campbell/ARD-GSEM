@@ -89,6 +89,13 @@ Every other match was read and raised no concern; the one-line notes are in `map
 
 ### Diseases
 
+- **Infections (proposed 16 December, on Robert's question).** Leave them out wherever GBD files them. Its communicable
+  branch is already out, but it files three infections by organ: bacterial skin disease, fungal skin disease and
+  endocarditis (GBD's definition is infective endocarditis). They are the only three on the list. Endocarditis is also a
+  poor match: 60% of what FinnGen's phenotype counts, by how often the codes are recorded, is I38, "valve unspecified",
+  which ICD-10 also uses for ordinary valve disease. The criterion is infection, not "chronic", because chronic would
+  need a judgement for stroke, kidney stones, intestinal obstruction and pressure ulcer. If agreed, the bacterial and
+  fungal entries above fall away, and `DE_660.6` is not needed.
 - **Not on the list by rule:** 16 causes without a usable FinnGen phenotype or without ICD-10 codes, each with its reason
   in `PLAN.md` section 2.4. Leukaemia is the closest miss: overlap 0.496 against a bar of 0.5.
 - **Below the sample-size floor of 5,000, All of Us included:** cervical cancer (3,498), bone cancer (3,952), motor

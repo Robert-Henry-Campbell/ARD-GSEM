@@ -102,8 +102,8 @@ heterogeneity. A cohort is left out for a disease if its genetic correlation wit
 disease is confidently below 0.8 (upper 95% confidence limit below 0.8).
 
 **Genetic covariance.** Heritabilities and genetic covariances are estimated by LD-score regression in
-Genomic SEM, with European LD scores at HapMap3 variants, a sample prevalence of 0.5 and the cohorts'
-pooled case fraction as population prevalence. Standardized results do not depend on the latter.
+Genomic SEM, with European LD scores at HapMap3 variants outside the MHC, a sample prevalence of 0.5 and the cohorts'
+pooled case fraction as population prevalence. Standardized results do not depend on it.
 
 **Which diseases enter the model.** The floor of 5,000 follows the LD-score regression authors, who
 report very noisy results below it. The heritability *Z* threshold is the lowest of 4, 5, 6, 7, 8 and 10

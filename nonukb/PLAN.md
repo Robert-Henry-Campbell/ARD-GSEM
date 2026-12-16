@@ -98,8 +98,8 @@ heart disease, 672,000 for type 2 diabetes and 449,000 for atrial fibrillation. 
 | 20 | Sample size | Decided (15 December): one N<sub>eff</sub> per disease, the sum over its cohorts; not per variant |
 | 21 | Cohort mix | Decided (15 December): that cohorts' shares differ between diseases is a limitation, stated in the methods |
 | 23 | Peripheral arterial disease | Decided (16 December): FinnGen release 13 `I9_PAD` with MVP 443.9, in place of general atherosclerosis (section 2.3) |
-| 24 | Manual review of the matches | With you (16 December). My pass is done: keep 42, change three, three for you to decide (section 2.2). Your answers go on the [review page](https://claude.ai/artifact/VgUVJRnMQRoyExvtaCBQWP) or in chat; nothing changes until then |
-| 22 | Open | (a) The cut-offs of section 2.3 (0.5 overlap, 75% inside the cause). (b) A new rule: within a cohort, no two diseases share more than one diagnosis code (section 2.2). (c) A refit that keeps only close matches, overlap of at least 0.8, as a sensitivity analysis (section 2.2). (d) Models chosen on CFI and SRMR only, with χ² reported. (e) Entry by h² Z ≥ 4 plus a positive-definite check in place of the ladder. (f) MVP standard errors: keep FinnGen's method; I have withdrawn my earlier advice to use the confidence interval (section 3.3). (g) The UK Biobank replication on our own GWAS or published ones (section 2.2). I recommend yes to (a) to (f) and our own GWAS for (g) |
+| 24 | Manual review of the matches | With you (16 December). My pass is done: keep 41, leave out three infections, change two, two for you to decide (section 2.2). Your answers go on the [review page](https://claude.ai/artifact/VgUVJRnMQRoyExvtaCBQWP) or in chat; nothing changes until then |
+| 22 | Open | **Diseases:** (a) leave out infections wherever GBD files them (bacterial and fungal skin disease, endocarditis); the matches of section 2.2. **Mapping:** (b) the cut-offs of section 2.3 (0.5 overlap, 75% inside the cause); (c) within a cohort, no two diseases share more than one diagnosis code; (d) a refit with close matches only, overlap of at least 0.8, as a sensitivity analysis. **Model** (section 5.3): (e) entry by h² Z ≥ 4 plus a positive-definite check in place of the ladder; (f) keep every disease that enters, however weakly it loads; (g) count and assign factors by the published frailty model's rule; (h) judge fit on CFI corrected for noise in the error matrix, and SRMR. **Other:** (i) MVP standard errors by FinnGen's method (section 3.3; I withdrew my earlier advice); (j) the UK Biobank replication on our own GWAS (section 2.2); (k) that the disease list comes from GBD 2021. I recommend yes to all |
 | 25 | Mapping record | Decided (16 December): the maps used and every judgement about a bad match or an implausible code are documented in `mapping.md`, and kept so |
 
 ## 1. What was weak in the UKB run, and what changes
@@ -200,7 +200,9 @@ cohort, no two diseases share more than one diagnosis code. It changes two All o
 **Manual review (your request, 16 December).** Every match is checked by hand before use: what the group counts beyond
 the FinnGen phenotype, what it misses, and its cases and prevalence in each cohort. My suggestions are in
 `map_draft/review_suggestions.tsv` and on the [review page](https://claude.ai/artifact/VgUVJRnMQRoyExvtaCBQWP). I would
-keep 42. The other six:
+keep 41 and leave out three infections: bacterial and fungal skin disease, and endocarditis (decision 22a; `mapping.md`
+section 4). The rest are below. The bacterial and fungal rows matter only if you keep infections, and then `DE_660.6` is
+needed:
 
 | Disease | What stands out | I suggest |
 |---|---|---|
@@ -868,7 +870,9 @@ About three weeks elapsed, most of it review, post-GWAS and evaluation, not coun
 ### 5.3 Structure: rules fixed in advance
 
 As implemented in `R/03_efa.R`, `R/04_cfa.R` and `R/utils.R` on 15 December (tests in
-`tests/testthat/test-model-choice.R`). Nothing is carried over from the 2026 model.
+`tests/testthat/test-model-choice.R`). No factor, loading or disease is carried over from the 2026 model. Correction
+(16 December): three cut-offs below, 0.30, 0.40 and 1.3, came with the inherited code, so they were that model's too.
+The proposal under "How many diseases" replaces them.
 
 - **Indicators.** The 48 diseases of section 2.4 that pass the power rule; one per disease.
 - **Power rule** (open: you asked on 15 December whether to replace it with h² Z ≥ 4 and a
@@ -903,6 +907,52 @@ As implemented in `R/03_efa.R`, `R/04_cfa.R` and `R/utils.R` on 15 December (tes
   2.2): fit, the correlation of loadings with discovery, `localSRMD`. Every frozen factor is reported,
   whatever this shows.
 - **No discriminant check** (dropped 15 December).
+
+**How many diseases can the model carry?** (your question, 16 December). A simulation, with no real genetic data:
+`scripts/sim_disease_number.R`, results in `checks/sim_disease_number.tsv`. It builds GWAS with a known nested structure,
+one general factor and five domains, and runs the rules on them. The 44 candidates (section 2.4, less the three
+infections and pulmonary arterial hypertension) have their real sample sizes. Heritabilities (median 5%) and loadings
+are assumed, at two strengths, so each cell gives two medians (weaker / stronger loadings; 24 runs each, 16 for the
+43 well-powered).
+
+| | 43 diseases, all well powered | Our 44, no heritability cut | Ours, h² Z ≥ 4 | Ours, h² Z ≥ 6 |
+|---|---|---|---|---|
+| Diseases in the model | 43 | 42 | 32 / 33 | 28 / 29 |
+| Domain memberships recovered, rule as written above | 100% / 100% | 0% / 0% | 0% / 0% | 58% / 0% |
+| The same, published rule (below) | 100% / 100% | 75% / 79% | 82% / 88% | 87% / 88% |
+| CFI of the exactly right model | 0.76 / 0.92 | 0.79 / 0.88 | 0.89 / 0.94 | 0.92 / 0.96 |
+| The same, corrected | 0.98 / 1.00 | 1.00 / 1.00 | 0.99 / 1.00 | 0.98 / 1.00 |
+| Corrected CFI of the one-factor model, which is wrong | 0.70 / 0.87 | 0.75 / 0.89 | 0.70 / 0.85 | 0.70 / 0.85 |
+
+1. **The number is not the problem.** With 43 well-powered diseases the structure is found every time. Published
+   precedent: a nested model of 30 frailty traits, cut from 52, with the same odd and even split (Foote et al. 2025,
+   doi:10.1038/s41588-025-02269-0; CFI 0.93, SRMR 0.07).
+2. **Weak diseases are, and nesting does not cure them.** Without a heritability cut the matrix is mostly noise. Z ≥ 4, the
+   usual cut, removes most of it. A stricter cut finds slightly more of the structure and costs four or more diseases.
+3. **The rule as written would miss the structure.** Parallel analysis with a 95th-percentile bar finds one factor at our
+   power, so no domain is formed in most runs.
+4. **The usual pass marks can reject the right model**: at Z ≥ 4 it failed in 67% of runs with the weaker loadings and 12%
+   with the stronger, nearly always on CFI. The error matrix is estimated from about 1,000 blocks of the genome for its
+   500 to 950 distinct entries, and that inflates every χ². SRMR does not tell the models apart (one factor passes 0.10 too).
+
+Proposed, all fixed before any real matrix is seen:
+
+- **Entry:** h² Z ≥ 4, one threshold. If the odd-chromosome matrix still needs smoothing above 0.025, the disease with the
+  lowest Z leaves, one at a time. Genomic SEM's limit of 43 applies to the LD-score step, which is run on the 43
+  best-measured candidates; the model then takes those that pass.
+- **No disease is dropped for loading weakly on the general factor.** Dropping them would guarantee a general factor. A
+  weak loading is reported as a finding.
+- **Factors:** as many as there are eigenvalues above 1, the first of the two rules in the frailty paper. Each disease
+  joins the domain it loads on most, at 0.30 or more; a domain needs three. A disease whose residual variance hits zero
+  leaves its domain, keeps the general factor, and the model is refitted. In the simulation this gave a usable model in
+  every run, where 17 to 42% failed without it.
+- **Fit:** CFI ≥ 0.90 and SRMR ≤ 0.10, with the χ² behind the CFI divided by its expected inflation,
+  (blocks − 1) / (blocks − entries − 2), the mean of an inverse covariance matrix estimated from that many blocks. The
+  usual CFI is reported beside it. With these rules a nested structure like the simulated one was found and passed in
+  83% and 100% of runs at Z ≥ 4; the wrong one-factor model passed in 0% and 4%.
+- **If no model passes,** the best admissible one is reported as not fitting well, and nothing is tuned.
+
+What this cannot show: whether the real data have such a structure. It says only that these rules would find it.
 
 ### 5.4 Factor GWAS on 10 CPUs
 
@@ -1034,6 +1084,8 @@ Sensitivity analyses keep the adjustment for hospital contact introduced in Nove
 | Ready-made column against European-only pooling | `scripts/pilot_published_meta.R`; outputs in `pilot/ldsc_published/` |
 | Other biobanks (section 3.7) | Delegated look-up on 8 Dec: the GBMI download manifest, GERA, PLCO and Michigan pages. Not re-checked by me |
 | All of Us dissemination policy | The policy PDF (version of 12 May 2020), read in full |
+| How many diseases the model can carry; what the factor and fit rules do | `scripts/sim_disease_number.R`; `checks/sim_disease_number.tsv` (16 Dec). Simulated data |
+| How a published nested Genomic SEM of 30 traits was built | Foote et al. 2025, doi:10.1038/s41588-025-02269-0, full text (PubMed Central) read 16 Dec |
 | How All of Us made its GWAS: phenotypes, case definition, software, covariates, quality control | Lu et al. 2026, medRxiv doi:10.64898/2026.05.08.26350964: supplement read at source on 16 Dec, main text through a delegated reading |
 | Which phecodeX version All of Us used | Its code list (`refs/allofus/meta_phenos.txt`) against the 1.0 and 1.1 files of `github.com/PheWAS/PhecodeXVocabulary` (16 Dec): one code found only in 1.0, none found only in 1.1 |
 | Our matching rule against FinnGen's published pairs; codes added, left out and shared; matches at US code frequencies | `scripts/check_mapping.py`; `checks/mapping_*.tsv` (16 Dec) |
@@ -1087,6 +1139,7 @@ refused automated download.
 | `scripts/mvp_align.R`, `data/mvp_aligned/` | Puts an MVP file on FinnGen's variants as FinnGen did; validation mode; the aligned files |
 | `aou/allofus_request.md`, `aou/allofus_request_codes.txt` | The letter for the twelve codes of 16 December; the four codes still to download |
 | `mapping.md`, `scripts/check_mapping.py`, `checks/mapping_*.tsv` | The mapping record: maps, guidance, judgements; its checks |
+| `scripts/sim_disease_number.R`, `checks/sim_disease_number.tsv` | The simulation of section 5.3 |
 | `map_draft/match_ranked.tsv` | The four best-ranked MVP and All of Us codes for each disease, scored on both code lists |
 | `map_draft/review_suggestions.tsv` | My suggestion for each match, with the reason |
 | `checks/aligned_files.tsv` | Checks of every aligned MVP and All of Us file |

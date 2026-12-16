@@ -1,8 +1,9 @@
 indicator	finngen_endpoint	verdict	suggestion	why
-Bacterial skin diseases	L12_INFECT_SKIN	change	All of Us: use DE_660.6 Cellulitis and abscess (to download)	"All of Us's ""Infection of the skin"" also holds ringworm and nail fungus, which is a separate disease on our list. Fungal cases could be up to a third of it. MVP's version leaves out unspecified skin infections and some abscesses."
+Bacterial skin diseases	L12_INFECT_SKIN	change	Leave it out: it is an infection	GBD files it by organ, so it slipped past the rule that drops infections. If you keep it, All of Us needs DE_660.6 Cellulitis and abscess, because the present match also holds ringworm and nail fungus.
+Fungal skin diseases	AB1_DERMATOPHYTOSIS	change	Leave it out: it is an infection	GBD files it by organ, so it slipped past the rule that drops infections. If you keep it, the codes are the same in all three biobanks, but MVP supplies 83% of the sample.
 Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	change	MVP: use 172.11 Melanomas of skin (10,468 cases, 2.3%)	"The automatic match, 172.1, also counts ""history of"" codes and gives 10.4%, nine times FinnGen's rate. The two codes tie on the international code list, and the US list favours 172.11. The rule would be to let the second list settle a tie. It changes no other disease."
 Paralytic ileus and intestinal obstruction	K11_ILEUS	change	Leave All of Us out, and keep FinnGen and MVP	All of Us counts obstructed hernias here, which are also in our hernia phenotype, and ulcers with obstruction. It leaves out ileus. It is 12% of the sample.
-Fungal skin diseases	AB1_DERMATOPHYTOSIS	discuss	I would keep it, pooled like the rest	MVP's rate is 23 times FinnGen's, but the diagnosis codes are identical: MVP also sees athlete's foot and nail fungus in clinics, while FinnGen has mostly hospital cases. The cost is that MVP supplies 83% of the sample, so the result would mostly describe MVP.
+Endocarditis	I9_ENDOCARD	change	Leave it out: it is an infection	GBD defines it as infective endocarditis and files it under heart disease. The FinnGen phenotype is also a poor match: most of what it counts is the code for an unspecified heart valve, which covers ordinary valve disease too.
 Upper digestive system diseases	K11_OESSTODUO	discuss	I would keep it, on FinnGen alone	"It is reflux, gastritis, ulcers and indigestion as one phenotype, and nothing in MVP or All of Us covers half of it. The closest is MVP's ""Diseases of esophagus"" (0.46), which is mostly reflux."
 Pulmonary Arterial Hypertension	I9_HYPTENSPUL	discuss	I would reject MVP's match. The disease then falls below the sample-size floor and drops out	About 50 adults per million have it, and MVP's rate is 3,900 per million. In VA hospitals, pulmonary hypertension codes on their own picked out the true disease 16% of the time. All of Us has 318 cases, too few to keep the disease above the floor without MVP.
 Osteoarthritis	M13_ARTHROSIS	keep		
@@ -38,7 +39,6 @@ Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	keep
 Interstitial lung disease and pulmonary sarcoidosis	IPF	keep		MVP's match is FinnGen's own pairing. On the US code list 504.1 Idiopathic fibrosing alveolitis is closer (0.78 against 0.22), but it has 2,448 cases against 5,815.
 Thyroid cancer	C3_THYROID_GLAND_EXALLC	keep		
 Lip and oral cavity cancer	C3_ORALCAVITY_EXALLC	keep		MVP's version also counts lip and salivary gland cancer, as GBD's does.
-Endocarditis	I9_ENDOCARD	keep		
 Pancreatic cancer	C3_PANCREAS_EXALLC	keep		
 Vascular intestinal disorders	K11_VASCINT	keep		MVP's version leaves out abnormal bowel blood vessels.
 Uterine cancer	C3_CORPUS_UTERI_EXALLC	keep		MVP did not release it.
