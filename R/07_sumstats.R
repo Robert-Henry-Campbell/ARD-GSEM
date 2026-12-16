@@ -21,6 +21,7 @@ run_sumstats <- function(config, sex) {
   }
   h2_table <- fread(h2_path)
   retained <- h2_table[pass == TRUE]$trait
+  spec_path <- file.path(config$paths$output_dir, sex, "cfa", "model_spec.rds"); if (file.exists(spec_path)) retained <- intersect(retained, readRDS(spec_path)$general_traits)   # the locked model's diseases only
 
   if (length(retained) < 2L) {
     log_fatal("sumstats", sprintf("Need >=2 retained traits, found %d", length(retained)))

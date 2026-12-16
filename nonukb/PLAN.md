@@ -106,6 +106,7 @@ heart disease, 672,000 for type 2 diabetes and 449,000 for atrial fibrillation. 
 | 25 | Mapping record | Decided (16 December): the maps used and every judgement about a bad match or an implausible code are documented in `mapping.md`, and kept so |
 | 31 | Refits | Decided (16 December), on your condition that they take under a day; together about an hour. They need no factor GWAS and cannot change the model. (a) The frozen model in FinnGen alone and in MVP alone, not in All of Us alone, where 13 of 40 GWAS reach h² Z 4. (b) The model without five diseases a reviewer may not accept as chronic diseases of ageing: intestinal obstruction, pressure ulcer, psoriasis, kidney stones and thyroid cancer. The list is fixed here, before any model is seen. (Pressure ulcer has since left the list altogether: decision 32) |
 | 32 | After the first models | Decided (16 December, 15:42), after no candidate met the limits (best: bifactor of 20 diseases, CFI 0.849, SRMR 0.086 on the even chromosomes). (a) Pressure ulcer is excluded under the existing rule against diseases defined by an exposure, here pressure; 42 diseases remain. (b) A disease may belong to more than one domain, as in the frailty paper (section 5.3, rule 4). (c) The limits stay. If the model does not reach a CFI of 0.90, it comes back to you before anything else runs |
+| 33 | The model | Decided (16 December, about 16:05). (a) The limits are CFI of at least 0.85 and SRMR of at most 0.08, and the bifactor model of the second run (19 diseases, 0.882 and 0.077) is locked; then the factor GWAS and the refits of decision 31. (b) The write-ups give CFI and SRMR without reference to a threshold, because the model search was exploratory; they therefore call it exploratory too, and leave the test of the model to UK Biobank. (c) Contact dermatitis is excluded under the rule against diseases defined by an exposure; 41 diseases remain, and the model is the same. (d) The domains are named Cardio-Renal-Metabolic, Smoking-related, Structural & Arrhythmic Cardiac, and Other |
 
 ## 1. The design, and the guidance behind it
 
@@ -961,8 +962,8 @@ with each other, has no valid solution on our data. Decision 32 followed.
 
 *After the second run* (`scripts/explore_variations.R`, `checks/variations_odd_half.txt`; odd chromosomes only). The model just tested reaches 0.894 there. A
 loading cut-off of 0.25 gives 0.896, leaving out intestinal obstruction 0.896, and both together 0.893. Letting the domains correlate has no valid solution, or
-one with a loading above 1. So no variation I tried gives a valid model at 0.90, and the threshold is what is left to decide. **Open, decision 33.** My
-proposal, made before the second run: accept a model with CFI of at least 0.85 and SRMR of at most 0.08, and report that 0.90 was the limit set first and was missed.
+one with a loading above 1. So no variation I tried gives a valid model at 0.90, and the threshold is what is left to decide. My
+proposal, made before the second run: accept a model with CFI of at least 0.85 and SRMR of at most 0.08, and report that 0.90 was the limit set first and was missed. Decision 33 followed.
 
 *What the Genomic SEM authors say about the limits.* CFI of 0.90 and SRMR of 0.10 are their "acceptable" level; they advise weighing the indices
 together, and warn that CFI can be low when many correlations are near zero (Grotzinger et al. 2019). In the same paper a model with CFI 0.848 and SRMR 0.212

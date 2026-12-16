@@ -137,7 +137,7 @@ test_that("candidate models share one indicator set and put the SNP paths on the
 stage_fixture <- function(envir = parent.frame()) {
   for (f in c("R/02_ldsc.R", "R/03_efa.R")) source(file.path(project_root, f))
   cfg <- read_config(file.path(project_root, "config/pipeline.yaml")); root <- tempfile("stages_"); withr::defer(unlink(root, recursive = TRUE), envir = envir)
-  cfg$paths$output_dir <- file.path(root, "out"); cfg$paths$manifest_dir <- file.path(root, "meta")
+  cfg$paths$output_dir <- file.path(root, "out"); cfg$paths$manifest_dir <- file.path(root, "meta"); cfg$cfa$selection <- list(cfi_min = .90, srmr_max = .10, delta_cfi_min = .01)     # limits of the test, not of the analysis
   out <- function(...) file.path(cfg$paths$output_dir, "bothsex_meta", ...); dir.create(out("ldsc"), recursive = TRUE); dir.create(cfg$paths$manifest_dir)
   put <- function(rg, se = 5e-4, even = rg, neff = 1e5) {
     for (h in c("odd", "even", "full")) {

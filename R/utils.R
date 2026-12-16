@@ -1171,6 +1171,9 @@ build_candidate_model <- function(type, indicators, domains, full = domains, gen
         collapse = "\n")
 }
 
+# Names of the factors for tables and figures (config cfa$factor_labels); a factor without one keeps its code.
+factor_label <- function(config, f) { l <- unlist(config$cfa$factor_labels)[as.character(f)]; unname(ifelse(is.na(l), as.character(f), l)) }
+
 # The factors whose SNP effects the factor GWAS estimates, per model type.
 model_factors <- function(type, domains, full = domains, general_name = "ARD") {
   switch(type, common = general_name, hierarchical = general_name, correlated = names(full),

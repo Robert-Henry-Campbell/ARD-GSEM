@@ -201,10 +201,6 @@ Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	All of Us	4	CA_130	Cancer (solid t
 Uterine cancer	C3_CORPUS_UTERI_EXALLC	All of Us	1	CA_106.21	Malignant neoplasm of endometrium	1.00	1.00	yes
 Uterine cancer	C3_CORPUS_UTERI_EXALLC	All of Us	2	CA_106.2	Malignant neoplasm of the uterus	0.89	0.63	
 Uterine cancer	C3_CORPUS_UTERI_EXALLC	All of Us	3	CA_106	Gynecological malignant neoplasms	0.36	0.18	
-Contact dermatitis	L12_OTHERCONTACT	MVP	1	939	Atopic/contact dermatitis due to other or unspecified	0.14	0.14	
-Contact dermatitis	L12_OTHERCONTACT	MVP	2	931	Contact dermatitis and other eczema due to plants [except food]	0.00	0.00	
-Contact dermatitis	L12_OTHERCONTACT	All of Us	1	DE_668.3	Contact dermatitis	0.81	0.81	
-Contact dermatitis	L12_OTHERCONTACT	All of Us	2	DE_668	Dermatitis [eczema]	0.13	0.13	
 Pancreatic cancer	C3_PANCREAS_EXALLC	MVP	1	157	Pancreatic cancer	1.00	1.00	yes
 Pancreatic cancer	C3_PANCREAS_EXALLC	All of Us	1	CA_101.8	Malignant neoplasm of the pancreas	1.00	0.76	yes
 Pancreatic cancer	C3_PANCREAS_EXALLC	All of Us	2	CA_101	Malignant neoplasm of the digestive organs	0.07	0.08	

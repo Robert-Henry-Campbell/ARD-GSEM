@@ -4,7 +4,7 @@
 suppressPackageStartupMessages({library(data.table); library(ggplot2); library(patchwork)})
 for (f in c("utils", "15_postgwas_common")) source(sprintf("R/%s.R", f)); source("~/.claude/skills/nature-analysis/scripts/nature_theme.R"); nature_set_defaults()
 a <- commandArgs(TRUE); cfg <- read_config(a[1]); sex <- "bothsex_meta"; out <- function(...) file.path(cfg$paths$output_dir, sex, ...); count <- function(x) format(x, big.mark = ",", trim = TRUE)
-fac <- postgwas_factors(cfg); name <- function(f) fifelse(f == "ARD", "General factor", sub("^F", "Domain ", f)); p_text <- function(lp) { e <- ceiling(lp); fifelse(lp < 3, sprintf("%.3f", 10^-lp), sprintf("%.1f × 10<sup>−%d</sup>", 10^(e - lp), e)) }
+fac <- postgwas_factors(cfg); name <- function(f) factor_label(cfg, f); p_text <- function(lp) { e <- ceiling(lp); fifelse(lp < 3, sprintf("%.3f", 10^-lp), sprintf("%.1f × 10<sup>−%d</sup>", 10^(e - lp), e)) }
 
 # --- Table 4: one row per factor
 qc <- fread(out("qc_filters/qc_summary.csv")); ld <- fread(out("factor_ldsc/summary.csv"))[tier == "full"]; s <- fread(out("loci/loci_summary.csv")); reg <- fread(out("loci/regions.tsv"))

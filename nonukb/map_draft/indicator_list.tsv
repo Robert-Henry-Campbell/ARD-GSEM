@@ -30,7 +30,6 @@ Non-Hodgkin lymphoma	3	Neoplasms	Burkitt lymphoma; Other non-Hodgkin lymphoma	0.
 Bladder cancer	3	Neoplasms		0.95	8.65e-07	1	10	yes		C3_BLADDER_EXALLC	Malignant neoplasm of bladder, excluding all cancers (controls excluding all cancers)	12	both	1.00	1.00	1.00	4852	378749	19162	189.21
 Kidney cancer	3	Neoplasms		1	1.62e-06	1	2	yes		C3_KIDNEY_NOTRENALPELVIS_EXALLC	Malignant neoplasm of kidney, except renal pelvis, excluding all cancers (controls excluding all cancers)	12	both	0.93	0.93	1.00	3926	378749	15542	189.11
 Uterine cancer	3	Neoplasms		0.956	4.2e-06	1	6	yes		C3_CORPUS_UTERI_EXALLC	Malignant neoplasm of corpus uteri, excluding all cancers (controls excluding all cancers)	12	female	1.00	1.00	1.00	3490	222078	13744	
-Contact dermatitis	4	Skin and subcutaneous diseases		1	1.19e-05	1	28	yes		L12_OTHERCONTACT	Other contact dermatitis	12	both	0.82	0.82	1.00	3454	432874	13706	
 Pancreatic cancer	3	Neoplasms		1	6.39e-07	1	8	yes		C3_PANCREAS_EXALLC	Malignant neoplasm of pancreas, excluding all cancers (controls excluding all cancers)	12	both	1.00	1.00	1.00	3139	378749	12452	157
 Thyroid cancer	3	Neoplasms		0.956	4.2e-06	1	1	yes		C3_THYROID_GLAND_EXALLC	Malignant neoplasm of thyroid gland, excluding all cancers (controls excluding all cancers)	12	both	1.00	1.00	1.00	2859	378749	11350	193
 Interstitial lung disease and pulmonary sarcoidosis	3	Chronic respiratory diseases		1	4.29e-07	0.9804	8	yes		IPF	Idiopathic pulmonary fibrosis	12	both	0.54	0.54	1.00	2700	494583	10741	502

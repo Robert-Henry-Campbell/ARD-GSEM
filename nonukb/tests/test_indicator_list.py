@@ -136,7 +136,7 @@ class CommittedList(unittest.TestCase):
         self.yes = [r for r in self.rows if r["candidate"] == "yes"]
 
     def test_counts(self):
-        self.assertEqual((len(self.rows), len(self.yes)), (62, 49))
+        self.assertEqual((len(self.rows), len(self.yes)), (61, 48))
         self.assertFalse({r["indicator"] for r in self.rows} & set().union(*B.EXCLUDED.values()))
 
     def test_every_candidate_passes_and_phenotypes_are_unique(self):
@@ -161,10 +161,9 @@ class CommittedList(unittest.TestCase):
 
     def test_decisions_of_16_december(self):
         c = self.cohorts(); pah, ileus = c["Pulmonary Arterial Hypertension"], c["Paralytic ileus and intestinal obstruction"]
-        self.assertEqual(sum(r["meets_floor"] == "yes" for r in c.values()), 42)
+        self.assertEqual(sum(r["meets_floor"] == "yes" for r in c.values()), 41)
         self.assertNotIn("Pruritus", c)
-        self.assertNotIn("Decubitus ulcer", c)          # defined by an exposure, pressure (Robert, after the first models)
-        self.assertEqual((c["Contact dermatitis"]["allofus_phecodeX"], c["Contact dermatitis"]["neff_all_cohorts"]), ("", c["Contact dermatitis"]["fg_neff"]))
+        self.assertFalse({"Decubitus ulcer", "Contact dermatitis"} & set(c))          # defined by an exposure (Robert, after the first models)
         self.assertEqual((pah["mvp_phecode"], pah["meets_floor"]), ("", "no"))
         self.assertEqual((ileus["mvp_phecode"], ileus["allofus_phecodeX"], ileus["meets_floor"]), ("560", "", "yes"))
         self.assertEqual(c["Malignant skin melanoma"]["mvp_phecode"], "172.11")

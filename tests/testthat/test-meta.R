@@ -103,7 +103,7 @@ test_that("the tracked cohort table has every column the meta-analysis reads, an
   co <- read_cohorts(file.path(project_root, "nonukb/map_draft/candidate_cohorts.tsv")); r <- co[meets_floor == "yes"]
   used <- c("indicator", "age_trend_tau", "finngen_endpoint", "fg_cases", "fg_controls", "mvp_phecode", "mvp_cases_EUR", "mvp_controls_EUR",
             "allofus_phecodeX", "allofus_delivered", "allofus_cases_EUR", "allofus_controls_EUR")
-  expect_true(all(used %in% names(co))); expect_equal(nrow(r), 42L); expect_true(all(r$fg_controls > 0))
+  expect_true(all(used %in% names(co))); expect_equal(nrow(r), 41L); expect_true(all(r$fg_controls > 0))
   expect_error(meta_manifest_row("X", "x", list(fg = c(100, NULL))), "missing"); expect_error(meta_manifest_row("X", "x", list(fg = c(100, NA))), "missing")
   expect_error(meta_manifest_row("X", "x", list(fg = c(100, 900), mvp = c(0, 10))), "missing")
 })

@@ -114,6 +114,5 @@ Stomach cancer	All of Us	CA_101.2	Malignant neoplasm of stomach	0.87	D00 D37 Z85
 Esophageal cancer	GBD to FinnGen	C3_OESOPHAGUS_EXALLC	Malignant neoplasm of oesophagus, excluding all cancers (controls excluding all cancers)	1.00							
 Esophageal cancer	MVP	150	Cancer of esophagus	0.99	D00 Z85		230 V10		0.71	150	Cancer of esophagus
 Esophageal cancer	All of Us	CA_101.1	Malignant neoplasm of the esophagus	0.99	D00 Z85		230 V10		0.71	CA_101.1	Malignant neoplasm of the esophagus
-Contact dermatitis	GBD to FinnGen	L12_OTHERCONTACT	Other contact dermatitis	0.82		L23 L22					
 Ovarian cancer	GBD to FinnGen	C3_OVARY_EXALLC	Malignant neoplasm of ovary, excluding all cancers (controls excluding all cancers)	1.00							
 Ovarian cancer	All of Us	CA_106.3	Malignant neoplasm of the ovary	0.88	D39 Z85		236 V10	183	0.58	CA_106.3	Malignant neoplasm of the ovary

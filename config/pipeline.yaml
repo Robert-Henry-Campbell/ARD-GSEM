@@ -119,9 +119,11 @@ efa:
 cfa:
   estimator: DWLS
   min_indicators_per_factor: 3
-  # Model choice on the even half (plan 5.3): the simplest admissible model within the limits of the Genomic SEM paper; a more
-  # complex one only for a CFI gain >= delta_cfi_min. If only CFI misses, CFI corrected for noise is used; then one retry.
-  selection: {cfi_min: 0.90, srmr_max: 0.10, delta_cfi_min: 0.01}
+  # Model choice on the even half (plan 5.3): the simplest admissible model within these limits (Robert, 16 Dec 2026, decision 33; 0.90 and
+  # 0.10 before); a more complex one only for a CFI gain >= delta_cfi_min. If only CFI misses, CFI corrected for noise; then one retry.
+  selection: {cfi_min: 0.85, srmr_max: 0.08, delta_cfi_min: 0.01}
+  # Names for tables and figures (Robert, 16 Dec 2026)
+  factor_labels: {ARD: "General factor", F1: "Cardio-Renal-Metabolic", F2: "Smoking-related", F3: "Structural & Arrhythmic Cardiac", F4: "Other"}
 
 comparison:
   mode: wald_test

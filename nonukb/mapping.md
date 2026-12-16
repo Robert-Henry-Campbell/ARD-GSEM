@@ -119,13 +119,13 @@ Every other match was read and raised no concern; the one-line notes are in `map
   pains had already failed the 75% rule.
 - **No disease defined by an exposure (decided 16 December).** Pneumoconiosis, with its subtypes silicosis, asbestosis and coal
   workers' pneumoconiosis. No FinnGen phenotype had matched it. Two causes that GBD defines by what brought them on, liver disease
-  due to alcohol and due to hepatitis C, are out already because GBD gives them no ICD-10 codes. Contact dermatitis is arguably
-  defined by an exposure too; Robert kept it in the review, on FinnGen alone, and the criterion has not been stretched to it.
+  due to alcohol and due to hepatitis C, are out already because GBD gives them no ICD-10 codes. In the review Robert had kept contact dermatitis, on FinnGen alone;
+  it left later, as below.
 - **Pressure ulcer is defined by an exposure: pressure (decided 16 December at 15:42, after the first models).** Robert judged that the
   criterion above covers it, and it left the list, which now holds 42 diseases. This came after a result: it was one of the 20 diseases of the first models,
   which no candidate fitted within the limits, and we knew that it accounted for 12% of the misfit on the odd chromosomes. The reason given is its
-  definition, not the fit. By the same reading contact dermatitis would leave too; that is open, and changes no model, because its heritability is too weak
-  to enter (*Z* 2.6).
+  definition, not the fit. Contact dermatitis followed by the same reading (Robert, 16 December, about 16:05): 41 diseases. That changes no model, because
+  its heritability is too weak to enter (*Z* 2.6).
 - **Not on the list by rule:** 13 causes without a usable FinnGen phenotype or without ICD-10 codes, each with its reason
   in `PLAN.md` section 2.4. Leukaemia is the closest miss: overlap 0.496 against a bar of 0.5.
 - **Below the sample-size floor of 5,000, All of Us included:** cervical cancer (3,498), bone cancer (3,952), motor

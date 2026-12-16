@@ -2,9 +2,9 @@
 
 **Question.** Do common age-related diseases share genetic factors when these are estimated from
 genome-wide association studies (GWAS) without UK Biobank participants, which variants act through the
-factors, and do polygenic scores for them predict disease in UK Biobank? The analysis is planned: its
-rules were fixed before any genetic correlation between diseases was seen, a pilot in four apart. Two
-changed after the first models fell short (Decisions).
+factors, and do polygenic scores for them predict disease in UK Biobank? The cohorts and
+phenotype matches were fixed before any genetic correlation between diseases was seen, a pilot in four apart. The factor model was then
+developed in an exploratory way (Decisions), and UK Biobank, held out, tests it.
 
 ## Data
 
@@ -19,12 +19,12 @@ diseases (its main level) and subtypes.
 | Non-communicable | 116 |
 | Not an infection | 112 |
 | Not a symptom or sign | 109 |
-| Not defined by an exposure | 103 |
-| A disease or subtype, not a broad group or an "other" category | 91 |
-| Subtypes folded into their disease | 62 |
-| GBD publishes ICD-10 codes | 59 |
-| A FinnGen phenotype matches | 49 |
-| Effective sample size of at least 5,000 | 42 |
+| Not defined by an exposure | 102 |
+| A disease or subtype, not a broad group or an "other" category | 90 |
+| Subtypes folded into their disease | 61 |
+| GBD publishes ICD-10 codes | 58 |
+| A FinnGen phenotype matches | 48 |
+| Effective sample size of at least 5,000 | 41 |
 
 A subtype stands for itself only where its disease is not on the list or is an "other" category. No
 disease was added or removed by hand.
@@ -34,7 +34,7 @@ disease is one FinnGen phenotype, and a participant with any of its codes is a c
 the one whose codes overlap the cause's most (shared codes over all codes), weighted by how often each is
 recorded in UK Biobank hospital data. The overlap must reach 0.5, and at least 75% of the diagnoses a
 phenotype counts must belong to the cause. The chosen phenotypes capture
-at least 80% of the cause's diagnoses for 39 of the 49 and 50 to 80% for ten. Two
+at least 80% of the cause's diagnoses for 38 of the 48 and 50 to 80% for ten. Two
 departures: acute kidney injury was left out of GBD's chronic kidney disease, and peripheral arterial disease uses
 FinnGen release 13, as release 12 lacks it.
 
@@ -42,7 +42,7 @@ FinnGen release 13, as release 12 lacks it.
 
 | Cohort | Population group | Participants | Diseases |
 |---|---|---|---|
-| FinnGen, release 12 | Finnish | 500,348 | 42 |
+| FinnGen, release 12 | Finnish | 500,348 | 41 |
 | Million Veteran Program (MVP; Verma et al. 2024) | European, by genetic ancestry | up to 451,195 | 37 |
 | All of Us, release 8 (Lu et al. 2026) | European, by genetic similarity | up to 176,523 | 39 |
 | UK Biobank (held out) | White British, about 333,000; South Asian, 8,764; Black, 7,033 | | after the model is frozen |
@@ -61,9 +61,8 @@ exist (25 of 37), except that a one-sex disease takes an analysis of that sex.
 
 Within a cohort no two diseases may share more than one code. All of Us is therefore left out of intestinal
 obstruction: its phenotype counts obstructed hernias. Upper digestive disease has no match. The author reviewed every
-match before any correlation between diseases was seen and rejected two: MVP's pulmonary arterial
-hypertension, about 80 times as common as in registries, and All of Us's contact dermatitis, 11 times as common as
-FinnGen's. In UK Biobank the FinnGen
+match before any correlation between diseases was seen and rejected one, MVP's pulmonary arterial hypertension, about 80 times as
+common as in registries. In UK Biobank the FinnGen
 phenotype's own ICD-10 list is applied to hospital records (and the cancer registry, for cancers); FinnGen's
 use of drug records (ten diseases) is not reproduced.
 
@@ -74,7 +73,7 @@ differs from FinnGen's by more than 0.2 are removed. MVP's standard errors, not 
 recomputed from the odds ratio and *P* value, as FinnGen did, or from the confidence interval where *P* is zero.
 
 **Sample sizes.** Effective sample size is 4 / (1/cases + 1/controls), summed over cohorts. Its median is
-100,896 (interquartile range 30,494 to 273,902; range 12,418 to 830,546). There was no power calculation.
+101,549 (interquartile range 39,771 to 273,931; range 12,418 to 830,546). There was no power calculation.
 
 **Ethics and population groups.** Discovery uses summary statistics from cohorts that each obtained
 ethical approval and consent. UK Biobank has approval from the North West Multi-centre Research Ethics
@@ -118,12 +117,9 @@ loading in the correlated and hierarchical models, and only the general factor i
 disease whose residual variance reaches zero leaves its domains and the model is refitted. A model is admissible if, on
 the even chromosomes and on the full genome, no residual is at zero and no standardized loading exceeds 1.
 
-**Fit.** The limits are those of the Genomic SEM authors: a comparative fit index (CFI) of at least 0.90
-and a standardized root mean square residual (SRMR) of at most 0.10. The simplest admissible
-model meeting them is taken, unless a more complex one gains 0.01 in CFI. If only CFI falls short, it is
-recomputed with both χ² corrected for noise in the estimated sampling covariance (Hartlap et al. 2007), and
-both values are reported. Failing that, the analysis is repeated once with entry at *Z* of at least 6; failing
-that, there is no model and no factor GWAS.
+**Fit.** Fit on the even chromosomes is described by the comparative fit index (CFI) and the standardized root mean square
+residual (SRMR). The simplest admissible model is taken unless a more complex one gains 0.01 in CFI. It is then refitted on the
+full genome and frozen.
 
 **Checks on the frozen model.** It is refitted in FinnGen alone and in MVP alone; with overlaps of at least 0.8 only; with FinnGen's published meta-analysis, which adds MVP's other ancestry groups; with MVP variants of
 imputation *r*² of at least 0.9; by maximum likelihood; without the six one-sex diseases; and without four arguably not chronic
@@ -146,11 +142,11 @@ diagnoses and death (Cox regression). Injuries are a negative control.
 - **Three exclusions, wherever GBD files them.** *No infectious disease:* bacterial
   and fungal skin disease and endocarditis leave too, though GBD files them by organ. *No symptom or sign, only
   diseases:* pruritus, low back pain and neck pain. *No disease defined by an exposure:* the pneumoconioses, such as
-  silicosis and coal workers' lung, and pressure ulcer. To GBD, hypertension, heart failure and obesity are not causes.
-- **Two changes after the first result.** The first models missed the CFI limit (best: bifactor, 20 diseases, CFI
-  0.849, SRMR 0.086). Pressure ulcer was excluded as defined by an exposure. Diseases were allowed several
-  domains, as in Foote et al.; before, each had only that of its largest loading, which can inflate the general factor. The limits did
-  not change.
+  silicosis and coal workers' lung, pressure ulcer and contact dermatitis. To GBD, hypertension, heart failure and obesity are not causes.
+- **Exploratory development of the model.** A first set of candidates confined each disease to one domain (best: bifactor, 20 diseases, CFI
+  0.849, SRMR 0.086 on the even chromosomes). Diseases were then allowed several domains, as in Foote et al., because
+  omitting a real second loading can inflate the general factor; pressure ulcer and contact dermatitis were excluded as defined by an exposure. Because these changes followed
+  a fit on the even chromosomes, fit there is not an independent test of the final model. UK Biobank is.
 - **The 75% rule.** Set after seeing the matches, before any genetic result, it removes tooth loss and liver
   cancer, whose nearest phenotypes are wider conditions.
 - **European groups only.** LD-score regression assumes one ancestry.
@@ -171,5 +167,5 @@ phenotype matches and drafted this text. Checks run: the meta-analysis code repr
 meta-analysis from its inputs (effects correlate 0.999999); the MVP processing
 reproduces FinnGen's (0.999999); known risk alleles point the expected way in All of Us;
 and the factor code recovers a simulated structure. The author chose the cohorts, the disease rule, the
-hold-out and the evaluation, reviewed every phenotype match, approved the model rules, which Claude proposed, before the analysis
-began, and decided the two later changes. Claude set the agreement rule between cohorts at the author's request.
+hold-out and the evaluation, reviewed every phenotype match, approved the model rules, which Claude proposed, and
+decided the later changes. Claude set the agreement rule between cohorts at the author's request.

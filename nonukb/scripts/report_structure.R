@@ -26,7 +26,7 @@ spec <- readRDS(out("cfa/model_spec.rds")); r <- as.data.table(readRDS(out("cfa/
 L <- r[, .(factor = lhs, trait = rhs, loading = as.numeric(STD_All), se = as.numeric(STD_Genotype_SE))][, `:=`(flip = sign(sum(loading))), by = factor][, loading := loading * flip][, `:=`(lo = loading - 1.96 * se, hi = loading + 1.96 * se, p = 2 * pnorm(-abs(loading / se)))]
 dom <- rbindlist(lapply(names(spec$domains), function(d) data.table(domain = d, trait = spec$domains[[d]]))); if (!nrow(dom)) dom <- data.table(domain = character(), trait = character()); ord <- data.table(trait = spec$general_traits)[, domain := dom$domain[match(trait, dom$trait)]]
 key <- if ("ARD" %in% L$factor) L[factor == "ARD", .(trait, k = loading)] else L[, .(k = max(loading)), by = trait]; ord <- merge(ord, key, by = "trait", all.x = TRUE)[order(domain, -k, na.last = TRUE)]
-fac <- c(intersect("ARD", L$factor), setdiff(unique(L$factor), "ARD")); fname <- function(f) fifelse(f == "ARD", "General factor", sub("^F", "Domain ", f))
+fac <- c(intersect("ARD", L$factor), setdiff(unique(L$factor), "ARD")); fname <- function(f) factor_label(cfg, f)
 cat("\n**Table 3. Standardized loadings of the locked model (95% CI), full genome.**\n\n| Disease |", paste(fname(fac), collapse = " | "), "|\n|---|", strrep("---|", length(fac)), "\n", sep = "")
 for (t in ord$trait) cat("|", name(t), "|", paste(vapply(fac, function(f) { x <- L[trait == t & factor == f]; if (nrow(x)) sprintf("%.2f (%.2f to %.2f)", x$loading, x$lo, x$hi) else "" }, ""), collapse = " | "), "|\n")
 sec <- L[factor == "ARD" & !trait %in% spec$general_traits]; if (nrow(sec)) invisible(sec[, cat(sprintf("| %s (domain) | %.2f (%.2f to %.2f) |\n", fname(trait), loading, lo, hi), sep = "")])
