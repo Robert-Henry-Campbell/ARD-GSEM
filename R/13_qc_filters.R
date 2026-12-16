@@ -70,17 +70,31 @@ read_factor_gwas <- function(config, sex, all_factors, keep_factors, workers = 8
   out
 }
 
+# GRCh38 -> GRCh37 strand of each position: "+", "-", or NA unless it maps exactly once.
+lift_strand <- function(chr, pos, chain_path) {
+  out <- rep(NA_character_, length(pos)); if (!length(pos)) return(out)
+  gr <- GenomicRanges::GRanges(paste0("chr", chr), IRanges::IRanges(as.integer(pos), width = 1L), strand = "+", i = seq_along(pos))
+  l <- unlist(rtracklayer::liftOver(gr, rtracklayer::import.chain(chain_path))); once <- tabulate(l$i, length(pos))[l$i] == 1L
+  out[l$i[once]] <- as.character(GenomicRanges::strand(l))[once]; out
+}
+is_palindrome <- function(a1, a2) paste0(a1, a2) %in% c("AT", "TA", "CG", "GC")
+
 # Frequency of A1 in the discovery cohorts (participant-weighted), and whether A1 is GRCh38's reference allele. A cohort's frequencies
 # are those of its whole sample, so the largest disease with all three cohorts serves for every factor. GenomicSEM's MAF column is the
-# 1000G minor-allele frequency, not A1's.
+# 1000G minor-allele frequency, not A1's. strand_flipped: an A/T or C/G variant where GRCh38 and GRCh37 run on opposite strands. The
+# lift moved its position but kept GRCh38's letters, and Genomic SEM matches letters, so its effects and frequency belong to the other
+# allele (found 16 Dec 2026: rs72704264); EAF_A1 is corrected here and the effects in run_qc_filters().
 discovery_allele_annotation <- function(info, config) {
   env <- new.env(); load(file.path(config$paths$manifest_dir, "bothsex_meta_manifest.rda"), envir = env); man <- as.data.table(get(ls(env)[1L], envir = env))
-  d <- man[fg_n_cases > 0 & mvp_n_cases > 0 & aou_n_cases > 0][order(-neff)][1L]; af <- c("fg_af_alt", "mvp_af_alt", "aou_af_alt")
+  d <- man[fg_n_cases > 0 & mvp_n_cases > 0 & aou_n_cases > 0][order(-neff)][1L]; af_cols <- c("fg_af_alt", "mvp_af_alt", "aou_af_alt")
   f <- file.path(config$paths$sumstats_dir, "bothsex_meta", paste0(d$phenotype, "_meta_out.tsv.gz")); log_info("qc_filters", sprintf("allele frequencies from the discovery cohorts (%s)", d$phenotype))
-  x <- fread(cmd = paste("zcat", shQuote(f)), select = c("rsid", "REF", "ALT", af), na.strings = c("NA", ""), showProgress = FALSE)
-  x[, p := nweighted_meta_af(as.matrix(x[, ..af]), c(d$fg_n_cases + d$fg_n_controls, d$mvp_n_cases + d$mvp_n_controls, d$aou_n_cases + d$aou_n_controls))]
+  x <- fread(cmd = paste("zcat", shQuote(f)), select = c("#CHR", "POS", "rsid", "REF", "ALT", af_cols), na.strings = c("NA", ""), showProgress = FALSE); setnames(x, c("#CHR", "POS"), c("CHR38", "POS38"))
+  x[, p := nweighted_meta_af(as.matrix(x[, ..af_cols]), c(d$fg_n_cases + d$fg_n_controls, d$mvp_n_cases + d$mvp_n_controls, d$aou_n_cases + d$aou_n_controls))]
   m <- x[info[, .(row = .I, rsid = SNP, A1, A2)], on = "rsid", nomatch = NULL, allow.cartesian = TRUE][(A1 == REF & A2 == ALT) | (A1 == ALT & A2 == REF)][!duplicated(row)]
-  out <- data.table(a1_is_ref38 = rep(NA, nrow(info)), EAF_A1 = NA_real_); out[m$row, `:=`(a1_is_ref38 = m$A1 == m$REF, EAF_A1 = fifelse(m$A1 == m$ALT, m$p, 1 - m$p))][]
+  m[, flip := FALSE]; m[is_palindrome(A1, A2), flip := lift_strand(CHR38, POS38, config$bothsex_meta$chain_file) %in% "-"]
+  out <- data.table(a1_is_ref38 = rep(NA, nrow(info)), EAF_A1 = NA_real_, strand_flipped = FALSE)
+  out[m$row, `:=`(a1_is_ref38 = m$A1 == m$REF, EAF_A1 = fifelse(m$A1 == m$ALT, m$p, 1 - m$p), strand_flipped = m$flip)]
+  out[strand_flipped == TRUE, `:=`(a1_is_ref38 = !a1_is_ref38, EAF_A1 = 1 - EAF_A1)][]
 }
 
 # Is A1 the GRCh37 reference base? From the sequence, one chromosome at a time; NA where neither allele is.
@@ -188,7 +202,10 @@ run_qc_filters <- function(config, sex) {
   err <- !(is.na(gw$error) | gw$error == "0")
 
   alle <- discovery_allele_annotation(info, config); alle[, a1_is_ref := a1_is_hg19_ref(info, config$refs$hg19_fasta)]
-  audit <- c(frequency_found = mean(!is.na(alle$EAF_A1)), reference_base_found = mean(!is.na(alle$a1_is_ref)), same_reference_in_both_builds = alle[, mean(a1_is_ref == a1_is_ref38, na.rm = TRUE)])
+  audit <- c(frequency_found = mean(!is.na(alle$EAF_A1)), reference_base_found = mean(!is.na(alle$a1_is_ref)), same_reference_in_both_builds = alle[, mean(a1_is_ref == a1_is_ref38, na.rm = TRUE)],
+             palindromes_resigned = sum(alle$strand_flipped))
+  log_info(stage, sprintf("%d A/T or C/G variants lie where GRCh38 and GRCh37 run on opposite strands: their effects are re-signed and their frequencies flipped", sum(alle$strand_flipped)))
+  sgn <- fifelse(alle$strand_flipped, -1, 1)
   log_info(stage, sprintf("A1 frequency found for %.2f%% of SNPs; GRCh37 reference base for %.2f%%; GRCh38's reference is the same at %.3f%%", 100 * audit[[1]], 100 * audit[[2]], 100 * audit[[3]]))
 
   bim <- fread(paste0(bfile, ".bim"), header = FALSE, select = 2L, col.names = "SNP")
@@ -207,7 +224,7 @@ run_qc_filters <- function(config, sex) {
     g <- gw$factors[[f]]
     dt <- data.table(SNP = info$SNP, CHR = info$CHR, BP = info$BP, A1 = info$A1, A2 = info$A2,
                      a1_is_ref = alle$a1_is_ref, MAF = info$MAF, EAF_A1 = alle$EAF_A1,
-                     beta = g$est, SE = suppressWarnings(as.numeric(g$SE)), Z = g$Z_Estimate,
+                     beta = sgn * g$est, SE = suppressWarnings(as.numeric(g$SE)), Z = sgn * g$Z_Estimate,
                      P = g$Pval_Estimate, Q_SNP = g$Q_SNP, Q_SNP_df = g$Q_SNP_df,
                      Q_SNP_pval_gsem = g$Q_SNP_pval, Z_smooth = g$Z_smooth, warn_class = cls,
                      flag_error = err, is_mhc = is_mhc, is_chrX = info$CHR == 23L, in_1000g = in_1000g)
