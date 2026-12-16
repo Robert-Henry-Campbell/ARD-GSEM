@@ -53,6 +53,10 @@ disease and cohort), `checks/mapping_shared_codes.tsv`, `checks/aligned_files.ts
 
 ## 4. Judgements
 
+**Robert's manual review.** Asked for on 16 December (00:48) with case counts and prevalence for every match; presented on a review
+page the same day. He settled the doubtful matches in the chat, but has not signed off the 44 rows. The run was stopped before the
+factor analysis so that he can, with no model seen by anyone.
+
 **Status:** *decided* by Robert; *proposed* by Claude and waiting for Robert; *accepted*: a known imperfection, kept and
 disclosed; *follows from the rule*: what a rule fixed beforehand gives.
 
@@ -87,7 +91,7 @@ disclosed; *follows from the rule*: what a rule fixed beforehand gives.
 | 16 Dec | Hernia, All of Us | Left out by the agreement rule: genetic correlation with FinnGen 0.60 (SE 0.05). It was 11% of the sample. MVP's (0.74, SE 0.05) stays: its upper limit is above 0.8 | Follows from the rule |
 | 16 Dec | Pruritus, All of Us | Left out by the agreement rule: 0.12 (SE 0.20). It was 23% of the sample | Follows from the rule |
 | 16 Dec | Stomach cancer, All of Us | Left out by the agreement rule, on the line: -0.40 (SE 0.52). It was 7% of a sample too small for the model in any case (heritability Z of 1.6 in FinnGen) | Follows from the rule |
-| 16 Dec | Contact dermatitis, All of Us | Looked at first, as noted above: 0.65 (SE 0.24). Not confidently below 0.8, so it stays | Follows from the rule |
+| 16 Dec | Contact dermatitis, All of Us | Looked at again, as noted above. The agreement rule keeps it (genetic correlation 0.65, SE 0.24), but it looks like another condition: 7.5% of All of Us against 0.69% of FinnGen, and at FinnGen's three lead regions its effects are 0.03 of FinnGen's, where the median match shows 0.63 and the next lowest 0.31. Leave All of Us out. FinnGen alone (effective sample 13,706, heritability *Z* 2.5) is probably too weak to enter the model | Proposed, waiting |
 
 Every other match was read and raised no concern; the one-line notes are in `map_draft/review_suggestions.tsv`.
 

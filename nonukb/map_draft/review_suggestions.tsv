@@ -1,4 +1,5 @@
 indicator	finngen_endpoint	verdict	suggestion	why
+Contact dermatitis	L12_OTHERCONTACT	change	Leave All of Us out. The disease then rests on FinnGen alone and is probably too weak to enter the model	"All of Us's group includes the old US code 692.9, ""contact dermatitis and other eczema, unspecified cause"", and is 11 times as common as FinnGen's. At FinnGen's three strongest regions it shows almost no effect: 0.03 of FinnGen's, where other matches typically show 0.63. The genetic correlation is too uncertain for the rule to decide. All of Us would be 77% of the sample."
 Osteoarthritis	M13_ARTHROSIS	keep		
 Diabetes mellitus	T2D	keep		
 Ischemic heart disease	I9_IHD	keep		All of Us codes angina separately, so its version leaves angina out.
@@ -24,11 +25,10 @@ Alzheimer's disease and other dementias	F5_DEMENTIA	keep		MVP withheld its menta
 Tracheal, bronchus, and lung cancer	C3_BRONCHUS_LUNG_EXALLC	keep		
 Colon and rectum cancer	C3_COLORECTAL_EXALLC	keep		
 Paralytic ileus and intestinal obstruction	K11_ILEUS	keep		All of Us is left out: its version counts obstructed hernias, which are in our hernia phenotype.
-Pruritus	L12_PRURITUS	keep		A symptom, but on GBD's list as a disease.
+Pruritus	L12_PRURITUS	keep		A symptom, but on GBD's list as a disease. All of Us is out, so it rests on FinnGen and MVP.
 Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	keep		Decided 16 December: MVP's narrower code, 172.11. The broader 172.1 also counts people with only a history of melanoma, 10.4% of MVP against 1.1% of FinnGen.
 Bladder cancer	C3_BLADDER_EXALLC	keep		
 Parkinson's disease	G6_PARKINSON	keep		
-Contact dermatitis	L12_OTHERCONTACT	keep		No MVP phenotype covers half of it. All of Us supplies 77% of the sample, and its older code also covers unspecified eczema.
 Non-Hodgkin lymphoma	C3_NONHODGKIN_EXALLC	keep		
 Decubitus ulcer	L12_DECUBITANSULCERANDPRESSURE	keep		MVP's rate is nearly five times FinnGen's, probably because of spinal injury and long-term care.
 Kidney cancer	C3_KIDNEY_NOTRENALPELVIS_EXALLC	keep		
@@ -40,6 +40,6 @@ Vascular intestinal disorders	K11_VASCINT	keep		MVP's version leaves out abnorma
 Uterine cancer	C3_CORPUS_UTERI_EXALLC	keep		MVP did not release it.
 Brain and central nervous system cancer	C3_BRAIN_EXALLC	keep		
 Multiple myeloma	C3_MULT_MYELOMA_EXALLC	keep		
-Stomach cancer	C3_STOMACH_EXALLC	keep		
+Stomach cancer	C3_STOMACH_EXALLC	keep		Too rare to enter the model in any case.
 Esophageal cancer	C3_OESOPHAGUS_EXALLC	keep		
 Ovarian cancer	C3_OVARY_EXALLC	keep		MVP did not release it.

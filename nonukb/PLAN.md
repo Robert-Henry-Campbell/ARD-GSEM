@@ -2,8 +2,8 @@
 
 Plan, 8 December 2026, last revised 16 December after your last answers, when you said to start (decisions 8, 9 and 22 to 30). The methods as they now stand are in
 `methods.md` and the results in `results.md`; this plan keeps the reasoning, the options considered and the
-decisions. Status: started on 16 December at your word, on 30 cores, with every rule below fixed and coded first. Before
-that nothing had been run except the look-ups in section 8, the draft code map and review in `map_draft/`, the All of Us
+decisions. Status: started on 16 December at your word, on 30 cores, with every rule below fixed and coded first; paused
+before the factor analysis until you finish the manual review of the matches (section 5.2). Before the start nothing had been run except the look-ups in section 8, the draft code map and review in `map_draft/`, the All of Us
 phenotype list in `aou/`, pilots on four diseases (sections 3.3, 3.4, 3.5 and 5.4) and the downloads of
 section 4.
 
@@ -855,7 +855,9 @@ Phases 3 to 8 run as one chain, `scripts/run_discovery.sh`, from a committed ver
 | 11 | Evaluation in UKB (section 6) | — | 2 days |
 | 12 | Figures, methods, results | — | 1–2 days |
 
-**Started** on 16 December at your word. The hold of 9 December is over.
+**Started** on 16 December at your word. Phases 3 and 4 and the LD-score regressions of phase 5 are done. **Paused** the same day
+before the exploratory factor analysis, also at your word, until you have finished the manual review of the matches. Nobody has
+seen a factor, a model or, beyond the four-disease pilot of 8 December, a correlation between two diseases.
 
 About three weeks elapsed, most of it review, post-GWAS and evaluation, not counting any wait for All of Us. More CPUs shorten phases 3, 9 and
 10, which scale with cores.
