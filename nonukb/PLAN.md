@@ -51,8 +51,8 @@ participants plus the South Asian and Black samples used before.
    2.3). Every non-communicable disease whose incidence rises with age, in at least 95% of countries, is in if a
    FinnGen phenotype matches it and the cohorts together reach N<sub>eff</sub> 5,000. The h² Z measured on the data
    then decides. At most 43 traits. Whether the ladder and the ceiling stay is open (section 5.3).
-6. **All of Us is in hand for 37 of the 47 diseases that have a matching phenotype there.** Ten more files are to be
-   requested (section 3.2).
+6. **All of Us is in hand for 37 of the 47 diseases that have a matching phenotype there.** The other ten, and two that
+   may lift a disease over the sample-size floor, are to be downloaded now (section 3.2).
 7. **The factor GWAS takes about an hour on one core, not weeks.** A closed-form estimator agreed with
    `userGWAS` in a software test at a tiny fraction of the cost, and is validated afresh on the frozen model
    before use (section 5.4). Ten CPUs are enough for the whole plan.
@@ -80,7 +80,7 @@ heart disease, 672,000 for type 2 diabetes and 449,000 for atrial fibrillation. 
 | 2 | FinnGen control exclusions | Decided: no correction (section 3.5) |
 | 3 | FinnGen release | Decided: 12, the release of FinnGen's harmonised FinnGen–MVP files (section 3.1) |
 | 4 | Meta-analysis | Decided: our own, inverse-variance weighted, European-ancestry cohorts only. FinnGen's ready-made column is the sensitivity analysis (section 3.3) |
-| 5 | All of Us | Decided: a third cohort. 47 files delivered on 15 December pass every check; 37 are in use. Ten more codes to request for option B (`aou/allofus_request.md`; section 3.2) |
+| 5 | All of Us | Decided: a third cohort. 47 files delivered on 15 December pass every check; 37 are in use. Twelve more to download now, while your large-download exemption is open (16 December; `aou/allofus_request_codes.txt`; section 3.2) |
 | 6 | What happens if All of Us is late | Decided (9 December): we wait for it, with no cut-off date, and nothing starts until you say so (section 3.2) |
 | 7 | MVP for the diseases FinnGen did not pair | Decided: added. Twelve of the 18 can be paired by the rule used for All of Us, worth 1.29 million N<sub>eff</sub>; six have no MVP phenotype (section 3.6). Files downloaded and aligned |
 | 8 | Which MVP analysis | Decided: the published, genetic-ancestry analysis for all 43 MVP phenotypes, through our own script. FinnGen's MVP columns are not used in the main analysis (section 3.1). My proposal within it: a one-sex disease takes our match, an analysis of that sex, which changes breast cancer only (174.11 in place of FinnGen's both-sex pair) |
@@ -441,11 +441,17 @@ listed at the end of this section.
   the egress threshold needs a Large Download Request (a summary of the data and a statement that no
   participant-level data are included), and an unannounced large download suspends the account automatically.
 
-**The request.** The first one (47 codes, 9 December) was delivered on 15 December; 37 of its files are in use. Option B
-needs ten more codes, or nine if pulmonary arterial hypertension goes, so please send it after the review of section 2.2: `aou/allofus_request.md` is the letter and `aou/allofus_request_codes.txt` the codes alone. It
-asks for the same things as the first: the European group only, variants with minor-allele frequency of at least
-0.5%, allele frequency in the whole sample and never by case status, and case and control totals. Until they
-arrive, those ten diseases rest on FinnGen and MVP (contact dermatitis on FinnGen alone).
+**The request.** The first one (47 codes, 9 December) was delivered on 15 December; 37 of its files are in use. Twelve
+more are needed, and you will download them now, while your large-download exemption is open, rather than after the
+review of section 2.2: `aou/allofus_request_codes.txt` (codes alone) and `aou/allofus_request.md` (letter). Ten are
+the matches of diseases on the list. Two (motor neuron disease, `NS_323`; bone cancer, `CA_104.1`) decide
+whether a disease reaches the sample-size floor: it would take about 590 and 610 cases in All of Us. The files are
+like the first ones: the European group only, variants with minor-allele frequency of at least 0.5%, allele frequency
+in the whole sample and never by case status, and case and control totals. Until they arrive, the ten diseases rest
+on FinnGen and MVP (contact dermatitis on FinnGen alone).
+
+Three more would matter only if you loosened the cut-offs of section 2.3: `CA_121.21` (leukaemia, whose FinnGen
+phenotype misses the 0.5 overlap by 0.004), `CA_101.6` (liver cancer) and `MS_715` (neck pain).
 
 **The European-group GWAS, not All of Us's own meta-analysis.** All of Us also publishes a meta-analysis
 across its ancestry groups for each phenotype. It is not what we take. A meta-analysis of meta-analyses is
@@ -782,7 +788,7 @@ in use, and checked for integrity, columns and row count.
 |---|---|---|---|
 | FinnGen | 48 files | 21 GB | `data/slim/`. The 12 new ones (16 December) are FinnGen's own files, with no UK Biobank column; peripheral arterial disease is release 13 |
 | MVP, published (GIA) analysis | 43 files | 25 GB, and 7 GB aligned | `data/mvp/`, `data/mvp_aligned/`. Byte ranges inside dbGaP's archives (`scripts/fetch_mvp.py`) |
-| All of Us, European group | 37 of 47 files | 12 GB | `data/allofus/`; aligned in `data/aou_aligned/`. Ten more to request |
+| All of Us, European group | 37 of 47 files | 12 GB | `data/allofus/`; aligned in `data/aou_aligned/`. Twelve more to download |
 | Not in use | | 38 GB | Files of diseases no longer on the list, kept; nothing reads them |
 
 Working space for GenomicSEM inputs, SNP tables, GWAS output and scores: about 150 GB at peak.
@@ -1063,7 +1069,7 @@ phecodeX phenotypes were built from the same map files as the public repository.
 | `code/nonukb/checks/` | Logs of the known-answer checks |
 | `scripts/fetch_mvp.py`, `data/mvp/` | Fetches single MVP files out of dbGaP's archives; the files |
 | `scripts/mvp_align.R`, `data/mvp_aligned/` | Puts an MVP file on FinnGen's variants as FinnGen did; validation mode; the aligned files |
-| `aou/allofus_request.md`, `aou/allofus_request_codes.txt` | The ten further All of Us codes: as a letter, and alone |
+| `aou/allofus_request.md`, `aou/allofus_request_codes.txt` | The twelve further All of Us codes: as a letter, and alone |
 | `map_draft/match_ranked.tsv` | The four best-ranked MVP and All of Us codes for each disease, scored on both code lists |
 | `map_draft/review_suggestions.tsv` | My suggestion for each match, with the reason |
 | `checks/aligned_files.tsv` | Checks of every aligned MVP and All of Us file |

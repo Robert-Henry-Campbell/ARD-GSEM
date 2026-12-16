@@ -13,7 +13,8 @@ US list adds "history of" and "uncertain behaviour" codes. A one-sex disease is 
 sex. Robert reviews every match by hand before use. No UK Biobank genotype, GWAS or model is read.
 
 Writes map_draft/candidate_cohorts.tsv, map_draft/match_ranked.tsv (the runners-up) and
-aou/allofus_request_codes.txt (codes not yet delivered, for diseases that reach the sample-size floor).
+aou/allofus_request_codes.txt (matched codes not yet delivered, diseases below the sample-size floor included:
+their All of Us cases may lift them over it).
 
   python3 -I scripts/match_cohorts.py --refs refs --gwas /mnt/sdg/robert/ardmr/GWAS --map map_draft --out aou \\
       --aou-counts data/logs/aou_verify.tsv
@@ -129,7 +130,7 @@ def main():
         wr = csv.writer(f, delimiter="\t")
         wr.writerow(["indicator", "finngen_endpoint", "cohort", "rank", "code", "name", "overlap_who", "overlap_us", "picked"])
         wr.writerows(ranked)
-    need = [r for r in rows if r["allofus_delivered"] == "no" and r["meets_floor"] == "yes"]
+    need = [r for r in rows if r["allofus_delivered"] == "no"]
     with open(os.path.join(a.out, "allofus_request_codes.txt"), "w") as f:
         f.write("".join(r["allofus_phecodeX"] + "\n" for r in need))
     print("candidates %d | MVP %d (%d FinnGen's pairs) | All of Us %d, of which %d delivered and %d to request | below the floor %d" %
