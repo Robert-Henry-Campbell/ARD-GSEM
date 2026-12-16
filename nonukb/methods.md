@@ -98,7 +98,7 @@ controls and linkage disequilibrium could appear as shared structure.
 ## Statistical analysis
 
 **Meta-analysis.** Cohorts are combined by fixed-effect inverse-variance weighting, with Cochran's *Q* for
-heterogeneity. A cohort is left out of a disease if the upper 95% confidence limit of its genetic
+heterogeneity. A cohort is left out of a disease if the upper 95% confidence limit (Fieller's) of its genetic
 correlation with FinnGen's GWAS is below 0.8.
 
 **Genetic covariance.** Heritabilities and genetic covariances are estimated by LD-score regression in Genomic

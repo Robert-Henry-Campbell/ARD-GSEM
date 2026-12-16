@@ -71,25 +71,26 @@ meta_manifest_row <- function(trait, disease, counts, age_trend_tau = NA_real_) 
 }
 
 # --- Does a cohort's GWAS measure the same disease as FinnGen's? (plan section 3.3) -----------------------------------------
-# Genetic correlations from an LD-score regression. The standard error is the delta method over the three jackknifed estimates
-# (covariance and both heritabilities). NA where a heritability is not positive.
-rg_table <- function(ld) {
+# The rule (decided 15 Dec 2026): a cohort leaves a disease if its genetic correlation with FinnGen's GWAS is confidently below 0.8,
+# that is, if the upper 95% limit is. The limit is Fieller's: is covariance - 0.8 sqrt(h2 x h2) below zero, given the jackknifed errors
+# of all three? (The usual limit, rg + 1.96 se, errs more often when a heritability is weak: 3 to 8% at the boundary, against 2 to 4%.)
+# A correlation that cannot be estimated gives no such confidence: that cohort stays, with the small weight its size gives it.
+rg_table <- function(ld, min_rg = 0.8) {
   k <- nrow(ld$S); nm <- colnames(ld$S); ij <- which(lower.tri(ld$S, diag = TRUE), arr.ind = TRUE); at <- function(a, b) which(ij[, 1] == max(a, b) & ij[, 2] == min(a, b))
   rbindlist(apply(utils::combn(k, 2L), 2L, function(p) {
-    v <- c(at(p[1], p[2]), at(p[1], p[1]), at(p[2], p[2])); h <- diag(ld$S)[p]; rg <- se <- NA_real_
-    if (all(h > 0)) { rg <- ld$S[p[1], p[2]] / sqrt(prod(h)); g <- c(1 / sqrt(prod(h)), -rg / (2 * h)); se <- sqrt(drop(g %*% ld$V[v, v] %*% g)) }
-    data.table(a = nm[p[1]], b = nm[p[2]], rg, se, intercept = ld$I[p[1], p[2]])
+    v <- c(at(p[1], p[2]), at(p[1], p[1]), at(p[2], p[2])); V <- ld$V[v, v]; h <- diag(ld$S)[p]; s <- sqrt(prod(pmax(h, 0))); x <- ld$S[p[1], p[2]]
+    err <- function(r) sqrt(drop(c(1, -r * s / (2 * h)) %*% V %*% c(1, -r * s / (2 * h))))       # of covariance - r sqrt(h2 x h2), delta method
+    if (s > 0) data.table(a = nm[p[1]], b = nm[p[2]], rg = x / s, se = err(x / s) / s, z_below = (x - min_rg * s) / err(min_rg), intercept = ld$I[p[1], p[2]])
+    else data.table(a = nm[p[1]], b = nm[p[2]], rg = NA_real_, se = NA_real_, z_below = NA_real_, intercept = ld$I[p[1], p[2]])
   }, simplify = FALSE))
 }
-
-# A cohort leaves a disease if its genetic correlation with FinnGen's GWAS is confidently below 0.8 (decided 15 Dec 2026). One that
-# cannot be estimated gives no such confidence: the cohort stays, with the small weight its size gives it.
-disagrees <- function(rg, se, min_rg = 0.8) is.finite(rg) & is.finite(se) & rg + qnorm(0.975) * se < min_rg
+disagrees <- function(z_below) !is.na(z_below) & z_below < -qnorm(0.975)
 
 # Effects of another cohort against FinnGen's at FinnGen's lead variants (P < 5e-8, the strongest per 1-Mb window): sign and slope.
 lead_agreement <- function(fg, x) {
   h <- fg[x$row, .(CHR, w = POS %/% 1000000L, z = abs(beta / se), b = beta)][, `:=`(bx = x$beta, wt = 1 / x$se^2)][z > qnorm(1 - 2.5e-8)][order(-z)]
   h <- h[!duplicated(h[, .(CHR, w)])]
+  if (!nrow(h)) return(data.table(n_lead = 0L, same_sign = 0L, slope = NA_real_, slope_se = NA_real_))
   data.table(n_lead = nrow(h), same_sign = h[, sum(sign(b) == sign(bx))], slope = h[, sum(wt * b * bx) / sum(wt * b^2)], slope_se = h[, 1 / sqrt(sum(wt * b^2))])
 }
 

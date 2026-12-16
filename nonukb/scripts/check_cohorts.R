@@ -11,7 +11,7 @@ if (a[2] == "summary") {
   f <- file.path(dir, paste0(co$finngen_endpoint, ".rds")); if (any(!file.exists(f))) stop("not finished: ", paste(basename(f[!file.exists(f)]), collapse = ", "))
   res <- setNames(lapply(f, readRDS), co$indicator)
   h2 <- rbindlist(lapply(res, `[[`, "h2"), idcol = "indicator")[, h2_z := h2 / h2_se]
-  rg <- rbindlist(lapply(res, `[[`, "rg"), idcol = "indicator")[, left_out := a == "fg" & disagrees(rg, se)]
+  rg <- rbindlist(lapply(res, `[[`, "rg"), idcol = "indicator")[, left_out := a == "fg" & disagrees(z_below)]
   num <- function(d) d[, lapply(.SD, function(v) if (is.double(v)) signif(v, 4) else v)]
   fwrite(num(h2), file.path(dir, "cohort_h2.tsv"), sep = "\t"); fwrite(num(rg), file.path(dir, "cohort_agreement.tsv"), sep = "\t", na = "NA")
   out <- rg[left_out == TRUE, .(finngen_endpoint = co$finngen_endpoint[match(indicator, co$indicator)], cohort = b)]

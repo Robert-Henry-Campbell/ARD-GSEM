@@ -600,7 +600,9 @@ confidently below 0.8: its upper 95% confidence limit is below 0.8. FinnGen is t
 endpoint defines every indicator. One rule for MVP and All of Us replaces the earlier 0.7 and 0.80 figures.
 A cut on the estimate alone would drop small cohorts by chance (standard errors of 0.1 to 0.3 for small
 diseases), and a small cohort carries little weight in the meta-analysis anyway. For the same reason a cohort too small for its
-correlation to be estimated at all stays in. The standard error allows for the error of both heritabilities. 0.8 rather than 0.7
+correlation to be estimated at all stays in. The limit is Fieller's, which allows for the error of both
+heritabilities: in simulation the usual limit (estimate plus 1.96 standard errors) dropped cohorts too often when a disease is
+weak, 3 to 8% of the time at a true correlation of 0.8 against 2 to 4%. Chosen on 16 December, before any real comparison. 0.8 rather than 0.7
 because well-matched pairs in the pilot sat at 0.79 to 0.91 and pass this rule. Also reported for every
 disease: the heterogeneity p-values, the slope of each cohort's effects on FinnGen's at FinnGen's lead variants
 (FinnGen's own check for mismatched phenotypes), and h² and intercept in each cohort.

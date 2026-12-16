@@ -112,16 +112,22 @@ test_that("a genetic correlation and its standard error follow from the LD-score
   S <- matrix(c(.04, .01, .01, .09), 2, dimnames = list(NULL, c("fg", "mvp"))); V <- matrix(c(4, 1, .5, 1, 9, 2, .5, 2, 16), 3) * 1e-6   # order: h2 of fg, covariance, h2 of mvp
   t <- rg_table(list(S = S, V = V, I = diag(2) * .9 + .1)); expect_equal(t$rg, .01 / .06); expect_equal(t$intercept, .1)
   set.seed(2); x <- MASS::mvrnorm(4e5, c(.04, .01, .09), V); expect_equal(t$se, sd(x[, 2] / sqrt(x[, 1] * x[, 3])), tolerance = .01)
-  S[1, 1] <- -.01; expect_true(all(is.na(rg_table(list(S = S, V = V, I = diag(2)))[, .(rg, se)])))
+  expect_equal(t$z_below, (.01 - .8 * .06) / sd(x[, 2] - .8 * sqrt(x[, 1] * x[, 3])), tolerance = .01)
+  S[1, 1] <- -.01; t <- rg_table(list(S = S, V = V, I = diag(2))); expect_true(all(is.na(t[, .(rg, se, z_below)]))); expect_false(disagrees(t$z_below))
 })
 
 test_that("a cohort is left out only when its correlation with FinnGen is confidently below 0.8", {
-  expect_equal(disagrees(c(.70, .70, .79, .85, NA, .5), c(.05, .06, .001, .01, NA, .2)), c(TRUE, FALSE, TRUE, FALSE, FALSE, FALSE))
+  expect_equal(disagrees(c(-3, -1.97, -1.95, 2, NA)), c(TRUE, TRUE, FALSE, FALSE, FALSE))
+  # the limit keeps its level at the boundary even when one cohort is weak (h2 Z of 5 and 2; true correlation 0.8): about 2.5% left out
+  set.seed(3); k <- 1 / 5000; t1 <- 10; t2 <- 25; V <- k * matrix(c(2 * t1^2, 2 * t1 * .8, 1.28, 2 * t1 * .8, t1 * t2 + .64, 2 * t2 * .8, 1.28, 2 * t2 * .8, 2 * t2^2), 3)
+  e <- MASS::mvrnorm(4000, c(1, .8, 1), V); out <- apply(e, 1, function(v) disagrees(rg_table(list(S = matrix(v[c(1, 2, 2, 3)], 2, dimnames = list(NULL, 1:2)), V = V, I = diag(2)))$z_below))
+  expect_lt(mean(out), .035); expect_gt(mean(out), .015)
 })
 
 test_that("agreement at lead variants counts each region once and weights the slope", {
   fg2 <- data.table(CHR = "1", POS = c(1e5, 2e5, 3e6, 5e6, 7e6), beta = c(.5, .6, .4, .3, .01), se = .05)
   x <- data.table(row = 1:5, beta = c(9, .3, .2, -.15, 9), se = c(.1, .1, .1, .2, .1))
   l <- lead_agreement(fg2, x); expect_equal(c(l$n_lead, l$same_sign), c(3, 2))                      # the weaker of two neighbours and the null variant are out
+  expect_equal(lead_agreement(copy(fg2)[, se := 1], x), data.table(n_lead = 0L, same_sign = 0L, slope = NA_real_, slope_se = NA_real_))
   w <- 1 / c(.1, .1, .2)^2; b <- c(.6, .4, .3); expect_equal(l$slope, sum(w * b * c(.3, .2, -.15)) / sum(w * b^2))
 })
