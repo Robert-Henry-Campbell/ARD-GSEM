@@ -1,6 +1,4 @@
 indicator	finngen_endpoint	verdict	suggestion	why
-Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	keep	Decided 16 December: MVP 172.11 Melanomas of skin (10,468 cases, 2.3%)	"The broader 172.1 also counts ""history of"" codes and gives 10.4%, nine times FinnGen's rate. The two codes tie on the international code list, and the US list favours 172.11."
-Upper digestive system diseases	K11_OESSTODUO	keep	Decided 16 December: kept, on FinnGen alone	"FinnGen is the only one with a single phenotype for the whole disease: gastritis, reflux, other gullet disease, indigestion and ulcers. MVP and All of Us have pieces, the largest being MVP's ""Diseases of esophagus"" (46% of it). Adding that would turn the disease into mostly reflux."
 Osteoarthritis	M13_ARTHROSIS	keep		
 Diabetes mellitus	T2D	keep		
 Ischemic heart disease	I9_IHD	keep		All of Us codes angina separately, so its version leaves angina out.
@@ -13,6 +11,7 @@ Chronic kidney disease	N14_CHRONKIDNEYDIS	keep		FinnGen has mostly hospital case
 Stroke	C_STROKE	keep		FinnGen and All of Us count mini-strokes; MVP's version is ischaemic stroke only.
 Non-rheumatic valvular heart disease	I9_VHD	keep		Both US versions also count artificial valves, and All of Us adds rheumatic and congenital valve disease. US coding files disease of two valves as rheumatic, whatever its cause.
 Gallbladder and biliary diseases	K11_CHOLELITH	keep		MVP's version leaves out bile-duct stones.
+Upper digestive system diseases	K11_OESSTODUO	keep		"Decided 16 December: kept, on FinnGen alone. The other biobanks have only pieces of it, the largest being MVP's ""Diseases of esophagus"" (46%), which would turn it into mostly reflux."
 Lower extremity peripheral arterial disease	I9_PAD	keep		FinnGen release 13. Both US versions leave out limb atherosclerosis and diabetic artery disease.
 Prostate cancer	C3_PROSTATE_EXALLC	keep		
 Urolithiasis	N14_CALCUKIDUR	keep		Both US versions also count renal colic and bladder stones.
@@ -26,6 +25,7 @@ Tracheal, bronchus, and lung cancer	C3_BRONCHUS_LUNG_EXALLC	keep
 Colon and rectum cancer	C3_COLORECTAL_EXALLC	keep		
 Paralytic ileus and intestinal obstruction	K11_ILEUS	keep		All of Us is left out: its version counts obstructed hernias, which are in our hernia phenotype.
 Pruritus	L12_PRURITUS	keep		A symptom, but on GBD's list as a disease.
+Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	keep		Decided 16 December: MVP's narrower code, 172.11. The broader 172.1 also counts people with only a history of melanoma, 10.4% of MVP against 1.1% of FinnGen.
 Bladder cancer	C3_BLADDER_EXALLC	keep		
 Parkinson's disease	G6_PARKINSON	keep		
 Contact dermatitis	L12_OTHERCONTACT	keep		No MVP phenotype covers half of it. All of Us supplies 77% of the sample, and its older code also covers unspecified eczema.
