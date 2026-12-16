@@ -25,7 +25,7 @@ for step in "$@"; do
   case "$step" in
     agreement)
       mkdir -p "$ROOT/data/agreement"
-      awk -F'\t' 'NR==1 {for (i=1; i<=NF; i++) c[$i]=i; next} $c["meets_floor"]=="yes" {print $c["finngen_endpoint"]}' "$ROOT/map_draft/candidate_cohorts.tsv" |
+      awk -F'\t' '{sub(/\r$/, "")} NR==1 {for (i=1; i<=NF; i++) c[$i]=i; next} $c["meets_floor"]=="yes" {print $c["finngen_endpoint"]}' "$ROOT/map_draft/candidate_cohorts.tsv" |
         while read -r ep; do [[ -s "$ROOT/data/agreement/$ep.rds" ]] || echo "$ep"; done |
         xargs -r -P "$CORES" -I{} sh -c 'nice -n 10 Rscript --vanilla nonukb/scripts/check_cohorts.R "$ROOT" {} > "$ROOT/data/agreement/{}.log" 2>&1 || echo "  failed: {}"'
       Rscript --vanilla nonukb/scripts/check_cohorts.R "$ROOT" summary || fail "$step" ;;
