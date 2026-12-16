@@ -1,11 +1,6 @@
 indicator	finngen_endpoint	verdict	suggestion	why
-Bacterial skin diseases	L12_INFECT_SKIN	change	Leave it out: it is an infection	GBD files it by organ, so it slipped past the rule that drops infections. If you keep it, All of Us needs DE_660.6 Cellulitis and abscess, because the present match also holds ringworm and nail fungus.
-Fungal skin diseases	AB1_DERMATOPHYTOSIS	change	Leave it out: it is an infection	GBD files it by organ, so it slipped past the rule that drops infections. If you keep it, the codes are the same in all three biobanks, but MVP supplies 83% of the sample.
-Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	change	MVP: use 172.11 Melanomas of skin (10,468 cases, 2.3%)	"The automatic match, 172.1, also counts ""history of"" codes and gives 10.4%, nine times FinnGen's rate. The two codes tie on the international code list, and the US list favours 172.11. The rule would be to let the second list settle a tie. It changes no other disease."
-Paralytic ileus and intestinal obstruction	K11_ILEUS	change	Leave All of Us out, and keep FinnGen and MVP	All of Us counts obstructed hernias here, which are also in our hernia phenotype, and ulcers with obstruction. It leaves out ileus. It is 12% of the sample.
-Endocarditis	I9_ENDOCARD	change	Leave it out: it is an infection	GBD defines it as infective endocarditis and files it under heart disease. The FinnGen phenotype is also a poor match: most of what it counts is the code for an unspecified heart valve, which covers ordinary valve disease too.
-Upper digestive system diseases	K11_OESSTODUO	discuss	I would keep it, on FinnGen alone	"It is reflux, gastritis, ulcers and indigestion as one phenotype, and nothing in MVP or All of Us covers half of it. The closest is MVP's ""Diseases of esophagus"" (0.46), which is mostly reflux."
-Pulmonary Arterial Hypertension	I9_HYPTENSPUL	discuss	I would reject MVP's match. The disease then falls below the sample-size floor and drops out	About 50 adults per million have it, and MVP's rate is 3,900 per million. In VA hospitals, pulmonary hypertension codes on their own picked out the true disease 16% of the time. All of Us has 318 cases, too few to keep the disease above the floor without MVP.
+Malignant skin melanoma	C3_MELANOMA_SKIN_EXALLC	change	MVP: use 172.11 Melanomas of skin (10,468 cases, 2.3%)	"The automatic match, 172.1, also counts ""history of"" codes and gives 10.4%, nine times FinnGen's rate. The two codes tie on the international code list, and the US list favours 172.11."
+Upper digestive system diseases	K11_OESSTODUO	discuss	I would keep it, on FinnGen alone	"FinnGen is the only one with a single phenotype for the whole disease: gastritis, reflux, other gullet disease, indigestion and ulcers. MVP and All of Us have pieces, the largest being MVP's ""Diseases of esophagus"" (46% of it). Adding that would turn the disease into mostly reflux."
 Osteoarthritis	M13_ARTHROSIS	keep		
 Diabetes mellitus	T2D	keep		
 Ischemic heart disease	I9_IHD	keep		All of Us codes angina separately, so its version leaves angina out.
@@ -24,11 +19,12 @@ Urolithiasis	N14_CALCUKIDUR	keep		Both US versions also count renal colic and bl
 Gout	M13_GOUT	keep		
 Cardiomyopathy and myocarditis	I9_CARDMYO	keep		All of Us also counts ischaemic cardiomyopathy.
 Psoriasis	L12_PSORIASIS	keep		
-Breast cancer	C3_BREAST_EXALLC	keep		Women-only analyses in both US biobanks, as in FinnGen. All of Us scores only 0.50 because half of the US breast cancer codes are for men.
+Breast cancer	C3_BREAST_EXALLC	keep		Women only in all three. FinnGen and All of Us have no men; MVP could add at most about 570. All of Us scores only 0.50 because half of the US breast cancer codes are for men.
 Genital prolapse	N14_FEMGENPROL	keep		MVP has few women, so few cases.
 Alzheimer's disease and other dementias	F5_DEMENTIA	keep		MVP withheld its mental-disorder results, dementia included.
 Tracheal, bronchus, and lung cancer	C3_BRONCHUS_LUNG_EXALLC	keep		
 Colon and rectum cancer	C3_COLORECTAL_EXALLC	keep		
+Paralytic ileus and intestinal obstruction	K11_ILEUS	keep		All of Us is left out: its version counts obstructed hernias, which are in our hernia phenotype.
 Pruritus	L12_PRURITUS	keep		A symptom, but on GBD's list as a disease.
 Bladder cancer	C3_BLADDER_EXALLC	keep		
 Parkinson's disease	G6_PARKINSON	keep		

@@ -25,8 +25,9 @@ and `tools/` may be read. `assert_no_ukb_discovery()`, the munge header check an
 ICD-10 overlap that matches phenotypes weights codes by UK Biobank diagnosis counts.
 
 **The disease list is a rule, not a choice (Robert, 16 Dec 2026, option B).** GBD's main disease level,
-non-communicable causes, applied by `nonukb/scripts/build_indicator_list.py`. Never add or drop a disease by
-hand: change the rule with Robert, or record a departure in the script with its reason.
+non-communicable causes, no infections wherever GBD files them, applied by
+`nonukb/scripts/build_indicator_list.py`. Never add or drop a disease by hand: change the rule with Robert, or
+record a departure in the script with its reason.
 
 ## 1. Launch long jobs detached, so they outlive the session
 

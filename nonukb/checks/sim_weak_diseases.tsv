@@ -1,0 +1,7 @@
+truth	rule	runs	entered	in_model	CFI	CFI_noise_corrected	SRMR	pass_step1_pct	pass_by_step2_pct	pass_by_step3_pct	looks_general_pct
+general	drop_by_loading	24	32	22	0.89	0.93	0.065	42	79	92	92
+general	drop_unrelated	24	32	24	0.88	0.93	0.066	33	75	92	92
+general	keep	24	32	32	0.75	0.88	0.072	0	38	58	12
+none	drop_by_loading	24	32	7	1	1	0.056	79	79	83	75
+none	drop_unrelated	24	32	3	0.97	0.98	0.054	4	4	8	8
+none	keep	24	32	32	0.78	0.87	0.081	4	33	42	0
