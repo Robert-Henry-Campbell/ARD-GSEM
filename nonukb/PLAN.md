@@ -113,6 +113,8 @@ heart disease, 672,000 for type 2 diabetes and 449,000 for atrial fibrillation. 
 | 37 | Liver disease | Decided (16 December, evening): GBD's three age-related liver diseases are out, since each is named by the exposure that caused it |
 | 38 | Own entry, and the anchor | Decided (16 December, evening). (a) The strict rule: a disease needs its own GBD entry, at level 3 or 4, that passes the scan. Belonging to a catch-all category that passes is not enough, so hypothyroidism, obesity and high cholesterol stay out. (b) FinnGen stays the anchor: the six diseases that pass, have no FinnGen phenotype and could have come from MVP (pancreatitis, leukaemia, liver cancer, larynx cancer, the myelodysplastic and myeloproliferative group, sarcoma) are not added. Both describe the list as it was built, so nothing is refitted: 41 diseases |
 | 39 | The general factor's GWAS | Decided (16 December, 20:43; my proposal, which you accepted: "yes, do it"): the variant acts on the general factor alone; the domains are estimated with all factors together, as before. The model, the data and the estimator stay. Then the post-GWAS analyses (section 5.4) |
+| 40 | The factor GWAS's solver | Decided (16 December, 21:44): the results of the direct solution are kept, with no `userGWAS` rerun. The methods say what it is and why Genomic SEM's own analytic option was not used: unreleased and called alpha, it leaves out a variant's contribution to the covariances among diseases and agreed less well with `userGWAS` on the same 21,995 variants (`checks/analytic_option_comparison.tsv`) |
+| 41 | Post-GWAS and benchmarking | Decided (16 December, about 21:50): every post-GWAS analysis of the UK Biobank model, and its benchmarking against other scores (mvAge and others), is run again for the new model in this folder. The old results are marked stale where they are, not moved. Written up as a plan first (section 9) |
 
 ## 1. The design, and the guidance behind it
 
@@ -1262,3 +1264,38 @@ refused automated download.
 | `scripts/check_fast_factor_gwas.R` | The check of section 5.4 |
 | `refs/` | Public definition and mapping tables used above; phecodeX maps in `refs/phecodeX/` |
 | `pilot/` | Pilot extracts (HM3 SNPs), LDSC outputs and logs |
+
+## 9. Next: post-GWAS analyses and benchmarking, again for the new model
+
+**What you asked (16 December, 21:44 to about 21:52).**
+1. Keep the factor GWAS as run. The methods say in two sentences what the direct solution is, and why Genomic SEM's own analytic option was not used (decision 40).
+2. Find every post-GWAS analysis done for the 2026 UK Biobank ARD-GSEM, and plan to run them again for the new model.
+3. More important: the benchmarking of our scores against other scores (mvAge and others). Find it (probably in `/mnt/sdg/robert/ardmr/GSEM`), mark that model's results stale, and redo it here (decision 41).
+4. Old results stay where they are, marked stale; nothing is moved out of `GSEM`. Fresh results go in this folder.
+5. Write it up as a plan first.
+
+**What still holds.**
+- Nothing of the old model's results, thresholds, factors or files enters this analysis. Its folders are read for one purpose, now allowed: to list what was done and how, so that it can be run again. No number is carried over.
+- UK Biobank individual-level data are not touched until the model and the score weights are frozen. The score weights come from the new factor GWAS; the benchmarking, which needs UK Biobank participants, comes after the freeze.
+- Scores trained in UK Biobank (mvAge, lifespan, healthspan, mvARD) share participants with it (section 5.5). The design of the benchmarking has to deal with that (step 4).
+- At most 30 cores; temporary files on `/mnt/sdg`; long jobs detached, from committed code.
+
+**Steps.** Ticked here as they are done, with the commit.
+
+| # | Step | What it produces | Status |
+|---|---|---|---|
+| 1 | Methods: the direct solution, and why not Genomic SEM's analytic option | `methods.md` (Factor GWAS); `checks/analytic_option_comparison.tsv` | Done |
+| 2 | Inventory of the old work, read-only: every post-GWAS analysis and the benchmarking, in `GSEM` and wherever else they ran (`results/`, `ARD-Mendelian-Randomization`): code, settings, write-ups, outputs | Section 9.1: one row per analysis, with what it did, its inputs and where its code and outputs are | |
+| 3 | Mark stale in place: a `STALE.md` note in each folder of the old model's results and write-ups; the memory notes marked. This analysis's own superseded outputs (`first_run`, `second_run`, `gwas_first_attempt_1733`, `gwas_all_at_once_20261216`) go into `output/bothsex_meta/stale/`, with a note | The folders marked, listed in section 9.1 | |
+| 4 | Rerun plan: for each analysis, keep, adapt or drop for the new model, and why; inputs that change (LD panels, fine-mapping, UK Biobank use); order and time; decisions for you, marked as proposals | Section 9.2; decisions in the table | |
+| 5 | Run: (a) the post-GWAS stages now running (VCF, factor LD-score regression, MAGMA, partitioned heritability, TWAS), then the others kept in step 4; (b) score weights; (c) freeze; (d) UK Biobank replication and benchmarking | Outputs in this folder; `methods.md` and `results.md` kept current | (a) running since 20:57 |
+
+**Running now.** `run_discovery.sh gwas loci postgwas`, started at 20:57 from commit 57614b4: the factor GWAS with the general factor alone (decision 39) and its check against `userGWAS`, then loci, then VCF, factor LD-score regression, MAGMA, partitioned heritability and TWAS.
+
+### 9.1 Inventory of the old work (step 2)
+
+To be written.
+
+### 9.2 Rerun plan (step 4)
+
+To be written.

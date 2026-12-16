@@ -1,0 +1,11 @@
+factor	estimator	variants	slope_against_userGWAS	z_correlation	median_se_ratio	largest_z_difference	variants_changing_side_at_genome_wide_significance
+General factor	Genomic SEM analytic option (GitHub master, alpha)	21995	1.01163	0.9999075	0.9997	0.529	43
+General factor	this analysis (direct solution)	21995	1.00001	0.9999986	1	0.409	0
+Cardio-Renal-Metabolic	Genomic SEM analytic option (GitHub master, alpha)	21995	1.0161	0.9998613	1.0122	1.008	7
+Cardio-Renal-Metabolic	this analysis (direct solution)	21995	1.00001	0.9999992	1	0.305	0
+Smoking-related	Genomic SEM analytic option (GitHub master, alpha)	21995	1.00798	0.9999379	0.9984	0.381	0
+Smoking-related	this analysis (direct solution)	21995	1.00001	0.9999996	1	0.143	0
+Structural & Arrhythmic Cardiac	Genomic SEM analytic option (GitHub master, alpha)	21995	1.00146	0.9999751	0.9905	0.539	5
+Structural & Arrhythmic Cardiac	this analysis (direct solution)	21995	1.00001	0.9999987	1	0.29	0
+Other	Genomic SEM analytic option (GitHub master, alpha)	21995	1.01134	0.9998207	1.0127	0.423	29
+Other	this analysis (direct solution)	21995	1.00001	0.9999997	1	0.142	1

@@ -3,7 +3,7 @@
 **Question.** Do common age-related diseases share genetic factors when these are estimated from
 genome-wide association studies (GWAS) without UK Biobank participants, which variants act through the
 factors, and do polygenic scores for them predict disease in UK Biobank? The cohorts and
-phenotype matches were fixed before any genetic correlation between diseases was seen, a pilot in four apart. The factor model was then
+phenotype matches were fixed before any genetic correlation between diseases was seen, apart from a pilot. The factor model was then
 developed in an exploratory way (Decisions), and UK Biobank, held out, tests it.
 
 ## Data
@@ -48,20 +48,18 @@ FinnGen release 13, as release 12 lacks it.
 FinnGen takes diagnoses from national registers and excludes people with related diagnoses from its
 controls. MVP and All of Us require two recorded codes for a case, and analyse a one-sex disease in that sex.
 
-**The same disease in each cohort.** Phenotypes are matched through ICD codes. MVP and All
+**The same disease in each cohort.** MVP and All
 of Us publish GWAS of ready-made diagnosis groups, phecodes (Phecode Map 1.2) and phecodeX (1.0), each
-with WHO and US code lists. Codes are compared at four characters, longer US codes counting by their
-share of the group. Both lists are compared
+with WHO and US code lists. Both lists are compared
 with the FinnGen phenotype's; the larger overlap counts, and the best group is taken if it
 reaches 0.5. FinnGen's own MVP pairs, made by a stricter rule that agrees with ours on 94% of pairs, are used where they
 exist (25 of 37), except that a one-sex disease takes an analysis of that sex.
 
 Within a cohort no two diseases may share more than one code. All of Us is therefore left out of intestinal
 obstruction: its phenotype counts obstructed hernias. The author reviewed every
-match before any correlation between diseases was seen and rejected one, MVP's pulmonary arterial hypertension, about 80 times as
-common as in registries. In UK Biobank the FinnGen
-phenotype's own ICD-10 list is applied to hospital records (and the cancer registry, for cancers); FinnGen's
-use of drug records (ten diseases) is not reproduced.
+match before any correlation between diseases was seen and rejected one (MVP's pulmonary arterial hypertension, 80 times too
+common). In UK Biobank each FinnGen
+phenotype's ICD-10 list is applied to hospital and cancer records, without FinnGen's drug records.
 
 **Variants.** FinnGen's variants with minor-allele frequency of at least 0.5% (about 11.0 million) define
 the set. Other cohorts are matched by position and alleles, and effects are log odds ratios for
@@ -81,7 +79,7 @@ ovarian cancer and genital prolapse in women.
 ## Design
 
 The factor model is discovered in FinnGen, MVP and All of Us: explored on the odd chromosomes, confirmed on the
-even, then frozen. Only then is UK Biobank used, to replicate the model and to evaluate polygenic scores. It is the only replication, and every frozen factor is reported whatever it shows. The unit
+even, then frozen. Only then is UK Biobank used, to replicate the model and evaluate polygenic scores. It is the only replication, and every frozen factor is reported whatever it shows. The unit
 of analysis is the disease (structure), the variant (GWAS) or the participant (evaluation).
 
 The cohorts' shares differ between diseases: FinnGen supplies 16% to 100% of the effective sample, and its
@@ -100,12 +98,12 @@ pooled case fraction as population prevalence.
 
 **Which diseases enter the model.** A disease enters at a heritability *Z* of at least 4. If making either half-genome
 matrix positive definite moves a covariance by more than one standard error, the disease with the lowest *Z*
-leaves. Of two diseases that correlate above 0.9, the one with the stronger age trend (Mann–Kendall τ) is kept,
-or the larger sample if τ is equal. A disease whose mean genetic correlation with the others is 0.10 or less is
+leaves. Of two diseases that correlate above 0.9, the one with the stronger age trend (Mann–Kendall τ) is kept.
+A disease whose mean genetic correlation with the others is 0.10 or less is
 removed and reported (Foote et al. 2025).
 
 **Factor structure.** On the odd chromosomes as many factors are extracted as there are eigenvalues above 1
-(promax rotation). Each disease joins every domain it loads on at 0.30 or more in size, so it can belong to several,
+(promax rotation). Each disease joins every domain it loads on at 0.30 or more in size,
 as in Foote et al. 2025; a domain needs three diseases.
 Four models are fitted to the same diseases on the even chromosomes by diagonally weighted least squares: one
 factor, correlated factors, hierarchical and bifactor. A disease without a domain joins that of its largest
@@ -113,19 +111,22 @@ loading in the correlated and hierarchical models, and only the general factor i
 disease whose residual variance reaches zero leaves its domains and the model is refitted. A model is admissible if, on
 the even chromosomes and on the full genome, no residual is at zero and no standardized loading exceeds 1.
 
-**Fit.** Fit on the even chromosomes is described by the comparative fit index (CFI) and the standardized root mean square
+**Fit.** On the even chromosomes fit is described by the comparative fit index (CFI) and standardized root mean square
 residual (SRMR). The simplest admissible model is taken unless a more complex one gains 0.01 in CFI. It is then refitted on the
 full genome and frozen.
 
-**Checks on the frozen model.** It is refitted in FinnGen alone and in MVP alone; with overlaps of at least 0.8 only; with FinnGen's published meta-analysis, which adds MVP's other ancestry groups; with MVP variants of
+**Checks on the frozen model.** It is refitted in FinnGen alone and in MVP alone; with overlaps of at least 0.8 only; with FinnGen's published meta-analysis; with MVP variants of
 imputation *r*² of at least 0.9; by maximum likelihood; without the six one-sex diseases; and without four arguably not chronic
 diseases of ageing (intestinal obstruction, psoriasis, kidney stones, thyroid cancer). None
 can change the model.
 
-**Factor GWAS.** With the model fixed, weighted least squares estimates each variant's effect on the domains, with all five factors
-together, and on the general factor alone (Decisions). A factor loses variants its *Q*SNP finds heterogeneous, with their LD
-partners; a domain also loses those heterogeneous across all 19 diseases. Each estimator must first agree with Genomic SEM's own on 22,000
-variants. Genome-wide significance is *P* < 5 × 10⁻⁸; tests are two-sided.
+**Factor GWAS.** Because the measurement model is fixed, as in Genomic SEM's userGWAS, each variant's estimates solve a weighted
+least-squares problem, which we computed directly rather than with lavaan's iterative optimiser. On 21,995 variants this reproduced
+userGWAS (slope 1.0000; *Z* correlation > 0.99999; identical heterogeneity calls). Genomic SEM's newer analytic option (unreleased, alpha)
+omits a variant's contribution to the covariances among diseases and agreed less well (slopes up to 1.016; up to 43 variants per factor
+changing side of genome-wide significance, against at most one). The domains are estimated with all five factors together, the general
+factor alone (Decisions). A factor loses variants its *Q*SNP finds heterogeneous, with their LD partners; a domain also loses those
+heterogeneous across all 19 diseases. Genome-wide significance is *P* < 5 × 10⁻⁸; tests are two-sided.
 
 **Evaluation.** The primary score (LDpred2-auto) is tested against each participant's number of age-related GBD causes
 by negative binomial regression, adjusted for age, age squared, sex, genotyping array and 10
