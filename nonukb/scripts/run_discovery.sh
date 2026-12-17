@@ -11,6 +11,7 @@
 #   release     per-factor VCFs and MR instruments
 #   scores      score weights for the factors and the seven comparators (four methods each); before the freeze
 #   scdrs       single-cell enrichment
+#   plots       QQ plots and heterogeneity Manhattans of the factor GWAS; regional plots once fine-mapping exists
 #   benchmarks  the score's benchmarks in UK Biobank (plan 9.5: B1-B3, B6); refuses to start before the freeze
 #   replication_inputs, replication_gwas, replication   the UK Biobank replication GWAS of the model's diseases (REGENIE), the refit,
 #               the local SRMD and B4's test (decision 29; plan 5.3, 9.5); each refuses to start before the freeze
@@ -67,6 +68,8 @@ for step in "$@"; do
       nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage "$step" --threads "$CORES" || fail "$step" ;;
     replication_gwas)
       bash nonukb/scripts/regenie_replication.sh "$ROOT/data/ukb_replication/private" "$ROOT/data/ukb_replication/gwas" || fail "$step" ;;
+    plots)
+      nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage postgwas_plots --threads "$CORES" || fail "$step" ;;
     scdrs)
       nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage scdrs --threads "$CORES" || fail "$step" ;;
     loci)
