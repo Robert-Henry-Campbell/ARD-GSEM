@@ -9,20 +9,22 @@
              pseudo_r2 = NA_real_, theta = NA_real_, ph_p = NA_real_, note = note)
 }
 
-# y: non-negative integer counts; prs: standardised score; X: data.frame of covariates.
-fit_count <- function(y, prs, X, min_events = 20L) {
-  ok <- stats::complete.cases(y, prs, X)
-  y <- y[ok]; prs <- prs[ok]; X <- X[ok, , drop = FALSE]
+# y: non-negative integer counts; prs: standardised score; X: data.frame of covariates; offset: log exposure (e.g. log years of follow-up), or NULL.
+fit_count <- function(y, prs, X, min_events = 20L, offset = NULL) {
+  ok <- stats::complete.cases(y, prs, X) & (if (is.null(offset)) TRUE else is.finite(offset))
+  y <- y[ok]; prs <- prs[ok]; X <- X[ok, , drop = FALSE]; if (!is.null(offset)) offset <- offset[ok]
   n <- length(y); n_events <- sum(y > 0)
   if (n < 50L || n_events < min_events) return(.pe_na_row("nb", n, n_events, "too few participants or events"))
   d1 <- data.frame(y = y, prs = prs, X); d0 <- data.frame(y = y, X)
+  if (!is.null(offset)) { d1$off_ <- offset; d0$off_ <- offset }
+  fml <- stats::as.formula(if (is.null(offset)) "y ~ ." else "y ~ . - off_ + offset(off_)")
   notes <- character(0)
   fit_nb <- function(d) withCallingHandlers(
-    tryCatch(MASS::glm.nb(y ~ ., data = d, control = stats::glm.control(maxit = 100)), error = function(e) e),
+    tryCatch(MASS::glm.nb(fml, data = d, control = stats::glm.control(maxit = 100)), error = function(e) e),
     warning = function(w) { notes <<- c(notes, conditionMessage(w)); invokeRestart("muffleWarning") })
   m1 <- fit_nb(d1); m0 <- fit_nb(d0)
   if (inherits(m1, "error") || inherits(m0, "error")) {
-    m1 <- stats::glm(y ~ ., data = d1, family = stats::quasipoisson())
+    m1 <- stats::glm(fml, data = d1, family = stats::quasipoisson())
     est <- stats::coef(m1)[["prs"]]; se <- sqrt(stats::vcov(m1)["prs", "prs"])
     return(data.table(model = "quasipoisson", n = n, n_events = n_events, estimate = est, se = se,
                       p = 2 * stats::pnorm(-abs(est / se)), effect = exp(est), ci_low = exp(est - 1.96 * se),

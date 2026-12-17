@@ -31,3 +31,32 @@ test_that("incident diagnoses leave out people who had the cause at baseline or 
   expect_equal(ihd[eid == "3", exit], 70 + as.numeric(as.IDate("2014-01-01") - as.IDate("2008-01-01")) / 365.25)
   br <- bm_incident(o, rec, "breast", sex_only = 0L); expect_equal(br$eid, "4")                                            # 2 only in the undated registry
 })
+
+source(file.path(project_root, "R/33_benchmark_models.R"))
+
+test_that("counts with follow-up as an offset estimate a rate, and the joint models tell which score adds to the other", {
+  set.seed(1); n <- 6000; ours <- rnorm(n); comp <- 0.6 * ours + 0.8 * rnorm(n); X <- data.frame(age = rnorm(n)); yrs <- runif(n, 2, 14)
+  y <- rnbinom(n, mu = yrs * exp(-2 + 0.3 * ours), size = 2); r <- fit_count(y, ours, X, offset = log(yrs)); expect_equal(r$model, "nb"); expect_equal(log(r$effect), 0.3, tolerance = 0.05)   # overdispersed, like disease counts
+  expect_gt(abs(log(fit_count(y, ours, X)$effect) - 0.3), 0)                                                     # runs without the offset too
+  j <- bm_joint("count", ours, comp, X, y = y, offset = log(yrs))
+  expect_lt(j[direction == "ours given comparator", lr_p], 1e-10); expect_gt(j[direction == "comparator given ours", lr_p], 0.001)
+  entry <- runif(n, 40, 70); t <- rexp(n, 0.02 * exp(0.4 * ours)); exit <- entry + pmin(t, 12); ev <- as.integer(t < 12)
+  jc <- bm_joint("cox", ours, comp, X, entry = entry, exit = exit, event = ev)
+  expect_equal(jc[direction == "ours given comparator", estimate], 0.4, tolerance = 0.06); expect_gt(jc[direction == "comparator given ours", lr_p], 0.001)
+})
+
+test_that("breadth counts causes predicted at FDR 5% in the risk direction and gives the median hazard ratio with an interval", {
+  res <- data.table(cause_id = 1:20, role = "x", estimate = c(rep(0.3, 8), rep(-0.2, 2), rep(0, 10)), p = c(rep(1e-8, 8), rep(1e-6, 2), rep(0.6, 10)))
+  b <- bm_breadth(res); expect_equal(b$causes, 20L); expect_equal(b$predicted, 8L); expect_equal(b$median_hr, 1)
+  expect_true(b$ci_low <= 1 && b$ci_high >= 1); expect_equal(bm_breadth(res[0])$causes, 0L)
+})
+
+test_that("full siblings are told from parent and child, one pair per family, and the within-pair effect resists family confounding", {
+  king <- data.table(ID1 = c("a", "a", "b", "x", "u"), ID2 = c("b", "c", "c", "y", "v"), KINSHIP = c(0.25, 0.24, 0.26, 0.25, 0.12), IBS0 = c(0.004, 0.005, 0.0045, 0.0001, 0.02))
+  p <- bm_sibling_pairs(king); expect_equal(nrow(p), 2L); expect_true(all(p$eid %in% c("a", "b", "c"))); expect_false(any(c("x", "y", "u", "v") %in% p$eid))
+  set.seed(2); np <- 3000; fam <- rnorm(np); s <- rep(fam, each = 2) + rnorm(2 * np, 0, 0.7)                      # scores share a family component
+  y <- 0.2 * s + 0.8 * rep(fam, each = 2) + rnorm(2 * np)                                                         # and the family raises the outcome too
+  d <- data.table(pair_id = rep(seq_len(np), each = 2), z = s, y = y, age = rnorm(2 * np), age2 = 0, sex = rbinom(2 * np, 1, 0.5))
+  w <- bm_siblings(d, "y", "z", covs = c("age", "sex"))
+  expect_equal(w[model == "within pairs", estimate], 0.2, tolerance = 0.05); expect_gt(w[model == "population (same people)", estimate], 0.5)
+})
