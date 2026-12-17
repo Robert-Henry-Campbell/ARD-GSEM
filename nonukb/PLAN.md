@@ -1422,6 +1422,13 @@ follow each GWAS's own coding: higher is worse ageing for the first seven and be
 are descriptive (the exposures share instruments). The general factor's own heritability there is on the effective-N scale and is not
 interpreted; only its rg is.
 
+**Table 4b (MR-PheWAS session, 17 December, done about 14:20; your request of 13:00).** The same LD-score genetic correlations for the four
+domains and the general factor, in two tiers: all variants (as Table 4) and heterogeneity-filtered (`pass_qfilter`), each factor against the
+other four and the ten Table-4 GWAS: `table4b_genetic_correlation_pairs.csv` (120 rows, with a `tier` column), `_matrix.csv` and `table4b_ldsc_h2.csv`,
+in the same folder. All-variant ARD reproduces Table 4 exactly (10 of 10 pairs). Filtering moves the general factor's correlations by at most
+0.06; the domains correlate at most 0.43 in size with the ten ageing GWAS (Cardio-Renal-Metabolic with mvARD), against 0.36 to 0.84 for the
+general factor. Its LDSC copy carries one fix for NumPy 2 (`.item()` in the genetic-correlation code), documented beside it.
+
 The FinnGen summary-level check of the 2026 evaluation is not repeated: FinnGen is discovery data (decision 19).
 
 ### 9.5 Benchmarks of the score, fixed before UK Biobank is read (decision 48)
