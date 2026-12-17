@@ -1478,7 +1478,7 @@ phenotypes), and a second start redoes nothing. It found two faults now fixed: p
 matched, and a results column that REGENIE writes for imputed data only. Holding loadings equal across samples can push a factor's correlation
 between samples past 1, where Genomic SEM gives no fit; that correlation is now bounded at 1.
 
-**Added to the benchmarks (17 December, about 13:40, your "yes, add 1-4"; before any participant data).** From the 2026 evaluation's design, which
+**Added to the benchmarks (17 December, about 13:00, your "yes, add 1-4"; before any participant data).** From the 2026 evaluation's design, which
 the benchmarks had not carried over:
 1. Each factor's score against the count of its own diseases, by the FinnGen definitions of discovery (`map_draft/ukb_indicator_map.tsv`; hospital,
    cancer-registry and death records): the general factor's 19 and each domain's own. Negative binomial, covariates as B1.
