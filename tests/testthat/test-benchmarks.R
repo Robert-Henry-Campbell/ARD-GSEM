@@ -70,3 +70,67 @@ test_that("Europeans: genetically White British, sex agreeing, no outlier, no re
   expect_length(r$tuning, 1L); expect_identical(bm_europeans(e, as.character(1:11), 1L, 0.25)$tuning, r$tuning)
   expect_equal(r$steps$in_pgen, 11L); expect_equal(r$steps$no_relatives, 5L)
 })
+
+test_that("hospital contact counts distinct dates of a first inpatient diagnosis up to the censoring date", {
+  rec <- bm_cause_records(ph, map, c19_codes = map$code); o <- bm_outcomes(ph, rec, causes)
+  expect_equal(o$n_hes_dates, c(3L, 2L, 1L, 0L))
+  o2 <- bm_outcomes(ph, rec, causes, censor = list(hes = "2011-01-01", death = "2022-12-19")); expect_equal(o2$n_hes_dates, c(2L, 1L, 0L, 0L))
+})
+
+test_that("each factor's own diseases are counted once per participant, by the discovery definitions", {
+  out <- data.table(eid = c("1", "2", "3")); rec <- data.table(eid = c("1", "1", "1", "2", "9"), cause_id = c("T2D", "I9_IHD", "T2D", "C_STROKE", "T2D"))
+  o <- bm_own_counts(out, rec, list(ARD = c("T2D", "I9_IHD", "C_STROKE"), F1 = c("T2D", "N14_CHRONKIDNEYDIS")))
+  expect_equal(o$own_ARD, c(2L, 1L, 0L)); expect_equal(o$own_F1, c(1L, 0L, 0L))
+})
+
+source(file.path(project_root, "R/31_prs_eval.R")); source(file.path(project_root, "R/33_benchmarks.R"))
+
+test_that("participant characteristics are aggregates, and a count of 1 to 9 is written <10 with no percentage", {
+  set.seed(4); n <- 200; d <- data.table(age = rnorm(n, 57, 8), sex = rep(0:1, n / 2), fu_years = runif(n, 10, 14), death = c(rep(1L, 3), rep(0L, n - 3)), n_causes = rpois(n, 1), n_hes_dates = rpois(n, 4))
+  x <- bm_characteristics(d, "test")
+  expect_equal(x$participants, "200"); expect_equal(x$women, "100 (50.0%)"); expect_equal(x$deaths, "<10"); expect_false(any(grepl("(1.5%)", unlist(x), fixed = TRUE)))
+  expect_equal(x$age_mean_sd, sprintf("%.1f (%.1f)", mean(d$age), sd(d$age))); expect_match(x$hospital_dates_median_iqr, "^[0-9.]+ \\([0-9.]+ to [0-9.]+\\)$")
+})
+
+test_that("the C+T threshold is the one that predicts best in the tuning set, per source", {
+  set.seed(5); n <- 3000; g <- rnorm(n); X <- data.frame(age = rnorm(n)); y <- rnbinom(n, mu = exp(0.2 + 0.25 * g), size = 2)
+  d <- data.table(n_causes = y, A__ct__p1 = g + rnorm(n, 0, 3), A__ct__p2 = g + rnorm(n, 0, .5), A__ct__p3 = g + rnorm(n, 0, 1.5), A__ldpred2_auto = g, B__ct__p1 = rnorm(n), B__ct__p2 = g)
+  sets <- list(list(name = "A", method = "ct", threshold = "p1", prs_id = "A__ct__p1"), list(name = "A", method = "ct", threshold = "p2", prs_id = "A__ct__p2"),
+               list(name = "A", method = "ct", threshold = "p3", prs_id = "A__ct__p3"), list(name = "A", method = "ldpred2_auto", threshold = NA, prs_id = "A__ldpred2_auto"),
+               list(name = "B", method = "ct", threshold = "p1", prs_id = "B__ct__p1"), list(name = "B", method = "ct", threshold = "p2", prs_id = "B__ct__p2"),
+               list(name = "C", method = "ct", threshold = "p1", prs_id = "C__ct__p1"))                                                     # not scored: ignored
+  s <- bm_ct_select(d, sets, X, 20L)
+  expect_equal(s[order(source)]$threshold, c("p2", "p2")); expect_equal(s$n_tuning, c(n, n)); expect_false("C" %in% s$source)
+})
+
+test_that("South Asian and Black results pool by inverse variance, with Cochran's Q", {
+  x <- data.table(group = rep(c("Europeans", "SouthAsian", "Black"), each = 2), source = rep(c("ARD", "mvAge"), 3), outcome = "causes",
+                  estimate = c(.5, .4, .2, .1, .3, NA), se = c(.01, .01, .05, .05, .1, .1))
+  p <- bm_pool(x); w <- c(1 / .05^2, 1 / .1^2)
+  expect_equal(p$source, "ARD"); expect_equal(p$estimate, sum(w * c(.2, .3)) / sum(w)); expect_equal(p$effect, exp(p$estimate)); expect_true(is.finite(p$q_p))
+  expect_null(bm_pool(x[group != "Black"]))
+})
+
+test_that("one group runs end to end: own-disease counts, hospital contact, deciles and the C+T flag join the benchmarks", {
+  set.seed(6); n <- 1500; codes <- c("I219", "E119", "C61", "C509", "D868", "S720")
+  icd <- vapply(seq_len(n), function(i) { k <- rpois(1, 1.2); if (!k) NA_character_ else paste(sample(codes, k, TRUE), collapse = "|") }, "")
+  dts <- vapply(icd, function(s) if (is.na(s)) NA_character_ else paste(format(as.Date("2003-01-01") + sample(0:6500, length(strsplit(s, "|", fixed = TRUE)[[1]])), "%Y-%m-%d"), collapse = "|"), "")
+  phx <- data.table(eid = as.character(seq_len(n)), age = as.character(round(runif(n, 40, 70))), sex = as.character(rbinom(n, 1, .5)), assess = "2008-01-01",
+                    death_date = ifelse(runif(n) < .08, format(as.Date("2009-01-01") + sample(0:4500, n, TRUE), "%Y-%m-%d"), NA), icd = unname(icd), icd_dates = unname(dts), cancer = NA_character_)
+  rec <- bm_cause_records(phx, map, c19_codes = map$code); o <- bm_outcomes(phx, rec, causes)
+  o <- bm_own_counts(o, data.table(eid = rec$eid, cause_id = rec$cause_id), list(ARD = c("ihd", "t2d", "prostate"), F1 = c("ihd", "t2d")))
+  z <- as.numeric(scale(o$n_causes + rnorm(n))); d <- cbind(o, PC1 = rnorm(n), PC2 = rnorm(n), ARD__ldpred2_auto = z, F1__ldpred2_auto = z + rnorm(n), mvAge__ldpred2_auto = rnorm(n),
+                                                                  ARD__ct__p1 = z + rnorm(n), ARD__ct__p2 = rnorm(n))
+  sets <- list(list(name = "ARD", kind = "factor", method = "ldpred2_auto", threshold = NA, prs_id = "ARD__ldpred2_auto"), list(name = "F1", kind = "factor", method = "ldpred2_auto", threshold = NA, prs_id = "F1__ldpred2_auto"),
+               list(name = "mvAge", kind = "comparator", method = "ldpred2_auto", threshold = NA, prs_id = "mvAge__ldpred2_auto"),
+               list(name = "ARD", kind = "factor", method = "ct", threshold = "p1", prs_id = "ARD__ct__p1"), list(name = "ARD", kind = "factor", method = "ct", threshold = "p2", prs_id = "ARD__ct__p2"))
+  cz <- data.table(cause_id = c("ihd", "t2d", "prostate", "breast"), cause = c("Ischemic heart disease", "Diabetes", "Prostate cancer", "Breast cancer"), role = "in the model", organ_system = c("CVD", "Diabetes", "Neoplasms", "Neoplasms"))
+  prim <- list(ARD = "ARD__ldpred2_auto", F1 = "F1__ldpred2_auto", mvAge = "mvAge__ldpred2_auto")
+  r <- suppressWarnings(bm_group("SouthAsian", d, rec, cz, prim, sets, list(min_events = 20L, n_boot = 50L, seed = 1L, sex_specific_causes = list(male = "Prostate cancer", female = "Breast cancer")),
+                                 factors = list(ARD = c("ihd", "t2d", "prostate"), F1 = c("ihd", "t2d")), ct = data.table(source = "ARD", prs_id = "ARD__ct__p1")))
+  expect_true(all(c("b1_own", "b1_contact", "b1_deciles") %in% names(r)))
+  expect_equal(sort(unique(r$b1_own$source)), c("ARD", "F1")); expect_equal(sort(unique(r$b1_own$adjustment)), c("hospital contact", "primary"))
+  expect_equal(unique(r$b1_own[source == "F1"]$outcome), "own diseases (2)"); expect_gt(r$b1_own[source == "ARD" & adjustment == "primary", effect], 1)
+  expect_equal(nrow(r$b1_contact), 3L); expect_equal(nrow(r$b1_deciles), 30L); expect_equal(sum(r$b1_deciles[source == "ARD"]$n), n)
+  expect_equal(r$b1_methods[selected_in_tuning == TRUE, prs_id], "ARD__ct__p1"); expect_true(all(r$b1_deciles[source == "ARD"][order(decile), diff(range(mean))] > 0))
+})

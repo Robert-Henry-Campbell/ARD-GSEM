@@ -1478,6 +1478,20 @@ phenotypes), and a second start redoes nothing. It found two faults now fixed: p
 matched, and a results column that REGENIE writes for imputed data only. Holding loadings equal across samples can push a factor's correlation
 between samples past 1, where Genomic SEM gives no fit; that correlation is now bounded at 1.
 
+**Added to the benchmarks (17 December, about 13:40, your "yes, add 1-4"; before any participant data).** From the 2026 evaluation's design, which
+the benchmarks had not carried over:
+1. Each factor's score against the count of its own diseases, by the FinnGen definitions of discovery (`map_draft/ukb_indicator_map.tsv`; hospital,
+   cancer-registry and death records): the general factor's 19 and each domain's own. Negative binomial, covariates as B1.
+2. Robustness: the count of causes (B1) and the own-disease counts adjusted also for hospital contact, the logarithm of 1 + the number of distinct
+   dates of a first inpatient diagnosis, for every primary score. The 2026 evaluation's other two checks (a stricter unrelated set, UK Biobank's own
+   principal components) are not repeated.
+3. C+T: each source's threshold is chosen in the 20% European tuning set (largest likelihood-ratio statistic for the count of causes), flagged in
+   the methods table and the same for all three groups.
+4. Supplementary: South Asian and Black results pooled by fixed-effect inverse-variance meta-analysis with Cochran's *Q* (B1, own counts, B3); the
+   mean count of causes by score decile, per score and group; participant characteristics per group (aggregates, the <10 rule); QQ plots and
+   heterogeneity Manhattans of the factor GWAS (no UK Biobank; run now).
+Tested on made-up and simulated data, including one group end to end (`tests/testthat/test-benchmarks.R`, 70 checks).
+
 **The UK Biobank replication, fixed while writing its code (17 December, about 04:15, before any participant data; my choices within
 decision 29 and plan 2.2 and 5.3, for you to overrule).** Code: `R/34_ukb_replication.R`, `scripts/regenie_replication.sh`, run steps
 `replication_inputs`, `replication_gwas`, `replication`; each refuses to start before the freeze.

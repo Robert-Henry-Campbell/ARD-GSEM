@@ -28,8 +28,8 @@ bm_cause_records <- function(ph, map, c19_codes, censor = list(hes = "2022-10-31
   y[, .(first_date = if (all(is.na(date))) as.IDate(NA) else min(date, na.rm = TRUE), dated = any(!is.na(date))), by = .(eid, cause_id)]
 }
 
-# Per participant: count of causes ever recorded (B1), of organ systems (B3), injuries (chapter S, negative control), death, and the causes
-# first recorded after the baseline visit with the years of follow-up (B3, accumulation). causes: ukb_outcome_causes.tsv.
+# Per participant: count of causes ever recorded (B1), of organ systems (B3), injuries (chapter S, negative control), death, the causes
+# first recorded after the baseline visit with the years of follow-up (B3, accumulation), and hospital contact. causes: ukb_outcome_causes.tsv.
 bm_outcomes <- function(ph, rec, causes, censor = list(hes = "2022-10-31", death = "2022-12-19"), injury_chapters = "S") {
   out <- data.table(eid = as.character(ph$eid), age = as.numeric(ph$age), sex = as.integer(round(as.numeric(ph$sex))), assess = as.IDate(as.Date(ph$assess)),
                     death_date = as.IDate(as.Date(ph$death_date)))
@@ -41,8 +41,17 @@ bm_outcomes <- function(ph, rec, causes, censor = list(hes = "2022-10-31", death
   cnt <- function(col, tab) { set(out, j = col, value = 0L); i <- match(tab$eid, out$eid); set(out, i = i[!is.na(i)], j = col, value = as.integer(tab$N[!is.na(i)])) }
   cnt("n_causes", r[, .(N = uniqueN(cause_id)), by = eid]); cnt("n_systems", r[, .(N = uniqueN(organ_system)), by = eid])
   cnt("n_new_causes", r[new == TRUE, .(N = uniqueN(cause_id)), by = eid])
-  inj <- pe_parse_icd(ph$eid, ph$icd, ph$icd_dates)[substr(code3, 1, 1) %in% injury_chapters & (is.na(date) | date <= as.IDate(censor$hes))]
-  cnt("injury_count", inj[, .(N = uniqueN(code3)), by = eid]); out[]
+  hes <- pe_parse_icd(ph$eid, ph$icd, ph$icd_dates)[is.na(date) | date <= as.IDate(censor$hes)]
+  cnt("injury_count", hes[substr(code3, 1, 1) %in% injury_chapters, .(N = uniqueN(code3)), by = eid])
+  cnt("n_hes_dates", hes[!is.na(date), .(N = uniqueN(date)), by = eid]); out[]       # hospital contact: distinct dates of a first inpatient diagnosis
+}
+
+# Per participant, how many of each factor's own diseases were ever recorded, by the FinnGen definitions of discovery (rec: bm_cause_records
+# with nonukb/map_draft/ukb_indicator_map.tsv; factors: named list of endpoints). Adds columns own_<factor>.
+bm_own_counts <- function(out, rec, factors) {
+  for (f in names(factors)) { x <- rec[cause_id %in% factors[[f]], .(N = uniqueN(cause_id)), by = eid]; col <- paste0("own_", f)
+    set(out, j = col, value = 0L); i <- match(x$eid, out$eid); set(out, i = i[!is.na(i)], j = col, value = as.integer(x$N[!is.na(i)])) }
+  out[]
 }
 
 # Incident first diagnosis of one cause after baseline (B2): entry = age at baseline, exit = age at diagnosis or end of follow-up; NULL rows for

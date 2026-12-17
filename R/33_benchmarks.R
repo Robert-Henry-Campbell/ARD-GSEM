@@ -38,7 +38,30 @@ bm_pruned <- function(config, ids, work, tag) {
 }
 
 # All models of one group. d: outcomes with covariates and standardised scores (columns named by prs_id); prim: primary prs_id per source.
-bm_group <- function(g, d, rec, causes, prim, sets, bc, sib = NULL) {
+# Participants of one group, aggregates only: a count of 1 to 9 is written <10, with no percentage from which it could be recovered.
+bm_characteristics <- function(d, group) {
+  n <- nrow(d); cnt <- function(k) if (k >= 1 && k <= 9) "<10" else sprintf("%s (%.1f%%)", format(k, big.mark = ","), 100 * k / n)
+  q <- function(x) sprintf("%.1f (%.1f to %.1f)", stats::median(x), stats::quantile(x, .25), stats::quantile(x, .75))
+  data.table(group = group, participants = if (n >= 1 && n <= 9) "<10" else format(n, big.mark = ","), age_mean_sd = sprintf("%.1f (%.1f)", mean(d$age), stats::sd(d$age)),
+             women = cnt(sum(d$sex == 0L)), follow_up_years_median_iqr = q(d$fu_years), deaths = cnt(sum(d$death)), causes_mean_sd = sprintf("%.2f (%.2f)", mean(d$n_causes), stats::sd(d$n_causes)),
+             at_least_one_cause = cnt(sum(d$n_causes > 0)), hospital_dates_median_iqr = q(d$n_hes_dates))
+}
+
+# C+T: per source, the threshold with the largest likelihood-ratio statistic for the count of causes in the European tuning set.
+bm_ct_select <- function(d, sets, X, me) {
+  x <- rbindlist(lapply(Filter(function(s) s$method == "ct" && s$prs_id %in% names(d), sets), function(s)
+    cbind(data.table(source = s$name, threshold = s$threshold, prs_id = s$prs_id), fit_count(d$n_causes, d[[s$prs_id]], X, me)[, .(n_tuning = n, lr_chisq_tuning = lr_chisq)])))
+  if (!nrow(x)) return(x); x[is.finite(lr_chisq_tuning), .SD[which.max(lr_chisq_tuning)], by = source]
+}
+
+# South Asian and Black participants pooled: fixed-effect inverse-variance meta-analysis of the two groups' log estimates, with Cochran's Q.
+bm_pool <- function(x, by = c("source", "outcome"), groups = c("SouthAsian", "Black")) {
+  k <- function(g) x[group == g & is.finite(estimate) & is.finite(se), c(by, "estimate", "se"), with = FALSE]
+  m <- merge(k(groups[1]), k(groups[2]), by = by, suffixes = c("_1", "_2")); if (!nrow(m)) return(NULL)
+  cbind(m[, by, with = FALSE], ivw_meta(m$estimate_1, m$se_1, m$estimate_2, m$se_2))[, `:=`(effect = exp(estimate), ci_low = exp(estimate - 1.96 * se), ci_high = exp(estimate + 1.96 * se))][]
+}
+
+bm_group <- function(g, d, rec, causes, prim, sets, bc, sib = NULL, factors = list(), ct = NULL) {
   pcs <- grep("^PC[0-9]+$", names(d), value = TRUE); X <- as.data.frame(d[, c("age", "age2", "sex", pcs), with = FALSE]); Xc <- X[, c("sex", pcs), drop = FALSE]
   me <- as.integer(bc$min_events %||% 20L); ours <- prim[["ARD"]]; comps <- prim[names(prim) %in% vapply(Filter(function(s) s$kind == "comparator", sets), `[[`, "", "name")]
   lab <- function(x, ...) cbind(data.table(group = g, ...), x)
@@ -51,6 +74,12 @@ bm_group <- function(g, d, rec, causes, prim, sets, bc, sib = NULL) {
     lab(j, comparator = n, outcome = outcome) }))
   b1j <- rbind(joint("causes"), joint("death"))
   methods <- rbindlist(lapply(sets, function(s) if (s$prs_id %in% names(d)) lab(fit_count(d$n_causes, d[[s$prs_id]], X, me), prs_id = s$prs_id, source = s$name, method = s$method, threshold = s$threshold)))
+  if (nrow(methods)) methods[, selected_in_tuning := method == "ct" & prs_id %in% ct$prs_id]
+  Xh <- cbind(X, log_hospital_dates = log1p(d$n_hes_dates))           # robustness: hospital contact
+  own <- rbindlist(lapply(intersect(names(factors), names(prim)), function(f) { y <- d[[paste0("own_", f)]]; o <- sprintf("own diseases (%d)", length(factors[[f]]))
+    rbind(lab(fit_count(y, d[[prim[[f]]]], X, me), source = f, outcome = o, adjustment = "primary"), lab(fit_count(y, d[[prim[[f]]]], Xh, me), source = f, outcome = o, adjustment = "hospital contact")) }))
+  contact <- rbindlist(lapply(names(prim), function(n) lab(fit_count(d$n_causes, d[[prim[[n]]]], Xh, me), source = n, outcome = "causes", adjustment = "hospital contact")))
+  dec <- rbindlist(lapply(names(prim), function(n) lab(decile_table(d[[prim[[n]]]], d$n_causes), source = n, outcome = "causes")))
   sx <- bc$sex_specific_causes; per <- rbindlist(lapply(seq_len(nrow(causes)), function(i) { k <- causes[i]; so <- if (k$cause %in% sx$male) 1L else if (k$cause %in% sx$female) 0L else NA_integer_
     inc <- bm_incident(d, rec, k$cause_id, so); Xi <- as.data.frame(inc[, c(if (is.na(so)) "sex", pcs), with = FALSE])
     rbindlist(lapply(names(prim), function(n) lab(fit_cox_age(inc$age, inc$exit, inc$event, inc[[prim[[n]]]], Xi, me), source = n, cause_id = k$cause_id, cause = k$cause, role = k$role))) }))
@@ -61,7 +90,7 @@ bm_group <- function(g, d, rec, causes, prim, sets, bc, sib = NULL) {
   b3j <- rbind(joint("systems"), joint("new_causes"))
   b6 <- if (!is.null(sib) && nrow(sib)) rbindlist(lapply(names(prim), function(n) { s <- copy(sib); s[, z := s[[prim[[n]]]]]
     rbind(lab(bm_siblings(s, "n_causes", "z"), source = n, outcome = "causes"), lab(bm_siblings(s, "death", "z"), source = n, outcome = "death (linear)")) }))
-  list(b1 = b1, b1_joint = b1j, b1_methods = methods, b2_per_cause = per, b2_breadth = b2, b3 = b3, b3_joint = b3j, b6 = b6)
+  list(b1 = b1, b1_joint = b1j, b1_methods = methods, b1_own = own, b1_contact = contact, b1_deciles = dec, b2_per_cause = per, b2_breadth = b2, b3 = b3, b3_joint = b3j, b6 = b6)
 }
 
 run_benchmarks <- function(config, sex) {
@@ -72,6 +101,9 @@ run_benchmarks <- function(config, sex) {
   map <- fread("nonukb/map_draft/ukb_outcome_map.tsv", colClasses = "character")[, .(code, unit_id = cause_id)]; causes <- fread("nonukb/map_draft/ukb_outcome_causes.tsv", colClasses = list(character = "cause_id"))
   c19 <- build_coding19(refs$ukb_codings_csv)$code; ph <- bm_read_extract(refs$ukb_pheno_extract)
   rec <- bm_cause_records(ph, map, c19, censor = cfg$censor); outc <- bm_outcomes(ph, rec, causes, censor = cfg$censor, injury_chapters = unlist(cfg$injury_chapters %||% "S"))
+  spec <- readRDS(file.path(config$paths$output_dir, sex, "cfa", "model_spec.rds")); factors <- c(setNames(list(spec$general_traits), spec$general_name), spec$domains)
+  imap <- fread("nonukb/map_draft/ukb_indicator_map.tsv", colClasses = "character")[, .(code, unit_id = cause_id)]
+  outc <- bm_own_counts(outc, bm_cause_records(ph, imap, c19, censor = cfg$censor), factors)          # each factor's own diseases, as defined in discovery
   sets <- pe_load_weight_sets(config, sex, cfg); target <- pe_target_variants(config, out_dir); covt <- pe_build_score_matrix(sets, target, out_dir)
   v <- function(dir) fread(file.path(dir, "UKB_chr22.pvar"), skip = "#CHROM", select = 3)[[1]]                 # one score matrix serves both genotype sets
   if (!identical(v(refs$ukb_pgen_dir), v(refs$ukb_asian_black_pgen_dir))) log_fatal(stage, "the European and the South Asian/Black PGEN have different variants")
@@ -86,10 +118,18 @@ run_benchmarks <- function(config, sex) {
   zs <- function(raw, ids, ref_ids = ids) { r <- raw[eid %in% ids]; for (p in setdiff(names(r), "eid")) { m <- mean(raw[eid %in% ref_ids][[p]]); v <- stats::sd(raw[eid %in% ref_ids][[p]]); set(r, j = p, value = (r[[p]] - m) / v) }; r }
   d_eu <- merge(merge(outc[eid %in% eu$test], pcs_eu, by = "eid"), zs(raw_eu, eu$test), by = "eid")
   sib <- merge(merge(outc[eid %in% pairs$eid], pairs, by = "eid"), zs(raw_eu, pairs$eid, eu$test), by = "eid")
+  raw_tun <- pe_score(config, out_dir, eu$tuning, nrow(covt), pgen = refs$ukb_pgen_dir, sub = "scores_tuning")              # the 20% kept for tuning: C+T threshold
+  d_tun <- merge(merge(outc[eid %in% eu$tuning], pcs_eu, by = "eid"), zs(raw_tun, eu$tuning), by = "eid"); pcs <- grep("^PC[0-9]+$", names(d_tun), value = TRUE)
+  ct <- bm_ct_select(d_tun, sets, as.data.frame(d_tun[, c("age", "age2", "sex", pcs), with = FALSE]), as.integer(bc$min_events %||% 20L)); fwrite(ct, file.path(out_dir, "ct_selected.tsv"), sep = "\t")
   qc <- pe_sample_qc(config, ph, out_dir); raw_ab <- pe_score(config, out_dir, unique(unlist(lapply(qc, `[[`, "keep"))), nrow(covt), sub = "scores_asian_black")
   groups <- c(list(Europeans = list(d = d_eu, sib = sib)), lapply(qc, function(q) list(d = merge(merge(outc[eid %in% q$keep], q$pcs, by = "eid"), zs(raw_ab, q$keep), by = "eid"), sib = NULL)))
-  res <- lapply(names(groups), function(g) { log_info(stage, sprintf("%s: %d participants", g, nrow(groups[[g]]$d))); bm_group(g, groups[[g]]$d, rec, causes, as.list(prim), sets, bc, groups[[g]]$sib) })
+  res <- lapply(names(groups), function(g) { log_info(stage, sprintf("%s: %d participants", g, nrow(groups[[g]]$d))); bm_group(g, groups[[g]]$d, rec, causes, as.list(prim), sets, bc, groups[[g]]$sib, factors, ct) })
   for (k in names(res[[1]])) fwrite(rbindlist(lapply(res, `[[`, k), fill = TRUE), file.path(out_dir, paste0(k, ".tsv")), sep = "\t")
+  tab <- function(k) rbindlist(lapply(res, `[[`, k), fill = TRUE)
+  fwrite(rbindlist(list(b1 = bm_pool(tab("b1")), b1_own = bm_pool(tab("b1_own"), c("source", "outcome", "adjustment")), b3 = bm_pool(tab("b3"))), idcol = "table", fill = TRUE),
+         file.path(out_dir, "pooled_south_asian_black.tsv"), sep = "\t")
+  fwrite(rbindlist(c(list(bm_characteristics(d_eu, "Europeans, test"), bm_characteristics(d_tun, "Europeans, tuning")), if (nrow(sib)) list(bm_characteristics(sib, "Europeans, sibling pairs")),
+                     lapply(names(qc), function(g) bm_characteristics(groups[[g]]$d, g)))), file.path(out_dir, "characteristics.tsv"), sep = "\t")
   jsonlite::write_json(c(list(europeans = eu$steps, sibling_pairs = nrow(pairs) / 2), lapply(qc, `[[`, "steps")), file.path(out_dir, "samples.json"), auto_unbox = TRUE, pretty = TRUE)
   write_stage_manifest(stage, sex, config, list.files(out_dir, pattern = "\\.tsv$|\\.json$", full.names = TRUE)); invisible(res)
 }

@@ -152,7 +152,10 @@ score methods that need tuning), then South Asian and Black participants, each s
 against the count of age-related causes, death and injuries (negative control); against each of the 58 causes as a first diagnosis after
 baseline, summarised as the number predicted at a false discovery rate of 5% and the median hazard ratio with a bootstrap 95% CI over causes,
 including the 39 causes outside the model; and against the number of organ systems affected and the rate of new causes during follow-up. Ours and
-each published score enter joint models, compared by likelihood-ratio tests in both directions. Loci found only by the multivariate model (without
+each published score enter joint models, compared by likelihood-ratio tests in both directions. Each factor's score is also tested against the
+count of its own diseases, defined as in discovery, and the count analyses are repeated with an adjustment for hospital contact (the logarithm
+of 1 + the number of distinct dates of a first inpatient diagnosis). The threshold of the clumping-and-thresholding scores is chosen in the 20%
+tuning set. South Asian and Black results are also pooled by fixed-effect inverse-variance meta-analysis, with Cochran's *Q*. Loci found only by the multivariate model (without
 heterogeneity, and genome-wide significant neither for a disease of their factor nor in any of the seven published GWAS) are tested in the UK
 Biobank GWAS through the frozen structure refitted there, against the factor's other loci without heterogeneity: the share with the discovery
 sign (one-sided binomial test against 50%) and the share with one-sided *P* < 0.05; A/T and C/G lead variants are left out. The factors are also
