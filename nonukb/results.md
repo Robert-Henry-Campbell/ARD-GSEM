@@ -126,7 +126,14 @@ receptor genes (*CHRNB4*, *CHRNA3*, *CHRNA4*; 25 genes; nicotinic receptor gene 
 109 genes; lipoprotein and triglyceride metabolism) and smooth-muscle-rich tissues (uterus, arteries, oesophageal muscle; 12 tissues);
 Cardio-Renal-Metabolic to *HMGA2*, *TSPAN8*, *COBLL1* and *SMAD3* (171 genes; 4 tissues in MAGMA, stomach and colon in LDSC-SEG). "Other" has 16
 genes and no tissue. Partitioned heritability is enriched in evolutionarily conserved sequence for every factor (35, 27, 20, 32 and 9 baselineLD
-annotations at 5% FDR). TWAS is still running.
+annotations at 5% FDR).
+
+**Transcriptome-wide association.** Across the 47 GTEx tissues, predicted expression of 441 genes is associated with the general factor (1,939
+gene-tissue pairs past Bonferroni correction), 185 with Cardio-Renal-Metabolic (805 pairs), 27 with Smoking-related (44), 112 with Structural &
+Arrhythmic Cardiac (248) and 13 with Other (24). They repeat the domains' gene-level signals: *SMAD3* and *IRS1* (Cardio-Renal-Metabolic), *CHRNA2*
+and *CHRNA3* (Smoking-related), *PCSK9* and *LIPC* (Structural & Arrhythmic Cardiac). Fewer gene models could be tested for the general factor
+(260,699, against about 292,000 for each domain), in line with its heterogeneity filter removing more variants (8.3%, against 3.6% to 3.9%). The
+joint, conditional step failed for 4 of the tissue-chromosome pairs with significant genes; their marginal associations stand.
 
 ## What the results do not show
 

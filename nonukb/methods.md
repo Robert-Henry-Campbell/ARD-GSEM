@@ -134,7 +134,9 @@ and whether its genetic correlation with each of its diseases tracks that diseas
 (variants within 35 kb upstream and 10 kb downstream; 1000 Genomes European LD; SNP-wise mean model), gene sets from MSigDB 2024.1, and tissues by
 GTEx v8 expression conditioned on the average across tissues (one-sided); Bonferroni correction across genes and across the 54 tissues,
 Benjamini–Hochberg across gene sets. Heritability was partitioned over the baselineLD v2.2 annotations, and tissue-specific expression (the 10% most
-specific genes of each GTEx v8 tissue, ±100 kb) tested by LDSC-SEG, both at a false discovery rate of 5%.
+specific genes of each GTEx v8 tissue, ±100 kb) tested by LDSC-SEG, both at a false discovery rate of 5%. Predicted expression was tested by FUSION
+with the GTEx v8 expression weights of 47 tissues and the 1000 Genomes European LD reference, with Bonferroni correction across all gene-tissue
+models of a factor, and genes past it at one locus were analysed jointly.
 
 **Replication in UK Biobank.** After the freeze we ran our own GWAS of the 19 diseases in UK Biobank participants of White British ancestry
 who passed its genotype quality control (sex check, aneuploidy, heterozygosity and missingness outliers), relatives included. A participant was a
