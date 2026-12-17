@@ -186,13 +186,12 @@ pe_build_score_matrix <- function(sets, target, out_dir) {
 }
 
 # plink2 --score per chromosome (dosages), summed to one row per participant.
-pe_score <- function(config, out_dir, keep_ids, n_sets) {
+pe_score <- function(config, out_dir, keep_ids, n_sets, pgen = config$refs$ukb_asian_black_pgen_dir, sub = "scores") {
   stage <- "prs_eval"
   cfg <- config$prs_eval
-  sd <- file.path(out_dir, "scores", "work"); dir.create(sd, recursive = TRUE, showWarnings = FALSE)
-  keep_file <- .pe_write_keep(keep_ids, file.path(out_dir, "scores", "union_keep.txt"))
+  sd <- file.path(out_dir, sub, "work"); dir.create(sd, recursive = TRUE, showWarnings = FALSE)
+  keep_file <- .pe_write_keep(keep_ids, file.path(out_dir, sub, "union_keep.txt"))
   md <- file.path(out_dir, "weights", "score_matrix")
-  pgen <- config$refs$ukb_asian_black_pgen_dir
   one <- function(c) {
     pre <- file.path(sd, sprintf("chr%d", c))
     mat <- file.path(md, sprintf("chr%d.tsv", c))
@@ -218,7 +217,7 @@ pe_score <- function(config, out_dir, keep_ids, n_sets) {
     tot <- if (is.null(tot)) x else { m <- merge(tot, x, by = "eid", suffixes = c("", ".y")); for (nm in setdiff(names(x), "eid")) { set(m, j = nm, value = m[[nm]] + m[[paste0(nm, ".y")]]); set(m, j = paste0(nm, ".y"), value = NULL) }; m }
   }
   setnames(tot, sub("_SUM$", "", names(tot)))
-  fwrite(tot, file.path(out_dir, "scores", "raw_sums.tsv"), sep = "\t")
+  fwrite(tot, file.path(out_dir, sub, "raw_sums.tsv"), sep = "\t")
   tot
 }
 

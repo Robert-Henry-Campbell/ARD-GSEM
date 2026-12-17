@@ -966,7 +966,7 @@ compute_loading_diff <- function(male_loading, male_se, female_loading, female_s
 POSTGWAS_STAGES <- c("qc_filters", "vcf", "split_vcf", "factor_ldsc", "factor_summary",
                      "loci", "annotate", "mr_export", "ld_panel", "finemap", "cojo",
                      "qtl_lookup", "coloc", "magma", "sldsc", "twas", "scdrs", "prs",
-                     "gene_priority", "postgwas_plots", "prs_eval", "figures")
+                     "gene_priority", "postgwas_plots", "prs_eval", "benchmarks", "figures")
 
 # The object whose digest is a stage's config_hash. Hash source-specific config
 # (panukb / bothsex_meta) so editing the source block correctly invalidates --resume.

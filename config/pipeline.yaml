@@ -453,3 +453,11 @@ benchmarks:
     spinal_region_tokens: true
     unspecific_codes: {whole_category: true, majority_of_children: 0.5, no_children_any_touch: true}
     residual_exclude_chapters: ["R"]
+  sex_specific_causes:      # B2's incident analyses of these causes keep one sex (UK Biobank field 31: 1 male, 0 female)
+    male: ["Prostate cancer", "Benign prostatic hyperplasia"]
+    female: ["Ovarian cancer", "Uterine cancer", "Cervical cancer", "Genital prolapse", "Breast cancer"]
+  tuning_share: 0.2
+  seed: 20261217
+  primary_method: ldpred2_auto
+  n_boot: 2000
+  min_events: 20

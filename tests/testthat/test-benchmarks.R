@@ -60,3 +60,13 @@ test_that("full siblings are told from parent and child, one pair per family, an
   w <- bm_siblings(d, "y", "z", covs = c("age", "sex"))
   expect_equal(w[model == "within pairs", estimate], 0.2, tolerance = 0.05); expect_gt(w[model == "population (same people)", estimate], 0.5)
 })
+
+test_that("Europeans: genetically White British, sex agreeing, no outlier, no relatives; those with relatives kept apart; a reproducible split", {
+  source(file.path(project_root, "R/31_prs_eval.R")); source(file.path(project_root, "R/33_benchmarks.R"))
+  e <- data.table(eid = as.character(1:12), white_british = c(rep("1", 10), NA, "1"), sex = "1", genetic_sex = c(rep("1", 9), "0", "1", "1"),
+                  aneuploidy = c(NA, NA, NA, NA, NA, NA, NA, "1", NA, NA, NA, NA), het_miss = NA, relatives = c("0", "0", "0", "0", "1", "10", "-1", "0", "0", "0", "0", "0"))
+  r <- bm_europeans(e, in_pgen = as.character(1:11), seed = 1L, tuning_share = 0.25)
+  expect_equal(sort(r$relatives), c("5", "6")); expect_equal(sort(c(r$test, r$tuning)), as.character(c(1:4, 9)))          # 7 not assessed; 8 aneuploid; 10 sex mismatch; 11 not White British; 12 not in the PGEN
+  expect_length(r$tuning, 1L); expect_identical(bm_europeans(e, as.character(1:11), 1L, 0.25)$tuning, r$tuning)
+  expect_equal(r$steps$in_pgen, 11L); expect_equal(r$steps$no_relatives, 5L)
+})

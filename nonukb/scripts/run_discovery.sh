@@ -11,6 +11,7 @@
 #   release     per-factor VCFs and MR instruments
 #   scores      score weights for the factors and the seven comparators (four methods each); before the freeze
 #   scdrs       single-cell enrichment
+#   benchmarks  the score's benchmarks in UK Biobank (plan 9.5: B1-B3, B6); refuses to start before the freeze
 # It copies the committed code aside and runs that copy, so later edits cannot touch a running job. A second start waits for the
 # first to finish. Start it detached:
 #   setsid nohup bash <code>/nonukb/scripts/run_discovery.sh agreement meta model > /dev/null 2>&1 < /dev/null &
@@ -58,6 +59,8 @@ for step in "$@"; do
       nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage split_vcf,mr_export --threads "$CORES" || fail "$step" ;;
     scores)
       nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage prs --threads "$CORES" || fail "$step" ;;
+    benchmarks)
+      nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage benchmarks --threads "$CORES" || fail "$step" ;;
     scdrs)
       nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage scdrs --threads "$CORES" || fail "$step" ;;
     loci)

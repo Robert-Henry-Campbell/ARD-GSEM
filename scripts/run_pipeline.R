@@ -138,6 +138,10 @@ source("R/31_prs_eval.R")
 source("R/32_figures.R")
 source("R/32_figures_panels.R")
 source("R/32_figures_panels_prs.R")
+source("R/codemap_lib.R")
+source("R/33_benchmark_outcomes.R")
+source("R/33_benchmark_models.R")
+source("R/33_benchmarks.R")
 
 sexes <- parse_sexes(opts$sex)
 both_strat <- all(c("male", "female") %in% sexes)
@@ -150,7 +154,7 @@ config <- setup_pipeline(config, sex = sexes, threads = opts$threads)
 all_stages <- c("munge", "ldsc", "efa", "cfa", "sumstats", "gwas", "qc_filters", "vcf",
                 "split_vcf", "factor_ldsc", "loci", "annotate", "mr_export", "ld_panel", "finemap",
                 "cojo", "qtl_lookup", "coloc", "magma", "sldsc", "twas", "scdrs", "gene_priority", "prs",
-                "prs_eval", "postgwas_plots", "figures", "factor_summary",
+                "prs_eval", "benchmarks", "postgwas_plots", "figures", "factor_summary",
                 "comparison", "plots", "report")
 stages <- if (opts$stage == "all") all_stages else trimws(strsplit(opts$stage, ",", fixed = TRUE)[[1L]])
 unknown <- setdiff(stages, all_stages)
@@ -280,7 +284,7 @@ tryCatch({
   }
 
   for (st in c("ld_panel", "finemap", "cojo", "qtl_lookup", "coloc", "magma", "sldsc", "twas", "scdrs",
-               "gene_priority", "prs", "prs_eval", "postgwas_plots", "figures")) {
+               "gene_priority", "prs", "prs_eval", "benchmarks", "postgwas_plots", "figures")) {
     if (should_run(st)) {
       for (sex in sexes) {
         if (!should_skip(st, sex)) get(paste0("run_", st))(config, sex)
