@@ -291,10 +291,10 @@ tools:
   fusion_rlib: /mnt/sdg/robert/ardmr/GSEM/tools/rlib
   scdrs: /mnt/sdg/robert/miniforge3/envs/gsem-scdrs/bin/scdrs
   scdrs_python: /mnt/sdg/robert/miniforge3/envs/gsem-scdrs/bin/python
-  # Python 3 port of bulik/ldsc, copied from the GSEM-finn-ukb-mvp project into tools/ldsc
-  # and patched for bitarray >= 3 (see tools/ldsc/PATCHED_FOR_GSEM.txt); runs under that
-  # project's venv.
-  ldsc_python: /mnt/sdg/robert/ardmr/GSEM-finn-ukb-mvp/.venv/bin/python
+  # Python 3 port of bulik/ldsc, copied from the GSEM-finn-ukb-mvp project into tools/ldsc and patched for bitarray >= 3 (see
+  # tools/ldsc/PATCHED_FOR_GSEM.txt). That project's venv, which ran it until 17 Dec 2026, was deleted that day; the gsem-py env
+  # reproduces its partitioned heritability (F4, baselineLD: all 97 annotations equal to 3e-11 relative, h2 and intercept identical).
+  ldsc_python: /mnt/sdg/robert/miniforge3/envs/gsem-py/bin/python
   ldsc_dir: /mnt/sdg/robert/ardmr/GSEM/tools/ldsc
 
 vcf:
