@@ -1447,5 +1447,9 @@ the longevity GWAS (to confirm) are not from UK Biobank. Outcomes use GBD's ICD-
 reaches (12, 10, 5, 10 and 5 for the general factor and the four domains), 40 also miss in all seven comparator GWAS: 12, 9, 5, 9 and 5
 (one is genome-wide significant for GrimAge acceleration, one for mvARD). These 40 are tested in UK Biobank after the freeze.
 
+**B5 taken by the MR-PheWAS session (17 December, 01:35)**, in its own folder `results/mr_phewas/1-ARD-factor-exposure/`, after its current
+run. It has the general factor (v2) and, since 01:50, read-only copies of the four domains' GWAS with a note (`release/READY_domains_v1.md`),
+which warns that the F4 (Other) GWAS does not track its loadings.
+
 **Order.** B4's loci are listed now (no UK Biobank). B5 can run as soon as the instruments are exported. B1 to B3 and B6 run after the freeze
 (phase E), B4's test after the UK Biobank replication GWAS.
