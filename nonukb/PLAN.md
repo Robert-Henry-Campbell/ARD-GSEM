@@ -1456,6 +1456,14 @@ the longevity GWAS (to confirm) are not from UK Biobank. Outcomes use GBD's ICD-
 - B6's siblings: White British participants with relatives, pairs with KING kinship 0.177 to 0.354 and IBS0 above 0.0012 (full siblings, not
   parent and child); one pair per family, chosen at random with the fixed seed.
 
+**Two further details (17 December, 01:42, before any participant data).** The genotyping array is not in the extract (field 22000), so it is
+not a covariate, as in the 2026 evaluation. In field 22021, participants marked "not assessed" (−1) belong to neither the unrelated set nor the
+relatives.
+
+**Status (17 December, 01:45).** The benchmark code is written and tested on made-up and simulated data (`R/33_benchmark_*.R`, `R/33_benchmarks.R`;
+run step `benchmarks`), and it refuses to start before the freeze, which was checked. Still to build: the UK Biobank replication GWAS of the 19
+diseases (decision 29), which the replication of the model and B4's test need.
+
 **B4 loci listed (17 December, 01:26; `tables/benchmark_b4_loci.csv`).** Of the loci without heterogeneity that none of their factor's diseases
 reaches (12, 10, 5, 10 and 5 for the general factor and the four domains), 40 also miss in all seven comparator GWAS: 12, 9, 5, 9 and 5
 (one is genome-wide significant for GrimAge acceleration, one for mvARD). These 40 are tested in UK Biobank after the freeze.
