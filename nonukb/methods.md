@@ -129,6 +129,13 @@ changing side of genome-wide significance, against at most one). The domains are
 factor alone (Decisions). A factor loses variants its *Q*SNP finds heterogeneous, with their LD partners; a domain also loses those
 heterogeneous across all 19 diseases. Genome-wide significance is *P* < 5 × 10⁻⁸; tests are two-sided.
 
+**After the factor GWAS.** Each factor's GWAS, with its heterogeneous variants removed, was checked by LD-score regression: its intercept,
+and whether its genetic correlation with each of its diseases tracks that disease's standardized loading. Genes were tested by MAGMA v1.10
+(variants within 35 kb upstream and 10 kb downstream; 1000 Genomes European LD; SNP-wise mean model), gene sets from MSigDB 2024.1, and tissues by
+GTEx v8 expression conditioned on the average across tissues (one-sided); Bonferroni correction across genes and across the 54 tissues,
+Benjamini–Hochberg across gene sets. Heritability was partitioned over the baselineLD v2.2 annotations, and tissue-specific expression (the 10% most
+specific genes of each GTEx v8 tissue, ±100 kb) tested by LDSC-SEG, both at a false discovery rate of 5%.
+
 **Replication in UK Biobank.** After the freeze we ran our own GWAS of the 19 diseases in UK Biobank participants of White British ancestry
 who passed its genotype quality control (sex check, aneuploidy, heterozygosity and missingness outliers), relatives included. A participant was a
 case if any code of the disease's FinnGen ICD-10 list was recorded in hospital inpatient, cancer registry or death records, and a control

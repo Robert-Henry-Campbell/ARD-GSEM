@@ -102,6 +102,30 @@ frequencies in 1000 Genomes Europeans, 1,293 of those testable agree after re-si
 look inverted, against 26 of 860,226 other variants. The 302 A/T and C/G variants whose frequency disagrees with 1000 Genomes are listed with the release
 files; none is genome-wide significant.
 
+**The factor GWAS against LD-score regression.** Without their heterogeneous variants, every factor GWAS has an LD-score intercept near 1, so its
+inflation is polygenic signal; the general factor's is below 1, so its standard errors are if anything conservative. Each factor's genetic
+correlation with its diseases tracks their loadings, except for the domain "Other": its GWAS correlates 0.68 (SE 0.04) with benign prostatic
+hyperplasia, the disease with the smallest loading on it (0.29), and 0.19 to 0.35 with the other three (loadings 0.28 to 0.48). It reflects benign
+prostatic hyperplasia more than its loadings imply.
+
+| Factor | Mean χ² | LD-score intercept (SE) | Heritability *Z* | Correlation of disease rg with loading (diseases) |
+|---|---|---|---|---|
+| General factor | 2.20 | 0.935 (0.014) | 38.5 | 0.92 (19) |
+| Cardio-Renal-Metabolic | 1.44 | 1.012 (0.013) | 19.3 | 0.91 (7) |
+| Smoking-related | 1.30 | 0.990 (0.011) | 17.8 | 0.94 (4) |
+| Structural & Arrhythmic Cardiac | 1.39 | 1.003 (0.013) | 18.3 | 0.86 (5) |
+| Other | 1.31 | 1.028 (0.010) | 17.3 | −0.55 (4) |
+
+**Genes and tissues.** The general factor's genes are expressed in the brain: all 12 tissues past Bonferroni correction in MAGMA are brain regions
+or the pituitary (top: cerebellum, *P* = 1.1 × 10⁻¹⁷), and all 11 tissues at a false discovery rate of 5% in LDSC-SEG are brain regions (top:
+anterior cingulate cortex, *P* = 6.0 × 10⁻⁹). Its 479 genes past Bonferroni include *MAML3*, *DRD2*, *CMIP*, *DCC* and *SCN1A*; its leading gene sets
+are neurogenesis and the generation of neurons (215 sets at 5% FDR). The domains point to their diseases' biology: Smoking-related to nicotinic
+receptor genes (*CHRNB4*, *CHRNA3*, *CHRNA4*; 25 genes; nicotinic receptor gene sets); Structural & Arrhythmic Cardiac to lipid genes (*PCSK9*, *LIPC*;
+109 genes; lipoprotein and triglyceride metabolism) and smooth-muscle-rich tissues (uterus, arteries, oesophageal muscle; 12 tissues);
+Cardio-Renal-Metabolic to *HMGA2*, *TSPAN8*, *COBLL1* and *SMAD3* (171 genes; 4 tissues in MAGMA, stomach and colon in LDSC-SEG). "Other" has 16
+genes and no tissue. Partitioned heritability is enriched in evolutionarily conserved sequence for every factor (35, 27, 20, 32 and 9 baselineLD
+annotations at 5% FDR). TWAS is still running.
+
 ## What the results do not show
 
 The even chromosomes informed the development of the model, so its fit there is not an independent test; the replication in UK Biobank
