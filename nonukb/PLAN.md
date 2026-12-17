@@ -115,6 +115,7 @@ heart disease, 672,000 for type 2 diabetes and 449,000 for atrial fibrillation. 
 | 39 | The general factor's GWAS | Decided (16 December, 20:43; my proposal, which you accepted: "yes, do it"): the variant acts on the general factor alone; the domains are estimated with all factors together, as before. The model, the data and the estimator stay. Then the post-GWAS analyses (section 5.4) |
 | 40 | The factor GWAS's solver | Decided (16 December, 21:44): the results of the direct solution are kept, with no `userGWAS` rerun. The methods say what it is and why Genomic SEM's own analytic option was not used: unreleased and called alpha, it leaves out a variant's contribution to the covariances among diseases and agreed less well with `userGWAS` on the same 21,995 variants (`checks/analytic_option_comparison.tsv`) |
 | 41 | Post-GWAS and benchmarking | Decided (16 December, about 21:50): every post-GWAS analysis of the UK Biobank model, and its benchmarking against other scores (mvAge and others), is run again for the new model in this folder. The old results are marked stale where they are, not moved. Written up as a plan first (section 9) |
+| 48 | More benchmarks | Decided (17 December, about 01:30): all six of section 9.5 are added ("all of it"). They are fixed in this plan, in a dated commit, before any UK Biobank participant data are read; there is no formal preregistration |
 | 47 | The strand bug | Decided (16 December, about 23:10): keep the fix at the heterogeneity-filter step (commit f30cf6b); no rebuild from the source files. The model never used a re-signed variant; the variants the bug dropped (about 0.2% of the GWAS, near centromeres and in duplicated sequence) are a stated gap. v2 of the handover is final (section 9.3) |
 | 42 | Fine-mapping LD (P1) | Decided (16 December, about 22:10): the same UK Biobank reference panel as the old run, 50,000 unrelated White British participants for SuSiE and a nested 20,000 for COJO (seed 20261108). Genotypes only, no phenotypes; allowed before the freeze because fine-mapping feeds neither the scores nor the benchmarking. For our discovery the LD is out-of-sample |
 | 43 | UKB-PPP protein QTLs (P2) | Decided (16 December, about 22:10): used for the lookups and colocalisation. Needs a new Synapse token from you |
@@ -1416,3 +1417,31 @@ beyond the 90th and 99th percentiles, GrimAge acceleration) in three ways. All t
 | One summary across the three, for the paper | A single table and figure | This session (it was nobody's) | After both are done |
 
 The FinnGen summary-level check of the 2026 evaluation is not repeated: FinnGen is discovery data (decision 19).
+
+### 9.5 Benchmarks of the score, fixed before UK Biobank is read (decision 48)
+
+Written 17 December 2026, before any UK Biobank participant data were read for this analysis; the commit date is the record (there is no
+formal preregistration). Each result is reported whatever it shows.
+
+**Common to all.** Scores: the general factor and the four domains, and the seven comparators (mvAge, parental lifespan, longevity beyond the
+90th and 99th percentiles, healthspan, GrimAge acceleration, mvARD), each built by the same four methods; **LDpred2-auto is the primary method
+for every score**, so no score needs a tuning sample. Every comparator is oriented so that higher means worse ageing or more disease. Samples:
+UK Biobank Europeans, unrelated (third degree or closer removed), split once at random into 20% (kept for the secondary methods that need tuning)
+and 80% (every benchmark below); then the South Asian (8,764) and Black (7,033) participants. Covariates: age, age², sex, genotyping array and
+10 principal components computed within the group. Scores are standardised within group; effects are per standard deviation, with 95% CIs.
+Comparators whose GWAS included UK Biobank have an in-sample advantage in Europeans, noted with every result: healthspan (UK Biobank only),
+parental lifespan and mvARD (by their sources), and mvAge (its inputs; to confirm from the paper). GrimAge acceleration (methylation cohorts) and
+the longevity GWAS (to confirm) are not from UK Biobank. Outcomes use GBD's ICD-10 lists for the 58 main-level age-related causes of the rule
+(section 2.3), from hospital inpatient records, the cancer registry and death records.
+
+| # | Benchmark | Outcome and model | Compared how |
+|---|---|---|---|
+| B1 | **Headline test, all groups** | Count of distinct age-related causes ever recorded (negative binomial); all-cause death (Cox, age as the timescale); injuries (ICD-10 chapter S) as a negative control | Effect per s.d. for every score; ours against each comparator in a joint model (likelihood-ratio test in both directions) |
+| B2 | **Breadth** | Each of the 58 causes separately: first diagnosis after baseline (Cox, prevalent cases excluded) | Per score: number of causes predicted in the risk direction at FDR 5% (Benjamini–Hochberg across the 58) and the median hazard ratio, with a bootstrap 95% CI. The same for the 39 causes not in the model (22 analysed but not modelled, 17 never in discovery): age-related disease the factor was never fitted to |
+| B3 | **Multimorbidity across organ systems** | Number of distinct GBD level-2 groups (organ systems) with at least one cause (negative binomial); new causes after baseline per year of follow-up (negative binomial with log follow-up as offset) | As B1: effect per s.d., and joint models with each comparator in both directions |
+| B4 | **Loci only the multivariate model finds** | Loci without heterogeneity whose lead and LD partners (*r*² > 0.1) are genome-wide significant in none of the factor's diseases and in none of the seven comparator GWAS; tested in UK Biobank by applying the frozen model to the UK Biobank GWAS of the 19 diseases (decision 29) | Sign agreement (one-sided binomial test against 50%) and share with one-sided *P* < 0.05, against the factor's other loci without heterogeneity |
+| B5 | **MR with heterogeneity-free instruments** | General factor (and each domain) as the exposure, its loci without heterogeneity as instruments; outcomes parental lifespan, healthspan, longevity beyond the 90th and 99th percentiles; inverse-variance weighted MR with the usual sensitivity estimators. Discovery holds no UK Biobank, so outcomes from UK Biobank share no participants with the exposure | Estimates and instrument strength (F statistic, variance explained); mvARD as an exposure on the same outcomes for comparison. Offered to the MR-PheWAS session first |
+| B6 | **Within siblings** | Full siblings among UK Biobank Europeans (KING kinship), outside the unrelated set: count of causes and death on the difference in score between siblings | Within-family effect against the population effect, per score: does the effect survive within families? |
+
+**Order.** B4's loci are listed now (no UK Biobank). B5 can run as soon as the instruments are exported. B1 to B3 and B6 run after the freeze
+(phase E), B4's test after the UK Biobank replication GWAS.
