@@ -106,7 +106,9 @@ files; none is genome-wide significant.
 inflation is polygenic signal; the general factor's is below 1, so its standard errors are if anything conservative. Each factor's genetic
 correlation with its diseases tracks their loadings, except for the domain "Other": its GWAS correlates 0.68 (SE 0.04) with benign prostatic
 hyperplasia, the disease with the smallest loading on it (0.29), and 0.19 to 0.35 with the other three (loadings 0.28 to 0.48). It reflects benign
-prostatic hyperplasia more than its loadings imply.
+prostatic hyperplasia more than its loadings imply. The model makes the five factors independent; their GWAS are nearly so for the general factor (genetic correlation
+0.02 to 0.16 with each domain) but not among the domains (0.23 to 0.38). Heterogeneity is itself heritable: LD-score regression of the *Q*SNP
+statistics gives a heritability *Z* of 14.7 to 30.6 across the five factors.
 
 | Factor | Mean χ² | LD-score intercept (SE) | Heritability *Z* | Correlation of disease rg with loading (diseases) |
 |---|---|---|---|---|
