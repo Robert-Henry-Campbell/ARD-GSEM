@@ -1422,7 +1422,7 @@ follow each GWAS's own coding: higher is worse ageing for the first seven and be
 are descriptive (the exposures share instruments). The general factor's own heritability there is on the effective-N scale and is not
 interpreted; only its rg is.
 
-**Table 4b (MR-PheWAS session, 17 December, done by 13:15; your request of about 12:45).** The same LD-score genetic correlations for the four
+**Table 4b (MR-PheWAS session, 17 December, done by 13:15; your request of the same message, between 12:32 and 12:45).** The same LD-score genetic correlations for the four
 domains and the general factor, in two tiers: all variants (as Table 4) and heterogeneity-filtered (`pass_qfilter`), each factor against the
 other four and the ten Table-4 GWAS: `table4b_genetic_correlation_pairs.csv` (120 rows, with a `tier` column), `_matrix.csv` and `table4b_ldsc_h2.csv`,
 in the same folder. All-variant ARD reproduces Table 4 exactly (10 of 10 pairs). Filtering moves the general factor's correlations by at most
@@ -1485,7 +1485,7 @@ phenotypes), and a second start redoes nothing. It found two faults now fixed: p
 matched, and a results column that REGENIE writes for imputed data only. Holding loadings equal across samples can push a factor's correlation
 between samples past 1, where Genomic SEM gives no fit; that correlation is now bounded at 1.
 
-**Added to the benchmarks (17 December, about 13:00, your "yes, add 1-4"; before any participant data).** From the 2026 evaluation's design, which
+**Added to the benchmarks (your "yes, add 1-4", 17 December, between 12:32 and 12:45; code committed at 13:03, before any participant data).** From the 2026 evaluation's design, which
 the benchmarks had not carried over:
 1. Each factor's score against the count of its own diseases, by the FinnGen definitions of discovery (`map_draft/ukb_indicator_map.tsv`; hospital,
    cancer-registry and death records): the general factor's 19 and each domain's own. Negative binomial, covariates as B1.
