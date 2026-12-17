@@ -12,6 +12,8 @@
 #   scores      score weights for the factors and the seven comparators (four methods each); before the freeze
 #   scdrs       single-cell enrichment
 #   benchmarks  the score's benchmarks in UK Biobank (plan 9.5: B1-B3, B6); refuses to start before the freeze
+#   replication_inputs, replication_gwas, replication   the UK Biobank replication GWAS of the model's diseases (REGENIE), the refit,
+#               the local SRMD and B4's test (decision 29; plan 5.3, 9.5); each refuses to start before the freeze
 # It copies the committed code aside and runs that copy, so later edits cannot touch a running job. A second start waits for the
 # first to finish. Start it detached:
 #   setsid nohup bash <code>/nonukb/scripts/run_discovery.sh agreement meta model > /dev/null 2>&1 < /dev/null &
@@ -61,6 +63,10 @@ for step in "$@"; do
       nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage prs --threads "$CORES" || fail "$step" ;;
     benchmarks)
       nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage benchmarks --threads "$CORES" || fail "$step" ;;
+    replication_inputs|replication)
+      nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage "$step" --threads "$CORES" || fail "$step" ;;
+    replication_gwas)
+      bash nonukb/scripts/regenie_replication.sh "$ROOT/data/ukb_replication/private" "$ROOT/data/ukb_replication/gwas" || fail "$step" ;;
     scdrs)
       nice -n 10 Rscript --vanilla scripts/run_pipeline.R --sex bothsex_meta --stage scdrs --threads "$CORES" || fail "$step" ;;
     loci)

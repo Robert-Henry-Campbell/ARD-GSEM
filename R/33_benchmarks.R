@@ -2,12 +2,18 @@
 # White British, no relatives found; split 20/80, the 80% tested), then the South Asian and Black participants (pe_sample_qc, as in 2026).
 # Every source (five factors, seven comparators) is scored by the same four methods; LDpred2-auto is primary. Effects per s.d. of score.
 
-# European samples from the extract: QC flags, relatives kept apart for the sibling analysis, then the split.
-bm_europeans <- function(ph, in_pgen, seed, tuning_share) {
+# Genotyped White British participants passing UK Biobank's QC flags (sex check, aneuploidy, heterozygosity or missingness outlier).
+ukb_qc <- function(ph, in_pgen) {
   s <- function(x) suppressWarnings(as.integer(round(as.numeric(x)))); d <- ph[eid %in% in_pgen]; st <- list(in_pgen = nrow(d))
   d <- d[s(white_british) %in% 1L]; st$white_british <- nrow(d)
   d <- d[!is.na(genetic_sex) & s(sex) == s(genetic_sex)]; st$sex_match <- nrow(d)
   d <- d[is.na(aneuploidy) & is.na(het_miss)]; st$no_aneuploidy_or_outlier <- nrow(d)
+  list(d = d, steps = st)
+}
+
+# European samples from the extract: QC flags, relatives kept apart for the sibling analysis, then the split.
+bm_europeans <- function(ph, in_pgen, seed, tuning_share) {
+  s <- function(x) suppressWarnings(as.integer(round(as.numeric(x)))); q <- ukb_qc(ph, in_pgen); d <- q$d; st <- q$steps
   rel <- d[s(relatives) %in% c(1L, 10L), eid]; d <- d[s(relatives) %in% 0L]; st$no_relatives <- nrow(d); st$with_relatives <- length(rel)   # 22021: -1 = not assessed, in neither set
   set.seed(seed); tun <- sample(d$eid, round(tuning_share * nrow(d))); st$tuning <- length(tun); st$test <- nrow(d) - length(tun)
   list(test = setdiff(d$eid, tun), tuning = tun, relatives = rel, steps = st)

@@ -18,6 +18,7 @@ Everything is matched through ICD diagnosis codes. No OMOP or SNOMED map is used
 | All of Us phenotype to ICD | PhecodeX: WHO and US lists (Shuey et al. 2023, doi:10.1093/bioinformatics/btad655) | 1.0 | PhecodeX. Their methods do not give the version; their code list has a code that exists only in 1.0 and none that exists only in 1.1 |
 | FinnGen phenotype to MVP phenotype | FinnGen's published pairs | Release 12 | Used for 26 of the 38 MVP matches |
 | How common each code is (weights) | Counts of hospital diagnoses in UK Biobank, aggregate | | No genotype, GWAS or model of UK Biobank is read |
+| FinnGen phenotype to UK Biobank (replication GWAS, after the freeze) | FinnGen's endpoint definitions, read as for the matching, expanded to UK Biobank's ICD-10 coding 19 | As above; `map_draft/ukb_indicator_map.tsv` (459 codes, 19 diseases), built 17 December 2026 by `scripts/build_ukb_indicator_map.py` | |
 
 GBD's list only picks the phenotype. What is analysed is the phenotype's own definition in each biobank.
 
@@ -81,6 +82,7 @@ disclosed; *follows from the rule*: what a rule fixed beforehand gives.
 | 16 Dec | WHO list of Phecode Map 1.2 | Misfiles unspecified knee osteoarthritis under "arthropathy NOS", so both code lists are scored and the larger overlap counts | Decided |
 | 16 Dec | US lists: "history of" codes (Z85, Z86) in most cancers, stroke and bowel polyps | Kept: a person with a history of a disease has had it. They mattered only for melanoma in MVP, now settled (below) | Accepted |
 | 16 Dec | FinnGen's lung cancer lists ICD-8 152 (small intestine) where 162 is the lung code | FinnGen's definition, which we cannot change. It can only add a few people with small-bowel cancer recorded in the ICD-8 years. Lung cancers of those years still enter through the cancer registry | Accepted |
+| 17 Dec | UK Biobank definitions of the 19 diseases (replication GWAS) | A 3-character code with sub-codes counts only when all its sub-codes belong to the disease (a bare category cannot be placed otherwise). E11.5 counts for both type 2 diabetes and peripheral arterial disease, as in FinnGen. Not reproduced: drug reimbursement (atrial fibrillation, ischaemic heart disease, gout, chronic kidney disease, type 2 diabetes), procedures (peripheral arterial disease, valve disease), outpatient diagnoses, and type 2 diabetes's exclusion of type 1 diabetes; listed per disease in `map_draft/ukb_indicator_endpoints.tsv`. Controls are everyone else | Proposed |
 
 ### Matches
 

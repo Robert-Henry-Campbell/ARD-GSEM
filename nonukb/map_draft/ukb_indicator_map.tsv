@@ -1,0 +1,460 @@
+code	cause_id	cause	n_causes
+G450	C_STROKE	Stroke	1
+G451	C_STROKE	Stroke	1
+G452	C_STROKE	Stroke	1
+G453	C_STROKE	Stroke	1
+G458	C_STROKE	Stroke	1
+G459	C_STROKE	Stroke	1
+I60	C_STROKE	Stroke	1
+I600	C_STROKE	Stroke	1
+I601	C_STROKE	Stroke	1
+I602	C_STROKE	Stroke	1
+I603	C_STROKE	Stroke	1
+I604	C_STROKE	Stroke	1
+I605	C_STROKE	Stroke	1
+I606	C_STROKE	Stroke	1
+I607	C_STROKE	Stroke	1
+I608	C_STROKE	Stroke	1
+I609	C_STROKE	Stroke	1
+I61	C_STROKE	Stroke	1
+I610	C_STROKE	Stroke	1
+I611	C_STROKE	Stroke	1
+I612	C_STROKE	Stroke	1
+I613	C_STROKE	Stroke	1
+I614	C_STROKE	Stroke	1
+I615	C_STROKE	Stroke	1
+I616	C_STROKE	Stroke	1
+I618	C_STROKE	Stroke	1
+I619	C_STROKE	Stroke	1
+I62	C_STROKE	Stroke	1
+I620	C_STROKE	Stroke	1
+I621	C_STROKE	Stroke	1
+I629	C_STROKE	Stroke	1
+I630	C_STROKE	Stroke	1
+I631	C_STROKE	Stroke	1
+I632	C_STROKE	Stroke	1
+I633	C_STROKE	Stroke	1
+I634	C_STROKE	Stroke	1
+I635	C_STROKE	Stroke	1
+I638	C_STROKE	Stroke	1
+I639	C_STROKE	Stroke	1
+I64	C_STROKE	Stroke	1
+C34	C3_BRONCHUS_LUNG_EXALLC	Lung cancer	1
+C340	C3_BRONCHUS_LUNG_EXALLC	Lung cancer	1
+C341	C3_BRONCHUS_LUNG_EXALLC	Lung cancer	1
+C342	C3_BRONCHUS_LUNG_EXALLC	Lung cancer	1
+C343	C3_BRONCHUS_LUNG_EXALLC	Lung cancer	1
+C348	C3_BRONCHUS_LUNG_EXALLC	Lung cancer	1
+C349	C3_BRONCHUS_LUNG_EXALLC	Lung cancer	1
+C64	C3_KIDNEY_NOTRENALPELVIS_EXALLC	Kidney cancer	1
+C15	C3_OESOPHAGUS_EXALLC	Oesophageal cancer	1
+C150	C3_OESOPHAGUS_EXALLC	Oesophageal cancer	1
+C151	C3_OESOPHAGUS_EXALLC	Oesophageal cancer	1
+C152	C3_OESOPHAGUS_EXALLC	Oesophageal cancer	1
+C153	C3_OESOPHAGUS_EXALLC	Oesophageal cancer	1
+C154	C3_OESOPHAGUS_EXALLC	Oesophageal cancer	1
+C155	C3_OESOPHAGUS_EXALLC	Oesophageal cancer	1
+C158	C3_OESOPHAGUS_EXALLC	Oesophageal cancer	1
+C159	C3_OESOPHAGUS_EXALLC	Oesophageal cancer	1
+D12	CD2_BENIGN_COLORECANI	Benign colorectal neoplasm	1
+D120	CD2_BENIGN_COLORECANI	Benign colorectal neoplasm	1
+D121	CD2_BENIGN_COLORECANI	Benign colorectal neoplasm	1
+D122	CD2_BENIGN_COLORECANI	Benign colorectal neoplasm	1
+D123	CD2_BENIGN_COLORECANI	Benign colorectal neoplasm	1
+D124	CD2_BENIGN_COLORECANI	Benign colorectal neoplasm	1
+D125	CD2_BENIGN_COLORECANI	Benign colorectal neoplasm	1
+D126	CD2_BENIGN_COLORECANI	Benign colorectal neoplasm	1
+D127	CD2_BENIGN_COLORECANI	Benign colorectal neoplasm	1
+D128	CD2_BENIGN_COLORECANI	Benign colorectal neoplasm	1
+D129	CD2_BENIGN_COLORECANI	Benign colorectal neoplasm	1
+I48	I9_AF	Atrial fibrillation	1
+I480	I9_AF	Atrial fibrillation	1
+I481	I9_AF	Atrial fibrillation	1
+I482	I9_AF	Atrial fibrillation	1
+I483	I9_AF	Atrial fibrillation	1
+I484	I9_AF	Atrial fibrillation	1
+I489	I9_AF	Atrial fibrillation	1
+I42	I9_CARDMYO	Cardiomyopathy	1
+I420	I9_CARDMYO	Cardiomyopathy	1
+I421	I9_CARDMYO	Cardiomyopathy	1
+I422	I9_CARDMYO	Cardiomyopathy	1
+I423	I9_CARDMYO	Cardiomyopathy	1
+I424	I9_CARDMYO	Cardiomyopathy	1
+I425	I9_CARDMYO	Cardiomyopathy	1
+I426	I9_CARDMYO	Cardiomyopathy	1
+I427	I9_CARDMYO	Cardiomyopathy	1
+I428	I9_CARDMYO	Cardiomyopathy	1
+I429	I9_CARDMYO	Cardiomyopathy	1
+I43	I9_CARDMYO	Cardiomyopathy	1
+I430	I9_CARDMYO	Cardiomyopathy	1
+I431	I9_CARDMYO	Cardiomyopathy	1
+I432	I9_CARDMYO	Cardiomyopathy	1
+I438	I9_CARDMYO	Cardiomyopathy	1
+I20	I9_IHD	Ischaemic heart disease	1
+I200	I9_IHD	Ischaemic heart disease	1
+I201	I9_IHD	Ischaemic heart disease	1
+I208	I9_IHD	Ischaemic heart disease	1
+I209	I9_IHD	Ischaemic heart disease	1
+I21	I9_IHD	Ischaemic heart disease	1
+I210	I9_IHD	Ischaemic heart disease	1
+I211	I9_IHD	Ischaemic heart disease	1
+I212	I9_IHD	Ischaemic heart disease	1
+I213	I9_IHD	Ischaemic heart disease	1
+I214	I9_IHD	Ischaemic heart disease	1
+I219	I9_IHD	Ischaemic heart disease	1
+I21X	I9_IHD	Ischaemic heart disease	1
+I22	I9_IHD	Ischaemic heart disease	1
+I220	I9_IHD	Ischaemic heart disease	1
+I221	I9_IHD	Ischaemic heart disease	1
+I228	I9_IHD	Ischaemic heart disease	1
+I229	I9_IHD	Ischaemic heart disease	1
+I23	I9_IHD	Ischaemic heart disease	1
+I230	I9_IHD	Ischaemic heart disease	1
+I231	I9_IHD	Ischaemic heart disease	1
+I232	I9_IHD	Ischaemic heart disease	1
+I233	I9_IHD	Ischaemic heart disease	1
+I234	I9_IHD	Ischaemic heart disease	1
+I235	I9_IHD	Ischaemic heart disease	1
+I236	I9_IHD	Ischaemic heart disease	1
+I238	I9_IHD	Ischaemic heart disease	1
+I24	I9_IHD	Ischaemic heart disease	1
+I240	I9_IHD	Ischaemic heart disease	1
+I241	I9_IHD	Ischaemic heart disease	1
+I248	I9_IHD	Ischaemic heart disease	1
+I249	I9_IHD	Ischaemic heart disease	1
+I25	I9_IHD	Ischaemic heart disease	1
+I250	I9_IHD	Ischaemic heart disease	1
+I251	I9_IHD	Ischaemic heart disease	1
+I252	I9_IHD	Ischaemic heart disease	1
+I253	I9_IHD	Ischaemic heart disease	1
+I254	I9_IHD	Ischaemic heart disease	1
+I255	I9_IHD	Ischaemic heart disease	1
+I256	I9_IHD	Ischaemic heart disease	1
+I258	I9_IHD	Ischaemic heart disease	1
+I259	I9_IHD	Ischaemic heart disease	1
+E105	I9_PAD	Peripheral arterial disease	1
+E115	I9_PAD	Peripheral arterial disease	2
+E125	I9_PAD	Peripheral arterial disease	1
+E135	I9_PAD	Peripheral arterial disease	1
+E145	I9_PAD	Peripheral arterial disease	1
+I702	I9_PAD	Peripheral arterial disease	1
+I7020	I9_PAD	Peripheral arterial disease	1
+I7021	I9_PAD	Peripheral arterial disease	1
+I739	I9_PAD	Peripheral arterial disease	1
+I34	I9_VHD	Valvular heart disease	1
+I340	I9_VHD	Valvular heart disease	1
+I341	I9_VHD	Valvular heart disease	1
+I342	I9_VHD	Valvular heart disease	1
+I348	I9_VHD	Valvular heart disease	1
+I349	I9_VHD	Valvular heart disease	1
+I35	I9_VHD	Valvular heart disease	1
+I350	I9_VHD	Valvular heart disease	1
+I351	I9_VHD	Valvular heart disease	1
+I352	I9_VHD	Valvular heart disease	1
+I358	I9_VHD	Valvular heart disease	1
+I359	I9_VHD	Valvular heart disease	1
+I36	I9_VHD	Valvular heart disease	1
+I360	I9_VHD	Valvular heart disease	1
+I361	I9_VHD	Valvular heart disease	1
+I362	I9_VHD	Valvular heart disease	1
+I368	I9_VHD	Valvular heart disease	1
+I369	I9_VHD	Valvular heart disease	1
+I37	I9_VHD	Valvular heart disease	1
+I370	I9_VHD	Valvular heart disease	1
+I371	I9_VHD	Valvular heart disease	1
+I372	I9_VHD	Valvular heart disease	1
+I378	I9_VHD	Valvular heart disease	1
+I379	I9_VHD	Valvular heart disease	1
+J43	J10_COPD	Chronic obstructive pulmonary disease	1
+J430	J10_COPD	Chronic obstructive pulmonary disease	1
+J431	J10_COPD	Chronic obstructive pulmonary disease	1
+J432	J10_COPD	Chronic obstructive pulmonary disease	1
+J438	J10_COPD	Chronic obstructive pulmonary disease	1
+J439	J10_COPD	Chronic obstructive pulmonary disease	1
+J44	J10_COPD	Chronic obstructive pulmonary disease	1
+J440	J10_COPD	Chronic obstructive pulmonary disease	1
+J441	J10_COPD	Chronic obstructive pulmonary disease	1
+J448	J10_COPD	Chronic obstructive pulmonary disease	1
+J449	J10_COPD	Chronic obstructive pulmonary disease	1
+K80	K11_CHOLELITH	Gallstones	1
+K800	K11_CHOLELITH	Gallstones	1
+K801	K11_CHOLELITH	Gallstones	1
+K802	K11_CHOLELITH	Gallstones	1
+K803	K11_CHOLELITH	Gallstones	1
+K8036	K11_CHOLELITH	Gallstones	1
+K804	K11_CHOLELITH	Gallstones	1
+K805	K11_CHOLELITH	Gallstones	1
+K808	K11_CHOLELITH	Gallstones	1
+K56	K11_ILEUS	Intestinal obstruction	1
+K560	K11_ILEUS	Intestinal obstruction	1
+K561	K11_ILEUS	Intestinal obstruction	1
+K562	K11_ILEUS	Intestinal obstruction	1
+K563	K11_ILEUS	Intestinal obstruction	1
+K564	K11_ILEUS	Intestinal obstruction	1
+K565	K11_ILEUS	Intestinal obstruction	1
+K566	K11_ILEUS	Intestinal obstruction	1
+K567	K11_ILEUS	Intestinal obstruction	1
+K20	K11_OESSTODUO	Upper digestive disease	1
+K21	K11_OESSTODUO	Upper digestive disease	1
+K210	K11_OESSTODUO	Upper digestive disease	1
+K219	K11_OESSTODUO	Upper digestive disease	1
+K22	K11_OESSTODUO	Upper digestive disease	1
+K220	K11_OESSTODUO	Upper digestive disease	1
+K221	K11_OESSTODUO	Upper digestive disease	1
+K222	K11_OESSTODUO	Upper digestive disease	1
+K223	K11_OESSTODUO	Upper digestive disease	1
+K224	K11_OESSTODUO	Upper digestive disease	1
+K225	K11_OESSTODUO	Upper digestive disease	1
+K226	K11_OESSTODUO	Upper digestive disease	1
+K227	K11_OESSTODUO	Upper digestive disease	1
+K228	K11_OESSTODUO	Upper digestive disease	1
+K229	K11_OESSTODUO	Upper digestive disease	1
+K23	K11_OESSTODUO	Upper digestive disease	1
+K230	K11_OESSTODUO	Upper digestive disease	1
+K231	K11_OESSTODUO	Upper digestive disease	1
+K238	K11_OESSTODUO	Upper digestive disease	1
+K25	K11_OESSTODUO	Upper digestive disease	1
+K250	K11_OESSTODUO	Upper digestive disease	1
+K251	K11_OESSTODUO	Upper digestive disease	1
+K252	K11_OESSTODUO	Upper digestive disease	1
+K253	K11_OESSTODUO	Upper digestive disease	1
+K254	K11_OESSTODUO	Upper digestive disease	1
+K255	K11_OESSTODUO	Upper digestive disease	1
+K256	K11_OESSTODUO	Upper digestive disease	1
+K257	K11_OESSTODUO	Upper digestive disease	1
+K259	K11_OESSTODUO	Upper digestive disease	1
+K26	K11_OESSTODUO	Upper digestive disease	1
+K260	K11_OESSTODUO	Upper digestive disease	1
+K261	K11_OESSTODUO	Upper digestive disease	1
+K262	K11_OESSTODUO	Upper digestive disease	1
+K263	K11_OESSTODUO	Upper digestive disease	1
+K264	K11_OESSTODUO	Upper digestive disease	1
+K265	K11_OESSTODUO	Upper digestive disease	1
+K266	K11_OESSTODUO	Upper digestive disease	1
+K267	K11_OESSTODUO	Upper digestive disease	1
+K269	K11_OESSTODUO	Upper digestive disease	1
+K27	K11_OESSTODUO	Upper digestive disease	1
+K270	K11_OESSTODUO	Upper digestive disease	1
+K271	K11_OESSTODUO	Upper digestive disease	1
+K272	K11_OESSTODUO	Upper digestive disease	1
+K273	K11_OESSTODUO	Upper digestive disease	1
+K274	K11_OESSTODUO	Upper digestive disease	1
+K275	K11_OESSTODUO	Upper digestive disease	1
+K276	K11_OESSTODUO	Upper digestive disease	1
+K277	K11_OESSTODUO	Upper digestive disease	1
+K279	K11_OESSTODUO	Upper digestive disease	1
+K28	K11_OESSTODUO	Upper digestive disease	1
+K280	K11_OESSTODUO	Upper digestive disease	1
+K281	K11_OESSTODUO	Upper digestive disease	1
+K282	K11_OESSTODUO	Upper digestive disease	1
+K283	K11_OESSTODUO	Upper digestive disease	1
+K284	K11_OESSTODUO	Upper digestive disease	1
+K285	K11_OESSTODUO	Upper digestive disease	1
+K286	K11_OESSTODUO	Upper digestive disease	1
+K287	K11_OESSTODUO	Upper digestive disease	1
+K289	K11_OESSTODUO	Upper digestive disease	1
+K29	K11_OESSTODUO	Upper digestive disease	1
+K290	K11_OESSTODUO	Upper digestive disease	1
+K291	K11_OESSTODUO	Upper digestive disease	1
+K292	K11_OESSTODUO	Upper digestive disease	1
+K293	K11_OESSTODUO	Upper digestive disease	1
+K294	K11_OESSTODUO	Upper digestive disease	1
+K295	K11_OESSTODUO	Upper digestive disease	1
+K296	K11_OESSTODUO	Upper digestive disease	1
+K297	K11_OESSTODUO	Upper digestive disease	1
+K298	K11_OESSTODUO	Upper digestive disease	1
+K299	K11_OESSTODUO	Upper digestive disease	1
+K30	K11_OESSTODUO	Upper digestive disease	1
+K31	K11_OESSTODUO	Upper digestive disease	1
+K310	K11_OESSTODUO	Upper digestive disease	1
+K311	K11_OESSTODUO	Upper digestive disease	1
+K312	K11_OESSTODUO	Upper digestive disease	1
+K313	K11_OESSTODUO	Upper digestive disease	1
+K314	K11_OESSTODUO	Upper digestive disease	1
+K315	K11_OESSTODUO	Upper digestive disease	1
+K316	K11_OESSTODUO	Upper digestive disease	1
+K317	K11_OESSTODUO	Upper digestive disease	1
+K318	K11_OESSTODUO	Upper digestive disease	1
+K319	K11_OESSTODUO	Upper digestive disease	1
+M15	M13_ARTHROSIS	Osteoarthritis	1
+M150	M13_ARTHROSIS	Osteoarthritis	1
+M1500	M13_ARTHROSIS	Osteoarthritis	1
+M151	M13_ARTHROSIS	Osteoarthritis	1
+M152	M13_ARTHROSIS	Osteoarthritis	1
+M153	M13_ARTHROSIS	Osteoarthritis	1
+M154	M13_ARTHROSIS	Osteoarthritis	1
+M158	M13_ARTHROSIS	Osteoarthritis	1
+M159	M13_ARTHROSIS	Osteoarthritis	1
+M1599	M13_ARTHROSIS	Osteoarthritis	1
+M16	M13_ARTHROSIS	Osteoarthritis	1
+M160	M13_ARTHROSIS	Osteoarthritis	1
+M161	M13_ARTHROSIS	Osteoarthritis	1
+M162	M13_ARTHROSIS	Osteoarthritis	1
+M163	M13_ARTHROSIS	Osteoarthritis	1
+M164	M13_ARTHROSIS	Osteoarthritis	1
+M165	M13_ARTHROSIS	Osteoarthritis	1
+M166	M13_ARTHROSIS	Osteoarthritis	1
+M167	M13_ARTHROSIS	Osteoarthritis	1
+M169	M13_ARTHROSIS	Osteoarthritis	1
+M17	M13_ARTHROSIS	Osteoarthritis	1
+M170	M13_ARTHROSIS	Osteoarthritis	1
+M171	M13_ARTHROSIS	Osteoarthritis	1
+M172	M13_ARTHROSIS	Osteoarthritis	1
+M173	M13_ARTHROSIS	Osteoarthritis	1
+M174	M13_ARTHROSIS	Osteoarthritis	1
+M175	M13_ARTHROSIS	Osteoarthritis	1
+M179	M13_ARTHROSIS	Osteoarthritis	1
+M18	M13_ARTHROSIS	Osteoarthritis	1
+M180	M13_ARTHROSIS	Osteoarthritis	1
+M181	M13_ARTHROSIS	Osteoarthritis	1
+M182	M13_ARTHROSIS	Osteoarthritis	1
+M183	M13_ARTHROSIS	Osteoarthritis	1
+M184	M13_ARTHROSIS	Osteoarthritis	1
+M185	M13_ARTHROSIS	Osteoarthritis	1
+M189	M13_ARTHROSIS	Osteoarthritis	1
+M19	M13_ARTHROSIS	Osteoarthritis	1
+M190	M13_ARTHROSIS	Osteoarthritis	1
+M1900	M13_ARTHROSIS	Osteoarthritis	1
+M1901	M13_ARTHROSIS	Osteoarthritis	1
+M1902	M13_ARTHROSIS	Osteoarthritis	1
+M1903	M13_ARTHROSIS	Osteoarthritis	1
+M1904	M13_ARTHROSIS	Osteoarthritis	1
+M1905	M13_ARTHROSIS	Osteoarthritis	1
+M1906	M13_ARTHROSIS	Osteoarthritis	1
+M1907	M13_ARTHROSIS	Osteoarthritis	1
+M1908	M13_ARTHROSIS	Osteoarthritis	1
+M1909	M13_ARTHROSIS	Osteoarthritis	1
+M191	M13_ARTHROSIS	Osteoarthritis	1
+M1910	M13_ARTHROSIS	Osteoarthritis	1
+M1911	M13_ARTHROSIS	Osteoarthritis	1
+M1912	M13_ARTHROSIS	Osteoarthritis	1
+M1913	M13_ARTHROSIS	Osteoarthritis	1
+M1914	M13_ARTHROSIS	Osteoarthritis	1
+M1915	M13_ARTHROSIS	Osteoarthritis	1
+M1916	M13_ARTHROSIS	Osteoarthritis	1
+M1917	M13_ARTHROSIS	Osteoarthritis	1
+M1918	M13_ARTHROSIS	Osteoarthritis	1
+M1919	M13_ARTHROSIS	Osteoarthritis	1
+M192	M13_ARTHROSIS	Osteoarthritis	1
+M1920	M13_ARTHROSIS	Osteoarthritis	1
+M1921	M13_ARTHROSIS	Osteoarthritis	1
+M1922	M13_ARTHROSIS	Osteoarthritis	1
+M1923	M13_ARTHROSIS	Osteoarthritis	1
+M1924	M13_ARTHROSIS	Osteoarthritis	1
+M1925	M13_ARTHROSIS	Osteoarthritis	1
+M1926	M13_ARTHROSIS	Osteoarthritis	1
+M1927	M13_ARTHROSIS	Osteoarthritis	1
+M1928	M13_ARTHROSIS	Osteoarthritis	1
+M1929	M13_ARTHROSIS	Osteoarthritis	1
+M198	M13_ARTHROSIS	Osteoarthritis	1
+M1980	M13_ARTHROSIS	Osteoarthritis	1
+M1981	M13_ARTHROSIS	Osteoarthritis	1
+M1982	M13_ARTHROSIS	Osteoarthritis	1
+M1983	M13_ARTHROSIS	Osteoarthritis	1
+M1984	M13_ARTHROSIS	Osteoarthritis	1
+M1985	M13_ARTHROSIS	Osteoarthritis	1
+M1986	M13_ARTHROSIS	Osteoarthritis	1
+M1987	M13_ARTHROSIS	Osteoarthritis	1
+M1988	M13_ARTHROSIS	Osteoarthritis	1
+M1989	M13_ARTHROSIS	Osteoarthritis	1
+M199	M13_ARTHROSIS	Osteoarthritis	1
+M1990	M13_ARTHROSIS	Osteoarthritis	1
+M1991	M13_ARTHROSIS	Osteoarthritis	1
+M1992	M13_ARTHROSIS	Osteoarthritis	1
+M1993	M13_ARTHROSIS	Osteoarthritis	1
+M1994	M13_ARTHROSIS	Osteoarthritis	1
+M1995	M13_ARTHROSIS	Osteoarthritis	1
+M1996	M13_ARTHROSIS	Osteoarthritis	1
+M1997	M13_ARTHROSIS	Osteoarthritis	1
+M1998	M13_ARTHROSIS	Osteoarthritis	1
+M1999	M13_ARTHROSIS	Osteoarthritis	1
+M10	M13_GOUT	Gout	1
+M100	M13_GOUT	Gout	1
+M1000	M13_GOUT	Gout	1
+M1001	M13_GOUT	Gout	1
+M1002	M13_GOUT	Gout	1
+M1003	M13_GOUT	Gout	1
+M1004	M13_GOUT	Gout	1
+M1005	M13_GOUT	Gout	1
+M1006	M13_GOUT	Gout	1
+M1007	M13_GOUT	Gout	1
+M1008	M13_GOUT	Gout	1
+M1009	M13_GOUT	Gout	1
+M101	M13_GOUT	Gout	1
+M1010	M13_GOUT	Gout	1
+M1011	M13_GOUT	Gout	1
+M1012	M13_GOUT	Gout	1
+M1013	M13_GOUT	Gout	1
+M1014	M13_GOUT	Gout	1
+M1015	M13_GOUT	Gout	1
+M1016	M13_GOUT	Gout	1
+M1017	M13_GOUT	Gout	1
+M1018	M13_GOUT	Gout	1
+M1019	M13_GOUT	Gout	1
+M102	M13_GOUT	Gout	1
+M1020	M13_GOUT	Gout	1
+M1021	M13_GOUT	Gout	1
+M1022	M13_GOUT	Gout	1
+M1023	M13_GOUT	Gout	1
+M1024	M13_GOUT	Gout	1
+M1025	M13_GOUT	Gout	1
+M1026	M13_GOUT	Gout	1
+M1027	M13_GOUT	Gout	1
+M1028	M13_GOUT	Gout	1
+M1029	M13_GOUT	Gout	1
+M103	M13_GOUT	Gout	1
+M1030	M13_GOUT	Gout	1
+M1031	M13_GOUT	Gout	1
+M1032	M13_GOUT	Gout	1
+M1033	M13_GOUT	Gout	1
+M1034	M13_GOUT	Gout	1
+M1035	M13_GOUT	Gout	1
+M1036	M13_GOUT	Gout	1
+M1037	M13_GOUT	Gout	1
+M1038	M13_GOUT	Gout	1
+M1039	M13_GOUT	Gout	1
+M104	M13_GOUT	Gout	1
+M1040	M13_GOUT	Gout	1
+M1041	M13_GOUT	Gout	1
+M1042	M13_GOUT	Gout	1
+M1043	M13_GOUT	Gout	1
+M1044	M13_GOUT	Gout	1
+M1045	M13_GOUT	Gout	1
+M1046	M13_GOUT	Gout	1
+M1047	M13_GOUT	Gout	1
+M1048	M13_GOUT	Gout	1
+M1049	M13_GOUT	Gout	1
+M109	M13_GOUT	Gout	1
+M1090	M13_GOUT	Gout	1
+M1091	M13_GOUT	Gout	1
+M1092	M13_GOUT	Gout	1
+M1093	M13_GOUT	Gout	1
+M1094	M13_GOUT	Gout	1
+M1095	M13_GOUT	Gout	1
+M1096	M13_GOUT	Gout	1
+M1097	M13_GOUT	Gout	1
+M1098	M13_GOUT	Gout	1
+M1099	M13_GOUT	Gout	1
+N18	N14_CHRONKIDNEYDIS	Chronic kidney disease	1
+N180	N14_CHRONKIDNEYDIS	Chronic kidney disease	1
+N181	N14_CHRONKIDNEYDIS	Chronic kidney disease	1
+N182	N14_CHRONKIDNEYDIS	Chronic kidney disease	1
+N183	N14_CHRONKIDNEYDIS	Chronic kidney disease	1
+N184	N14_CHRONKIDNEYDIS	Chronic kidney disease	1
+N185	N14_CHRONKIDNEYDIS	Chronic kidney disease	1
+N188	N14_CHRONKIDNEYDIS	Chronic kidney disease	1
+N189	N14_CHRONKIDNEYDIS	Chronic kidney disease	1
+Y841	N14_CHRONKIDNEYDIS	Chronic kidney disease	1
+Z992	N14_CHRONKIDNEYDIS	Chronic kidney disease	1
+N40	N14_PROSTHYPERPLA	Benign prostatic hyperplasia	1
+E11	T2D	Type 2 diabetes	1
+E110	T2D	Type 2 diabetes	1
+E111	T2D	Type 2 diabetes	1
+E112	T2D	Type 2 diabetes	1
+E113	T2D	Type 2 diabetes	1
+E114	T2D	Type 2 diabetes	1
+E115	T2D	Type 2 diabetes	2
+E116	T2D	Type 2 diabetes	1
+E117	T2D	Type 2 diabetes	1
+E118	T2D	Type 2 diabetes	1
+E119	T2D	Type 2 diabetes	1

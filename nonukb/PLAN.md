@@ -1156,7 +1156,7 @@ unrelated set, split once into 20% for any tuning and 80% for testing; and the S
 | Injuries (chapter S); non-age-related diseases | Same | Negative controls |
 
 Primary analysis (LDpred2-auto confirmed 15 December): factor score from LDpred2-auto, which needs no tuning, against the count of GBD
-causes in the European test set, adjusted for age, age², sex, genotyping array and 10 principal components.
+causes in the European test set, adjusted for age, age², sex and 10 principal components (the genotyping array is not in the extract; section 9.5).
 A sensitivity analysis adjusts for hospital contact.
 
 ## 7. Risks and open questions
@@ -1433,8 +1433,8 @@ formal preregistration). Each result is reported whatever it shows.
 90th and 99th percentiles, healthspan, GrimAge acceleration, mvARD), each built by the same four methods; **LDpred2-auto is the primary method
 for every score**, so no score needs a tuning sample. Every comparator is oriented so that higher means worse ageing or more disease. Samples:
 UK Biobank Europeans, unrelated (third degree or closer removed), split once at random into 20% (kept for the secondary methods that need tuning)
-and 80% (every benchmark below); then the South Asian (8,764) and Black (7,033) participants. Covariates: age, age², sex, genotyping array and
-10 principal components computed within the group. Scores are standardised within group; effects are per standard deviation, with 95% CIs.
+and 80% (every benchmark below); then the South Asian (8,764) and Black (7,033) participants. Covariates: age, age², sex and
+10 principal components computed within the group (not the genotyping array, which the extract lacks; below). Scores are standardised within group; effects are per standard deviation, with 95% CIs.
 Comparators whose GWAS included UK Biobank have an in-sample advantage in Europeans, noted with every result: healthspan (UK Biobank only),
 parental lifespan and mvARD (by their sources), and mvAge (its inputs; to confirm from the paper). GrimAge acceleration (methylation cohorts) and
 the longevity GWAS (to confirm) are not from UK Biobank. Outcomes use GBD's ICD-10 lists for the 58 main-level age-related causes of the rule
@@ -1467,8 +1467,45 @@ not a covariate, as in the 2026 evaluation. In field 22021, participants marked 
 relatives.
 
 **Status (17 December, 01:45).** The benchmark code is written and tested on made-up and simulated data (`R/33_benchmark_*.R`, `R/33_benchmarks.R`;
-run step `benchmarks`), and it refuses to start before the freeze, which was checked. Still to build: the UK Biobank replication GWAS of the 19
-diseases (decision 29), which the replication of the model and B4's test need.
+run step `benchmarks`), and it refuses to start before the freeze, which was checked. The UK Biobank replication GWAS of the 19 diseases
+(decision 29), which the replication of the model and B4's test need, was built next (below).
+
+**Replication code tested (17 December, about 04:30).** Unit tests on made-up extracts and simulated covariance matrices (`tests/testthat/test-ukb-replication.R`):
+the sample, cases and controls, covariates, the reader of REGENIE results, the two-sample model, and a local SRMD near 0 when two samples share
+their loadings and larger when they do not. An end-to-end run on the 503 1000 Genomes Europeans with made-up diseases (`tests/smoke_regenie_replication.sh`):
+REGENIE refuses before the freeze, runs both runs over 22 chromosomes with the right sample sizes and no inflation (λ 0.73 to 1.03 at random
+phenotypes), and a second start redoes nothing. It found two faults now fixed: participant IDs written in quotes, which REGENIE would not have
+matched, and a results column that REGENIE writes for imputed data only. Holding loadings equal across samples can push a factor's correlation
+between samples past 1, where Genomic SEM gives no fit; that correlation is now bounded at 1.
+
+**The UK Biobank replication, fixed while writing its code (17 December, about 04:15, before any participant data; my choices within
+decision 29 and plan 2.2 and 5.3, for you to overrule).** Code: `R/34_ukb_replication.R`, `scripts/regenie_replication.sh`, run steps
+`replication_inputs`, `replication_gwas`, `replication`; each refuses to start before the freeze.
+- Diseases: the model's 19. Cases: anyone with a code of the FinnGen phenotype's ICD-10 list, read exactly as in the matching, in hospital inpatient,
+  cancer-registry or death records up to the censoring dates; everyone else is a control (the plain reading of plan 2.2, as in MVP and Pan-UKB).
+  Benign prostatic hyperplasia in men only. 459 coding-19 codes (`map_draft/ukb_indicator_map.tsv`); a 3-character code with sub-codes counts only
+  if all its sub-codes belong to the disease. One code serves two diseases: E11.5 (type 2 diabetes with peripheral circulatory complications),
+  in type 2 diabetes and peripheral arterial disease, as in FinnGen.
+- Not reproduced (`map_draft/ukb_indicator_endpoints.tsv`): drug reimbursement (atrial fibrillation, ischaemic heart disease, gout, chronic kidney
+  disease, type 2 diabetes), procedures (peripheral arterial disease, valve disease), outpatient diagnoses (UK Biobank has none), and type 2
+  diabetes's exclusion of type 1 diabetes.
+- Sample: the benchmarks' quality control (White British, sex check, no aneuploidy, not a heterozygosity or missingness outlier) with relatives
+  kept, which REGENIE models; age and 10 principal components present. The same rules as the cause-count GWAS (333,317 there).
+- REGENIE v4.1.3, the cause-count GWAS's settings: step 1 on that GWAS's variant set (553,192 array variants for the same participants, built
+  without phenotypes; its hash is checked), block size 1000; step 2 on the imputed genotypes, block size 400, minimum minor allele count 20; binary
+  traits with approximate Firth correction below P = 0.01. Two runs: 18 diseases in both sexes (age, age², sex, age × sex, 10 PCs) and benign
+  prostatic hyperplasia in men (age, age², 10 PCs). Step 1 holds about 130 GB in memory and refuses to start with less than 200 GB free.
+- LD-score regression as in discovery: HapMap3 variants (MAF ≥ 0.01, INFO ≥ 0.9), N = effective sample size, sample prevalence 0.5, population
+  prevalence = the UK Biobank case fraction, 991 jackknife blocks as in the main regression, so that the refit's CFI compares with discovery's.
+- Refit: the frozen structure by DWLS; fit, and the correlation of standardized loadings with discovery (as for the FinnGen and MVP refits).
+- Local SRMD: both samples' 38 GWAS in one LD-score regression (991 blocks); the frozen structure in each sample, each factor correlated with its
+  counterpart (at most 1) and each disease's residual with its own; every other covariance between samples 0. Loadings free against equal;
+  Genomic SEM's `localSRMD` over the loadings (factor variances 1, each disease's variance its heritability in that sample). Also reported: the
+  correlation of each factor between samples, and each disease's genetic correlation between samples. On simulated data the fit with equal
+  loadings takes minutes, so expect tens of minutes at 19 diseases a sample.
+- B4's test: the lead variants of the loci without heterogeneity, A/T and C/G leads left out (their strand cannot be checked); UK Biobank effects
+  from the frozen structure as refitted in UK Biobank (the general factor estimated alone and the domains jointly, as in discovery), on the
+  same 1000 Genomes reference; per factor, the 40 loci found only by the multivariate model against the factor's other loci without heterogeneity.
 
 **B4 loci listed (17 December, 01:26; `tables/benchmark_b4_loci.csv`).** Of the loci without heterogeneity that none of their factor's diseases
 reaches (12, 10, 5, 10 and 5 for the general factor and the four domains), 40 also miss in all seven comparator GWAS: 12, 9, 5, 9 and 5
@@ -1477,6 +1514,16 @@ reaches (12, 10, 5, 10 and 5 for the general factor and the four domains), 40 al
 **B5 taken by the MR-PheWAS session (17 December, about 01:28)**, in its own folder `results/mr_phewas/1-ARD-factor-exposure/`, after its current
 run. It has the general factor (v2) and, since 01:29, read-only copies of the four domains' GWAS with a note (`release/READY_domains_v1.md`),
 which warns that the F4 (Other) GWAS does not track its loadings. (That note gives 01:50 as the handover time; the files were written at 01:29.)
+
+**B5 done (MR-PheWAS session, 17 December; `results/mr_phewas/1-ARD-factor-exposure/`, read from there).** Instruments are the factor GWAS's
+variants without heterogeneity (P < 5e-8, clumped at r² < 0.001 within 10 Mb, F > 10): 198 for the general factor (mean F 41), 85, 15, 53 and 8
+for the domains, 128 for mvARD. Per s.d. of genetic liability, inverse-variance weighted, BH q < 0.05 across the 24 estimates: the general factor
+shortens parental lifespan (β −0.152, P 7.9e-77) and lowers longevity beyond the 90th and 99th percentiles (−0.245, P 5.1e-13; −0.167, P 1.8e-3), and
+raises the healthspan GWAS's measure (+0.148, P 2.2e-52; higher is worse there), all towards worse ageing. Domains: Cardio-Renal-Metabolic on
+healthspan only; Smoking-related on lifespan (worse) and longevity beyond the 99th percentile (+0.282, P 4.3e-4, better: unexplained); Structural &
+Arrhythmic Cardiac on lifespan and healthspan; Other on none. mvARD reaches all four in the same direction, but shares UK Biobank with the lifespan
+and healthspan GWAS. The weighted median agrees in sign at P < 0.05 for all 13; one Egger intercept has P < 0.05 (Structural & Arrhythmic Cardiac on
+lifespan, P 0.026).
 
 **Order.** B4's loci are listed now (no UK Biobank). B5 can run as soon as the instruments are exported. B1 to B3 and B6 run after the freeze
 (phase E), B4's test after the UK Biobank replication GWAS.

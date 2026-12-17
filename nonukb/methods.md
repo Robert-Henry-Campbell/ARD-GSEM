@@ -129,9 +129,32 @@ changing side of genome-wide significance, against at most one). The domains are
 factor alone (Decisions). A factor loses variants its *Q*SNP finds heterogeneous, with their LD partners; a domain also loses those
 heterogeneous across all 19 diseases. Genome-wide significance is *P* < 5 × 10⁻⁸; tests are two-sided.
 
+**Replication in UK Biobank.** After the freeze we ran our own GWAS of the 19 diseases in UK Biobank participants of White British ancestry
+who passed its genotype quality control (sex check, aneuploidy, heterozygosity and missingness outliers), relatives included. A participant was a
+case if any code of the disease's FinnGen ICD-10 list was recorded in hospital inpatient, cancer registry or death records, and a control
+otherwise; benign prostatic hyperplasia was analysed in men only. FinnGen's use of drug reimbursement (five of the diseases), procedures (two)
+and outpatient records, and its exclusion of type 1 diabetes from type 2 diabetes, could not be reproduced. REGENIE v4.1.3 tested each disease
+with approximate Firth correction below *P* = 0.01, adjusted for age, age squared, sex, age × sex and 10 principal components (in men, without the
+sex terms). The frozen structure was refitted to LD-score regression of these GWAS, set up as in discovery, and we report its fit and the
+correlation of its standardized loadings with discovery's. To ask whether the loadings differ between the samples, both samples' 38 GWAS entered
+one LD-score regression and the frozen structure was fitted in each, each factor correlated (at most 1) and each disease's residual covaried with
+its counterpart; Genomic SEM's local SRMD compares loadings estimated freely in each sample with loadings held equal.
+
+**Benchmarks.** Fixed in a dated commit before any UK Biobank participant data were read. In unrelated Europeans (80%; the other 20% kept for
+score methods that need tuning), then South Asian and Black participants, each score (the five factors and seven published scores) is tested
+against the count of age-related causes, death and injuries (negative control); against each of the 58 causes as a first diagnosis after
+baseline, summarised as the number predicted at a false discovery rate of 5% and the median hazard ratio with a bootstrap 95% CI over causes,
+including the 39 causes outside the model; and against the number of organ systems affected and the rate of new causes during follow-up. Ours and
+each published score enter joint models, compared by likelihood-ratio tests in both directions. Loci found only by the multivariate model (without
+heterogeneity, and genome-wide significant neither for a disease of their factor nor in any of the seven published GWAS) are tested in the UK
+Biobank GWAS through the frozen structure refitted there, against the factor's other loci without heterogeneity: the share with the discovery
+sign (one-sided binomial test against 50%) and the share with one-sided *P* < 0.05; A/T and C/G lead variants are left out. The factors are also
+exposures in Mendelian randomization on parental lifespan, healthspan and longevity, with their heterogeneity-free loci as instruments, and the
+scores are tested within full-sibling pairs.
+
 **Evaluation.** The primary score (LDpred2-auto) is tested against each participant's number of age-related GBD causes
-by negative binomial regression, adjusted for age, age squared, sex, genotyping array and 10
-principal components. Secondary outcomes are each disease, age-related diseases outside the model, new
+by negative binomial regression, adjusted for age, age squared, sex and 10 principal components (the genotyping array
+is not in our extract). Secondary outcomes are each disease, age-related diseases outside the model, new
 diagnoses and death (Cox regression). Injuries are a negative control. Seven published scores, built the same way, are compared with
 ours in UK Biobank Europeans, South Asians and Black participants; those trained partly in UK Biobank are favoured in Europeans.
 

@@ -56,9 +56,9 @@ refit_frozen <- function(ld, spec, frozen, estimation = "DWLS") {
   fit <- fit_usermodel(subset_covstruc(ld, ind), build_candidate_model(spec$model_type, ind, dom, dom), estimation)
   std <- function(x) as.data.table(x$results)[op == "=~", .(factor = lhs, trait = rhs, loading = as.numeric(STD_All))]
   row <- fit_row(fit, spec$model_type, ind)[, n_indicators := length(ind)]
-  if (!row$converged) return(list(fit = row, loadings = NULL))
+  if (!row$converged) return(list(fit = row, loadings = NULL, model = NULL))
   l <- merge(std(frozen), std(fit), by = c("factor", "trait"), suffixes = c("", "_refit"))[, loading_refit := loading_refit * sign(sum(loading * loading_refit)), by = factor]
   g <- if (spec$general_name %in% l$factor) l[factor == spec$general_name] else l
   row[, `:=`(loading_r = cor(g$loading, g$loading_refit), loading_mean_abs_diff = mean(abs(g$loading - g$loading_refit)), loading_largest_diff = max(abs(g$loading - g$loading_refit)))]
-  list(fit = row, loadings = l)
+  list(fit = row, loadings = l, model = fit)
 }
