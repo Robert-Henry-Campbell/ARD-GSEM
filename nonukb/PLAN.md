@@ -1411,10 +1411,16 @@ beyond the 90th and 99th percentiles, GrimAge acceleration) in three ways. All t
 
 | Comparison | Measure | Owner | Status |
 |---|---|---|---|
-| Genetic correlation of the general factor with each comparator GWAS (and with the UK Biobank cause-count GWAS) | LD-score regression | MR-PheWAS session (its Table 4) | Full rerun running since 23:31 on the v2 file |
-| Agreement of the MR-PheWAS profiles: the 308 exposures' MR estimates on the general factor against those on each comparator | Correlation of MR estimates across outcomes | MR-PheWAS session (its Table 1) | Same run |
+| Genetic correlation of the general factor with each comparator GWAS (and with the UK Biobank cause-count GWAS) | LD-score regression | MR-PheWAS session (its Table 4) | Done 17 December, 01:36, on the v2 file: `table4_genetic_correlation_pairs.csv` (55 pairs; rg, SE, z, P, intercepts), `_matrix.csv` and `table4_ldsc_h2.csv` |
+| Agreement of the MR-PheWAS profiles: the 308 exposures' MR estimates on the general factor against those on each comparator | Correlation of MR estimates across outcomes | MR-PheWAS session (its Table 1) | Done in the same run: `table1_beta_correlation_pairs.csv` (55 pairs; Pearson r with 95% CI, Spearman), and the Pearson and Spearman matrices |
 | Prediction of disease (count of age-related causes) and of death by polygenic scores, ours against the seven comparators, four methods each | Negative binomial and Cox regression per s.d. of score, in UK Biobank Europeans, then South Asian, then Black participants (decision 45) | This session (phase E) | Score weights queued (phase C); evaluation after the freeze |
 | One summary across the three, for the paper | A single table and figure | This session (it was nobody's) | After both are done |
+
+Both MR-PheWAS tables are in `results/mr_phewas/0-Ageing-GWAS/` and are read from there, never copied or changed. Their outcome IDs are ARD (the
+general factor, v2), ARD_UKB_both, ARD_UKB_men, ARD_UKB_women, mvARD, GrimAge, healthspan, mvAge, lifespan, longevity90 and longevity99. Signs
+follow each GWAS's own coding: higher is worse ageing for the first seven and better ageing for the last four. The MR P values in Table 1
+are descriptive (the exposures share instruments). The general factor's own heritability there is on the effective-N scale and is not
+interpreted; only its rg is.
 
 The FinnGen summary-level check of the 2026 evaluation is not repeated: FinnGen is discovery data (decision 19).
 
