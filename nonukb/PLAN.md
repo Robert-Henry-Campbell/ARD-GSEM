@@ -1402,3 +1402,17 @@ centromeres and are named in `strand_resigned_variants_v2.tsv` as unresolved. Th
   inverted against 1000 Genomes at 0.012% (110 of 931,222), against 0.003% (26 of 860,226) for variants this bug cannot touch: about 80 strand errors in
   the cohorts' own data. All 302 A/T and C/G variants that disagree with 1000 Genomes are listed in `release/palindromes_disagreeing_with_1000G_v2.tsv`;
   none is genome-wide significant. LDpred2-auto, the primary score, leaves out every A/T and C/G variant.
+
+### 9.4 Benchmarking against other models (mapped 17 December, 01:15, at your request)
+
+The 2026 work compared the ARD factor with other multivariable and ageing GWAS (mvAge, mvARD, healthspan, parental lifespan, longevity
+beyond the 90th and 99th percentiles, GrimAge acceleration) in three ways. All three are refreshed for the new model, and each has an owner.
+
+| Comparison | Measure | Owner | Status |
+|---|---|---|---|
+| Genetic correlation of the general factor with each comparator GWAS (and with the UK Biobank cause-count GWAS) | LD-score regression | MR-PheWAS session (its Table 4) | Full rerun running since 23:31 on the v2 file |
+| Agreement of the MR-PheWAS profiles: the 308 exposures' MR estimates on the general factor against those on each comparator | Correlation of MR estimates across outcomes | MR-PheWAS session (its Table 1) | Same run |
+| Prediction of disease (count of age-related causes) and of death by polygenic scores, ours against the seven comparators, four methods each | Negative binomial and Cox regression per s.d. of score, in UK Biobank Europeans, then South Asian, then Black participants (decision 45) | This session (phase E) | Score weights queued (phase C); evaluation after the freeze |
+| One summary across the three, for the paper | A single table and figure | This session (it was nobody's) | After both are done |
+
+The FinnGen summary-level check of the 2026 evaluation is not repeated: FinnGen is discovery data (decision 19).
