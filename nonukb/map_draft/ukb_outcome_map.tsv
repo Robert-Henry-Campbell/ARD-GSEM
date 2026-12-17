@@ -1,0 +1,1523 @@
+code	cause_id	cause	n_causes
+B332	499	Cardiomyopathy and myocarditis	1
+C00	444	Lip and oral cavity cancer	1
+C000	444	Lip and oral cavity cancer	1
+C001	444	Lip and oral cavity cancer	1
+C002	444	Lip and oral cavity cancer	1
+C003	444	Lip and oral cavity cancer	1
+C004	444	Lip and oral cavity cancer	1
+C005	444	Lip and oral cavity cancer	1
+C006	444	Lip and oral cavity cancer	1
+C008	444	Lip and oral cavity cancer	1
+C009	444	Lip and oral cavity cancer	1
+C01	444	Lip and oral cavity cancer	1
+C02	444	Lip and oral cavity cancer	1
+C020	444	Lip and oral cavity cancer	1
+C021	444	Lip and oral cavity cancer	1
+C022	444	Lip and oral cavity cancer	1
+C023	444	Lip and oral cavity cancer	1
+C024	444	Lip and oral cavity cancer	1
+C028	444	Lip and oral cavity cancer	1
+C029	444	Lip and oral cavity cancer	1
+C03	444	Lip and oral cavity cancer	1
+C030	444	Lip and oral cavity cancer	1
+C031	444	Lip and oral cavity cancer	1
+C039	444	Lip and oral cavity cancer	1
+C04	444	Lip and oral cavity cancer	1
+C040	444	Lip and oral cavity cancer	1
+C041	444	Lip and oral cavity cancer	1
+C048	444	Lip and oral cavity cancer	1
+C049	444	Lip and oral cavity cancer	1
+C05	444	Lip and oral cavity cancer	1
+C050	444	Lip and oral cavity cancer	1
+C051	444	Lip and oral cavity cancer	1
+C052	444	Lip and oral cavity cancer	1
+C058	444	Lip and oral cavity cancer	1
+C059	444	Lip and oral cavity cancer	1
+C06	444	Lip and oral cavity cancer	1
+C060	444	Lip and oral cavity cancer	1
+C061	444	Lip and oral cavity cancer	1
+C062	444	Lip and oral cavity cancer	1
+C068	444	Lip and oral cavity cancer	1
+C069	444	Lip and oral cavity cancer	1
+C07	444	Lip and oral cavity cancer	1
+C08	444	Lip and oral cavity cancer	1
+C080	444	Lip and oral cavity cancer	1
+C081	444	Lip and oral cavity cancer	1
+C088	444	Lip and oral cavity cancer	1
+C089	444	Lip and oral cavity cancer	1
+C11	447	Nasopharynx cancer	1
+C110	447	Nasopharynx cancer	1
+C111	447	Nasopharynx cancer	1
+C112	447	Nasopharynx cancer	1
+C113	447	Nasopharynx cancer	1
+C118	447	Nasopharynx cancer	1
+C119	447	Nasopharynx cancer	1
+C15	411	Esophageal cancer	1
+C150	411	Esophageal cancer	1
+C151	411	Esophageal cancer	1
+C152	411	Esophageal cancer	1
+C153	411	Esophageal cancer	1
+C154	411	Esophageal cancer	1
+C155	411	Esophageal cancer	1
+C158	411	Esophageal cancer	1
+C159	411	Esophageal cancer	1
+C16	414	Stomach cancer	1
+C160	414	Stomach cancer	1
+C161	414	Stomach cancer	1
+C162	414	Stomach cancer	1
+C163	414	Stomach cancer	1
+C164	414	Stomach cancer	1
+C165	414	Stomach cancer	1
+C166	414	Stomach cancer	1
+C168	414	Stomach cancer	1
+C169	414	Stomach cancer	1
+C18	441	Colon and rectum cancer	1
+C180	441	Colon and rectum cancer	1
+C181	441	Colon and rectum cancer	1
+C182	441	Colon and rectum cancer	1
+C183	441	Colon and rectum cancer	1
+C184	441	Colon and rectum cancer	1
+C185	441	Colon and rectum cancer	1
+C186	441	Colon and rectum cancer	1
+C187	441	Colon and rectum cancer	1
+C188	441	Colon and rectum cancer	1
+C189	441	Colon and rectum cancer	1
+C19	441	Colon and rectum cancer	1
+C20	441	Colon and rectum cancer	1
+C21	441	Colon and rectum cancer	1
+C210	441	Colon and rectum cancer	1
+C211	441	Colon and rectum cancer	1
+C212	441	Colon and rectum cancer	1
+C218	441	Colon and rectum cancer	1
+C22	417	Liver cancer	1
+C220	417	Liver cancer	1
+C221	417	Liver cancer	1
+C222	417	Liver cancer	1
+C223	417	Liver cancer	1
+C224	417	Liver cancer	1
+C227	417	Liver cancer	1
+C23	453	Gallbladder and biliary tract cancer	1
+C24	453	Gallbladder and biliary tract cancer	1
+C240	453	Gallbladder and biliary tract cancer	1
+C241	453	Gallbladder and biliary tract cancer	1
+C248	453	Gallbladder and biliary tract cancer	1
+C249	453	Gallbladder and biliary tract cancer	1
+C25	456	Pancreatic cancer	1
+C250	456	Pancreatic cancer	1
+C251	456	Pancreatic cancer	1
+C252	456	Pancreatic cancer	1
+C253	456	Pancreatic cancer	1
+C254	456	Pancreatic cancer	1
+C257	456	Pancreatic cancer	1
+C258	456	Pancreatic cancer	1
+C259	456	Pancreatic cancer	1
+C32	423	Larynx cancer	1
+C320	423	Larynx cancer	1
+C321	423	Larynx cancer	1
+C322	423	Larynx cancer	1
+C323	423	Larynx cancer	1
+C328	423	Larynx cancer	1
+C329	423	Larynx cancer	1
+C33	426	Tracheal, bronchus, and lung cancer	1
+C34	426	Tracheal, bronchus, and lung cancer	1
+C340	426	Tracheal, bronchus, and lung cancer	1
+C341	426	Tracheal, bronchus, and lung cancer	1
+C342	426	Tracheal, bronchus, and lung cancer	1
+C343	426	Tracheal, bronchus, and lung cancer	1
+C348	426	Tracheal, bronchus, and lung cancer	1
+C349	426	Tracheal, bronchus, and lung cancer	1
+C40	1012	Malignant neoplasm of bone and articular cartilage	1
+C400	1012	Malignant neoplasm of bone and articular cartilage	1
+C401	1012	Malignant neoplasm of bone and articular cartilage	1
+C402	1012	Malignant neoplasm of bone and articular cartilage	1
+C403	1012	Malignant neoplasm of bone and articular cartilage	1
+C408	1012	Malignant neoplasm of bone and articular cartilage	1
+C409	1012	Malignant neoplasm of bone and articular cartilage	1
+C41	1012	Malignant neoplasm of bone and articular cartilage	1
+C410	1012	Malignant neoplasm of bone and articular cartilage	1
+C411	1012	Malignant neoplasm of bone and articular cartilage	1
+C412	1012	Malignant neoplasm of bone and articular cartilage	1
+C413	1012	Malignant neoplasm of bone and articular cartilage	1
+C414	1012	Malignant neoplasm of bone and articular cartilage	1
+C418	1012	Malignant neoplasm of bone and articular cartilage	1
+C419	1012	Malignant neoplasm of bone and articular cartilage	1
+C43	459	Malignant skin melanoma	1
+C430	459	Malignant skin melanoma	1
+C431	459	Malignant skin melanoma	1
+C432	459	Malignant skin melanoma	1
+C433	459	Malignant skin melanoma	1
+C434	459	Malignant skin melanoma	1
+C435	459	Malignant skin melanoma	1
+C436	459	Malignant skin melanoma	1
+C437	459	Malignant skin melanoma	1
+C438	459	Malignant skin melanoma	1
+C439	459	Malignant skin melanoma	1
+C45	483	Mesothelioma	1
+C450	483	Mesothelioma	1
+C451	483	Mesothelioma	1
+C452	483	Mesothelioma	1
+C457	483	Mesothelioma	1
+C459	483	Mesothelioma	1
+C47	1013	Neuroblastoma and other peripheral nervous cell tumors	1
+C470	1013	Neuroblastoma and other peripheral nervous cell tumors	1
+C471	1013	Neuroblastoma and other peripheral nervous cell tumors	1
+C472	1013	Neuroblastoma and other peripheral nervous cell tumors	1
+C473	1013	Neuroblastoma and other peripheral nervous cell tumors	1
+C474	1013	Neuroblastoma and other peripheral nervous cell tumors	1
+C475	1013	Neuroblastoma and other peripheral nervous cell tumors	1
+C476	1013	Neuroblastoma and other peripheral nervous cell tumors	1
+C478	1013	Neuroblastoma and other peripheral nervous cell tumors	1
+C479	1013	Neuroblastoma and other peripheral nervous cell tumors	1
+C49	1011	Soft tissue and other extraosseous sarcomas	1
+C490	1011	Soft tissue and other extraosseous sarcomas	1
+C491	1011	Soft tissue and other extraosseous sarcomas	1
+C492	1011	Soft tissue and other extraosseous sarcomas	1
+C493	1011	Soft tissue and other extraosseous sarcomas	1
+C494	1011	Soft tissue and other extraosseous sarcomas	1
+C495	1011	Soft tissue and other extraosseous sarcomas	1
+C496	1011	Soft tissue and other extraosseous sarcomas	1
+C498	1011	Soft tissue and other extraosseous sarcomas	1
+C499	1011	Soft tissue and other extraosseous sarcomas	1
+C50	429	Breast cancer	1
+C500	429	Breast cancer	1
+C501	429	Breast cancer	1
+C502	429	Breast cancer	1
+C503	429	Breast cancer	1
+C504	429	Breast cancer	1
+C505	429	Breast cancer	1
+C506	429	Breast cancer	1
+C508	429	Breast cancer	1
+C509	429	Breast cancer	1
+C53	432	Cervical cancer	1
+C530	432	Cervical cancer	1
+C531	432	Cervical cancer	1
+C538	432	Cervical cancer	1
+C539	432	Cervical cancer	1
+C54	435	Uterine cancer	1
+C540	435	Uterine cancer	1
+C541	435	Uterine cancer	1
+C542	435	Uterine cancer	1
+C543	435	Uterine cancer	1
+C548	435	Uterine cancer	1
+C549	435	Uterine cancer	1
+C56	465	Ovarian cancer	1
+C61	438	Prostate cancer	1
+C64	471	Kidney cancer	1
+C65	471	Kidney cancer	1
+C67	474	Bladder cancer	1
+C670	474	Bladder cancer	1
+C671	474	Bladder cancer	1
+C672	474	Bladder cancer	1
+C673	474	Bladder cancer	1
+C674	474	Bladder cancer	1
+C675	474	Bladder cancer	1
+C676	474	Bladder cancer	1
+C677	474	Bladder cancer	1
+C678	474	Bladder cancer	1
+C679	474	Bladder cancer	1
+C69	1008	Eye cancer	1
+C690	1008	Eye cancer	1
+C691	1008	Eye cancer	1
+C692	1008	Eye cancer	1
+C693	1008	Eye cancer	1
+C694	1008	Eye cancer	1
+C695	1008	Eye cancer	1
+C696	1008	Eye cancer	1
+C698	1008	Eye cancer	1
+C699	1008	Eye cancer	1
+C70	477	Brain and central nervous system cancer	1
+C700	477	Brain and central nervous system cancer	1
+C701	477	Brain and central nervous system cancer	1
+C709	477	Brain and central nervous system cancer	1
+C71	477	Brain and central nervous system cancer	1
+C710	477	Brain and central nervous system cancer	1
+C711	477	Brain and central nervous system cancer	1
+C712	477	Brain and central nervous system cancer	1
+C713	477	Brain and central nervous system cancer	1
+C714	477	Brain and central nervous system cancer	1
+C715	477	Brain and central nervous system cancer	1
+C716	477	Brain and central nervous system cancer	1
+C717	477	Brain and central nervous system cancer	1
+C718	477	Brain and central nervous system cancer	1
+C719	477	Brain and central nervous system cancer	1
+C72	477	Brain and central nervous system cancer	1
+C720	477	Brain and central nervous system cancer	1
+C721	477	Brain and central nervous system cancer	1
+C722	477	Brain and central nervous system cancer	1
+C723	477	Brain and central nervous system cancer	1
+C724	477	Brain and central nervous system cancer	1
+C725	477	Brain and central nervous system cancer	1
+C728	477	Brain and central nervous system cancer	1
+C729	477	Brain and central nervous system cancer	1
+C73	480	Thyroid cancer	1
+C759	965	Benign and in situ intestinal neoplasms	1
+C82	485	Non-Hodgkin lymphoma	1
+C820	485	Non-Hodgkin lymphoma	1
+C821	485	Non-Hodgkin lymphoma	1
+C822	485	Non-Hodgkin lymphoma	1
+C823	485	Non-Hodgkin lymphoma	1
+C824	485	Non-Hodgkin lymphoma	1
+C825	485	Non-Hodgkin lymphoma	1
+C826	485	Non-Hodgkin lymphoma	1
+C827	485	Non-Hodgkin lymphoma	1
+C829	485	Non-Hodgkin lymphoma	1
+C83	485	Non-Hodgkin lymphoma	1
+C830	485	Non-Hodgkin lymphoma	1
+C831	485	Non-Hodgkin lymphoma	1
+C832	485	Non-Hodgkin lymphoma	1
+C833	485	Non-Hodgkin lymphoma	1
+C834	485	Non-Hodgkin lymphoma	1
+C835	485	Non-Hodgkin lymphoma	1
+C836	485	Non-Hodgkin lymphoma	1
+C837	485	Non-Hodgkin lymphoma	1
+C838	485	Non-Hodgkin lymphoma	1
+C839	485	Non-Hodgkin lymphoma	1
+C84	485	Non-Hodgkin lymphoma	1
+C840	485	Non-Hodgkin lymphoma	1
+C841	485	Non-Hodgkin lymphoma	1
+C842	485	Non-Hodgkin lymphoma	1
+C843	485	Non-Hodgkin lymphoma	1
+C844	485	Non-Hodgkin lymphoma	1
+C845	485	Non-Hodgkin lymphoma	1
+C846	485	Non-Hodgkin lymphoma	1
+C847	485	Non-Hodgkin lymphoma	1
+C848	485	Non-Hodgkin lymphoma	1
+C849	485	Non-Hodgkin lymphoma	1
+C85	485	Non-Hodgkin lymphoma	1
+C850	485	Non-Hodgkin lymphoma	1
+C851	485	Non-Hodgkin lymphoma	1
+C852	485	Non-Hodgkin lymphoma	1
+C857	485	Non-Hodgkin lymphoma	1
+C859	485	Non-Hodgkin lymphoma	1
+C86	485	Non-Hodgkin lymphoma	1
+C860	485	Non-Hodgkin lymphoma	1
+C861	485	Non-Hodgkin lymphoma	1
+C862	485	Non-Hodgkin lymphoma	1
+C863	485	Non-Hodgkin lymphoma	1
+C864	485	Non-Hodgkin lymphoma	1
+C865	485	Non-Hodgkin lymphoma	1
+C866	485	Non-Hodgkin lymphoma	1
+C88	486	Multiple myeloma	1
+C880	486	Multiple myeloma	1
+C881	486	Multiple myeloma	1
+C882	486	Multiple myeloma	1
+C883	486	Multiple myeloma	1
+C884	486	Multiple myeloma	1
+C887	486	Multiple myeloma	1
+C889	486	Multiple myeloma	1
+C90	486	Multiple myeloma	1
+C900	486	Multiple myeloma	1
+C901	486	Multiple myeloma	1
+C902	486	Multiple myeloma	1
+C903	486	Multiple myeloma	1
+C91	487	Leukemia	1
+C910	487	Leukemia	1
+C911	487	Leukemia	1
+C912	487	Leukemia	1
+C913	487	Leukemia	1
+C914	487	Leukemia	1
+C915	487	Leukemia	1
+C916	487	Leukemia	1
+C917	487	Leukemia	1
+C918	487	Leukemia	1
+C919	487	Leukemia	1
+C92	487	Leukemia	1
+C920	487	Leukemia	1
+C921	487	Leukemia	1
+C922	487	Leukemia	1
+C923	487	Leukemia	1
+C924	487	Leukemia	1
+C925	487	Leukemia	1
+C926	487	Leukemia	1
+C927	487	Leukemia	1
+C928	487	Leukemia	1
+C929	487	Leukemia	1
+C93	487	Leukemia	1
+C930	487	Leukemia	1
+C931	487	Leukemia	1
+C932	487	Leukemia	1
+C933	487	Leukemia	1
+C937	487	Leukemia	1
+C939	487	Leukemia	1
+C94	487	Leukemia	1
+C940	487	Leukemia	1
+C941	487	Leukemia	1
+C942	487	Leukemia	1
+C943	487	Leukemia	1
+C944	487	Leukemia	1
+C945	487	Leukemia	1
+C946	487	Leukemia	1
+C947	487	Leukemia	1
+C95	487	Leukemia	1
+C950	487	Leukemia	1
+C951	487	Leukemia	1
+C952	487	Leukemia	1
+C957	487	Leukemia	1
+C959	487	Leukemia	1
+C96	485	Non-Hodgkin lymphoma	1
+C960	485	Non-Hodgkin lymphoma	1
+C961	485	Non-Hodgkin lymphoma	1
+C962	485	Non-Hodgkin lymphoma	1
+C963	485	Non-Hodgkin lymphoma	1
+C964	485	Non-Hodgkin lymphoma	1
+C965	485	Non-Hodgkin lymphoma	1
+C966	485	Non-Hodgkin lymphoma	1
+C967	485	Non-Hodgkin lymphoma	1
+C968	485	Non-Hodgkin lymphoma	1
+C969	485	Non-Hodgkin lymphoma	1
+D01	965	Benign and in situ intestinal neoplasms	1
+D010	965	Benign and in situ intestinal neoplasms	1
+D011	965	Benign and in situ intestinal neoplasms	1
+D012	965	Benign and in situ intestinal neoplasms	1
+D013	965	Benign and in situ intestinal neoplasms	1
+D014	965	Benign and in situ intestinal neoplasms	1
+D015	965	Benign and in situ intestinal neoplasms	1
+D017	965	Benign and in situ intestinal neoplasms	1
+D019	965	Benign and in situ intestinal neoplasms	1
+D12	965	Benign and in situ intestinal neoplasms	1
+D120	965	Benign and in situ intestinal neoplasms	1
+D121	965	Benign and in situ intestinal neoplasms	1
+D122	965	Benign and in situ intestinal neoplasms	1
+D123	965	Benign and in situ intestinal neoplasms	1
+D124	965	Benign and in situ intestinal neoplasms	1
+D125	965	Benign and in situ intestinal neoplasms	1
+D126	965	Benign and in situ intestinal neoplasms	1
+D127	965	Benign and in situ intestinal neoplasms	1
+D128	965	Benign and in situ intestinal neoplasms	1
+D129	965	Benign and in situ intestinal neoplasms	1
+D133	965	Benign and in situ intestinal neoplasms	1
+D139	965	Benign and in situ intestinal neoplasms	1
+D372	965	Benign and in situ intestinal neoplasms	1
+D373	965	Benign and in situ intestinal neoplasms	1
+D374	965	Benign and in situ intestinal neoplasms	1
+D375	965	Benign and in situ intestinal neoplasms	1
+D45	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D46	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D460	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D461	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D462	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D463	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D464	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D465	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D466	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D467	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D469	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D47	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D470	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D471	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D472	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D473	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D474	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D475	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D477	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D479	964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	1
+D631	589	Chronic kidney disease	1
+D66	619	Endocrine, metabolic, blood, and immune disorders	1
+D67	619	Endocrine, metabolic, blood, and immune disorders	1
+D68	619	Endocrine, metabolic, blood, and immune disorders	1
+D680	619	Endocrine, metabolic, blood, and immune disorders	1
+D681	619	Endocrine, metabolic, blood, and immune disorders	1
+D682	619	Endocrine, metabolic, blood, and immune disorders	1
+D683	619	Endocrine, metabolic, blood, and immune disorders	1
+D684	619	Endocrine, metabolic, blood, and immune disorders	1
+D685	619	Endocrine, metabolic, blood, and immune disorders	1
+D686	619	Endocrine, metabolic, blood, and immune disorders	1
+D688	619	Endocrine, metabolic, blood, and immune disorders	1
+D689	619	Endocrine, metabolic, blood, and immune disorders	1
+D69	619	Endocrine, metabolic, blood, and immune disorders	1
+D690	619	Endocrine, metabolic, blood, and immune disorders	1
+D691	619	Endocrine, metabolic, blood, and immune disorders	1
+D692	619	Endocrine, metabolic, blood, and immune disorders	1
+D693	619	Endocrine, metabolic, blood, and immune disorders	1
+D694	619	Endocrine, metabolic, blood, and immune disorders	1
+D696	619	Endocrine, metabolic, blood, and immune disorders	1
+D698	619	Endocrine, metabolic, blood, and immune disorders	1
+D699	619	Endocrine, metabolic, blood, and immune disorders	1
+D70	619	Endocrine, metabolic, blood, and immune disorders	1
+D71	619	Endocrine, metabolic, blood, and immune disorders	1
+D72	619	Endocrine, metabolic, blood, and immune disorders	1
+D720	619	Endocrine, metabolic, blood, and immune disorders	1
+D721	619	Endocrine, metabolic, blood, and immune disorders	1
+D728	619	Endocrine, metabolic, blood, and immune disorders	1
+D729	619	Endocrine, metabolic, blood, and immune disorders	1
+D73	619	Endocrine, metabolic, blood, and immune disorders	1
+D730	619	Endocrine, metabolic, blood, and immune disorders	1
+D731	619	Endocrine, metabolic, blood, and immune disorders	1
+D732	619	Endocrine, metabolic, blood, and immune disorders	1
+D733	619	Endocrine, metabolic, blood, and immune disorders	1
+D734	619	Endocrine, metabolic, blood, and immune disorders	1
+D735	619	Endocrine, metabolic, blood, and immune disorders	1
+D738	619	Endocrine, metabolic, blood, and immune disorders	1
+D739	619	Endocrine, metabolic, blood, and immune disorders	1
+D74	619	Endocrine, metabolic, blood, and immune disorders	1
+D740	619	Endocrine, metabolic, blood, and immune disorders	1
+D748	619	Endocrine, metabolic, blood, and immune disorders	1
+D749	619	Endocrine, metabolic, blood, and immune disorders	1
+D75	619	Endocrine, metabolic, blood, and immune disorders	1
+D750	619	Endocrine, metabolic, blood, and immune disorders	1
+D751	619	Endocrine, metabolic, blood, and immune disorders	1
+D752	619	Endocrine, metabolic, blood, and immune disorders	1
+D758	619	Endocrine, metabolic, blood, and immune disorders	1
+D759	619	Endocrine, metabolic, blood, and immune disorders	1
+D76	619	Endocrine, metabolic, blood, and immune disorders	1
+D760	619	Endocrine, metabolic, blood, and immune disorders	1
+D761	619	Endocrine, metabolic, blood, and immune disorders	1
+D762	619	Endocrine, metabolic, blood, and immune disorders	1
+D763	619	Endocrine, metabolic, blood, and immune disorders	1
+D77	619	Endocrine, metabolic, blood, and immune disorders	1
+D80	619	Endocrine, metabolic, blood, and immune disorders	1
+D800	619	Endocrine, metabolic, blood, and immune disorders	1
+D801	619	Endocrine, metabolic, blood, and immune disorders	1
+D802	619	Endocrine, metabolic, blood, and immune disorders	1
+D803	619	Endocrine, metabolic, blood, and immune disorders	1
+D804	619	Endocrine, metabolic, blood, and immune disorders	1
+D805	619	Endocrine, metabolic, blood, and immune disorders	1
+D806	619	Endocrine, metabolic, blood, and immune disorders	1
+D807	619	Endocrine, metabolic, blood, and immune disorders	1
+D808	619	Endocrine, metabolic, blood, and immune disorders	1
+D809	619	Endocrine, metabolic, blood, and immune disorders	1
+D81	619	Endocrine, metabolic, blood, and immune disorders	1
+D810	619	Endocrine, metabolic, blood, and immune disorders	1
+D811	619	Endocrine, metabolic, blood, and immune disorders	1
+D812	619	Endocrine, metabolic, blood, and immune disorders	1
+D813	619	Endocrine, metabolic, blood, and immune disorders	1
+D814	619	Endocrine, metabolic, blood, and immune disorders	1
+D815	619	Endocrine, metabolic, blood, and immune disorders	1
+D816	619	Endocrine, metabolic, blood, and immune disorders	1
+D817	619	Endocrine, metabolic, blood, and immune disorders	1
+D818	619	Endocrine, metabolic, blood, and immune disorders	1
+D819	619	Endocrine, metabolic, blood, and immune disorders	1
+D82	619	Endocrine, metabolic, blood, and immune disorders	1
+D820	619	Endocrine, metabolic, blood, and immune disorders	1
+D821	619	Endocrine, metabolic, blood, and immune disorders	1
+D822	619	Endocrine, metabolic, blood, and immune disorders	1
+D823	619	Endocrine, metabolic, blood, and immune disorders	1
+D824	619	Endocrine, metabolic, blood, and immune disorders	1
+D828	619	Endocrine, metabolic, blood, and immune disorders	1
+D829	619	Endocrine, metabolic, blood, and immune disorders	1
+D83	619	Endocrine, metabolic, blood, and immune disorders	1
+D830	619	Endocrine, metabolic, blood, and immune disorders	1
+D831	619	Endocrine, metabolic, blood, and immune disorders	1
+D832	619	Endocrine, metabolic, blood, and immune disorders	1
+D838	619	Endocrine, metabolic, blood, and immune disorders	1
+D839	619	Endocrine, metabolic, blood, and immune disorders	1
+D84	619	Endocrine, metabolic, blood, and immune disorders	1
+D840	619	Endocrine, metabolic, blood, and immune disorders	1
+D841	619	Endocrine, metabolic, blood, and immune disorders	1
+D848	619	Endocrine, metabolic, blood, and immune disorders	1
+D849	619	Endocrine, metabolic, blood, and immune disorders	1
+D86	516	Interstitial lung disease and pulmonary sarcoidosis	1
+D860	516	Interstitial lung disease and pulmonary sarcoidosis	1
+D861	516	Interstitial lung disease and pulmonary sarcoidosis	1
+D862	516	Interstitial lung disease and pulmonary sarcoidosis	1
+D868	499|619	Cardiomyopathy and myocarditis|Endocrine, metabolic, blood, and immune disorders	2
+D869	516	Interstitial lung disease and pulmonary sarcoidosis	1
+D89	619	Endocrine, metabolic, blood, and immune disorders	1
+D890	619	Endocrine, metabolic, blood, and immune disorders	1
+D891	619	Endocrine, metabolic, blood, and immune disorders	1
+D892	619	Endocrine, metabolic, blood, and immune disorders	1
+D898	619	Endocrine, metabolic, blood, and immune disorders	1
+D899	619	Endocrine, metabolic, blood, and immune disorders	1
+E03	619	Endocrine, metabolic, blood, and immune disorders	1
+E030	619	Endocrine, metabolic, blood, and immune disorders	1
+E031	619	Endocrine, metabolic, blood, and immune disorders	1
+E033	619	Endocrine, metabolic, blood, and immune disorders	1
+E034	619	Endocrine, metabolic, blood, and immune disorders	1
+E035	619	Endocrine, metabolic, blood, and immune disorders	1
+E038	619	Endocrine, metabolic, blood, and immune disorders	1
+E039	619	Endocrine, metabolic, blood, and immune disorders	1
+E04	619	Endocrine, metabolic, blood, and immune disorders	1
+E040	619	Endocrine, metabolic, blood, and immune disorders	1
+E041	619	Endocrine, metabolic, blood, and immune disorders	1
+E042	619	Endocrine, metabolic, blood, and immune disorders	1
+E048	619	Endocrine, metabolic, blood, and immune disorders	1
+E049	619	Endocrine, metabolic, blood, and immune disorders	1
+E05	619	Endocrine, metabolic, blood, and immune disorders	1
+E050	619	Endocrine, metabolic, blood, and immune disorders	1
+E051	619	Endocrine, metabolic, blood, and immune disorders	1
+E052	619	Endocrine, metabolic, blood, and immune disorders	1
+E053	619	Endocrine, metabolic, blood, and immune disorders	1
+E054	619	Endocrine, metabolic, blood, and immune disorders	1
+E055	619	Endocrine, metabolic, blood, and immune disorders	1
+E058	619	Endocrine, metabolic, blood, and immune disorders	1
+E059	619	Endocrine, metabolic, blood, and immune disorders	1
+E06	619	Endocrine, metabolic, blood, and immune disorders	1
+E060	619	Endocrine, metabolic, blood, and immune disorders	1
+E061	619	Endocrine, metabolic, blood, and immune disorders	1
+E062	619	Endocrine, metabolic, blood, and immune disorders	1
+E063	619	Endocrine, metabolic, blood, and immune disorders	1
+E065	619	Endocrine, metabolic, blood, and immune disorders	1
+E069	619	Endocrine, metabolic, blood, and immune disorders	1
+E07	619	Endocrine, metabolic, blood, and immune disorders	1
+E070	619	Endocrine, metabolic, blood, and immune disorders	1
+E071	619	Endocrine, metabolic, blood, and immune disorders	1
+E078	619	Endocrine, metabolic, blood, and immune disorders	1
+E079	619	Endocrine, metabolic, blood, and immune disorders	1
+E10	587	Diabetes mellitus	1
+E100	587	Diabetes mellitus	1
+E101	587	Diabetes mellitus	1
+E102	589	Chronic kidney disease	1
+E103	587	Diabetes mellitus	1
+E104	587	Diabetes mellitus	1
+E105	587	Diabetes mellitus	1
+E106	587	Diabetes mellitus	1
+E107	587	Diabetes mellitus	1
+E108	587	Diabetes mellitus	1
+E109	587	Diabetes mellitus	1
+E11	587	Diabetes mellitus	1
+E110	587	Diabetes mellitus	1
+E111	587	Diabetes mellitus	1
+E112	589	Chronic kidney disease	1
+E113	587	Diabetes mellitus	1
+E114	587	Diabetes mellitus	1
+E115	587	Diabetes mellitus	1
+E116	587	Diabetes mellitus	1
+E117	587	Diabetes mellitus	1
+E118	587	Diabetes mellitus	1
+E119	587	Diabetes mellitus	1
+E12	587	Diabetes mellitus	1
+E120	587	Diabetes mellitus	1
+E121	587	Diabetes mellitus	1
+E122	589	Chronic kidney disease	1
+E123	587	Diabetes mellitus	1
+E124	587	Diabetes mellitus	1
+E125	587	Diabetes mellitus	1
+E126	587	Diabetes mellitus	1
+E127	587	Diabetes mellitus	1
+E128	587	Diabetes mellitus	1
+E129	587	Diabetes mellitus	1
+E13	587	Diabetes mellitus	1
+E130	587	Diabetes mellitus	1
+E131	587	Diabetes mellitus	1
+E132	589	Chronic kidney disease	1
+E133	587	Diabetes mellitus	1
+E134	587	Diabetes mellitus	1
+E135	587	Diabetes mellitus	1
+E136	587	Diabetes mellitus	1
+E137	587	Diabetes mellitus	1
+E138	587	Diabetes mellitus	1
+E139	587	Diabetes mellitus	1
+E14	587	Diabetes mellitus	1
+E140	587	Diabetes mellitus	1
+E141	587	Diabetes mellitus	1
+E142	589	Chronic kidney disease	1
+E143	587	Diabetes mellitus	1
+E144	587	Diabetes mellitus	1
+E145	587	Diabetes mellitus	1
+E146	587	Diabetes mellitus	1
+E147	587	Diabetes mellitus	1
+E148	587	Diabetes mellitus	1
+E149	587	Diabetes mellitus	1
+E15	619	Endocrine, metabolic, blood, and immune disorders	1
+E16	619	Endocrine, metabolic, blood, and immune disorders	1
+E160	619	Endocrine, metabolic, blood, and immune disorders	1
+E161	619	Endocrine, metabolic, blood, and immune disorders	1
+E162	619	Endocrine, metabolic, blood, and immune disorders	1
+E163	619	Endocrine, metabolic, blood, and immune disorders	1
+E164	619	Endocrine, metabolic, blood, and immune disorders	1
+E168	619	Endocrine, metabolic, blood, and immune disorders	1
+E169	619	Endocrine, metabolic, blood, and immune disorders	1
+E20	619	Endocrine, metabolic, blood, and immune disorders	1
+E200	619	Endocrine, metabolic, blood, and immune disorders	1
+E201	619	Endocrine, metabolic, blood, and immune disorders	1
+E208	619	Endocrine, metabolic, blood, and immune disorders	1
+E209	619	Endocrine, metabolic, blood, and immune disorders	1
+E21	619	Endocrine, metabolic, blood, and immune disorders	1
+E210	619	Endocrine, metabolic, blood, and immune disorders	1
+E211	619	Endocrine, metabolic, blood, and immune disorders	1
+E212	619	Endocrine, metabolic, blood, and immune disorders	1
+E213	619	Endocrine, metabolic, blood, and immune disorders	1
+E214	619	Endocrine, metabolic, blood, and immune disorders	1
+E215	619	Endocrine, metabolic, blood, and immune disorders	1
+E22	619	Endocrine, metabolic, blood, and immune disorders	1
+E220	619	Endocrine, metabolic, blood, and immune disorders	1
+E221	619	Endocrine, metabolic, blood, and immune disorders	1
+E222	619	Endocrine, metabolic, blood, and immune disorders	1
+E228	619	Endocrine, metabolic, blood, and immune disorders	1
+E229	619	Endocrine, metabolic, blood, and immune disorders	1
+E23	619	Endocrine, metabolic, blood, and immune disorders	1
+E230	619	Endocrine, metabolic, blood, and immune disorders	1
+E232	619	Endocrine, metabolic, blood, and immune disorders	1
+E233	619	Endocrine, metabolic, blood, and immune disorders	1
+E236	619	Endocrine, metabolic, blood, and immune disorders	1
+E237	619	Endocrine, metabolic, blood, and immune disorders	1
+E24	619	Endocrine, metabolic, blood, and immune disorders	1
+E240	619	Endocrine, metabolic, blood, and immune disorders	1
+E241	619	Endocrine, metabolic, blood, and immune disorders	1
+E243	619	Endocrine, metabolic, blood, and immune disorders	1
+E248	619	Endocrine, metabolic, blood, and immune disorders	1
+E249	619	Endocrine, metabolic, blood, and immune disorders	1
+E25	619	Endocrine, metabolic, blood, and immune disorders	1
+E250	619	Endocrine, metabolic, blood, and immune disorders	1
+E258	619	Endocrine, metabolic, blood, and immune disorders	1
+E259	619	Endocrine, metabolic, blood, and immune disorders	1
+E26	619	Endocrine, metabolic, blood, and immune disorders	1
+E260	619	Endocrine, metabolic, blood, and immune disorders	1
+E261	619	Endocrine, metabolic, blood, and immune disorders	1
+E268	619	Endocrine, metabolic, blood, and immune disorders	1
+E269	619	Endocrine, metabolic, blood, and immune disorders	1
+E27	619	Endocrine, metabolic, blood, and immune disorders	1
+E270	619	Endocrine, metabolic, blood, and immune disorders	1
+E271	619	Endocrine, metabolic, blood, and immune disorders	1
+E272	619	Endocrine, metabolic, blood, and immune disorders	1
+E274	619	Endocrine, metabolic, blood, and immune disorders	1
+E275	619	Endocrine, metabolic, blood, and immune disorders	1
+E278	619	Endocrine, metabolic, blood, and immune disorders	1
+E279	619	Endocrine, metabolic, blood, and immune disorders	1
+E28	619	Endocrine, metabolic, blood, and immune disorders	1
+E280	619	Endocrine, metabolic, blood, and immune disorders	1
+E281	619	Endocrine, metabolic, blood, and immune disorders	1
+E283	619	Endocrine, metabolic, blood, and immune disorders	1
+E288	619	Endocrine, metabolic, blood, and immune disorders	1
+E289	619	Endocrine, metabolic, blood, and immune disorders	1
+E29	619	Endocrine, metabolic, blood, and immune disorders	1
+E290	619	Endocrine, metabolic, blood, and immune disorders	1
+E291	619	Endocrine, metabolic, blood, and immune disorders	1
+E298	619	Endocrine, metabolic, blood, and immune disorders	1
+E299	619	Endocrine, metabolic, blood, and immune disorders	1
+E30	619	Endocrine, metabolic, blood, and immune disorders	1
+E300	619	Endocrine, metabolic, blood, and immune disorders	1
+E301	619	Endocrine, metabolic, blood, and immune disorders	1
+E308	619	Endocrine, metabolic, blood, and immune disorders	1
+E309	619	Endocrine, metabolic, blood, and immune disorders	1
+E31	619	Endocrine, metabolic, blood, and immune disorders	1
+E310	619	Endocrine, metabolic, blood, and immune disorders	1
+E311	619	Endocrine, metabolic, blood, and immune disorders	1
+E318	619	Endocrine, metabolic, blood, and immune disorders	1
+E319	619	Endocrine, metabolic, blood, and immune disorders	1
+E32	619	Endocrine, metabolic, blood, and immune disorders	1
+E320	619	Endocrine, metabolic, blood, and immune disorders	1
+E321	619	Endocrine, metabolic, blood, and immune disorders	1
+E328	619	Endocrine, metabolic, blood, and immune disorders	1
+E329	619	Endocrine, metabolic, blood, and immune disorders	1
+E34	619	Endocrine, metabolic, blood, and immune disorders	1
+E340	965|619	Benign and in situ intestinal neoplasms|Endocrine, metabolic, blood, and immune disorders	2
+E341	619	Endocrine, metabolic, blood, and immune disorders	1
+E342	619	Endocrine, metabolic, blood, and immune disorders	1
+E343	619	Endocrine, metabolic, blood, and immune disorders	1
+E344	619	Endocrine, metabolic, blood, and immune disorders	1
+E345	619	Endocrine, metabolic, blood, and immune disorders	1
+E348	619	Endocrine, metabolic, blood, and immune disorders	1
+E349	619	Endocrine, metabolic, blood, and immune disorders	1
+E35	619	Endocrine, metabolic, blood, and immune disorders	1
+E350	619	Endocrine, metabolic, blood, and immune disorders	1
+E351	619	Endocrine, metabolic, blood, and immune disorders	1
+E358	619	Endocrine, metabolic, blood, and immune disorders	1
+E65	619	Endocrine, metabolic, blood, and immune disorders	1
+E66	619	Endocrine, metabolic, blood, and immune disorders	1
+E660	619	Endocrine, metabolic, blood, and immune disorders	1
+E662	619	Endocrine, metabolic, blood, and immune disorders	1
+E668	619	Endocrine, metabolic, blood, and immune disorders	1
+E669	619	Endocrine, metabolic, blood, and immune disorders	1
+E67	619	Endocrine, metabolic, blood, and immune disorders	1
+E670	619	Endocrine, metabolic, blood, and immune disorders	1
+E671	619	Endocrine, metabolic, blood, and immune disorders	1
+E672	619	Endocrine, metabolic, blood, and immune disorders	1
+E673	619	Endocrine, metabolic, blood, and immune disorders	1
+E678	619	Endocrine, metabolic, blood, and immune disorders	1
+E68	619	Endocrine, metabolic, blood, and immune disorders	1
+E70	619	Endocrine, metabolic, blood, and immune disorders	1
+E700	619	Endocrine, metabolic, blood, and immune disorders	1
+E701	619	Endocrine, metabolic, blood, and immune disorders	1
+E702	619	Endocrine, metabolic, blood, and immune disorders	1
+E703	619	Endocrine, metabolic, blood, and immune disorders	1
+E708	619	Endocrine, metabolic, blood, and immune disorders	1
+E709	619	Endocrine, metabolic, blood, and immune disorders	1
+E71	619	Endocrine, metabolic, blood, and immune disorders	1
+E710	619	Endocrine, metabolic, blood, and immune disorders	1
+E711	619	Endocrine, metabolic, blood, and immune disorders	1
+E712	619	Endocrine, metabolic, blood, and immune disorders	1
+E713	619	Endocrine, metabolic, blood, and immune disorders	1
+E72	619	Endocrine, metabolic, blood, and immune disorders	1
+E720	619	Endocrine, metabolic, blood, and immune disorders	1
+E721	619	Endocrine, metabolic, blood, and immune disorders	1
+E722	619	Endocrine, metabolic, blood, and immune disorders	1
+E723	619	Endocrine, metabolic, blood, and immune disorders	1
+E724	619	Endocrine, metabolic, blood, and immune disorders	1
+E725	619	Endocrine, metabolic, blood, and immune disorders	1
+E728	619	Endocrine, metabolic, blood, and immune disorders	1
+E729	619	Endocrine, metabolic, blood, and immune disorders	1
+E73	619	Endocrine, metabolic, blood, and immune disorders	1
+E730	619	Endocrine, metabolic, blood, and immune disorders	1
+E731	619	Endocrine, metabolic, blood, and immune disorders	1
+E738	619	Endocrine, metabolic, blood, and immune disorders	1
+E739	619	Endocrine, metabolic, blood, and immune disorders	1
+E74	619	Endocrine, metabolic, blood, and immune disorders	1
+E740	619	Endocrine, metabolic, blood, and immune disorders	1
+E741	619	Endocrine, metabolic, blood, and immune disorders	1
+E742	619	Endocrine, metabolic, blood, and immune disorders	1
+E743	619	Endocrine, metabolic, blood, and immune disorders	1
+E744	619	Endocrine, metabolic, blood, and immune disorders	1
+E748	619	Endocrine, metabolic, blood, and immune disorders	1
+E749	619	Endocrine, metabolic, blood, and immune disorders	1
+E75	619	Endocrine, metabolic, blood, and immune disorders	1
+E750	619	Endocrine, metabolic, blood, and immune disorders	1
+E751	619	Endocrine, metabolic, blood, and immune disorders	1
+E752	619	Endocrine, metabolic, blood, and immune disorders	1
+E753	619	Endocrine, metabolic, blood, and immune disorders	1
+E754	619	Endocrine, metabolic, blood, and immune disorders	1
+E755	619	Endocrine, metabolic, blood, and immune disorders	1
+E756	619	Endocrine, metabolic, blood, and immune disorders	1
+E76	619	Endocrine, metabolic, blood, and immune disorders	1
+E760	619	Endocrine, metabolic, blood, and immune disorders	1
+E761	619	Endocrine, metabolic, blood, and immune disorders	1
+E762	619	Endocrine, metabolic, blood, and immune disorders	1
+E763	619	Endocrine, metabolic, blood, and immune disorders	1
+E768	619	Endocrine, metabolic, blood, and immune disorders	1
+E769	619	Endocrine, metabolic, blood, and immune disorders	1
+E77	619	Endocrine, metabolic, blood, and immune disorders	1
+E770	619	Endocrine, metabolic, blood, and immune disorders	1
+E771	619	Endocrine, metabolic, blood, and immune disorders	1
+E778	619	Endocrine, metabolic, blood, and immune disorders	1
+E779	619	Endocrine, metabolic, blood, and immune disorders	1
+E78	619	Endocrine, metabolic, blood, and immune disorders	1
+E780	619	Endocrine, metabolic, blood, and immune disorders	1
+E781	619	Endocrine, metabolic, blood, and immune disorders	1
+E782	619	Endocrine, metabolic, blood, and immune disorders	1
+E783	619	Endocrine, metabolic, blood, and immune disorders	1
+E784	619	Endocrine, metabolic, blood, and immune disorders	1
+E785	619	Endocrine, metabolic, blood, and immune disorders	1
+E786	619	Endocrine, metabolic, blood, and immune disorders	1
+E788	619	Endocrine, metabolic, blood, and immune disorders	1
+E789	619	Endocrine, metabolic, blood, and immune disorders	1
+E79	619	Endocrine, metabolic, blood, and immune disorders	1
+E790	619	Endocrine, metabolic, blood, and immune disorders	1
+E791	619	Endocrine, metabolic, blood, and immune disorders	1
+E798	619	Endocrine, metabolic, blood, and immune disorders	1
+E799	619	Endocrine, metabolic, blood, and immune disorders	1
+E80	619	Endocrine, metabolic, blood, and immune disorders	1
+E800	619	Endocrine, metabolic, blood, and immune disorders	1
+E803	619	Endocrine, metabolic, blood, and immune disorders	1
+E804	619	Endocrine, metabolic, blood, and immune disorders	1
+E805	619	Endocrine, metabolic, blood, and immune disorders	1
+E806	619	Endocrine, metabolic, blood, and immune disorders	1
+E807	619	Endocrine, metabolic, blood, and immune disorders	1
+E83	619	Endocrine, metabolic, blood, and immune disorders	1
+E830	619	Endocrine, metabolic, blood, and immune disorders	1
+E831	619	Endocrine, metabolic, blood, and immune disorders	1
+E832	619	Endocrine, metabolic, blood, and immune disorders	1
+E833	619	Endocrine, metabolic, blood, and immune disorders	1
+E834	619	Endocrine, metabolic, blood, and immune disorders	1
+E835	619	Endocrine, metabolic, blood, and immune disorders	1
+E838	619	Endocrine, metabolic, blood, and immune disorders	1
+E839	619	Endocrine, metabolic, blood, and immune disorders	1
+E84	619	Endocrine, metabolic, blood, and immune disorders	1
+E840	619	Endocrine, metabolic, blood, and immune disorders	1
+E841	619	Endocrine, metabolic, blood, and immune disorders	1
+E848	619	Endocrine, metabolic, blood, and immune disorders	1
+E849	619	Endocrine, metabolic, blood, and immune disorders	1
+E85	619	Endocrine, metabolic, blood, and immune disorders	1
+E850	619	Endocrine, metabolic, blood, and immune disorders	1
+E851	619	Endocrine, metabolic, blood, and immune disorders	1
+E852	619	Endocrine, metabolic, blood, and immune disorders	1
+E853	619	Endocrine, metabolic, blood, and immune disorders	1
+E854	619	Endocrine, metabolic, blood, and immune disorders	1
+E858	619	Endocrine, metabolic, blood, and immune disorders	1
+E859	619	Endocrine, metabolic, blood, and immune disorders	1
+E88	619	Endocrine, metabolic, blood, and immune disorders	1
+E880	619	Endocrine, metabolic, blood, and immune disorders	1
+E881	619	Endocrine, metabolic, blood, and immune disorders	1
+E882	619	Endocrine, metabolic, blood, and immune disorders	1
+E883	619	Endocrine, metabolic, blood, and immune disorders	1
+E888	619	Endocrine, metabolic, blood, and immune disorders	1
+E889	619	Endocrine, metabolic, blood, and immune disorders	1
+E90	619	Endocrine, metabolic, blood, and immune disorders	1
+F00	543	Alzheimer's disease and other dementias	1
+F000	543	Alzheimer's disease and other dementias	1
+F001	543	Alzheimer's disease and other dementias	1
+F002	543	Alzheimer's disease and other dementias	1
+F009	543	Alzheimer's disease and other dementias	1
+F01	543	Alzheimer's disease and other dementias	1
+F010	543	Alzheimer's disease and other dementias	1
+F011	543	Alzheimer's disease and other dementias	1
+F012	543	Alzheimer's disease and other dementias	1
+F013	543	Alzheimer's disease and other dementias	1
+F018	543	Alzheimer's disease and other dementias	1
+F019	543	Alzheimer's disease and other dementias	1
+F020	543	Alzheimer's disease and other dementias	1
+F023	544	Parkinson's disease	1
+F028	543	Alzheimer's disease and other dementias	1
+F03	543	Alzheimer's disease and other dementias	1
+F062	543	Alzheimer's disease and other dementias	1
+G12	554	Motor neuron disease	1
+G120	554	Motor neuron disease	1
+G121	554	Motor neuron disease	1
+G122	554	Motor neuron disease	1
+G128	554	Motor neuron disease	1
+G129	554	Motor neuron disease	1
+G20	544	Parkinson's disease	1
+G30	543	Alzheimer's disease and other dementias	1
+G300	543	Alzheimer's disease and other dementias	1
+G301	543	Alzheimer's disease and other dementias	1
+G308	543	Alzheimer's disease and other dementias	1
+G309	543	Alzheimer's disease and other dementias	1
+G31	543	Alzheimer's disease and other dementias	1
+G310	543	Alzheimer's disease and other dementias	1
+G311	543	Alzheimer's disease and other dementias	1
+G318	543	Alzheimer's disease and other dementias	1
+G319	543	Alzheimer's disease and other dementias	1
+G32	543	Alzheimer's disease and other dementias	1
+G320	543	Alzheimer's disease and other dementias	1
+G328	543	Alzheimer's disease and other dementias	1
+G45	494	Stroke	1
+G450	494	Stroke	1
+G451	494	Stroke	1
+G452	494	Stroke	1
+G453	494	Stroke	1
+G454	494	Stroke	1
+G458	494	Stroke	1
+G459	494	Stroke	1
+G46	494	Stroke	1
+G460	494	Stroke	1
+G461	494	Stroke	1
+G462	494	Stroke	1
+G463	494	Stroke	1
+G464	494	Stroke	1
+G465	494	Stroke	1
+G466	494	Stroke	1
+G467	494	Stroke	1
+G468	494	Stroke	1
+I12	589	Chronic kidney disease	1
+I120	589	Chronic kidney disease	1
+I129	589	Chronic kidney disease	1
+I13	589	Chronic kidney disease	1
+I130	589	Chronic kidney disease	1
+I131	589	Chronic kidney disease	1
+I132	589	Chronic kidney disease	1
+I139	589	Chronic kidney disease	1
+I20	493	Ischemic heart disease	1
+I200	493	Ischemic heart disease	1
+I201	493	Ischemic heart disease	1
+I208	493	Ischemic heart disease	1
+I209	493	Ischemic heart disease	1
+I21	493	Ischemic heart disease	1
+I210	493	Ischemic heart disease	1
+I211	493	Ischemic heart disease	1
+I212	493	Ischemic heart disease	1
+I213	493	Ischemic heart disease	1
+I214	493	Ischemic heart disease	1
+I219	493	Ischemic heart disease	1
+I21X	493	Ischemic heart disease	1
+I22	493	Ischemic heart disease	1
+I220	493	Ischemic heart disease	1
+I221	493	Ischemic heart disease	1
+I228	493	Ischemic heart disease	1
+I229	493	Ischemic heart disease	1
+I23	493	Ischemic heart disease	1
+I230	493	Ischemic heart disease	1
+I231	493	Ischemic heart disease	1
+I232	493	Ischemic heart disease	1
+I233	493	Ischemic heart disease	1
+I234	493	Ischemic heart disease	1
+I235	493	Ischemic heart disease	1
+I236	493	Ischemic heart disease	1
+I238	493	Ischemic heart disease	1
+I24	493	Ischemic heart disease	1
+I240	493	Ischemic heart disease	1
+I241	493	Ischemic heart disease	1
+I248	493	Ischemic heart disease	1
+I249	493	Ischemic heart disease	1
+I25	493	Ischemic heart disease	1
+I250	493	Ischemic heart disease	1
+I251	493	Ischemic heart disease	1
+I252	493	Ischemic heart disease	1
+I253	493	Ischemic heart disease	1
+I254	493	Ischemic heart disease	1
+I255	493	Ischemic heart disease	1
+I256	493	Ischemic heart disease	1
+I258	493	Ischemic heart disease	1
+I259	493	Ischemic heart disease	1
+I270	1004	Pulmonary Arterial Hypertension	1
+I34	504	Non-rheumatic valvular heart disease	1
+I340	504	Non-rheumatic valvular heart disease	1
+I341	504	Non-rheumatic valvular heart disease	1
+I342	504	Non-rheumatic valvular heart disease	1
+I348	504	Non-rheumatic valvular heart disease	1
+I349	504	Non-rheumatic valvular heart disease	1
+I35	504	Non-rheumatic valvular heart disease	1
+I350	504	Non-rheumatic valvular heart disease	1
+I351	504	Non-rheumatic valvular heart disease	1
+I352	504	Non-rheumatic valvular heart disease	1
+I358	504	Non-rheumatic valvular heart disease	1
+I359	504	Non-rheumatic valvular heart disease	1
+I36	504	Non-rheumatic valvular heart disease	1
+I360	504	Non-rheumatic valvular heart disease	1
+I361	504	Non-rheumatic valvular heart disease	1
+I362	504	Non-rheumatic valvular heart disease	1
+I368	504	Non-rheumatic valvular heart disease	1
+I369	504	Non-rheumatic valvular heart disease	1
+I37	504	Non-rheumatic valvular heart disease	1
+I370	504	Non-rheumatic valvular heart disease	1
+I371	504	Non-rheumatic valvular heart disease	1
+I372	504	Non-rheumatic valvular heart disease	1
+I378	504	Non-rheumatic valvular heart disease	1
+I379	504	Non-rheumatic valvular heart disease	1
+I40	499	Cardiomyopathy and myocarditis	1
+I400	499	Cardiomyopathy and myocarditis	1
+I401	499	Cardiomyopathy and myocarditis	1
+I408	499	Cardiomyopathy and myocarditis	1
+I409	499	Cardiomyopathy and myocarditis	1
+I41	499	Cardiomyopathy and myocarditis	1
+I410	499	Cardiomyopathy and myocarditis	1
+I411	499	Cardiomyopathy and myocarditis	1
+I412	499	Cardiomyopathy and myocarditis	1
+I418	499	Cardiomyopathy and myocarditis	1
+I42	499	Cardiomyopathy and myocarditis	1
+I420	499	Cardiomyopathy and myocarditis	1
+I421	499	Cardiomyopathy and myocarditis	1
+I422	499	Cardiomyopathy and myocarditis	1
+I423	499	Cardiomyopathy and myocarditis	1
+I424	499	Cardiomyopathy and myocarditis	1
+I425	499	Cardiomyopathy and myocarditis	1
+I426	499	Cardiomyopathy and myocarditis	1
+I427	499	Cardiomyopathy and myocarditis	1
+I428	499	Cardiomyopathy and myocarditis	1
+I429	499	Cardiomyopathy and myocarditis	1
+I43	499	Cardiomyopathy and myocarditis	1
+I430	499	Cardiomyopathy and myocarditis	1
+I431	499	Cardiomyopathy and myocarditis	1
+I432	499	Cardiomyopathy and myocarditis	1
+I438	499	Cardiomyopathy and myocarditis	1
+I48	500	Atrial fibrillation and flutter	1
+I480	500	Atrial fibrillation and flutter	1
+I481	500	Atrial fibrillation and flutter	1
+I482	500	Atrial fibrillation and flutter	1
+I483	500	Atrial fibrillation and flutter	1
+I484	500	Atrial fibrillation and flutter	1
+I489	500	Atrial fibrillation and flutter	1
+I514	499	Cardiomyopathy and myocarditis	1
+I515	499	Cardiomyopathy and myocarditis	1
+I516	499	Cardiomyopathy and myocarditis	1
+I60	494	Stroke	1
+I600	494	Stroke	1
+I601	494	Stroke	1
+I602	494	Stroke	1
+I603	494	Stroke	1
+I604	494	Stroke	1
+I605	494	Stroke	1
+I606	494	Stroke	1
+I607	494	Stroke	1
+I608	494	Stroke	1
+I609	494	Stroke	1
+I61	494	Stroke	1
+I610	494	Stroke	1
+I611	494	Stroke	1
+I612	494	Stroke	1
+I613	494	Stroke	1
+I614	494	Stroke	1
+I615	494	Stroke	1
+I616	494	Stroke	1
+I618	494	Stroke	1
+I619	494	Stroke	1
+I62	494	Stroke	1
+I620	494	Stroke	1
+I621	494	Stroke	1
+I629	494	Stroke	1
+I63	494	Stroke	1
+I630	494	Stroke	1
+I631	494	Stroke	1
+I632	494	Stroke	1
+I633	494	Stroke	1
+I634	494	Stroke	1
+I635	494	Stroke	1
+I636	494	Stroke	1
+I638	494	Stroke	1
+I639	494	Stroke	1
+I64	494	Stroke	1
+I65	494	Stroke	1
+I650	494	Stroke	1
+I651	494	Stroke	1
+I652	494	Stroke	1
+I653	494	Stroke	1
+I658	494	Stroke	1
+I659	494	Stroke	1
+I66	494	Stroke	1
+I660	494	Stroke	1
+I661	494	Stroke	1
+I662	494	Stroke	1
+I663	494	Stroke	1
+I664	494	Stroke	1
+I668	494	Stroke	1
+I669	494	Stroke	1
+I67	494	Stroke	1
+I670	494	Stroke	1
+I671	494	Stroke	1
+I672	494	Stroke	1
+I673	494	Stroke	1
+I674	494	Stroke	1
+I675	494	Stroke	1
+I676	494	Stroke	1
+I677	494	Stroke	1
+I678	494	Stroke	1
+I679	494	Stroke	1
+I68	494	Stroke	1
+I680	494	Stroke	1
+I681	494	Stroke	1
+I682	494	Stroke	1
+I688	494	Stroke	1
+I69	494	Stroke	1
+I690	494	Stroke	1
+I691	494	Stroke	1
+I692	494	Stroke	1
+I693	494	Stroke	1
+I694	494	Stroke	1
+I698	494	Stroke	1
+I70	502	Lower extremity peripheral arterial disease	1
+I702	502	Lower extremity peripheral arterial disease	1
+I7020	502	Lower extremity peripheral arterial disease	1
+I7021	502	Lower extremity peripheral arterial disease	1
+I708	502	Lower extremity peripheral arterial disease	1
+I7080	502	Lower extremity peripheral arterial disease	1
+I7081	502	Lower extremity peripheral arterial disease	1
+I709	502	Lower extremity peripheral arterial disease	1
+I7090	502	Lower extremity peripheral arterial disease	1
+I7091	502	Lower extremity peripheral arterial disease	1
+I73	502	Lower extremity peripheral arterial disease	1
+I730	502	Lower extremity peripheral arterial disease	1
+I731	502	Lower extremity peripheral arterial disease	1
+I738	502	Lower extremity peripheral arterial disease	1
+I739	502	Lower extremity peripheral arterial disease	1
+J41	509	Chronic obstructive pulmonary disease	1
+J410	509	Chronic obstructive pulmonary disease	1
+J411	509	Chronic obstructive pulmonary disease	1
+J418	509	Chronic obstructive pulmonary disease	1
+J42	509	Chronic obstructive pulmonary disease	1
+J43	509	Chronic obstructive pulmonary disease	1
+J430	509	Chronic obstructive pulmonary disease	1
+J431	509	Chronic obstructive pulmonary disease	1
+J432	509	Chronic obstructive pulmonary disease	1
+J438	509	Chronic obstructive pulmonary disease	1
+J439	509	Chronic obstructive pulmonary disease	1
+J44	509	Chronic obstructive pulmonary disease	1
+J440	509	Chronic obstructive pulmonary disease	1
+J441	509	Chronic obstructive pulmonary disease	1
+J448	509	Chronic obstructive pulmonary disease	1
+J449	509	Chronic obstructive pulmonary disease	1
+J84	516	Interstitial lung disease and pulmonary sarcoidosis	1
+J840	516	Interstitial lung disease and pulmonary sarcoidosis	1
+J841	516	Interstitial lung disease and pulmonary sarcoidosis	1
+J848	516	Interstitial lung disease and pulmonary sarcoidosis	1
+J849	516	Interstitial lung disease and pulmonary sarcoidosis	1
+K08	684	Edentulism	1
+K080	684	Edentulism	1
+K081	684	Edentulism	1
+K082	684	Edentulism	1
+K083	684	Edentulism	1
+K21	992	Upper digestive system diseases	1
+K210	992	Upper digestive system diseases	1
+K219	992	Upper digestive system diseases	1
+K227	992	Upper digestive system diseases	1
+K25	992	Upper digestive system diseases	1
+K250	992	Upper digestive system diseases	1
+K251	992	Upper digestive system diseases	1
+K252	992	Upper digestive system diseases	1
+K253	992	Upper digestive system diseases	1
+K254	992	Upper digestive system diseases	1
+K255	992	Upper digestive system diseases	1
+K256	992	Upper digestive system diseases	1
+K257	992	Upper digestive system diseases	1
+K259	992	Upper digestive system diseases	1
+K26	992	Upper digestive system diseases	1
+K260	992	Upper digestive system diseases	1
+K261	992	Upper digestive system diseases	1
+K262	992	Upper digestive system diseases	1
+K263	992	Upper digestive system diseases	1
+K264	992	Upper digestive system diseases	1
+K265	992	Upper digestive system diseases	1
+K266	992	Upper digestive system diseases	1
+K267	992	Upper digestive system diseases	1
+K269	992	Upper digestive system diseases	1
+K27	992	Upper digestive system diseases	1
+K270	992	Upper digestive system diseases	1
+K271	992	Upper digestive system diseases	1
+K272	992	Upper digestive system diseases	1
+K273	992	Upper digestive system diseases	1
+K274	992	Upper digestive system diseases	1
+K275	992	Upper digestive system diseases	1
+K276	992	Upper digestive system diseases	1
+K277	992	Upper digestive system diseases	1
+K279	992	Upper digestive system diseases	1
+K28	992	Upper digestive system diseases	1
+K280	992	Upper digestive system diseases	1
+K281	992	Upper digestive system diseases	1
+K282	992	Upper digestive system diseases	1
+K283	992	Upper digestive system diseases	1
+K284	992	Upper digestive system diseases	1
+K285	992	Upper digestive system diseases	1
+K286	992	Upper digestive system diseases	1
+K287	992	Upper digestive system diseases	1
+K289	992	Upper digestive system diseases	1
+K29	992	Upper digestive system diseases	1
+K290	992	Upper digestive system diseases	1
+K291	992	Upper digestive system diseases	1
+K292	992	Upper digestive system diseases	1
+K293	992	Upper digestive system diseases	1
+K294	992	Upper digestive system diseases	1
+K295	992	Upper digestive system diseases	1
+K296	992	Upper digestive system diseases	1
+K297	992	Upper digestive system diseases	1
+K298	992	Upper digestive system diseases	1
+K299	992	Upper digestive system diseases	1
+K30	992	Upper digestive system diseases	1
+K40	531	Inguinal, femoral, and abdominal hernia	1
+K400	531	Inguinal, femoral, and abdominal hernia	1
+K401	531	Inguinal, femoral, and abdominal hernia	1
+K402	531	Inguinal, femoral, and abdominal hernia	1
+K403	531	Inguinal, femoral, and abdominal hernia	1
+K404	531	Inguinal, femoral, and abdominal hernia	1
+K409	531	Inguinal, femoral, and abdominal hernia	1
+K41	531	Inguinal, femoral, and abdominal hernia	1
+K410	531	Inguinal, femoral, and abdominal hernia	1
+K411	531	Inguinal, femoral, and abdominal hernia	1
+K412	531	Inguinal, femoral, and abdominal hernia	1
+K413	531	Inguinal, femoral, and abdominal hernia	1
+K414	531	Inguinal, femoral, and abdominal hernia	1
+K419	531	Inguinal, femoral, and abdominal hernia	1
+K42	531	Inguinal, femoral, and abdominal hernia	1
+K420	531	Inguinal, femoral, and abdominal hernia	1
+K421	531	Inguinal, femoral, and abdominal hernia	1
+K429	531	Inguinal, femoral, and abdominal hernia	1
+K44	531	Inguinal, femoral, and abdominal hernia	1
+K440	531	Inguinal, femoral, and abdominal hernia	1
+K441	531	Inguinal, femoral, and abdominal hernia	1
+K449	531	Inguinal, femoral, and abdominal hernia	1
+K45	531	Inguinal, femoral, and abdominal hernia	1
+K450	531	Inguinal, femoral, and abdominal hernia	1
+K451	531	Inguinal, femoral, and abdominal hernia	1
+K458	531	Inguinal, femoral, and abdominal hernia	1
+K46	531	Inguinal, femoral, and abdominal hernia	1
+K460	531	Inguinal, femoral, and abdominal hernia	1
+K461	531	Inguinal, femoral, and abdominal hernia	1
+K469	531	Inguinal, femoral, and abdominal hernia	1
+K55	533	Vascular intestinal disorders	1
+K550	533	Vascular intestinal disorders	1
+K551	533	Vascular intestinal disorders	1
+K552	533	Vascular intestinal disorders	1
+K553	533	Vascular intestinal disorders	1
+K558	533	Vascular intestinal disorders	1
+K559	533	Vascular intestinal disorders	1
+K56	530	Paralytic ileus and intestinal obstruction	1
+K560	530	Paralytic ileus and intestinal obstruction	1
+K561	530	Paralytic ileus and intestinal obstruction	1
+K562	530	Paralytic ileus and intestinal obstruction	1
+K563	530	Paralytic ileus and intestinal obstruction	1
+K564	530	Paralytic ileus and intestinal obstruction	1
+K565	530	Paralytic ileus and intestinal obstruction	1
+K566	530	Paralytic ileus and intestinal obstruction	1
+K567	530	Paralytic ileus and intestinal obstruction	1
+K620	965	Benign and in situ intestinal neoplasms	1
+K621	965	Benign and in situ intestinal neoplasms	1
+K622	965	Benign and in situ intestinal neoplasms	1
+K623	965	Benign and in situ intestinal neoplasms	1
+K635	965	Benign and in situ intestinal neoplasms	1
+K80	534	Gallbladder and biliary diseases	1
+K800	534	Gallbladder and biliary diseases	1
+K801	534	Gallbladder and biliary diseases	1
+K802	534	Gallbladder and biliary diseases	1
+K803	534	Gallbladder and biliary diseases	1
+K8036	534	Gallbladder and biliary diseases	1
+K804	534	Gallbladder and biliary diseases	1
+K805	534	Gallbladder and biliary diseases	1
+K808	534	Gallbladder and biliary diseases	1
+K81	534	Gallbladder and biliary diseases	1
+K810	534	Gallbladder and biliary diseases	1
+K811	534	Gallbladder and biliary diseases	1
+K818	534	Gallbladder and biliary diseases	1
+K819	534	Gallbladder and biliary diseases	1
+K82	534	Gallbladder and biliary diseases	1
+K820	534	Gallbladder and biliary diseases	1
+K821	534	Gallbladder and biliary diseases	1
+K822	534	Gallbladder and biliary diseases	1
+K823	534	Gallbladder and biliary diseases	1
+K824	534	Gallbladder and biliary diseases	1
+K828	534	Gallbladder and biliary diseases	1
+K829	534	Gallbladder and biliary diseases	1
+K83	534	Gallbladder and biliary diseases	1
+K830	534	Gallbladder and biliary diseases	1
+K831	534	Gallbladder and biliary diseases	1
+K832	534	Gallbladder and biliary diseases	1
+K833	534	Gallbladder and biliary diseases	1
+K834	534	Gallbladder and biliary diseases	1
+K835	534	Gallbladder and biliary diseases	1
+K838	534	Gallbladder and biliary diseases	1
+K839	534	Gallbladder and biliary diseases	1
+K85	535	Pancreatitis	1
+K850	535	Pancreatitis	1
+K851	535	Pancreatitis	1
+K852	535	Pancreatitis	1
+K853	535	Pancreatitis	1
+K858	535	Pancreatitis	1
+K859	535	Pancreatitis	1
+K86	535	Pancreatitis	1
+K860	535	Pancreatitis	1
+K861	535	Pancreatitis	1
+K862	535	Pancreatitis	1
+K863	535	Pancreatitis	1
+K868	535	Pancreatitis	1
+K869	535	Pancreatitis	1
+K87	534	Gallbladder and biliary diseases	1
+K870	534	Gallbladder and biliary diseases	1
+K871	534	Gallbladder and biliary diseases	1
+L40	655	Psoriasis	1
+L400	655	Psoriasis	1
+L401	655	Psoriasis	1
+L402	655	Psoriasis	1
+L403	655	Psoriasis	1
+L404	655	Psoriasis	1
+L405	655	Psoriasis	1
+L408	655	Psoriasis	1
+L409	655	Psoriasis	1
+L41	655	Psoriasis	1
+L410	655	Psoriasis	1
+L411	655	Psoriasis	1
+L412	655	Psoriasis	1
+L413	655	Psoriasis	1
+L414	655	Psoriasis	1
+L415	655	Psoriasis	1
+L418	655	Psoriasis	1
+L419	655	Psoriasis	1
+M10	632	Gout	1
+M100	632	Gout	1
+M1000	632	Gout	1
+M1001	632	Gout	1
+M1002	632	Gout	1
+M1003	632	Gout	1
+M1004	632	Gout	1
+M1005	632	Gout	1
+M1006	632	Gout	1
+M1007	632	Gout	1
+M1008	632	Gout	1
+M1009	632	Gout	1
+M101	632	Gout	1
+M1010	632	Gout	1
+M1011	632	Gout	1
+M1012	632	Gout	1
+M1013	632	Gout	1
+M1014	632	Gout	1
+M1015	632	Gout	1
+M1016	632	Gout	1
+M1017	632	Gout	1
+M1018	632	Gout	1
+M1019	632	Gout	1
+M103	632	Gout	1
+M1030	632	Gout	1
+M1031	632	Gout	1
+M1032	632	Gout	1
+M1033	632	Gout	1
+M1034	632	Gout	1
+M1035	632	Gout	1
+M1036	632	Gout	1
+M1037	632	Gout	1
+M1038	632	Gout	1
+M1039	632	Gout	1
+M104	632	Gout	1
+M1040	632	Gout	1
+M1041	632	Gout	1
+M1042	632	Gout	1
+M1043	632	Gout	1
+M1044	632	Gout	1
+M1045	632	Gout	1
+M1046	632	Gout	1
+M1047	632	Gout	1
+M1048	632	Gout	1
+M1049	632	Gout	1
+M109	632	Gout	1
+M1090	632	Gout	1
+M1091	632	Gout	1
+M1092	632	Gout	1
+M1093	632	Gout	1
+M1094	632	Gout	1
+M1095	632	Gout	1
+M1096	632	Gout	1
+M1097	632	Gout	1
+M1098	632	Gout	1
+M1099	632	Gout	1
+M16	628	Osteoarthritis	1
+M160	628	Osteoarthritis	1
+M161	628	Osteoarthritis	1
+M162	628	Osteoarthritis	1
+M163	628	Osteoarthritis	1
+M164	628	Osteoarthritis	1
+M165	628	Osteoarthritis	1
+M166	628	Osteoarthritis	1
+M167	628	Osteoarthritis	1
+M169	628	Osteoarthritis	1
+M17	628	Osteoarthritis	1
+M170	628	Osteoarthritis	1
+M171	628	Osteoarthritis	1
+M172	628	Osteoarthritis	1
+M173	628	Osteoarthritis	1
+M174	628	Osteoarthritis	1
+M175	628	Osteoarthritis	1
+M179	628	Osteoarthritis	1
+M18	628	Osteoarthritis	1
+M180	628	Osteoarthritis	1
+M181	628	Osteoarthritis	1
+M182	628	Osteoarthritis	1
+M183	628	Osteoarthritis	1
+M184	628	Osteoarthritis	1
+M185	628	Osteoarthritis	1
+M189	628	Osteoarthritis	1
+N02	589	Chronic kidney disease	1
+N020	589	Chronic kidney disease	1
+N021	589	Chronic kidney disease	1
+N022	589	Chronic kidney disease	1
+N023	589	Chronic kidney disease	1
+N024	589	Chronic kidney disease	1
+N025	589	Chronic kidney disease	1
+N026	589	Chronic kidney disease	1
+N027	589	Chronic kidney disease	1
+N028	589	Chronic kidney disease	1
+N029	589	Chronic kidney disease	1
+N03	589	Chronic kidney disease	1
+N030	589	Chronic kidney disease	1
+N031	589	Chronic kidney disease	1
+N032	589	Chronic kidney disease	1
+N033	589	Chronic kidney disease	1
+N034	589	Chronic kidney disease	1
+N035	589	Chronic kidney disease	1
+N036	589	Chronic kidney disease	1
+N037	589	Chronic kidney disease	1
+N038	589	Chronic kidney disease	1
+N039	589	Chronic kidney disease	1
+N04	589	Chronic kidney disease	1
+N040	589	Chronic kidney disease	1
+N041	589	Chronic kidney disease	1
+N042	589	Chronic kidney disease	1
+N043	589	Chronic kidney disease	1
+N044	589	Chronic kidney disease	1
+N045	589	Chronic kidney disease	1
+N046	589	Chronic kidney disease	1
+N047	589	Chronic kidney disease	1
+N048	589	Chronic kidney disease	1
+N049	589	Chronic kidney disease	1
+N05	589	Chronic kidney disease	1
+N050	589	Chronic kidney disease	1
+N051	589	Chronic kidney disease	1
+N052	589	Chronic kidney disease	1
+N053	589	Chronic kidney disease	1
+N054	589	Chronic kidney disease	1
+N055	589	Chronic kidney disease	1
+N056	589	Chronic kidney disease	1
+N057	589	Chronic kidney disease	1
+N058	589	Chronic kidney disease	1
+N059	589	Chronic kidney disease	1
+N06	589	Chronic kidney disease	1
+N060	589	Chronic kidney disease	1
+N061	589	Chronic kidney disease	1
+N062	589	Chronic kidney disease	1
+N063	589	Chronic kidney disease	1
+N064	589	Chronic kidney disease	1
+N065	589	Chronic kidney disease	1
+N066	589	Chronic kidney disease	1
+N067	589	Chronic kidney disease	1
+N068	589	Chronic kidney disease	1
+N069	589	Chronic kidney disease	1
+N07	589	Chronic kidney disease	1
+N070	589	Chronic kidney disease	1
+N071	589	Chronic kidney disease	1
+N072	589	Chronic kidney disease	1
+N073	589	Chronic kidney disease	1
+N074	589	Chronic kidney disease	1
+N075	589	Chronic kidney disease	1
+N076	589	Chronic kidney disease	1
+N077	589	Chronic kidney disease	1
+N078	589	Chronic kidney disease	1
+N079	589	Chronic kidney disease	1
+N08	589	Chronic kidney disease	1
+N080	589	Chronic kidney disease	1
+N081	589	Chronic kidney disease	1
+N082	589	Chronic kidney disease	1
+N083	589	Chronic kidney disease	1
+N084	589	Chronic kidney disease	1
+N085	589	Chronic kidney disease	1
+N088	589	Chronic kidney disease	1
+N150	589	Chronic kidney disease	1
+N17	589	Chronic kidney disease	1
+N170	589	Chronic kidney disease	1
+N171	589	Chronic kidney disease	1
+N172	589	Chronic kidney disease	1
+N178	589	Chronic kidney disease	1
+N179	589	Chronic kidney disease	1
+N18	589	Chronic kidney disease	1
+N180	589	Chronic kidney disease	1
+N181	589	Chronic kidney disease	1
+N182	589	Chronic kidney disease	1
+N183	589	Chronic kidney disease	1
+N184	589	Chronic kidney disease	1
+N185	589	Chronic kidney disease	1
+N188	589	Chronic kidney disease	1
+N189	589	Chronic kidney disease	1
+N19	589	Chronic kidney disease	1
+N20	596	Urolithiasis	1
+N200	596	Urolithiasis	1
+N201	596	Urolithiasis	1
+N202	596	Urolithiasis	1
+N209	596	Urolithiasis	1
+N21	596	Urolithiasis	1
+N210	596	Urolithiasis	1
+N211	596	Urolithiasis	1
+N218	596	Urolithiasis	1
+N219	596	Urolithiasis	1
+N22	596	Urolithiasis	1
+N220	596	Urolithiasis	1
+N228	596	Urolithiasis	1
+N23	596	Urolithiasis	1
+N40	597	Benign prostatic hyperplasia	1
+N81	608	Genital prolapse	1
+N810	608	Genital prolapse	1
+N811	608	Genital prolapse	1
+N812	608	Genital prolapse	1
+N813	608	Genital prolapse	1
+N814	608	Genital prolapse	1
+N815	608	Genital prolapse	1
+N816	608	Genital prolapse	1
+N818	608	Genital prolapse	1
+N819	608	Genital prolapse	1
+Q60	589	Chronic kidney disease	1
+Q600	589	Chronic kidney disease	1
+Q601	589	Chronic kidney disease	1
+Q602	589	Chronic kidney disease	1
+Q603	589	Chronic kidney disease	1
+Q604	589	Chronic kidney disease	1
+Q605	589	Chronic kidney disease	1
+Q606	589	Chronic kidney disease	1
+Q61	589	Chronic kidney disease	1
+Q610	589	Chronic kidney disease	1
+Q611	589	Chronic kidney disease	1
+Q612	589	Chronic kidney disease	1
+Q613	589	Chronic kidney disease	1
+Q614	589	Chronic kidney disease	1
+Q615	589	Chronic kidney disease	1
+Q618	589	Chronic kidney disease	1
+Q619	589	Chronic kidney disease	1
+Q62	589	Chronic kidney disease	1
+Q620	589	Chronic kidney disease	1
+Q621	589	Chronic kidney disease	1
+Q622	589	Chronic kidney disease	1
+Q623	589	Chronic kidney disease	1
+Q624	589	Chronic kidney disease	1
+Q625	589	Chronic kidney disease	1
+Q626	589	Chronic kidney disease	1
+Q627	589	Chronic kidney disease	1
+Q628	589	Chronic kidney disease	1
+Q63	589	Chronic kidney disease	1
+Q630	589	Chronic kidney disease	1
+Q631	589	Chronic kidney disease	1
+Q632	589	Chronic kidney disease	1
+Q638	589	Chronic kidney disease	1
+Q639	589	Chronic kidney disease	1
+Q64	589	Chronic kidney disease	1
+Q642	589	Chronic kidney disease	1
+Q643	589	Chronic kidney disease	1
+Q644	589	Chronic kidney disease	1
+Q645	589	Chronic kidney disease	1
+Q646	589	Chronic kidney disease	1
+Q647	589	Chronic kidney disease	1
+Q648	589	Chronic kidney disease	1
+Q649	589	Chronic kidney disease	1
+R12	992	Upper digestive system diseases	1
+R73	587	Diabetes mellitus	1
+R730	587	Diabetes mellitus	1
+R739	587	Diabetes mellitus	1

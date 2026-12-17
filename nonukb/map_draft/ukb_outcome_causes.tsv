@@ -1,0 +1,59 @@
+cause_id	cause	gbd_level	organ_system	role	icd10_list	n_codes	n_categories
+500	Atrial fibrillation and flutter	3	Cardiovascular diseases	in the model	main	7	1
+499	Cardiomyopathy and myocarditis	3	Cardiovascular diseases	in the model	main	31	7
+493	Ischemic heart disease	3	Cardiovascular diseases	in the model	main	42	6
+502	Lower extremity peripheral arterial disease	3	Cardiovascular diseases	in the model	main	15	2
+504	Non-rheumatic valvular heart disease	3	Cardiovascular diseases	in the model	main	24	4
+1004	Pulmonary Arterial Hypertension	3	Cardiovascular diseases	never in discovery	hospital	1	1
+494	Stroke	3	Cardiovascular diseases	in the model	main	92	12
+509	Chronic obstructive pulmonary disease	3	Chronic respiratory diseases	in the model	main	16	4
+516	Interstitial lung disease and pulmonary sarcoidosis	3	Chronic respiratory diseases	analysed, not in the model	main	10	2
+589	Chronic kidney disease	3	Diabetes and kidney diseases	in the model	main	147	24
+587	Diabetes mellitus	3	Diabetes and kidney diseases	in the model	main	53	6
+534	Gallbladder and biliary diseases	3	Digestive diseases	in the model	main	34	5
+531	Inguinal, femoral, and abdominal hernia	3	Digestive diseases	analysed, not in the model	main	30	6
+535	Pancreatitis	3	Digestive diseases	never in discovery	main	14	2
+530	Paralytic ileus and intestinal obstruction	3	Digestive diseases	in the model	main	9	1
+992	Upper digestive system diseases	3	Digestive diseases	in the model	main	57	9
+533	Vascular intestinal disorders	3	Digestive diseases	analysed, not in the model	main	7	1
+632	Gout	3	Musculoskeletal disorders	in the model	main	56	1
+628	Osteoarthritis	3	Musculoskeletal disorders	in the model	main	26	3
+965	Benign and in situ intestinal neoplasms	4	Neoplasms	in the model	main	33	8
+474	Bladder cancer	3	Neoplasms	analysed, not in the model	main	11	1
+477	Brain and central nervous system cancer	3	Neoplasms	analysed, not in the model	main	24	3
+429	Breast cancer	3	Neoplasms	analysed, not in the model	main	10	1
+432	Cervical cancer	3	Neoplasms	never in discovery	main	5	1
+441	Colon and rectum cancer	3	Neoplasms	analysed, not in the model	main	18	4
+411	Esophageal cancer	3	Neoplasms	in the model	main	9	1
+1008	Eye cancer	3	Neoplasms	never in discovery	main	10	1
+453	Gallbladder and biliary tract cancer	3	Neoplasms	never in discovery	main	6	2
+471	Kidney cancer	3	Neoplasms	in the model	main	2	2
+423	Larynx cancer	3	Neoplasms	never in discovery	main	7	1
+487	Leukemia	3	Neoplasms	never in discovery	main	44	5
+444	Lip and oral cavity cancer	3	Neoplasms	analysed, not in the model	main	46	9
+417	Liver cancer	3	Neoplasms	never in discovery	main	7	1
+1012	Malignant neoplasm of bone and articular cartilage	3	Neoplasms	never in discovery	main	15	2
+459	Malignant skin melanoma	3	Neoplasms	analysed, not in the model	main	11	1
+483	Mesothelioma	3	Neoplasms	never in discovery	main	6	1
+486	Multiple myeloma	3	Neoplasms	analysed, not in the model	main	13	2
+964	Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms	4	Neoplasms	never in discovery	main	20	3
+447	Nasopharynx cancer	3	Neoplasms	never in discovery	main	7	1
+1013	Neuroblastoma and other peripheral nervous cell tumors	3	Neoplasms	never in discovery	main	10	1
+485	Non-Hodgkin lymphoma	3	Neoplasms	analysed, not in the model	main	57	6
+465	Ovarian cancer	3	Neoplasms	analysed, not in the model	main	1	1
+456	Pancreatic cancer	3	Neoplasms	analysed, not in the model	main	9	1
+438	Prostate cancer	3	Neoplasms	analysed, not in the model	main	1	1
+1011	Soft tissue and other extraosseous sarcomas	3	Neoplasms	never in discovery	main	10	1
+414	Stomach cancer	3	Neoplasms	analysed, not in the model	main	10	1
+480	Thyroid cancer	3	Neoplasms	analysed, not in the model	main	1	1
+426	Tracheal, bronchus, and lung cancer	3	Neoplasms	in the model	main	8	2
+435	Uterine cancer	3	Neoplasms	analysed, not in the model	main	7	1
+543	Alzheimer's disease and other dementias	3	Neurological disorders	analysed, not in the model	main	29	8
+554	Motor neuron disease	3	Neurological disorders	never in discovery	hospital	6	1
+544	Parkinson's disease	3	Neurological disorders	analysed, not in the model	main	2	2
+597	Benign prostatic hyperplasia	4	Other non-communicable diseases	in the model	main	1	1
+684	Edentulism	4	Other non-communicable diseases	never in discovery	main	5	1
+619	Endocrine, metabolic, blood, and immune disorders	3	Other non-communicable diseases	never in discovery	main	350	61
+608	Genital prolapse	4	Other non-communicable diseases	analysed, not in the model	main	10	1
+596	Urolithiasis	4	Other non-communicable diseases	analysed, not in the model	main	14	4
+655	Psoriasis	3	Skin and subcutaneous diseases	analysed, not in the model	main	18	2

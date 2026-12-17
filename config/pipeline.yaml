@@ -233,6 +233,7 @@ postgwas:
 
 # Reference files for post-GWAS stages (relative paths are under project root).
 refs:
+  ukb_codings_csv: /mnt/sdh/upamanyu/UKB/files/app15181_20240314145941.dataset.codings.csv   # UK Biobank's code tables (coding 19 = ICD-10); no participant data
   ld_1000g_bfile: /mnt/sdg/robert/ardmr/GSEM/reference/1000G_plink/EUR
   hg19_fasta: /mnt/sdg/robert/deepwidegp/DeepWideGP-Scripts/data/1-inputs/SNP_array_overlap/reference/hg19.fa
   gencode_gtf: /mnt/sdg/robert/ardmr/GSEM/reference/postgwas/gene/gencode.v19.annotation.gtf.gz
@@ -438,3 +439,17 @@ prs_eval:
   plink_threads: 2           # was 8; x score_parallel_chr 4 = 8 threads (lowered 2026-11-16)
   plink_memory_mb: 32000
   score_parallel_chr: 4
+
+# Benchmarks of the score (plan 9.5). Outcomes: GBD's ICD-10 lists for the 58 causes of the rule, translated to UK Biobank coding 19 by the
+# rules of the cause-count project (GWAS/config/config.yaml, section codemap, as agreed in November 2026); R/codemap_lib.R applies them.
+benchmarks:
+  codemap:
+    endpoint_grammar: "^[A-Z][0-9]{2}(\\.[0-9]+)?$"
+    strip_trailing_dot: true
+    endpoint_overrides: {"C8": "C80", "D4": "D40", "E998": "E99.8"}
+    drop_icd10cm_endpoints: true
+    token_rules:
+      "I98.4-ID5.9": {default: drop_token, alternative: {override_endpoint: {"ID5.9": "I99.9"}}}
+    spinal_region_tokens: true
+    unspecific_codes: {whole_category: true, majority_of_children: 0.5, no_children_any_touch: true}
+    residual_exclude_chapters: ["R"]
