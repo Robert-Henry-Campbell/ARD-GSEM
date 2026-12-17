@@ -1443,6 +1443,19 @@ the longevity GWAS (to confirm) are not from UK Biobank. Outcomes use GBD's ICD-
 | B5 | **MR with heterogeneity-free instruments** | General factor (and each domain) as the exposure, its loci without heterogeneity as instruments; outcomes parental lifespan, healthspan, longevity beyond the 90th and 99th percentiles; inverse-variance weighted MR with the usual sensitivity estimators. Discovery holds no UK Biobank, so outcomes from UK Biobank share no participants with the exposure | Estimates and instrument strength (F statistic, variance explained); mvARD as an exposure on the same outcomes for comparison. Offered to the MR-PheWAS session first |
 | B6 | **Within siblings** | Full siblings among UK Biobank Europeans (KING kinship), outside the unrelated set: count of causes and death on the difference in score between siblings | Within-family effect against the population effect, per score: does the effect survive within families? |
 
+**Details fixed while writing the code (17 December, 02:10, still before any participant data).**
+- Outcome map: GBD's main ICD-10 list for each cause, its hospital list where the main one is empty (motor neuron disease, pulmonary arterial
+  hypertension), translated to UK Biobank coding 19 by the cause-count project's agreed rules: 1,522 codes (`map_draft/ukb_outcome_map.tsv`);
+  the causes, their organ systems and roles in `map_draft/ukb_outcome_causes.tsv`.
+- Sources: hospital inpatient diagnoses with dates, the cancer registry and causes of death. The extract has no cancer-registry dates, so B2's
+  incident diagnoses use hospital and death dates, while the counts of B1 and B3 use all three sources. Follow-up ends at the extract's censoring
+  dates (hospital 31 October 2022, death 19 December 2022).
+- Europeans: genetically White British, no relatives found and not a heterozygosity or missingness outlier (fields 22006, 22021, 22027), as for the
+  fine-mapping panel; split 20/80 once with a fixed seed.
+- B2's confidence interval for the median hazard ratio: 2,000 bootstrap resamples of the causes.
+- B6's siblings: White British participants with relatives, pairs with KING kinship 0.177 to 0.354 and IBS0 above 0.0012 (full siblings, not
+  parent and child); one pair per family, chosen at random with the fixed seed.
+
 **B4 loci listed (17 December, 01:40; `tables/benchmark_b4_loci.csv`).** Of the loci without heterogeneity that none of their factor's diseases
 reaches (12, 10, 5, 10 and 5 for the general factor and the four domains), 40 also miss in all seven comparator GWAS: 12, 9, 5, 9 and 5
 (one is genome-wide significant for GrimAge acceleration, one for mvARD). These 40 are tested in UK Biobank after the freeze.
