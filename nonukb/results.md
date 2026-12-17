@@ -19,8 +19,8 @@ dementia, vascular bowel disease, and cancers of the brain, mouth, ovary, pancre
 diseases, nine of them cancers, correlate with the others at a mean of 0.10 or less and are not in the model. Among the other 19 the median is 0.24
 (0.16 to 0.34), and 131 of 171 differ from zero at *P* < 2.9 × 10⁻⁴.
 
-**Factor model** ([tables/candidate_models.csv](tables/candidate_models.csv); loadings with confidence intervals in figure `factor_loadings` and
-[factor_loadings.data.csv](factor_loadings.data.csv)). The bifactor model fitted better than the three others.
+**Factor model** ([tables/candidate_models.csv](tables/candidate_models.csv); the structure as a path diagram in figure `factor_structure`; loadings with
+confidence intervals in figure `factor_loadings` and [factor_loadings.data.csv](factor_loadings.data.csv)). The bifactor model fitted better than the three others.
 
 | Model (19 diseases) | Chromosomes | CFI | SRMR |
 |---|---|---|---|
